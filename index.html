@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='700' fill='%23d4b24c' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
-<title>Christopher Farmer — Legal, Strategy &amp; AI Transformation · Geneva</title>
+<title>Christopher Farmer — AI Governance Adviser and Systems Builder, legally trained · Geneva</title>
 <meta name="google-site-verification" content="ALDxrMthMrhCl9z_NhGm47bjCjRYXEKSUu-3RVfD8dE">
-<meta name="description" content="Christopher Farmer — strategy execution, transformation and programme leadership with legal, risk and AI-governance depth, and eight working platforms he built himself. Geneva, Swiss B permit.">
-<meta property="og:title" content="Christopher Farmer — Legal, Strategy &amp; AI Transformation · Geneva">
-<meta property="og:description" content="I turn strategy into operating reality — programmes delivered, operating models redesigned, and the systems that make the change stick. Geneva.">
+<meta name="description" content="Christopher Farmer — AI governance adviser and systems builder, legally trained: agentic workflows and guardrails, regulatory rules turned into working tools, governance, risk and research. Ten platforms shown. Geneva, Swiss B permit.">
+<meta property="og:title" content="Christopher Farmer — AI Governance Adviser and Systems Builder, legally trained · Geneva">
+<meta property="og:description" content="I solve problems; I don&rsquo;t just flag them. I find the lawful, practical route to what an organisation wants to achieve, then build the processes and systems that make it work. Geneva.">
 <meta property="og:type" content="profile">
-<meta property="og:image" content="https://civfarmer.github.io/assets/img/portrait-2026-09.jpg">
+<meta property="og:image" content="https://civfarmer.github.io/assets/img/portrait-2026-12.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta property="og:url" content="https://civfarmer.github.io/">
@@ -21,7 +21,7 @@
   :root{
     --bg:#0b0f17; --bg2:#0e1420; --surface:#131b2a; --surface2:#182133;
     --ink:#e9eef7; --ink2:#aab7cc; --muted:#7d8ba3; --line:#233145; --line2:#2c3d54;
-    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f;
+    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f; --plat:#c9ced4;
     --good:#43c59e; --warn:#e0a13a; --shadow:0 18px 50px -20px rgba(0,0,0,.7);
     --radius:16px; --maxw:1200px;
     --font-display:'Source Serif 4',Georgia,serif; --font-body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -29,7 +29,7 @@
   html[data-theme="light"]{
     --bg:#f4f1ec; --bg2:#ebe6dd; --surface:#ffffff; --surface2:#faf7f2;
     --ink:#221e18; --ink2:#4c473e; --muted:#675f54; --line:#e7e1d6; --line2:#d9d2c5;
-    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --good:#0e7a52;
+    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --plat:#9aa2ac; --good:#0e7a52;
     --shadow:0 18px 44px -24px rgba(15,30,60,.35);
   }
   *{box-sizing:border-box}
@@ -61,7 +61,11 @@
   nav.main a.active svg{opacity:1;color:var(--accent)}
   nav.main a .kbd{margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--muted);opacity:0}
   nav.main a:hover .kbd{opacity:.7}
-  .side .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .side .foot{margin-top:0;flex:0 0 auto;display:flex;flex-direction:column;gap:10px}
+  .side nav.main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-10px;padding-right:10px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);transition:scrollbar-color .3s}
+  .side nav.main:hover,.side nav.main:focus-within{scrollbar-color:var(--accent) transparent}
+  .side nav.main::-webkit-scrollbar{width:4px} .side nav.main::-webkit-scrollbar-track{background:transparent}
+  .side nav.main::-webkit-scrollbar-thumb{background:transparent;border-radius:4px} .side nav.main:hover::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--plat))}
   .side .avail{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:8px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(67,197,158,.16)}
   .sidebtns{display:flex;gap:8px}
@@ -140,7 +144,7 @@
   .stat[data-metric]:hover::after,.stat[data-metric]:focus-visible::after{opacity:1;color:var(--accent)}
   .stat[data-metric]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .impact .il[data-metric]{cursor:pointer;transition:.16s;position:relative;padding-right:16px}
-  .impact .il[data-metric]:hover{border-left-color:var(--gold);color:var(--ink)}
+  .impact .il[data-metric]:hover{border-left-color:var(--plat);color:var(--ink)}
   .impact .il[data-metric]::after{content:"\002B";position:absolute;right:0;top:0;font-size:13px;color:var(--muted);opacity:0;transition:.16s}
   .impact .il[data-metric]:hover::after,.impact .il[data-metric]:focus-visible::after{opacity:.9;color:var(--gold)}
   .impact .il[data-metric]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -183,7 +187,7 @@
   .note{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-left:auto}
 
   /* War Room */
-  .callout{display:flex;gap:12px;align-items:flex-start;background:color-mix(in oklab,var(--gold) 12%,var(--surface));border:1px solid color-mix(in oklab,var(--gold) 35%,var(--line));border-radius:12px;padding:14px 16px;margin-top:20px}
+  .callout{display:flex;gap:12px;align-items:flex-start;background:color-mix(in oklab,var(--gold) 12%,var(--surface));border:1px solid color-mix(in oklab,var(--plat) 55%,var(--line));border-radius:12px;padding:14px 16px;margin-top:20px}
   .callout svg{width:20px;height:20px;color:var(--gold);flex:0 0 auto;margin-top:2px}
   .callout p{margin:0;font-size:13.5px;color:var(--ink2)}
   .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
@@ -270,7 +274,7 @@
   .sheet .box .bd li{margin:6px 0}
   .sheet .box .bd b{color:var(--ink)}
   /* Portrait (hidden until a photo is provided) */
-  .brand .portrait{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;display:none}
+  .brand .portrait{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;display:none;border:1px solid var(--accent)}
   .brand.has-photo .crest{display:none} .brand.has-photo .portrait{display:block}
   /* Embedded-app browser chrome */
   .chrome{display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
@@ -320,7 +324,7 @@
   html[data-theme="light"] .herobg-alt video{opacity:.45}
   .herobg-alt .herobg-wash{background:linear-gradient(90deg,color-mix(in oklab,var(--bg) 88%,transparent) 0%,color-mix(in oklab,var(--bg) 68%,transparent) 45%,color-mix(in oklab,var(--bg) 50%,transparent) 100%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 40%,transparent) 0%,transparent 28%,transparent 55%,var(--bg) 100%)}
   /* Portrait: a short natural loop that settles on the still */
-  .heroframe{position:relative;width:clamp(160px,16vw,224px);height:clamp(160px,16vw,224px);border-radius:50%;overflow:hidden;background:var(--surface);border:3px solid color-mix(in oklab,var(--gold) 55%,transparent);box-shadow:0 14px 44px rgba(0,0,0,.28);cursor:pointer}
+  .heroframe{position:relative;width:clamp(160px,16vw,224px);height:clamp(160px,16vw,224px);border-radius:50%;overflow:hidden;background:var(--surface);border:3px solid var(--accent);box-shadow:0 14px 44px rgba(0,0,0,.28);cursor:pointer}
   .heroframe .herophoto,.heroframe .herophoto-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
   .heroframe .herophoto{z-index:1} .heroframe .herophoto-v{z-index:2;opacity:0;transition:opacity 1.1s ease}
   .heroframe.playing .herophoto-v{opacity:1}
@@ -384,10 +388,10 @@
   }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","jobTitle":"Strategic Operator — Legal, Strategy & AI Transformation","description":"A strategic operator and legally trained consultant who takes ownership of ambiguous, high-stakes problems spanning law, enterprise risk, finance, people, operations and technology — converting analysis into decisions, control architecture and working systems. Specialist depth in legal operations and regulatory change, enterprise risk and internal controls, financial-crime and sanctions compliance, AI governance and cross-border data transfer.","url":"https://civfarmer.github.io/","image":"https://civfarmer.github.io/assets/img/portrait-2026-09.jpg","email":"mailto:civfarmer@gmail.com","telephone":"+33682913780","homeLocation":{"@type":"Place","name":"Geneva, Switzerland","address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"}},"address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"},"sameAs":["https://www.linkedin.com/in/civfarmer","https://github.com/civfarmer","https://orcid.org/0009-0009-4995-2516"],"identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0009-4995-2516"},"alumniOf":["University of Worcester","Goldsmiths, University of London"],"knowsAbout":["Enterprise Transformation","Executive Advisory","Legal Operations","Regulatory Change","Enterprise Risk Management","Internal Controls","Business Continuity","Organisational Resilience","Operating Model Design","RegTech","Legal Engineering","Compliance Technology","Sanctions","Anti-Money Laundering","Financial Crime Compliance","Export Controls","AI Governance","Internal Investigations","AML Investigations","Suspicious Activity Reports","Asset Tracing","Beneficial Ownership","Source of Wealth","Risk Intelligence","Economic Warfare","Regulatory Compliance","GDPR","Python"]}
+{"@context":"https://schema.org","@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","jobTitle":"AI Governance Adviser and Systems Builder","description":"A legally trained adviser and systems builder who takes ownership of ambiguous, high-stakes problems spanning law, enterprise risk, finance, people, operations and technology — converting analysis into decisions, control architecture and working systems. Specialist depth in legal operations and regulatory change, enterprise risk and internal controls, financial-crime and sanctions compliance, AI governance and cross-border data transfer.","url":"https://civfarmer.github.io/","image":"https://civfarmer.github.io/assets/img/portrait-2026-12.jpg","email":"mailto:civfarmer@gmail.com","telephone":"+33682913780","homeLocation":{"@type":"Place","name":"Geneva, Switzerland","address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"}},"address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"},"sameAs":["https://www.linkedin.com/in/civfarmer","https://github.com/civfarmer","https://orcid.org/0009-0009-4995-2516"],"identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0009-4995-2516"},"alumniOf":["University of Worcester","Goldsmiths, University of London"],"knowsAbout":["Enterprise Transformation","Executive Advisory","Legal Operations","Regulatory Change","Enterprise Risk Management","Internal Controls","Business Continuity","Organisational Resilience","Operating Model Design","RegTech","Legal Engineering","Compliance Technology","Sanctions","Anti-Money Laundering","Financial Crime Compliance","Export Controls","AI Governance","Internal Investigations","Asset Tracing","Beneficial Ownership","Risk Intelligence","Economic Coercion","Regulatory Compliance","GDPR","Python"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","@id":"https://civfarmer.github.io/#website","name":"Christopher Farmer — Legal, Strategy & AI Transformation","url":"https://civfarmer.github.io/","description":"Christopher Farmer — strategic operator across legal, risk and technology transformation; builds the legal-tech he uses (FRIS, Sentinel, Frontier). Geneva.","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"}}
+{"@context":"https://schema.org","@type":"WebSite","@id":"https://civfarmer.github.io/#website","name":"Christopher Farmer — AI Governance Adviser and Systems Builder, legally trained","url":"https://civfarmer.github.io/","description":"Christopher Farmer — AI governance adviser and systems builder, legally trained; builds the regulatory tools he uses (FRIS, Sentinel, Frontier). Geneva.","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"Eight platforms designed and built by Christopher Farmer","description":"Working legal-tech and analytics systems, all running client-side in the browser on synthetic or dated, frozen datasets.","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"FRIS — Forensic & Regulatory Intelligence Suite","url":"https://civfarmer.github.io/projects/fris/FRIS-Standalone.html","description":"A forensic workbench for financial-crime investigations — 23 analysis engines spanning beneficial-ownership tracing, sanctions and adverse-media screening, crypto peel-chain tracing and an insolvency-recovery waterfall.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Sanctions Suite — four offline screening tools","url":"https://civfarmer.github.io/projects/sanctions-suite/index.html","description":"Four tools on one dated, checksummed OpenSanctions snapshot: screen a name or a manifest, trace a counterparty's route to a designated party, and produce a dated attestation with source checksums.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Ground Truth — three offline verification instruments","url":"https://civfarmer.github.io/projects/ground-truth/index.html","description":"Three instruments that check a claim against the authoritative record with the network disconnected: Chokepoint scores economic-coercion exposure, Veritas tests whether a cited authority exists, Lineage walks filed corporate control relationships.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Meridian — Regulatory & Market Intelligence","url":"https://civfarmer.github.io/projects/meridian/index.html","description":"A market tracker that flags the regulatory changes most likely to hit a company, matching new rules, amendments and sanctions moves to each issuer's actual business; every figure carries its own source and as-of date.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Vantage — Forecasting & Predictive Analytics","url":"https://civfarmer.github.io/projects/vantage/Vantage.dc.html","description":"A multi-industry demand-forecasting sandbox with a dependency-free engine (Holt-Winters, ETS, Croston, OLS) back-tested on rolling origins and planned over weekly or monthly horizons.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"Helm — Automated Project Manager","url":"https://civfarmer.github.io/projects/helm/helm-platform.dc.html","description":"A project-management platform that turns a written brief into a live schedule — dependency graphs, capacity and critical-path planning, blocker tracking and a multi-project portfolio view.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}},{"@type":"ListItem","position":7,"item":{"@type":"SoftwareApplication","name":"Frontier — Cross-border Data-Transfer & TIA Assessor","url":"https://civfarmer.github.io/projects/frontier/index.html","description":"Determines the lawful basis for moving personal data across a border (EU GDPR Chapter V, Swiss FADP, UK GDPR), runs a Schrems II-style Transfer Impact Assessment and exports an audit-ready record.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}},{"@type":"ListItem","position":8,"item":{"@type":"SoftwareApplication","name":"Sentinel — AI-Governance & Export-Control Readiness Assessor","url":"https://civfarmer.github.io/projects/sentinel/index.html","description":"Returns an AI deployment's EU AI Act risk class with the obligations triggered, a dual-use export screen (EU Regulation 2021/821, Wassenaar) and the human-control and auditability controls needed, with an audit-ready control record.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer"}}}]}
@@ -524,7 +528,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     <div class="brand">
       <div class="crest">CF</div>
       <img class="portrait" alt="Christopher Farmer">
-      <div><div class="nm">Christopher Farmer</div><div class="rl">Legal, Strategy &amp; AI Transformation</div></div>
+      <div><div class="nm">Christopher Farmer</div><div class="rl">AI Governance Adviser and Systems Builder, legally trained</div></div>
     </div>
     <nav class="main" id="nav">
       <a data-view="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Overview</span><span class="kbd">1</span></a>
@@ -539,9 +543,8 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
       <a data-view="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span><span class="kbd">7</span></a>
     </nav>
     <div class="foot">
-      <div class="avail"><span class="dot"></span> Open to legal, strategy &amp; transformation roles — Geneva</div>
       <div class="sidebtns">
-        <button class="btn primary" style="flex:1" onclick="openDoc('docs/CV-Christopher-Farmer-2026-08.pdf','Christopher Farmer — CV')">
+        <button class="btn primary" style="flex:1" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</button>
         <button class="btn icon" id="theme" title="Toggle theme" aria-label="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -585,24 +588,26 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
         <div class="herowrap">
           <div class="heromain">
             <div class="eyebrow">Geneva · Swiss B permit — work-authorised, no sponsorship needed · available now</div>
+        <div class="htag" style="margin-top:14px">AI Governance Adviser and Systems Builder, legally trained</div>
+        <div class="eyebrow" style="margin-top:6px">Agentic workflows, guardrails and human review · Regulatory rules turned into working tools · Governance, risk and research</div>
         <h1>I turn strategy into operating reality — programmes delivered, operating models redesigned, and the systems that make the change stick.</h1>
-        <p class="lead">A <b>strategic operator</b> and legally trained consultant. Ten years at <b>Red Spark</b>, seven and a half heading legal and compliance, statutory director from 2021, and acting MD from 2023 to 2025. I identify the decisive constraint, align executives and specialists, and convert analysis into decisions, control architecture, working systems and measurable delivery.</p>
-        <p class="lead" style="margin-top:10px">Strongest where <b style="color:var(--ink)">transformation meets regulation</b> — legal operations, business continuity and organisational resilience, AI governance — and unusually hands-on with the technology: the <b style="color:var(--ink)">eight platforms</b> on this site are mine, engines and interfaces included, so the plan, the controls and the tooling come from one pair of hands.</p>
+        <p class="lead"><b>I solve problems; I don&rsquo;t just flag them.</b> Ten years at <b>Red Spark Learning</b>, seven and a half heading legal and compliance, statutory director from 2021, and acting managing director from 2023 to 2025. I identify the decisive constraint, align executives and specialists, and convert analysis into decisions, control architecture, working systems and measurable delivery.</p>
+        <p class="lead" style="margin-top:10px">Strongest where <b style="color:var(--ink)">transformation meets regulation</b> — legal operations, business continuity and organisational resilience, AI governance — and unusually hands-on with the technology: the <b style="color:var(--ink)">ten platforms</b> on this site are mine, engines and interfaces included, so the plan, the controls and the tooling come from one pair of hands.</p>
         <div class="cta">
-          <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer-2026-08.pdf','Christopher Farmer — CV')">
+          <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
+          <button class="btn" onclick="openDoc('docs/Christopher-Farmer-publications.pdf','Christopher Farmer — Publications list')">Publications list</button>
           <button class="btn primary" onclick="show('experience')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg> Experience</button>
           <button class="btn" onclick="show('projects')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> The eight platforms</button>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> The ten platforms</button>
           <a class="btn" href="https://www.linkedin.com/in/civfarmer" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.64 4.75 6.06V21H21v-5.6c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94V21H13z"/></svg> LinkedIn</a>
         </div>
           </div>
           <aside class="heroaside">
-            <div class="heroframe" id="heroframe" title="Play again">
-              <video class="herophoto-v" muted playsinline preload="metadata" poster="assets/img/profile-still.jpg" data-mp4="assets/video/profile-loop.mp4" data-webm="assets/video/profile-loop.webm" data-plays="1" aria-hidden="true" tabindex="-1"></video>
-              <picture><source srcset="assets/img/profile-still.webp" type="image/webp"><img class="herophoto" src="assets/img/profile-still.jpg" width="480" height="480" alt="Christopher Farmer"></picture>
+            <div class="heroframe" id="heroframe">
+              <picture><source media="(max-width:820px)" srcset="assets/img/profile-still-phone.webp" type="image/webp"><source media="(max-width:820px)" srcset="assets/img/profile-still-phone.jpg"><source srcset="assets/img/profile-still.webp" type="image/webp"><img class="herophoto" src="assets/img/profile-still.jpg" width="480" height="480" alt="Christopher Farmer"></picture>
             </div>
           </aside>
         </div>
@@ -611,118 +616,99 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <div class="lanes-head">
             <div class="eyebrow" style="margin-bottom:6px">Where I fit</div>
             <h2 class="lanes-title">The roles I am aiming for, and the evidence behind each</h2>
-            <p class="lanes-sub">Four lanes, one CV. Open a lane for the titles it covers, how I work in it, and where the proof sits on this site.</p>
+            <p class="lanes-sub">Three lanes, one CV. Open a lane for the titles it covers, how I work in it, and where the proof sits on this site.</p>
           </div>
           <div class="lanes-grid">
 
           <article class="lane">
             <div class="lane-head">
               <div class="lane-k">01</div>
-              <div class="lane-t"><h3>Strategy execution &amp; transformation</h3><p>Operating models designed and run, not just drawn.</p></div>
-            </div>
-            <ul class="lane-ev">
-              <li>Moved an eight-site organisation from paper to cloud in under three months during COVID — continuity preserved at every site, operating costs permanently cut by about <b>30%</b>.</li>
-              <li>Designed the split operating model that materially reduced a developer-led business's capital burn, and helped shape emergency-directory and ambulance-dispatch systems for Philippine island communities.</li>
-              <li>Built <b>Helm</b>, a scheduler that reads a brief, plans, staffs and re-plans around blockers, and <b>Vantage</b>, a forecasting engine that shows its error before its forecast.</li>
-            </ul>
-            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane1-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
-            <div class="lane-detail" id="lane1-more" hidden>
-              <p class="subtle">Titles this covers</p>
-              <div class="chips"><span class="chip">Strategy &amp; Operations Manager</span><span class="chip">Strategy Execution / Delivery</span><span class="chip">Business Transformation Manager</span><span class="chip">Transformation Programme Manager</span><span class="chip">Digital Transformation Manager</span><span class="chip">Operating Model Lead</span><span class="chip">Business Process Manager</span><span class="chip">Process Improvement / Operational Excellence</span><span class="chip">Transformation, Management or Strategy Consultant</span></div>
-              <p class="subtle" style="margin-top:12px">How I work</p>
-              <p>I start with the decisive constraint — the legal duty, the funder condition, the cash position or the system that everything else waits on — and design the operating model around it: who decides, what evidence they need, and which steps a machine should do so people do not have to. Executives get a decision paper; specialists get a workflow they can actually run; the board gets a register they can defend. The transformation at Red Spark was done under crisis conditions with no room for a pilot, which is why I care about continuity plans and adoption as much as the target design.</p>
-              <p class="subtle" style="margin-top:12px">Proof on this site</p>
-              <div class="lane-links"><a href="#experience" onclick="show('experience');return false">Experience — the eight-site operating model</a><a href="#warroom" onclick="show('warroom');return false">Crisis playbook — crisis, compliance and capital</a><a href="case-studies/helm.html">Case study — Helm</a><a href="case-studies/vantage.html">Case study — Vantage</a></div>
-            </div>
-          </article>
-
-          <article class="lane">
-            <div class="lane-head">
-              <div class="lane-k">02</div>
-              <div class="lane-t"><h3>Programme, portfolio &amp; PMO leadership</h3><p>Governance that works in practice — gates, registers, evidence and escalation.</p></div>
-            </div>
-            <ul class="lane-ev">
-              <li>Converted government, statutory and funder obligations into approval gates, risk registers, escalation routes, evidence logs and accountable workflows — an unblemished audit and inspection record, with audit retrieval in <b>under 15 minutes</b>.</li>
-              <li>Won a <b>£200,000</b> ESF and National Lottery partnership, contributed to more than <b>£500,000</b> in successful public and lottery bids, and governed restricted funding against demanding evidence and reporting conditions — under 1% funding exceptions.</li>
-              <li>Applied my scheduling engine inside Morris Anderson Construction's client and admin portals and cost estimator — a business delivering multi-million-pound building projects.</li>
-            </ul>
-            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane2-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
-            <div class="lane-detail" id="lane2-more" hidden>
-              <p class="subtle">Titles this covers</p>
-              <div class="chips"><span class="chip">Programme Manager / Senior Programme Manager</span><span class="chip">PMO Manager / PMO Lead</span><span class="chip">Programme Management Officer</span><span class="chip">Transformation Portfolio Manager</span><span class="chip">Strategic Projects Manager</span><span class="chip">Programme Operations Manager</span><span class="chip">Grant Operations / Grant Management</span><span class="chip">ERP / Technology Implementation Manager</span></div>
-              <p class="subtle" style="margin-top:12px">How I work</p>
-              <p>A programme is a set of promises to funders, regulators and staff, so I run it from the obligations backwards: every condition becomes a gate with an owner, a due date and the evidence that closes it, and every slip is visible early enough to re-plan rather than explain. I have held the budget, the recruitment and the supplier contracts myself, so the plan is costed and staffed, not aspirational — and I built Helm precisely because most plans die in the re-planning.</p>
-              <p class="subtle" style="margin-top:12px">Proof on this site</p>
-              <div class="lane-links"><a href="#experience" onclick="show('experience');return false">Experience — funding, governance and delivery</a><a href="#credentials" onclick="show('credentials');return false">Credentials</a><a href="case-studies/helm.html">Case study — Helm, the automated PM</a><a href="projects/morris-anderson/index.html">Morris Anderson — portals and estimator</a></div>
-            </div>
-          </article>
-
-          <article class="lane">
-            <div class="lane-head">
-              <div class="lane-k">03</div>
-              <div class="lane-t"><h3>Legal operations, regulatory change, risk &amp; controls</h3><p>The legal, commercial and people-risk backbone, owned end to end.</p></div>
-            </div>
-            <ul class="lane-ev">
-              <li>Six years owning legal, compliance and operations: supplier, partner and funding agreements; GDPR, safeguarding and policy architecture; disputes, grievances, capability processes and restructuring, all with defensible records.</li>
-              <li>As a trustee, steered a sensitive employment dispute to early, documented resolution — averting more than <b>£70,000</b> in tribunal exposure — and supported the board through consecutive deficit years.</li>
-              <li>Built the tooling a legal-operations team would otherwise buy: <b>FRIS</b> (financial-crime forensics, 23 engines), the <b>Sanctions Suite</b>, <b>Frontier</b> (cross-border data transfer and TIAs) and <b>Meridian</b> (regulatory-impact tracking) across UK, EU and Swiss regimes.</li>
-            </ul>
-            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane3-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
-            <div class="lane-detail" id="lane3-more" hidden>
-              <p class="subtle">Titles this covers</p>
-              <div class="chips"><span class="chip">Legal Operations Manager</span><span class="chip">Legal Technology Manager</span><span class="chip">CLM / Contract Operations Manager</span><span class="chip">Regulatory Change Manager</span><span class="chip">Risk and Controls / Internal Controls Manager</span><span class="chip">Business Continuity / Organisational Resilience Manager</span><span class="chip">Compliance Operations / Compliance Programme Manager</span><span class="chip">Policy Programme Manager / Regulatory Policy Lead</span></div>
-              <p class="subtle" style="margin-top:12px">How I work</p>
-              <p>Law is the input, not the output: I translate the duty into the control, the control into the workflow, and the workflow into evidence that survives an inspection. LL.M. in international law (dissertation awarded 100%), more than five years of confirmed SRA-qualifying work experience, and the regulatory range a Geneva team actually needs — UK, EU and Swiss data protection, sanctions and export controls, the EU AI Act, FINMA and DORA developments — with contract lifecycle, procurement and board and audit reporting handled as part of the same job.</p>
-              <p class="subtle" style="margin-top:12px">Proof on this site</p>
-              <div class="lane-links"><a href="#projects" onclick="show('projects');return false">Projects — FRIS, Sanctions Suite, Frontier, Meridian</a><a href="#expertise" onclick="show('expertise');return false">Expertise — regimes, controls, stack</a><a href="#warroom" onclick="show('warroom');return false">Crisis playbook</a><a href="case-studies/index.html">All case studies</a></div>
-            </div>
-          </article>
-
-          <article class="lane">
-            <div class="lane-head">
-              <div class="lane-k">04</div>
-              <div class="lane-t"><h3>AI enablement &amp; technology governance</h3><p>Agentic AI and deterministic decision systems — adopted with controls, not hype.</p></div>
+              <div class="lane-t"><h3>AI governance &amp; enablement</h3><p>Agentic AI and deterministic decision systems — adopted with controls, not hype.</p></div>
             </div>
             <ul class="lane-ev">
               <li>Advanced practical fluency in agentic workflow architecture: retrieval and decision logic, tool constraints, source provenance, evaluation, audit trails and human review — the parts that make an AI system defensible in a regulated business.</li>
               <li>Built <b>Sentinel</b>, an EU AI Act and export-control readiness assessor, and apply the same discipline to every platform here: dated, evidence-tagged, exportable outputs that never purport to replace the decision-maker.</li>
               <li>Led technology adoption for real — paper to cloud across eight sites with the training, policies and controls that made it stick — with working Python, SQL and REST/JSON, and advanced Excel, Power BI, Jira and Confluence.</li>
             </ul>
-            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane4-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
-            <div class="lane-detail" id="lane4-more" hidden>
+            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane1-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
+            <div class="lane-detail" id="lane1-more" hidden>
               <p class="subtle">Titles this covers</p>
-              <div class="chips"><span class="chip">AI Enablement Manager / Analyst</span><span class="chip">AI Governance / Technology Governance Manager</span><span class="chip">Technology Adoption Manager</span><span class="chip">Digital Workplace Manager</span><span class="chip">Workplace Technology Specialist</span><span class="chip">Business Systems Manager</span><span class="chip">CRM / HR-transformation project roles</span></div>
+              <div class="chips"><span class="chip">AI Governance Adviser / Manager</span><span class="chip">Responsible AI / AI Risk</span><span class="chip">AI Enablement Manager</span><span class="chip">Legal Engineer</span><span class="chip">Regulatory Systems / RegTech Product</span><span class="chip">Technology Governance Manager</span><span class="chip">Technology Adoption Manager</span></div>
               <p class="subtle" style="margin-top:12px">How I work</p>
-              <p>Adoption is a governance problem before it is a training problem. I decide what the system may do on its own, what it must show its working for, and where a person signs — then build or configure to that, and measure use rather than licences. The eight platforms on this page were engineered with AI-assisted tooling under exactly those rules, and every one states what it cannot see as plainly as what it can. My published work on the regulation of AI, sanctions and economic warfare is the policy side of the same argument.</p>
+              <p>Adoption is a governance problem before it is a training problem. I decide what the system may do on its own, what it must show its working for, and where a person signs — then build or configure to that, and measure use rather than licences. The platforms on this page were engineered with AI-assisted tooling under exactly those rules, and every one states what it cannot see as plainly as what it can. My published work on the regulation of AI, sanctions and economic coercion is the policy side of the same argument.</p>
               <p class="subtle" style="margin-top:12px">Proof on this site</p>
               <div class="lane-links"><a href="case-studies/sentinel.html">Case study — Sentinel, AI-governance assessor</a><a href="case-studies/frontier.html">Case study — Frontier</a><a href="publications/index.html">Publications — the Magnitsky model for AI</a><a href="#expertise" onclick="show('expertise');return false">Expertise — stack and controls</a></div>
+            </div>
+          </article>
+
+          <article class="lane">
+            <div class="lane-head">
+              <div class="lane-k">02</div>
+              <div class="lane-t"><h3>Legal operations, regulatory change, risk &amp; controls</h3><p>The legal, commercial and people-risk backbone, owned end to end.</p></div>
+            </div>
+            <ul class="lane-ev">
+              <li>Seven and a half years heading legal and compliance: supplier, partner and funding agreements; GDPR, safeguarding and policy architecture; disputes, grievances, capability processes and restructuring, all with defensible records.</li>
+              <li>As a trustee, steered a sensitive employment dispute to early, documented resolution — averting more than <b>£70,000</b> in tribunal exposure — and supported the board through two deficit years and back to surplus.</li>
+              <li>Built the tooling a legal-operations team would otherwise buy: <b>FRIS</b> (financial-crime forensics, 23 engines), the <b>Sanctions Suite</b>, <b>Frontier</b> (cross-border data transfer and TIAs) and <b>Meridian</b> (regulatory-impact tracking) across UK, EU and Swiss regimes.</li>
+            </ul>
+            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane2-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
+            <div class="lane-detail" id="lane2-more" hidden>
+              <p class="subtle">Titles this covers</p>
+              <div class="chips"><span class="chip">Legal Operations Manager</span><span class="chip">Legal Technology Manager</span><span class="chip">Regulatory Change Manager</span><span class="chip">Risk and Controls / Internal Controls Manager</span><span class="chip">Business Continuity / Organisational Resilience Manager</span><span class="chip">Compliance Operations / Compliance Programme Manager</span><span class="chip">Policy Programme Manager / Regulatory Policy Lead</span></div>
+              <p class="subtle" style="margin-top:12px">How I work</p>
+              <p>Law is the input, not the output: I translate the duty into the control, the control into the workflow, and the workflow into evidence that survives an inspection. LL.M. in Legal Practice (dissertation awarded a Distinction), and the regulatory range a Geneva team actually needs — UK, EU and Swiss data protection, sanctions and export controls, the EU AI Act, FINMA and DORA developments — with contract lifecycle and board and audit reporting handled as part of the same job.</p>
+              <p class="subtle" style="margin-top:12px">Proof on this site</p>
+              <div class="lane-links"><a href="#projects" onclick="show('projects');return false">Projects — FRIS, Sanctions Suite, Frontier, Meridian</a><a href="#expertise" onclick="show('expertise');return false">Expertise — regimes, controls, stack</a><a href="#warroom" onclick="show('warroom');return false">Crisis playbook</a><a href="case-studies/index.html">All case studies</a></div>
+            </div>
+          </article>
+
+          <article class="lane" style="grid-column:1/-1">
+            <div class="lane-head">
+              <div class="lane-k">03</div>
+              <div class="lane-t"><h3>Strategy, operations &amp; programme delivery</h3><p>Operating models designed and run, with governance that works in practice.</p></div>
+            </div>
+            <ul class="lane-ev">
+              <li>Moved an eight-site organisation from paper to cloud in under three months during COVID — every learner kept active online, and operating costs cut by about <b>30%</b>.</li>
+              <li>Designed the split operating model that materially reduced a developer-led business's capital burn, and helped shape emergency-directory and ambulance-dispatch systems for Philippine island communities.</li>
+              <li>Built <b>Helm</b>, a scheduler that reads a brief, plans, staffs and re-plans around blockers, and <b>Vantage</b>, a forecasting engine that shows its error before its forecast.</li>
+              <li>Converted government, statutory and funder obligations into approval gates, risk registers, escalation routes, evidence logs and accountable workflows — an unblemished audit and inspection record, with audit retrieval in <b>under 15 minutes</b>.</li>
+              <li>Wrote bids that won more than <b>£500,000</b> in public contracts and grants, secured a <b>£200,000</b> National Lottery partnership, and governed restricted funding against demanding evidence and reporting conditions — no funding clawed back.</li>
+            </ul>
+            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane3-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
+            <div class="lane-detail" id="lane3-more" hidden>
+              <p class="subtle">Titles this covers</p>
+              <div class="chips"><span class="chip">Strategy &amp; Operations Manager</span><span class="chip">Strategy Execution / Delivery</span><span class="chip">Business Transformation Manager</span><span class="chip">Transformation Programme Manager</span><span class="chip">Digital Transformation Manager</span><span class="chip">Operating Model Lead</span><span class="chip">Business Process Manager</span><span class="chip">Process Improvement / Operational Excellence</span><span class="chip">Transformation, Management or Strategy Consultant</span><span class="chip">Programme Manager / Senior Programme Manager</span><span class="chip">Strategic Projects Manager</span><span class="chip">Grant Operations / Grant Management</span></div>
+              <p class="subtle" style="margin-top:12px">How I work</p>
+              <p>I start with the decisive constraint — the legal duty, the funder condition, the cash position or the system that everything else waits on — and design the operating model around it: who decides, what evidence they need, and which steps a machine should do so people do not have to. Executives get a decision paper; specialists get a workflow they can actually run; the board gets a register they can defend. The transformation at Red Spark was done under crisis conditions with no room for a pilot, which is why I care about continuity plans and adoption as much as the target design.</p>
+              <p class="subtle" style="margin-top:12px">Proof on this site</p>
+              <div class="lane-links"><a href="#experience" onclick="show('experience');return false">Experience — the eight-site operating model</a><a href="#warroom" onclick="show('warroom');return false">Crisis playbook — crisis, compliance and capital</a><a href="case-studies/helm.html">Case study — Helm</a><a href="projects/morris-anderson/index.html">Morris Anderson — portals and estimator</a><a href="case-studies/vantage.html">Case study — Vantage</a></div>
             </div>
           </article>
           </div>
         </div>
 
         <nav class="wayfind" aria-label="Everything on this site">
-          <a href="#projects" onclick="show('projects');return false"><b>Projects</b><span>Eight platforms, live in this page — forensics, screening, forecasting</span><i>8</i></a>
+          <a href="#projects" onclick="show('projects');return false"><b>Projects</b><span>Ten platforms — eight live in this page, plus client builds</span><i>10</i></a>
           <a href="case-studies/index.html"><b>Case studies</b><span>How each platform is built — and the documents under pressure&nbsp;&#8599;</span></a>
           <a href="#experience" onclick="show('experience');return false"><b>Experience</b><span>Board-level legal, compliance &amp; operations — the roles behind the build</span></a>
           <a href="#warroom" onclick="show('warroom');return false"><b>Crisis playbook</b><span>Crisis, compliance and capital: the method, with three worked cases</span><i>3</i></a>
           <a href="#expertise" onclick="show('expertise');return false"><b>Expertise</b><span>Where the law meets the build — stack, controls, jurisdictions</span></a>
-          <a href="#credentials" onclick="show('credentials');return false"><b>Credentials</b><span>LL.M. (dissertation 100%), SRA-qualifying work experience, languages</span></a>
-          <a href="publications/index.html"><b>Publications</b><span>The research corpus — economic warfare law, autonomous systems, space&nbsp;&#8599;</span><i>28</i></a>
+          <a href="#credentials" onclick="show('credentials');return false"><b>Credentials</b><span>LL.M. (dissertation Distinction), board experience, languages</span></a>
+          <a href="publications/index.html"><b>Publications</b><span>The research corpus — economic warfare law, autonomous systems, space&nbsp;&#8599;</span><i>26</i></a>
           <a href="publications/research-lab.html"><b>Research Lab</b><span>Interactive models, 3D demonstrations and technical notes&nbsp;&#8599;</span><i>16</i></a>
         </nav>
         <p class="wf-contact"><a href="mailto:civfarmer@gmail.com">civfarmer@gmail.com</a> · <a href="https://www.linkedin.com/in/civfarmer" target="_blank" rel="noopener">linkedin.com/in/civfarmer</a> · Geneva · Swiss B permit — work-authorised</p>
         <div class="stats">
           <div class="stat" data-metric="audit" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>100%</b> audit</div><div class="l">Inspection pass — board, funders &amp; regulators</div></div>
           <div class="stat" data-metric="org" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>8</b>-site org</div><div class="l">Legal, compliance &amp; operations owned end-to-end</div></div>
-          <div class="stat" data-metric="funding" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>£200k</b> secured</div><div class="l">+ £500k+ competitive bids authored — ESF, Lottery &amp; government</div></div>
-          <div class="stat" data-metric="platforms" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>8</b> platforms</div><div class="l">Working legal-tech &amp; analytics systems built</div></div>
+          <div class="stat" data-metric="funding" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>£200k</b> secured</div><div class="l">+ £500k+ competitive bids won — Lottery, ESF &amp; government</div></div>
+          <div class="stat" data-metric="platforms" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>10</b> platforms</div><div class="l">Working legal-tech &amp; analytics systems built</div></div>
         </div>
         <div class="impact">
           <div class="il" data-metric="cost" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>&minus;30%</b> operating cost — paper-to-cloud in under 3 months</div>
           <div class="il" data-metric="tribunal" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>£70k+</b> tribunal exposure mitigated — early settlement strategy</div>
-          <div class="il" data-metric="retrieval" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>&lt;15 min</b> audit retrieval · &lt;1% funding exceptions</div>
-          <div class="il" data-metric="solar" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>$2M+</b> solar JV — white paper, deck &amp; financing</div>
+          <div class="il" data-metric="retrieval" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>&lt;15 min</b> audit retrieval · no funding clawed back</div>
+          <div class="il" data-metric="solar" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>$2M</b> solar project — funding offers sourced, owners kept control</div>
         </div>
       </div>
     </section>
@@ -731,9 +717,9 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     <section class="view" id="v-projects">
       <div class="wrap pad">
         <div class="eyebrow">Portfolio — live regulatory tooling</div>
-        <h2 class="h-sec">Eight platforms I designed and built</h2>
+        <h2 class="h-sec">Ten platforms I designed and built</h2>
         <p class="lead" style="margin-top:12px">For a RegTech or legal-engineering team, this is the part of the portfolio that carries the weight: working tools where I own both the regulatory reasoning and the code that runs it — <b>FRIS</b>, the <b>Sanctions Suite</b>, <b>Ground Truth</b>, <b>Frontier</b> and <b>Sentinel</b> are the compliance-tech proof; <b>Meridian</b>, <b>Vantage</b> and <b>Helm</b> extend the range. Each opens <b>right here in the page</b> — click a card to launch it, read a short <b>“How it’s built”</b> note, or pop it out to a new tab.</p>
-        <p class="lead" style="margin-top:10px">Architected and built by me: the analysis engines, data models and interfaces are mine. <b>All eight run client-side</b> — everything (including a locally-vendored React where it is used) computes entirely in your browser, so <b>no subject data ever leaves the page</b>. All data is synthetic or a dated, frozen local dataset.</p>
+        <p class="lead" style="margin-top:10px">Architected and built by me: the analysis engines, data models and interfaces are mine. Eight open live in this page and <b>all eight run client-side</b>; the two client builds follow below — everything (including a locally-vendored React where it is used) computes entirely in your browser, so <b>no subject data ever leaves the page</b>. All data is synthetic or a dated, frozen local dataset.</p>
         <div class="pgrid" id="pgrid">
 
           <article class="pcard" data-project="fris" data-href="projects/fris/FRIS-Standalone.html" data-title="FRIS — Forensic &amp; Regulatory Intelligence Suite" data-icon="assets/img/fris-crest.png">
@@ -955,7 +941,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <div class="top"><div><h3 class="role">Legal, Compliance &amp; Technology Consultant</h3><div class="org">Keystone Analytics — multinational app / data / AI (US parent &amp; Philippine fintech arm)</div></div><div class="when">2022 – Present · advisory (project-based)</div></div>
             <ul>
               <li>Advise on legal, compliance, financial and strategic matters while shaping data and risk logic, compliance frameworks and governance — contributing proprietary tooling and IP, including scraping and analyst tooling carried over from my Victory Finance quantitative work.</li>
-              <li>Design and oversee agentic-LLM workflows with human-in-the-loop over REST/JSON and webhooks; hands-on exposure to OneTrust, ServiceNow GRC, TrustArc and NAVEX — under controls aligned to the group&rsquo;s governing regimes (US federal &amp; Texas money-services; Philippine BSP, AMLA and Data Privacy Act), with FINMA-aligned controls (readiness) and EU DORA awareness.</li>
+              <li>Design and oversee agentic-LLM workflows with human-in-the-loop over REST/JSON and webhooks; working familiarity with OneTrust, ServiceNow GRC, TrustArc and NAVEX — under controls aligned to the group&rsquo;s governing regimes (US federal &amp; Texas money-services; Philippine BSP, AMLA and Data Privacy Act), with FINMA-aligned controls (readiness) and EU DORA awareness.</li>
               <li>Supported a <b>$2M+ solar initiative</b> (public–private JV) — authored the white paper and investor deck and restructured the financing — and shaped the compliance and rollout framework for <b>AidNow</b>, a verified emergency-services directory app (Philippines).</li>
               <li>Conceived <b>DipRadar</b> — a personal-research equity screener that scans the S&amp;P 500 for discounts to analyst price targets and ranks the candidates by a composite signal score, with watchlists and diff-based alerts. I brought the concept, market intelligence and initial IP (from my Victory Finance quantitative work); it was <b>built and delivered by Keystone Analytics</b>, and we share the IP in the delivered app. It ships an explicit &ldquo;not financial advice&rdquo; disclaimer, with signal definitions credited to publicly available Pristine Capital / Andrew O&rsquo;Connell educational material.</li>
             </ul>
@@ -963,7 +949,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <div class="job">
             <div class="top"><div><h3 class="role">Director · Head of Legal, Compliance &amp; Operations</h3><div class="org">Red Spark Learning C.I.C. — eight-site UK adult-education social enterprise</div></div><div class="when">2015 – 2025 · Statutory director from Jul 2021 · Acting MD 2023–2025, through the close in 2025</div></div>
             <ul>
-              <li>Central to the organisation from 2015; formally appointed Director in July 2021. Owned legal, compliance and operations at board level across eight sites — the largest independent adult-learning provider across the three counties it served, outside the colleges and universities. Built and led the team through a compliant restructuring to a <b>100% audit pass</b>, with no adverse findings.</li>
+              <li>Central to the organisation from 2015; formally appointed Director in July 2021. Owned legal, compliance and operations at board level across eight sites — the largest in Herefordshire outside the state colleges, and larger than comparable providers across three counties. Built and led the team through a compliant restructuring to a <b>100% audit pass</b>, with no adverse findings.</li>
               <li>Ran early-stage dispute resolution and settlement strategy on vendor and employment matters — resolving them before tribunal or formal proceedings.</li>
               <li>Ran contract lifecycle management end-to-end through CLM and e-signature systems, and delivered the full GDPR programme (DPIAs, DSARs, RoPA, retention).</li>
               <li>Built Python regulatory-monitoring pipelines that flag policy changes and trigger tasks, approvals and records — feeding risk registers, dashboards and board-level reporting with cross-site trend analysis.</li>
@@ -974,11 +960,11 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <div class="top"><div><h3 class="role">Founder &amp; Technical Lead</h3><div class="org">Victory Finance Ltd. — proprietary fintech venture</div></div><div class="when">Oct 2023 – Feb 2026</div></div>
             <ul>
               <li>Built a Python quantitative trading and risk stack around a <b>policy-to-market signal</b>: legislative, regulatory and geopolitical feeds consolidated into one pipeline (Pandas, REST/JSON APIs) with event-driven logic that measured how comparable policy developments had historically moved prices, weighed alongside company fundamentals and the conventionally analysed factors. The same regulatory-monitoring discipline as the pipelines I built at Red Spark — with a market price attached as the test of whether the signal was real. Board-level risk reporting throughout; a personal proprietary vehicle, closed in an orderly, compliant wind-down.</li>
-              <li>Over the life of the strategy (Feb 2021 &ndash; Dec 2025): <b>&asymp;25% a year, time-weighted</b>, at a <b>69% win rate</b> and a profit factor of <b>2.2</b> across 222 self-directed closed positions. Full broker statement available on request. Personal capital; not financial advice.</li>
+              <li>Built and ran with personal capital from February 2021 to December 2025, before and through the company, with auditable decision records across 222 closed positions. Broker statement available on request. Not financial advice.</li>
             </ul>
           </div>
           <div class="job">
-            <div class="top"><div><h3 class="role">Board Member / Trustee</h3><div class="org">HVOSS (Herefordshire Voluntary Organisations Support Service) — VCSE-support charity</div></div><div class="when">Oct 2022 – Jul 2024</div></div>
+            <div class="top"><div><h3 class="role">Board Member / Trustee</h3><div class="org">HVOSS (Herefordshire Voluntary Organisations Support Service) — VCSE-support charity</div></div><div class="when">Nov 2022 – Jul 2024</div></div>
             <ul>
               <li>Independent non-executive governance, legal and financial oversight for a charitable company supporting the county's voluntary and community sector — restricted-funds stewardship, cashflow-first resilience decisions and defensible governance through a period of funding volatility — including redundancy and employment matters where early, evidence-led settlement mitigated <b>£70k+</b> in potential exposure. My one external board seat, held alongside the executive roles above.</li>
             </ul>
@@ -1083,7 +1069,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <div class="chips"><span class="chip">World-Check</span><span class="chip">Chainalysis</span><span class="chip">OneTrust</span><span class="chip">TrustArc</span><span class="chip">NAVEX</span><span class="chip">ServiceNow GRC</span></div>
           </div>
           <div class="card">
-            <h3>Hands-on build <span class="subtle">— automation-focused, not production dev</span></h3>
+            <h3>Hands-on build</h3>
             <p style="color:var(--ink2);font-size:13.5px;margin:12px 0 4px">Build &amp; scripting</p>
             <div class="chips"><span class="chip"><b>Python</b> (pandas, matplotlib, regex)</span><span class="chip">SQL</span><span class="chip">REST/JSON APIs · webhooks</span><span class="chip">VBA</span><span class="chip">MS Access / Excel automation</span><span class="chip">HTML · CSS · JS</span><span class="chip">MQL5 · thinkScript</span></div>
             <p style="color:var(--ink2);font-size:13.5px;margin:14px 0 4px">AI &amp; automation</p>
@@ -1092,7 +1078,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <div class="chips"><span class="chip">Power BI</span><span class="chip">Excel (advanced)</span><span class="chip">Jira · Confluence</span><span class="chip">Microsoft 365</span><span class="chip">Adobe Photoshop</span></div>
             <p style="color:var(--ink2);font-size:13.5px;margin:14px 0 4px">Domain &amp; controls</p>
             <div class="chips"><span class="chip">FINMA-aligned controls (readiness)</span><span class="chip">EU DORA awareness</span><span class="chip">EU AI Act (provider/deployer roles)</span><span class="chip">UK Data (Use and Access) Act 2025</span><span class="chip">Swiss FADP / nFADP (awareness)</span><span class="chip">Swiss AMLA / Transparency Register (readiness — in force 1 Oct 2026)</span><span class="chip">DPIA / LIA</span><span class="chip">Regulatory-obligation tracking</span></div>
-            <p class="subtle" style="margin-top:14px">Additional familiarity (read / edit / adapt, not production development): R, Java, C#.</p>
+            <p class="subtle" style="margin-top:14px">Additional familiarity (read / edit / adapt): R, Java, C#.</p>
           </div>
         </div>
         <div class="card" style="margin-top:20px">
@@ -1103,8 +1089,8 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
         <div class="card" style="margin-top:20px">
           <h3>Confidentiality, AI &amp; jurisdictions</h3>
           <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">All portfolio data here is synthetic or public. In client work I operate on least privilege, keep privileged material out of third-party models unless contractually cleared, and gate every automated workflow behind human review — legal professional privilege and data-protection duties sit above delivery speed.</p>
-          <div class="rowline" style="margin-top:12px"><span><b>Jurisdictions worked across:</b> England &amp; Wales (5+ years SRA-qualifying work experience; formal submission pending, SQE planned) · Switzerland · EU</span></div>
-          <p class="subtle" style="margin-top:12px">For the record: not a litigator, and not a production software engineer — a legal &amp; operations leader who builds working tools to a professional standard, and knows exactly where that line sits.</p>
+          <div class="rowline" style="margin-top:12px"><span><b>Jurisdictions worked across:</b> England &amp; Wales · Switzerland · EU</span></div>
+          
         </div>
       </div>
     </section>
@@ -1118,7 +1104,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <div class="card">
             <h3>Education</h3>
             <div style="margin-top:10px">
-              <div class="kv"><div class="k">2022 – 2024</div><div class="v"><b>LL.M. Legal Practice — International Law</b><br><span style="color:var(--ink2)">University of Worcester. Dissertation: <i>“Economic Warfare: The Unregulated War”</i> (<a href="https://doi.org/10.5281/zenodo.23462116" target="_blank" rel="noopener">doi:10.5281/zenodo.23462116</a>) — awarded <b>100%</b>. It proposes a legislative framework (UK-EWPRA) against cyber-economic aggression, market manipulation and proxy financial tactics, and led to an invitation to pursue doctoral research.</span>
+              <div class="kv"><div class="k">2022 – 2024</div><div class="v"><b>LL.M. Legal Practice</b> — awarded with Merit, specialising in international and business law<br><span style="color:var(--ink2)">University of Worcester. Dissertation: <i>“Economic Warfare: The Unregulated War”</i> (<a href="https://doi.org/10.5281/zenodo.23462116" target="_blank" rel="noopener">doi:10.5281/zenodo.23462116</a>) — awarded a <b>Distinction</b>. It proposes a legislative framework (UK-EWPRA) against cyber-economic aggression, market manipulation and proxy financial tactics.</span>
                 <div style="margin-top:10px"><button class="btn sm" onclick="openDoc('The%20Unregulated%20War.pdf','Economic Warfare: The Unregulated War')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> View thesis</button></div>
               </div></div>
               <div class="kv"><div class="k">2016 – 2020</div><div class="v"><b>B.A. (Hons) Politics, Philosophy &amp; Economics</b> — Economics major (2:1)<br><span style="color:var(--ink2)">Goldsmiths, University of London. Focus areas: Macroeconomics, International Economics, Banking, Political Theory, African Conflict &amp; Peacekeeping, Game Theory. Model UN &amp; debate; university radio commentator on macro-policy.</span></div></div>
@@ -1127,17 +1113,15 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <div class="card">
             <h3>Qualification &amp; membership</h3>
             <div style="margin-top:10px">
-              <div class="kv"><div class="k">Solicitor route</div><div class="v"><b>Solicitor route (England &amp; Wales).</b> More than five years of confirmed SRA qualifying work experience; formal submission pending. SQE planned — <b>not admitted</b>. ~6 years in legal &amp; compliance.</div></div>
               <div class="kv"><div class="k">Member</div><div class="v"><b>International Law Association</b></div></div>
-              <div class="kv"><div class="k">In progress</div><div class="v"><b>French</b> — B1, working towards B2; <b>CAMS</b> to follow — formalising AML and sanctions capability for Swiss / European roles.</div></div>
-              <div class="kv"><div class="k">Languages</div><div class="v">English (native) · French (B1, working towards B2) · Spanish (basic)</div></div>
+              <div class="kv"><div class="k">Languages</div><div class="v">English (native) · French (B1) · Spanish (basic)</div></div>
             </div>
           </div>
         </div>
         <div class="card" style="margin-top:20px">
           <h3>Research</h3>
-          <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">My research sits where international law, economic security and computational method meet. My LL.M. dissertation, <i>“Economic Warfare: The Unregulated War”</i> (awarded 100%), argues that economic warfare — cyber-economic aggression, financial terrorism and the strategic manipulation of markets — has become a favoured mode of conflict for state and non-state actors alike, increasingly waged through <b>third-party proxies</b> that evade legal accountability. It shows why instruments such as the Sanctions and Anti-Money Laundering Act 2018 and the Magnitsky Act, though significant, are too narrow and too slow, and proposes the <b>UK Economic Warfare Prevention and Response Act (UK-EWPRA)</b>: a deliberately <i>adaptable</i> legislative architecture — UK-anchored but globally extensible — designed to keep pace with algorithmic and cyber warfare.</p>
-          <p style="color:var(--ink2);font-size:14.5px;margin-top:12px"><b style="color:var(--ink)">Doctoral direction (in development).</b> Following the dissertation I was <b>invited to pursue doctoral research</b> (economic &amp; cyber warfare), and am developing my own project on <b>the regulation of AI</b> — building on my work on AI as an autonomous third-party actor — written in Geneva alongside professional work. It is the next step beyond the private military companies and proxies of my dissertation: systems that can act, and cause harm, at arm's length from any accountable principal. My argument is that the answer is not only reinterpreting existing international law, but <b>small, modular internal policies that many states can adopt quickly</b> — in the spirit of the Magnitsky Act — so regulation moves at the speed of the technology it governs.</p>
+          <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">My research sits where international law, economic security and computational method meet. My LL.M. dissertation, <i>“Economic Warfare: The Unregulated War”</i> (awarded a Distinction), argues that economic warfare — cyber-economic aggression, financial terrorism and the strategic manipulation of markets — has become a favoured mode of conflict for state and non-state actors alike, increasingly waged through <b>third-party proxies</b> that evade legal accountability. It shows why instruments such as the Sanctions and Anti-Money Laundering Act 2018 and the Magnitsky Act, though significant, are too narrow and too slow, and proposes the <b>UK Economic Warfare Prevention and Response Act (UK-EWPRA)</b>: a deliberately <i>adaptable</i> legislative architecture — UK-anchored but globally extensible — designed to keep pace with algorithmic and cyber warfare.</p>
+          <p style="color:var(--ink2);font-size:14.5px;margin-top:12px"><b style="color:var(--ink)">Research direction (in development).</b> I am developing my own project on <b>the regulation of AI</b> — building on my work on AI as an autonomous third-party actor — written in Geneva alongside professional work. It is the next step beyond the private military companies and proxies of my dissertation: systems that can act, and cause harm, at arm's length from any accountable principal. My argument is that the answer is not only reinterpreting existing international law, but <b>small, modular internal policies that many states can adopt quickly</b> — in the spirit of the Magnitsky Act — so regulation moves at the speed of the technology it governs.</p>
           <p class="subtle" style="margin-top:12px">Research interests</p>
           <div class="chips" style="margin-top:6px"><span class="chip">AI accountability &amp; autonomous actors</span><span class="chip">Economic &amp; cyber warfare and the law</span><span class="chip">Adaptive / modular regulation</span><span class="chip">Sanctions &amp; proxy-finance</span><span class="chip">Legal-tech &amp; computational compliance</span><span class="chip">AML &amp; privacy governance</span></div>
           <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn sm" onclick="openDoc('The%20Unregulated%20War.pdf','Economic Warfare: The Unregulated War')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Read the dissertation</button><a class="btn sm" href="publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Preprints &amp; working papers</a><a class="btn sm" href="publications/research-lab.html#interactive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg> Six interactive &amp; 3D demos</a></div>
@@ -1145,7 +1129,8 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
         <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between">
           <div><h3 style="font-size:16px">Curriculum vitae &amp; references</h3><p style="color:var(--ink2);font-size:13.5px;margin-top:4px">A single CV, deliberately — the depth sits in the case studies and publications rather than in a longer document. Reference letters below; further references on request.</p></div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
-            <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer-2026-08.pdf','Christopher Farmer — CV')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
+            <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
+          <button class="btn" onclick="openDoc('docs/Christopher-Farmer-publications.pdf','Christopher Farmer — Publications list')">Publications list</button>
             <button class="btn" onclick="openDoc('reference-redspark-redacted.pdf','Reference — Red Spark Learning C.I.C. (referee details withheld)')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Reference — Red Spark</button>
             <button class="btn" onclick="openDoc('reference-keystone-redacted.pdf','Reference — Keystone Analytics (referee details withheld)')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Reference — Keystone</button>
           </div>
@@ -1168,9 +1153,10 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           </div>
           <div class="card">
             <h3>Currently</h3>
-            <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">Open to <b>legal, strategy and AI-transformation</b> roles in Geneva — legal operations and regulatory change, enterprise risk, controls and resilience, operating-model design and AI governance — and equally to the specialist lanes this portfolio evidences: <b>RegTech / legal engineering</b> and <b>sanctions / financial crime</b>, where owning both the regulatory outcome and the build is the advantage. On the counsel track, <b>solicitor route (England &amp; Wales)</b> — more than five years of confirmed SRA qualifying work experience; formal submission pending, SQE planned.</p>
+            <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">Open to <b>AI governance, regulatory systems and legal engineering</b> roles — Geneva, hybrid or remote — and to strategy, operations and regulatory-change work where owning both the regulatory outcome and the build is the advantage.</p>
             <div class="cta" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px">
-              <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer-2026-08.pdf','Christopher Farmer — CV')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
+              <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
+          <button class="btn" onclick="openDoc('docs/Christopher-Farmer-publications.pdf','Christopher Farmer — Publications list')">Publications list</button>
               <a class="btn" href="mailto:civfarmer@gmail.com?subject=Intro%20%E2%80%94%20legal%2C%20strategy%20%26%20AI%20role">Email me</a>
               <a class="btn" href="christopher-farmer.vcf" type="text/vcard" title="Adds my details, photo and links to your address book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg> Save contact</a>
             </div>
@@ -1495,20 +1481,20 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     org:{title:'Eight-site organisation, owned end-to-end', kicker:'Red Spark Learning C.I.C. · board-level ownership',
       body:'<p>Throughout my tenure I held board-level ownership of legal, compliance and operations across eight sites — the largest independent adult-learning provider across the three counties it served, outside the colleges and universities.</p><p>In practice that meant running contract lifecycle management from intake through signature to renewal, delivering the full GDPR programme (data-protection impact assessments, subject-access requests, records and retention), and building Python regulatory-monitoring pipelines that fed risk registers, dashboards and board reporting. It was a single accountable seat for both the legal outcome and the systems that produced it.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
-    funding:{title:'£200k secured · £500k+ in bids authored', kicker:'Red Spark Learning C.I.C. · ESF, Lottery &amp; competitive bids',
-      body:'<p>I secured £200,000 in European Social Fund and National Lottery grant funding and authored more than £500,000 of competitive bids, taking the total value I have won or written past £700,000.</p><p>Because grant compliance, eligibility evidence and reporting were designed into the process from the outset rather than bolted on afterwards, funding-exception rates stayed below one per cent across the portfolio — which is what keeps a funder confident enough to renew.</p>',
+    funding:{title:'£200k secured · £500k+ in bids won', kicker:'Red Spark Learning C.I.C. · Lottery, ESF &amp; competitive bids',
+      body:'<p>I wrote bids that won more than £500,000 in public contracts and grants, and secured a £200,000 National Lottery partnership that funded six years of project work.</p><p>Because grant compliance, eligibility evidence and reporting were designed into the process from the outset rather than bolted on afterwards, no funding was clawed back and no contract standard was missed — which is what keeps a funder confident enough to renew.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
-    platforms:{title:'Eight working platforms', kicker:'Designed &amp; built by me',
-      body:'<p>These are eight working systems I designed and built myself — FRIS, the Sanctions Suite, Ground Truth, Meridian, Vantage, Helm, Frontier and Sentinel: <b>FRIS</b>, a 23-engine forensic-intelligence suite for beneficial-ownership tracing and financial-crime screening; the <b>Sanctions Suite</b>, four offline screening tools on one dated, checksummed OpenSanctions snapshot that screen a name or a manifest and produce a dated attestation; <b>Ground Truth</b>, three offline instruments — Chokepoint, Veritas, Lineage — that check a claim against the authoritative record without a network call; <b>Meridian</b>, a provenance-first regulatory and market-intelligence platform; <b>Vantage</b>, a dependency-free forecasting engine tested across five industries; <b>Helm</b>, a scheduler that turns a written brief into a costed, sequenced project plan; <b>Frontier</b>, a cross-border data-transfer assessor that resolves the lawful basis under EU GDPR, the Swiss FADP and UK GDPR, runs a Schrems II transfer-impact assessment and exports an audit-ready control record; and <b>Sentinel</b>, an AI-governance and export-control readiness assessor that classifies a deployment under the EU AI Act, screens it for dual-use export exposure (EU Reg. 2021/821, Wassenaar, with a US ITAR/EAR flag), and writes the same kind of exportable record.</p><p>Each one runs inside this portfolio, so the claim can be tested rather than taken on trust.</p><p>Alongside these, a commercial client build — website, cost estimator and client portal for a UK construction firm — is live in production.</p>',
+    platforms:{title:'Ten working platforms', kicker:'Designed &amp; built by me',
+      body:'<p>Ten platforms in all: eight open live on this site, plus two production client builds (Morris Anderson Construction and Brick &amp; Branch). The eight are working systems I designed and built myself — FRIS, the Sanctions Suite, Ground Truth, Meridian, Vantage, Helm, Frontier and Sentinel: <b>FRIS</b>, a 23-engine forensic-intelligence suite for beneficial-ownership tracing and financial-crime screening; the <b>Sanctions Suite</b>, four offline screening tools on one dated, checksummed OpenSanctions snapshot that screen a name or a manifest and produce a dated attestation; <b>Ground Truth</b>, three offline instruments — Chokepoint, Veritas, Lineage — that check a claim against the authoritative record without a network call; <b>Meridian</b>, a provenance-first regulatory and market-intelligence platform; <b>Vantage</b>, a dependency-free forecasting engine tested across five industries; <b>Helm</b>, a scheduler that turns a written brief into a costed, sequenced project plan; <b>Frontier</b>, a cross-border data-transfer assessor that resolves the lawful basis under EU GDPR, the Swiss FADP and UK GDPR, runs a Schrems II transfer-impact assessment and exports an audit-ready control record; and <b>Sentinel</b>, an AI-governance and export-control readiness assessor that classifies a deployment under the EU AI Act, screens it for dual-use export exposure (EU Reg. 2021/821, Wassenaar, with a US ITAR/EAR flag), and writes the same kind of exportable record.</p><p>Each one runs inside this portfolio, so the claim can be tested rather than taken on trust.</p><p>Alongside these, a commercial client build — website, cost estimator and client portal for a UK construction firm — is live in production.</p>',
       actions:[{label:'Explore the platforms — Projects', view:'projects'}]},
     cost:{title:'&minus;30% operating cost', kicker:'Red Spark Learning C.I.C. · paper-to-cloud',
-      body:'<p>When COVID-19 forced the closure of physical sites, I moved eight paper-based sites onto a compliance-led digital model in under three months, with no interruption to delivery.</p><p>Removing the paper, duplication and manual handovers cut operating costs by roughly thirty per cent while tightening the audit trail rather than loosening it — the savings came from better process, not from cutting corners.</p>',
+      body:'<p>When COVID-19 forced the closure of physical sites, I moved eight paper-based sites onto a compliance-led digital model in under three months, with every learner kept active.</p><p>Removing the paper, duplication and manual handovers cut operating costs by roughly thirty per cent while tightening the audit trail rather than loosening it — the savings came from better process, not from cutting corners.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
     tribunal:{title:'£70k+ tribunal exposure mitigated', kicker:'HVOSS · redundancy &amp; employment matters',
       body:'<p>As a trustee at HVOSS through a period of funding volatility, I helped steer a series of redundancy and employment matters to early, evidence-led settlement — each resolved before it reached an employment tribunal or formal proceedings.</p><p>Handling the matters early and on the evidence mitigated more than £70,000 of potential exposure and preserved the working relationships that mattered. The emphasis throughout was on pragmatic, well-documented settlement rather than litigation for its own sake.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
-    retrieval:{title:'&lt;15 min audit retrieval · &lt;1% funding exceptions', kicker:'Red Spark Learning C.I.C. · automated legal pipeline',
-      body:'<p>The automated legal and records pipeline I built made any record retrievable for audit in under fifteen minutes, held funding-exception rates below one per cent, and produced no known reportable data breaches over the period.</p><p>Those figures came from designing retrieval, versioning and evidence directly into the workflow, so that responding to an auditor or funder became a simple lookup rather than a scramble.</p>',
+    retrieval:{title:'&lt;15 min audit retrieval · no funding clawed back', kicker:'Red Spark Learning C.I.C. · automated legal pipeline',
+      body:'<p>The automated legal and records pipeline I built made any record retrievable for audit in under fifteen minutes, supported a record of no funding clawed back, and produced no known reportable data breaches over the period.</p><p>Those figures came from designing retrieval, versioning and evidence directly into the workflow, so that responding to an auditor or funder became a simple lookup rather than a scramble.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
     solar:{title:'$2M+ solar joint venture', kicker:'Keystone · public–private JV',
       body:'<p>I supported a solar initiative worth more than $2 million — a public–private joint venture — by authoring its white paper and investor deck and restructuring the financing to open non-dilutive funding routes.</p><p>The work brought together three things at once: the commercial case, the cross-border regulatory framing (foreign-investment restrictions and anti-corruption controls), and a capital structure that investors could realistically underwrite.</p>',
