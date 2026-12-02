@@ -15,7 +15,7 @@
   :root{
     --bg:#0b0f17; --bg2:#0e1420; --surface:#131b2a; --surface2:#182133;
     --ink:#e9eef7; --ink2:#aab7cc; --muted:#7d8ba3; --line:#233145; --line2:#2c3d54;
-    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f;
+    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f; --plat:#c9ced4;
     --good:#43c59e; --shadow:0 18px 50px -20px rgba(0,0,0,.7);
     --radius:16px; --maxw:880px;
     --font-display:'Source Serif 4',Georgia,'Times New Roman',serif;
@@ -25,7 +25,7 @@
   html[data-theme="light"]{
     --bg:#f4f1ec; --bg2:#ebe6dd; --surface:#ffffff; --surface2:#faf7f2;
     --ink:#221e18; --ink2:#4c473e; --muted:#675f54; --line:#e7e1d6; --line2:#d9d2c5;
-    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --good:#0e7a52;
+    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --plat:#9aa2ac; --good:#0e7a52;
     --shadow:0 18px 44px -24px rgba(15,30,60,.35);
   }
   *{box-sizing:border-box}
@@ -87,7 +87,7 @@
   section.sec li{margin:7px 0}
   section.sec li b{color:var(--ink)}
 
-  .status{display:flex;gap:12px;align-items:flex-start;margin-top:clamp(28px,4.5vw,40px);padding:16px 18px;border:1px solid var(--line2);border-left:3px solid var(--gold);
+  .status{display:flex;gap:12px;align-items:flex-start;margin-top:clamp(28px,4.5vw,40px);padding:16px 18px;border:1px solid var(--line2);border-left:3px solid var(--plat);
     border-radius:12px;background:color-mix(in oklab,var(--gold) 7%,var(--surface));font-size:13.5px;color:var(--ink2)}
   .status svg{width:19px;height:19px;color:var(--gold);flex:0 0 auto;margin-top:1px}
   .status b{color:var(--ink)}
@@ -113,7 +113,7 @@
     .cfside::-webkit-scrollbar{display:none}   /* it can still scroll on a short window, without a bar down the middle of the page */
   }
   .cfside .cfbrand{display:flex;align-items:center;gap:12px}
-  .cfside .cfbrand img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+  .cfside .cfbrand img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
   .cfside .cfbrand .nm{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--ink);line-height:1.05}
   .cfside .cfbrand .rl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;line-height:1.6}
   .cfside nav{display:flex;flex-direction:column;gap:2px;margin-top:2px}
@@ -141,7 +141,7 @@
     gap:12px;padding:10px clamp(14px,4vw,20px);background:color-mix(in oklab,var(--bg2),transparent 6%);
     border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
   .cftop .cfb{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
-  .cftop .cfb img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+  .cftop .cfb img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
   .cftop .cfb .nm{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--ink);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cfburger{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;
@@ -175,6 +175,12 @@
     svg text{fill:#000!important} svg rect{fill:#fff!important;stroke:#666!important}
     .edge{stroke:#666!important}
   }
+  /* sidebar: the menu scrolls inside itself so the CV and theme buttons are always reachable */
+  .cfside nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-10px;padding-right:10px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);transition:scrollbar-color .3s}
+  .cfside nav:hover,.cfside nav:focus-within{scrollbar-color:var(--accent) transparent}
+  .cfside nav::-webkit-scrollbar{width:4px} .cfside nav::-webkit-scrollbar-track{background:transparent}
+  .cfside nav::-webkit-scrollbar-thumb{background:transparent;border-radius:4px} .cfside nav:hover::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--plat))}
+  .cfside .cffoot{flex:0 0 auto;margin-top:0}
 </style>
 <script>(function(){try{var t=localStorage.getItem('cf-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/fonts.css">
@@ -191,7 +197,7 @@
   <aside class="cfside" aria-label="Site navigation">
     <div class="cfbrand">
       <img src="../assets/img/profile-still-160.webp" alt="Christopher Farmer">
-      <div><div class="nm">Christopher Farmer</div><div class="rl">Legal, Strategy &amp; AI Transformation</div></div>
+      <div><div class="nm">Christopher Farmer</div><div class="rl">AI Governance Adviser and Systems Builder, legally trained</div></div>
     </div>
     <nav>
       <a href="../index.html#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Overview</span></a>
@@ -206,9 +212,8 @@
       <a href="../index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span></a>
     </nav>
     <div class="cffoot">
-      <div class="cfavail"><span class="cfdot"></span> Open to legal, strategy &amp; transformation roles &mdash; Geneva</div>
       <div class="cfbtns">
-        <a class="cfcv" href="../docs/CV-Christopher-Farmer-2026-08.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</a>
+        <a class="cfcv" href="../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</a>
         <button class="cftheme" onclick="document.getElementById('theme')?document.getElementById('theme').click():(function(){var h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('cf-theme',n)}catch(e){}})()" title="Toggle theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
     </div>
@@ -288,7 +293,7 @@
         <span>·</span>
         <a href="index.html">Case studies</a>
         <span>·</span>
-        <a href="../docs/CV-Christopher-Farmer-2026-08.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener">CV</a>
         <span>·</span>
         <a href="../privacy.html">Privacy</a>
         <span>·</span>
