@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shadow Watch — dark-fleet tracking on a frozen historical record · Christopher Farmer</title>
+<meta name="description" content="Shadow Watch: an interactive globe that sets satellite radar and optical vessel detections against transponder records to show ships that were seen but not broadcasting. Four frozen historical windows; nothing synthesised.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c9a35c' stroke-width='3'/%3E%3Ccircle cx='38' cy='27' r='5' fill='%23e1512f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="sw.css">
+</head>
+<body>
+<div id="app" class="app" data-panel="scenario">
+  <header class="bar">
+    <a class="brand" href="../../index.html#projects" title="Back to the portfolio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 32h40M32 12c9 8 9 32 0 40M32 12c-9 8-9 32 0 40" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><circle cx="41" cy="25" r="4.5" class="dot"/></svg>
+      <span class="bn"><b>Shadow Watch</b><i>Walsingham · maritime strand</i></span>
+    </a>
+    <nav class="scen" id="scen" aria-label="Scenario"></nav>
+    <button class="ghost" id="aboutBtn" type="button">Frozen record · how to read this</button>
+  </header>
+
+  <section class="deck" aria-label="Timeline">
+    <div class="deck-ctl">
+      <button id="play" class="play" type="button" aria-label="Play the period"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="now"><b id="nowDate">—</b><span id="nowSub">—</span></div>
+      <label class="sel">Speed
+        <select id="speed"><option value="3">3 h a step</option><option value="6" selected>6 h a step</option><option value="12">12 h a step</option><option value="24">1 day a step</option></select>
+      </label>
+      <label class="sel">Showing
+        <select id="trail"><option value="24">last 24 hours</option><option value="72" selected>last 3 days</option><option value="168">last 7 days</option><option value="100000">whole period</option></select>
+      </label>
+    </div>
+    <div class="deck-track"><canvas id="tl" height="64" aria-label="Timeline: drag to change the date"></canvas></div>
+    <div class="legend" id="legend">
+      <span><i class="k dark"></i>seen, not broadcasting</span>
+      <span><i class="k ais"></i>seen and matched to a transponder</span>
+      <span><i class="k ev"></i>loitering or meeting at sea</span>
+      <span><i class="k inf"></i>dashed: inferred, not observed</span>
+      <span><i class="k ps"></i>on the timeline: a radar pass that day</span>
+    </div>
+  </section>
+
+  <nav class="rail" aria-label="Views">
+    <button data-p="scenario" class="on" type="button"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Scenario</span></button>
+    <button data-p="watch" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5" stroke-dasharray="3 2.5"/></svg><span>Watch area</span></button>
+    <button data-p="vessels" type="button"><svg viewBox="0 0 24 24"><path d="M3 15h18l-2.5 5h-13zM7 15V9h7l3 6M10 9V5"/></svg><span>Vessels</span></button>
+    <button data-p="layers" type="button"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg><span>Layers</span></button>
+    <button data-p="method" type="button"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10h14l-5-10V3"/></svg><span>Method</span></button>
+    <button data-p="sources" type="button"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6"/></svg><span>Sources</span></button>
+  </nav>
+
+  <main class="stage">
+    <div id="globe" aria-label="Interactive globe"></div>
+    <div class="stage-tools">
+      <button id="drawBtn" class="tool" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5" stroke-dasharray="3 2.5"/><path d="M12 9v6M9 12h6"/></svg>Draw a watch area</button>
+      <button id="homeBtn" class="tool ico" type="button" title="Back to the scenario view" aria-label="Back to the scenario view"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg></button>
+    </div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="loading" id="loading"><div class="ld"><i></i><span>Loading the record…</span></div></div>
+  </main>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <button class="grab" id="grab" type="button" aria-label="Open or close the panel"><i></i></button>
+    <div class="pbody" id="pbody"></div>
+  </aside>
+</div>
+
+<div class="sheet" id="about" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="aboutT">
+    <h2 id="aboutT">A frozen record, and how to read it</h2>
+    <p>Shadow Watch sets what satellites <b>saw</b> against what ships <b>broadcast</b>. A vessel that appears on radar or in an optical image with no matching transponder signal is drawn in red. One that matches a transponder is drawn in yellow.</p>
+    <p>Every point on this globe is a real, dated observation from a public source. <b>Nothing is simulated or filled in.</b> The record was pulled once and frozen, so it does not change from day to day.</p>
+    <ul>
+      <li><b>Drag the timeline</b> or press play to move through the period.</li>
+      <li><b>Draw a watch area</b> round a cluster to see it pass by pass: how many returns, how many hulls that may be, and how it changed.</li>
+      <li><b>Select a point</b> to see what it is and, for an unidentified one, which known vessels could have been there.</li>
+    </ul>
+    <p class="fine">A detection without a transponder match is an observation, not an accusation. Vessels fail to match for many reasons, set out under Method. Where a vessel appears on a public sanctions list, the list and its date are shown. Shadow Watch makes no legal determination about any vessel, owner or cargo.</p>
+    <div class="row"><button class="primary" id="aboutClose" type="button">Open the globe</button></div>
+  </div>
+</div>
+
+<script>window.CESIUM_BASE_URL="vendor/cesium/";</script>
+<script src="vendor/cesium/Cesium.js"></script>
+<script type="module" src="sw.js"></script>
+</body>
+</html>
