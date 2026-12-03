@@ -25,7 +25,7 @@ Also on the site: Morris Anderson Construction — a commercial client build (pu
 
 ## Case studies
 
-Eight working platforms read as case studies in regulatory judgement. Each names a compliance failure mode, the control designed for it, and the legal reasoning behind the build.
+Nine working platforms read as case studies in regulatory judgement. Each names a compliance failure mode, the control designed for it, and the legal reasoning behind the build.
 
 - All case studies: https://civfarmer.github.io/case-studies/index.html
 - FRIS — twenty-three analysis engines for financial-crime investigations, built to trace value through the third parties that formal sanctions and AML regimes struggle to reach — https://civfarmer.github.io/case-studies/fris.html
@@ -36,6 +36,7 @@ Eight working platforms read as case studies in regulatory judgement. Each names
 - Helm — a scheduling engine that turns a written brief into a live programme and, when something slips, re-plans every view while keeping the record of why — https://civfarmer.github.io/case-studies/helm.html
 - Frontier — is this cross-border transfer of personal data lawful, and can you prove it? Three regimes in one rules engine — https://civfarmer.github.io/case-studies/frontier.html
 - Sentinel — one deterministic pass over the two legal questions a regulated AI programme must answer together: is it lawful to build and use, and is it lawful to move — https://civfarmer.github.io/case-studies/sentinel.html
+- Shadow Watch — satellite vessel detections set against transponder records, built so that an inference is never mistaken for an observation — https://civfarmer.github.io/case-studies/shadow-watch.html
 
 ## Publications
 
