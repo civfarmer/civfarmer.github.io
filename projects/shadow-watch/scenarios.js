@@ -1,6 +1,14 @@
 // Scenario notes, context and credits for Shadow Watch.
 // Context lines summarise published reporting and link to it. They are not part of the detection record.
 export const ORDER = ['klang', 'hormuz', 'venezuela', 'blacksea'];
+// The edge of each detailed window, drawn as a brass box on the world view.
+export const BOXES = { klang: [100.2, 2.0, 102.0, 3.7], hormuz: [55.4, 24.6, 58.6, 27.1], venezuela: [-66.6, 10.0, -63.4, 12.0], blacksea: [36.2, 44.2, 38.5, 45.5] };
+export const WORLD = {
+  short: 'World', when: 'Dec 2025–Jul 2026', title: 'Every sea, December 2025 to July 2026',
+  where: 'The whole globe between 80° south and 80° north · 8 December 2025 to 21 July 2026 · one day at a time',
+  intro: 'The same public detections as the four detailed windows, pulled for every sea and every day across the months that join them. Step a day at a time and watch where ships were seen and which of them matched no transponder. The brass boxes mark the four windows, where the record goes deeper: named vessels, events at sea and watch areas.',
+  caveat: 'Satellites do not look everywhere every day. Radar passes concentrate on coasts, Europe and the main shipping lanes, and optical images need daylight and clear sky. Open ocean with no points was mostly not looked at that day. It was not seen to be empty.',
+};
 
 export const SCENARIOS = {
   klang: {

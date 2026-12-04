@@ -2,7 +2,8 @@
 // Everything drawn is a dated observation from the files in ./data. Nothing is generated.
 import { shadowPicture, tankerClass, SHADOW_LIMITATIONS, DEFAULT_EPS_KM } from './lib/shadows.mjs';
 import { haversineKm } from './lib/geo.mjs';
-import { SCENARIOS, ORDER, SOURCES, LISTS } from './scenarios.js';
+import { SCENARIOS, ORDER, SOURCES, LISTS, BOXES, WORLD } from './scenarios.js';
+import { makeWorld, tailImage } from './world.mjs';
 
 const C = window.Cesium;
 const $ = (s, r = document) => r.querySelector(s);
@@ -17,7 +18,8 @@ const S = {
   id: null, data: null, t0: 0, tMax: 0, now: 0, trail: 72, speed: 6, playing: false, timer: null,
   panel: 'scenario', sel: null, vessel: null, watch: null, picture: null, passSel: null, drawing: false,
   cargo: 'none', refM: 0, vq: '', vf: 'all',
-  layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false },
+  layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false, tails: true },
+  world: false, heat: false,
   imagery: 'sat',
 };
 
@@ -68,14 +70,16 @@ async function initImagery() {
 
 const pts = scene.primitives.add(new C.PointPrimitiveCollection());
 const evPts = scene.primitives.add(new C.PointPrimitiveCollection());
-let detP = [], evP = [];
-const ents = { bounds: null, passes: [], sel: null, track: null, watch: null, watchFill: null, shadows: [], draft: null };
+const tailC = scene.primitives.add(new C.BillboardCollection());
+const TAIL = tailImage();
+let detP = [], evP = [], tailP = [];
+const ents = { wboxes: [], bounds: null, passes: [], sel: null, track: null, watch: null, watchFill: null, shadows: [], draft: null };
 const clearEnt = (k) => { const v = ents[k]; if (Array.isArray(v)) { v.forEach((e) => viewer.entities.remove(e)); ents[k] = []; } else if (v) { viewer.entities.remove(v); ents[k] = null; } };
 const ring = (w, s, e, n) => C.Cartesian3.fromDegreesArray([w, s, e, s, e, n, w, n, w, s]);
 
 function buildScene() {
   const D = S.data;
-  pts.removeAll(); evPts.removeAll(); detP = []; evP = [];
+  pts.removeAll(); evPts.removeAll(); tailC.removeAll(); detP = []; evP = []; tailP = [];
   ['bounds', 'passes', 'sel', 'track', 'watch', 'watchFill', 'shadows', 'draft'].forEach(clearEnt);
   for (let i = 0; i < D.det.length; i++) {
     const d = D.det[i]; const opt = d[3] === 1; const dark = !d[4];
@@ -85,6 +89,8 @@ function buildScene() {
       outlineColor: cc('#000', 0.7), outlineWidth: 0.8, show: false, id: { k: 'det', i },
       scaleByDistance: new C.NearFarScalar(2e4, 1.9, 1.5e6, 0.7),
     }));
+    // heading, as the provider estimated it from the optical image: a short tail trailing behind the hull
+    tailP.push(d[9] >= 0 ? tailC.add({ position: C.Cartesian3.fromDegrees(d[1], d[2], 20), image: TAIL, alignedAxis: C.Cartesian3.UNIT_Z, rotation: -C.Math.toRadians(d[9]), color: cc(dark ? COL.dark : COL.ais, 0.95), show: false, scaleByDistance: new C.NearFarScalar(2e4, 1.6, 1.5e6, 0.6) }) : null);
   }
   for (let i = 0; i < D.ev.length; i++) {
     const e = D.ev[i];
@@ -94,6 +100,8 @@ function buildScene() {
       scaleByDistance: new C.NearFarScalar(2e4, 1.8, 1.5e6, 0.7),
     }));
   }
+  if (S.world) { ents.bounds = null; clearEnt('wboxes'); ents.wboxes = ORDER.map((id) => viewer.entities.add({ polyline: { positions: ring(...BOXES[id]), width: 1.4, arcType: C.ArcType.RHUMB, material: cc(COL.brass, 0.9) } })); return; }
+  clearEnt('wboxes');
   const [w, s, e, n] = D.bbox;
   ents.bounds = viewer.entities.add({ polyline: { positions: ring(w, s, e, n), width: 1.2, arcType: C.ArcType.RHUMB, material: cc(COL.brass, 0.75) } });
 }
@@ -108,6 +116,7 @@ function detVisible(d) {
 }
 function refresh() {
   const D = S.data; if (!D) return;
+  if (S.world) return refreshWorld();
   let seen = 0, dark = 0;
   const lo = S.now - S.trail * 60, wspan = S.trail * 60;
   for (let i = 0; i < D.det.length; i++) {
@@ -118,6 +127,7 @@ function refresh() {
       p.color = cc(d[4] ? COL.ais : COL.dark, a); seen += d[6]; if (!d[4]) dark += d[6];
     }
     if (p.show !== on) p.show = on;
+    const tl2 = tailP[i]; if (tl2) { const ton = on && S.layers.tails; if (tl2.show !== ton) tl2.show = ton; if (ton) tl2.color = p.color; }
   }
   for (let i = 0; i < D.ev.length; i++) {
     const e = D.ev[i]; const on = S.layers.events && e[1] <= S.now && e[2] > lo;
@@ -140,6 +150,8 @@ function refresh() {
 
 // ---------- timeline ----------
 const tl = $('#tl'); let bins = null;
+const LEGEND = $('#legend').innerHTML;
+const WLEGEND = '<span><i class="k dark"></i>seen, not broadcasting</span><span><i class="k ais"></i>seen and matched to a transponder</span><span><i class="k tl"></i>tail: heading estimated from the image</span><span><i class="k box"></i>brass boxes: the four detailed windows</span>';
 function buildBins() {
   const D = S.data; const days = Math.ceil(S.tMax / 1440);
   bins = { days, a: new Array(days).fill(0), d: new Array(days).fill(0), p: new Array(days).fill(0), max: 1 };
@@ -154,8 +166,9 @@ function drawTimeline() {
   const g = tl.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const W = r.width, H = r.height, top = 9, base = H - 15, bw = W / bins.days;
   g.clearRect(0, 0, W, H);
-  const x0 = Math.max(0, (S.now - S.trail * 60) / S.tMax * W), x1 = S.now / S.tMax * W;
-  g.fillStyle = 'rgba(201,163,92,.13)'; g.fillRect(x0, top - 3, x1 - x0, base - top + 3);
+  const x1 = (S.world ? S.now - 720 : S.now) / S.tMax * W, x0 = S.world && S.heat ? monthSpan()[0] / S.tMax * W : Math.max(0, (S.now - S.trail * 60) / S.tMax * W);
+  const xEnd = S.world && S.heat ? monthSpan()[1] / S.tMax * W : S.world ? S.now / S.tMax * W : x1;
+  g.fillStyle = 'rgba(201,163,92,.13)'; g.fillRect(x0, top - 3, xEnd - x0, base - top + 3);
   for (let i = 0; i < bins.days; i++) {
     const hA = bins.a[i] / bins.max * (base - top - 4), hD = bins.d[i] / bins.max * (base - top - 4), x = i * bw + 1, w = Math.max(1, bw - 2);
     g.fillStyle = COL.ais; g.globalAlpha = 0.85; g.fillRect(x, base - hA - hD, w, hA);
@@ -171,7 +184,7 @@ function drawTimeline() {
     g.fillStyle = '#5b5345'; g.fillRect(x, base, 1, 4); g.fillStyle = '#8f8773';
     g.fillText(lab, Math.min(x + 3, W - g.measureText(lab).width - 2), base + 4);
   }
-  for (const c of SCENARIOS[S.id].context) {
+  for (const c of (S.world ? [] : SCENARIOS[S.id].context)) {
     const m = (Date.parse(c.date + 'T12:00:00Z') - S.t0) / 60000; if (m < 0 || m > S.tMax) continue;
     const x = m / S.tMax * W; g.fillStyle = COL.brass; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 4, 4); g.lineTo(x, 8); g.lineTo(x - 4, 4); g.closePath(); g.fill();
   }
@@ -179,7 +192,7 @@ function drawTimeline() {
   g.fillStyle = COL.brass; g.beginPath(); g.arc(x1, base, 4.5, 0, 7); g.fill();
 }
 function setNow(min, quiet) {
-  S.now = Math.max(60, Math.min(S.tMax, Math.round(min / 60) * 60));
+  S.now = S.world ? Math.max(1440, Math.min(S.tMax, Math.ceil(min / 1440) * 1440)) : Math.max(60, Math.min(S.tMax, Math.round(min / 60) * 60));
   refresh(); if (!quiet && (S.panel === 'watch')) renderPanel();
 }
 let dragging = false;
@@ -192,22 +205,84 @@ function stop() { S.playing = false; clearInterval(S.timer); $('#play').classLis
 function play() {
   if (S.now >= S.tMax) S.now = 0;
   S.playing = true; $('#play').classList.add('on'); $('#play').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'; $('#play').setAttribute('aria-label', 'Pause');
-  S.timer = setInterval(() => { if (S.now >= S.tMax) { stop(); if (S.panel === 'watch') renderPanel(); return; } setNow(S.now + S.speed * 60, true); }, 260);
+  const step = () => { if (S.now >= S.tMax) { stop(); if (S.panel === 'watch') renderPanel(); return; } if (S.world && World.W.loading) return; setNow(S.now + (S.world ? 1440 : S.speed * 60), true); };
+  S.timer = setInterval(step, S.world ? 1100 : S.speed >= 24 ? 900 : 260);
 }
 $('#play').addEventListener('click', () => (S.playing ? (stop(), S.panel === 'watch' && renderPanel()) : play()));
-$('#speed').addEventListener('change', (e) => { S.speed = +e.target.value; });
+$('#speed').addEventListener('change', (e) => { S.speed = +e.target.value; if (S.playing) { stop(); play(); } });
+$('#prevDay').addEventListener('click', () => { stop(); setNow(S.now - 1440); });
+$('#nextDay').addEventListener('click', () => { stop(); setNow(S.now + 1440); });
 $('#trail').addEventListener('change', (e) => { S.trail = +e.target.value; refresh(); });
+$('#modeDots').addEventListener('click', () => setHeatMode(false));
+$('#modeHeat').addEventListener('click', () => setHeatMode(true));
 window.addEventListener('resize', () => { drawTimeline(); render(); });
 document.addEventListener('keydown', (e) => {
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
-  if (e.key === 'ArrowRight') { stop(); setNow(S.now + S.speed * 60); }
-  if (e.key === 'ArrowLeft') { stop(); setNow(S.now - S.speed * 60); }
+  if (e.key === 'ArrowRight') { stop(); setNow(S.now + (S.world || e.shiftKey ? 1440 : S.speed * 60)); }
+  if (e.key === 'ArrowLeft') { stop(); setNow(S.now - (S.world || e.shiftKey ? 1440 : S.speed * 60)); }
   if (e.key === 'Escape') { if (S.drawing) setDrawing(false); $('#about').hidden = true; }
 });
 
+
+// ---------- the world record ----------
+const World = makeWorld({ C, scene, viewer, S, cc, COL, render });
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const TRAILS = { win: [[24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[24, 'that day only'], [48, 'last 2 days'], [72, 'last 3 days'], [120, 'last 5 days']] };
+function setTrailOptions(kind, value) { const t = $('#trail'); t.innerHTML = TRAILS[kind].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); t.value = String(value); S.trail = value; }
+const wDay = () => Math.max(0, Math.round(S.now / 1440) - 1);
+function monthSpan() { const d = dateOf(S.now - 720); const a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1), b = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return [Math.max(0, (a - S.t0) / 60000), Math.min(S.tMax, (b - S.t0) / 60000)]; }
+const monthKey = () => { const d = dateOf(S.now - 720); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+const monthName = () => { const d = dateOf(S.now - 720); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+async function refreshWorld() {
+  const k = wDay(); $('#nowDate').textContent = S.heat ? monthName() : fmtDay(S.now - 720);
+  drawTimeline();
+  if (S.heat) {
+    $('#nowSub').textContent = 'whole month · loading';
+    const key = monthKey(); await World.show(k, 0, true);
+    let h = null; try { h = await World.setHeat(key); } catch (e) { console.warn('[sw] heat', e); }
+    if (key !== monthKey() || !S.heat) return;
+    $('#nowSub').textContent = h ? (narrow() ? `${nf(h.total)} unmatched radar returns` : `whole month · ${nf(h.total)} radar returns with no transponder match, in ${nf(h.cells)} squares`) : 'no heat grid for this month';
+    $('#heatNote').innerHTML = `<b>Heat layer · ${esc(monthName())}.</b> Radar sightings that matched no transponder, added up over the whole month. Each square is about 11 km across. Brighter means more. It shows where, not which ships, and it leaves out optical images.`;
+    render(); return;
+  }
+  await World.setHeat(null);
+  $('#nowSub').textContent = 'loading that day';
+  const ok = await World.show(k, Math.max(1, Math.round(S.trail / 24)), true); if (!ok || k !== wDay()) return;
+  const c = World.W.counts;
+  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${nf(c.seen)} seen · ${nf(c.dark)} dark` : `${nf(c.seen)} seen worldwide · ${nf(c.dark)} not broadcasting`;
+}
+function setHeatMode(on) {
+  S.heat = on; stop(); $('#modeDots').classList.toggle('on', !on); $('#modeHeat').classList.toggle('on', on); $('#heatNote').hidden = !on;
+  $('#legend').innerHTML = on ? '<span><i class="k heat"></i>radar sightings with no transponder match, per 11 km square, whole month</span><span><i class="k box"></i>brass boxes: the four detailed windows</span>' : (S.world ? WLEGEND : LEGEND);
+  refresh(); if (S.panel === 'scenario') renderPanel();
+}
+async function loadWorld(first) {
+  stop(); S.id = 'world'; S.world = true; S.heat = false;
+  $('#loading').classList.remove('off');
+  [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === 'world'));
+  try { $('#scen').querySelector('.world').scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* older browsers */ }
+  const idx = await World.index();
+  S.data = { id: 'world', bbox: [-180, -80, 180, 80], window: [idx.days[0].d, idx.days[idx.days.length - 1].d], accessed: idx.accessed, det: [], ves: [], ev: [], pass: [], obs: [], stats: idx.stats };
+  S.t0 = Date.parse(idx.days[0].d + 'T00:00:00Z'); S.tMax = idx.days.length * 1440;
+  S.sel = null; S.vessel = null; S.watch = null; S.picture = null; S.passSel = null;
+  buildScene();
+  bins = { days: idx.days.length, a: idx.days.map((d) => d.m), d: idx.days.map((d) => d.u), p: idx.days.map(() => 0), max: Math.max(1, ...idx.days.map((d) => d.m + d.u)) };
+  const open = Math.max(0, idx.days.findIndex((d) => d.d === '2026-03-10')); S.now = (open + 1) * 1440;
+  setTrailOptions('world', narrow() ? 24 : 48); document.getElementById('app').classList.add('is-world');
+  $('#modeDots').classList.add('on'); $('#modeHeat').classList.remove('on'); $('#heatNote').hidden = true;
+  $('#legend').innerHTML = WLEGEND;
+  try { history.replaceState(null, '', '#world'); } catch (e) { /* file:// */ }
+  document.title = 'Shadow Watch — the world, day by day · Christopher Farmer';
+  home(first ? 3.2 : 1.8); await refreshWorld(); setPanel('scenario', true);
+  setTimeout(() => $('#loading').classList.add('off'), 250);
+}
+function leaveWorld() { if (!S.world) return; World.clear(); S.world = false; S.heat = false; document.getElementById('app').classList.remove('is-world'); $('#heatNote').hidden = true; $('#legend').innerHTML = LEGEND; setTrailOptions('win', 72); }
+
 // ---------- scenario ----------
 async function loadScenario(id, first) {
+  if (id === 'world') return loadWorld(first);
+  leaveWorld();
   stop(); S.id = id; const meta = SCENARIOS[id];
   $('#loading').classList.remove('off');
   [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === id));
@@ -227,6 +302,7 @@ async function loadScenario(id, first) {
   setTimeout(() => $('#loading').classList.add('off'), 250);
 }
 function home(dur = 1.6) {
+  if (S.world) { viewer.camera.flyTo({ destination: C.Cartesian3.fromDegrees(narrow() ? 60 : 55, 22, narrow() ? 2.3e7 : 1.75e7), duration: dur, complete: render }); return; }
   const [w, s, e, n] = S.data.bbox; const px = (e - w) * 0.35, py = (n - s) * 0.45; const low = narrow() ? (n - s) * 1.1 : 0;
   viewer.camera.flyTo({ destination: C.Rectangle.fromDegrees(w - px, s - py - low, e + px, n + py), duration: dur, complete: render });
 }
@@ -244,8 +320,9 @@ handler.setInputAction((m) => {
   scene.canvas.style.cursor = hit && hit.id && hit.id.k ? 'pointer' : '';
 }, C.ScreenSpaceEventType.MOUSE_MOVE);
 function select(id) {
-  S.sel = id; const D = S.data; const row = id.k === 'det' ? D.det[id.i] : D.ev[id.i];
-  const lon = id.k === 'det' ? row[1] : row[3], lat = id.k === 'det' ? row[2] : row[4];
+  S.sel = id; const D = S.data; const wr = id.k === 'w' ? World.record(id) : null; if (id.k === 'w' && !wr) return;
+  const row = wr ? null : id.k === 'det' ? D.det[id.i] : D.ev[id.i];
+  const lon = wr ? wr.lon : id.k === 'det' ? row[1] : row[3], lat = wr ? wr.lat : id.k === 'det' ? row[2] : row[4];
   clearEnt('sel');
   ents.sel = viewer.entities.add({ position: C.Cartesian3.fromDegrees(lon, lat, 40), point: { pixelSize: 22, color: cc('#fff', 0.02), outlineColor: cc(COL.brass, 1), outlineWidth: 2 } });
   S.panel = 'selected'; document.getElementById('app').classList.add('open'); renderPanel(); render();
@@ -273,7 +350,7 @@ function setDrawing(on) {
   if (on) document.getElementById('app').classList.remove('open');
   if (!on) clearEnt('draft');
 }
-$('#drawBtn').addEventListener('click', () => setDrawing(!S.drawing));
+$('#drawBtn').addEventListener('click', () => { if (!S.world) setDrawing(!S.drawing); });
 let dStart = null, dRect = null;
 const carto = (p) => { const c = viewer.camera.pickEllipsoid(p, scene.globe.ellipsoid); if (!c) return null; const g = C.Cartographic.fromCartesian(c); return [C.Math.toDegrees(g.longitude), C.Math.toDegrees(g.latitude)]; };
 handler.setInputAction((m) => { if (!S.drawing) return; dStart = carto(m.position); dRect = null; }, C.ScreenSpaceEventType.LEFT_DOWN);
@@ -397,6 +474,7 @@ function candidates(i) {
 }
 
 function pScenario() {
+  if (S.world) return pWorld();
   const m = SCENARIOS[S.id], st = S.data.stats;
   const dark = st.radar_unmatched + st.optical_unmatched, all = st.radar_returns + st.optical;
   return `<div class="eyebrow">Scenario · frozen record</div><h2>${esc(m.title)}</h2><p class="sub">${esc(m.where)}</p>
@@ -415,10 +493,46 @@ function pScenario() {
   <h3>What the record holds</h3>
   <p class="sub">${nf(st.radar_returns)} radar returns in ${nf(st.radar_cells)} cells from ${nf(st.scenes)} Sentinel-1 scenes; ${nf(st.optical)} optical detections from Sentinel-2; ${nf(st.events)} loitering, meeting and gap events. Pulled on ${esc(fmtAccess(S.data.accessed))} and not changed since.</p>`;
 }
+
+function pWorld() {
+  const m = WORLD, st = S.data.stats;
+  return `<div class="eyebrow">World · frozen record</div><h2>${esc(m.title)}</h2><p class="sub">${esc(m.where)}</p>
+  <p>${m.intro}</p>
+  <div class="facts">
+    <div class="fact d"><b>${nf(st.unmatched)}</b><span>sightings with no transponder match, of ${nf(st.all)}</span></div>
+    <div class="fact"><b>${nf(st.days)}</b><span>days in the record, one file each</span></div>
+  </div>
+  <h3>Two ways to look</h3>
+  <div class="row"><span class="seg"><button data-a="mode" data-v="dots" class="${S.heat ? '' : 'on'}">Sightings by day</button><button data-a="mode" data-v="heat" class="${S.heat ? 'on' : ''}">Heat by month</button></span></div>
+  <p class="sub"><b>Sightings by day</b> draws every detection for the date shown, red where nothing matched a transponder and yellow where something did. Use the arrows beside the date to step one day at a time, or press play. Older days fade, so a group of ships under way reads as a trail. A short tail behind a point is the heading estimated from the optical image.</p>
+  <p class="sub"><b>Heat by month</b> replaces the points with a grid: radar sightings with no transponder match, added up over the whole calendar month, in squares about 11 km across. It shows where unmatched traffic gathers. It does not show individual ships or single days.</p>
+  <div class="alert low"><h4>Read the gaps with care</h4>${m.caveat}</div>
+  <h3>The four detailed windows</h3>
+  <ul class="vlist">${ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(SCENARIOS[id].short)}</b><small>${esc(SCENARIOS[id].when)} · named vessels, events and watch areas</small></li>`).join('')}</ul>
+  <h3>What the record holds</h3>
+  <p class="sub">${nf(st.optical)} optical detections from Sentinel-2 and ${nf(st.radar)} radar returns from Sentinel-1, as published by Global Fishing Watch. Positions are rounded to about 600 m for this view. Pulled on ${esc(fmtAccess(S.data.accessed))} and not changed since.${st.missing ? ` ${nf(st.missing)} days could not be pulled and are shown as empty on the timeline.` : ''}</p>`;
+}
+function pWorldSel(id) {
+  const r = World.record(id); if (!r) return `<div class="eyebrow">Selection</div><h2>Nothing selected</h2><p>Select any point on the globe to see what it is.</p>`;
+  const dayMin = r.day * 1440; const cls = r.opt && r.len ? tankerClass(r.len) : null;
+  let h = `<div class="eyebrow">${r.opt ? 'Optical detection · Sentinel-2' : 'Radar detection · Sentinel-1'}</div>
+  <h2>${r.matched ? 'Seen and matched' : 'Seen, not broadcasting'}</h2>
+  <p class="sub">${r.opt ? fmtDT(dayMin + r.mins) : fmtDay(dayMin) + ' (the day of the radar scene)'}<br>${r.lat.toFixed(2)}°, ${r.lon.toFixed(2)}°${r.opt ? ' (rounded to about 600 m)' : ' (cell centre, about 1 km)'}</p>
+  <p>${r.opt ? `<span class="tag s2">Length ${r.len ? 'about ' + r.len + ' m' : 'not measured'}</span>${r.hdg >= 0 ? `<span class="tag s2">Heading about ${r.hdg}°</span>` : ''}` : `<span class="tag">${r.cnt} return${r.cnt > 1 ? 's' : ''} in this cell</span>`}</p>`;
+  if (cls) h += `<p class="sub">A hull of about ${r.len} m sits in the size band of a <b>${esc(cls.name)}</b>. That is a size class, not an identification: container ships and bulk carriers come in the same lengths.</p>`;
+  h += `<p class="sub">${r.matched ? 'The provider matched this sighting to a transponder. The world record keeps the match but not the name. Names are held in the four detailed windows.' : 'No transponder signal was matched to this sighting. Small craft, fixed structures the provider missed, and gaps in transponder reception all produce the same result.'}</p>`;
+  if (r.hdg >= 0) h += `<p class="sub">The tail on the globe trails behind the hull along this heading. Length and heading are the provider's estimates from the image.</p>`;
+  return h;
+}
+function pWindowsOnly(what) {
+  return `<div class="eyebrow">${esc(what)}</div><h2>Open a detailed window for this</h2><p>${esc(what)} use the named vessels, events and radar pass times, which the record holds for the four detailed windows. The world view carries the sightings only.</p>
+  <ul class="vlist">${ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(SCENARIOS[id].short)}</b><small>${esc(SCENARIOS[id].when)}</small></li>`).join('')}</ul>`;
+}
 const fmtAccess = (s) => { const d = new Date(s + 'T00:00:00Z'); return `${d.getUTCDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
 function pSelected() {
   const D = S.data, id = S.sel; if (!id) return `<div class="eyebrow">Selection</div><h2>Nothing selected</h2><p>Select any point on the globe to see what it is.</p>`;
+  if (id.k === 'w') return pWorldSel(id);
   if (id.k === 'ev') {
     const e = D.ev[id.i];
     return `<div class="eyebrow">Vessel event · from transponder data</div><h2>${TYPES[e[0]]}</h2>
@@ -496,6 +610,7 @@ function pLayers() {
   ${row('matched', 'Seen and matched', 'Detections matched to a transponder. Yellow.')}
   ${row('radar', 'Radar detections', 'Sentinel-1. Works at night and through cloud. Positions are cell centres, about 1 km.')}
   ${row('optical', 'Optical detections', 'Sentinel-2. Daylight and clear sky only. Each has a measured length and an exact position.')}
+  ${row('tails', 'Heading tails', 'A short tail trailing behind each optical detection, along the heading the provider estimated from the image. Radar detections carry no heading.')}
   ${row('big', 'Only hulls of 120 m or more', 'Keeps optical detections of tanker size and hides the rest, including radar cells, which carry no length.')}
   ${row('events', 'Loitering and meetings at sea', 'From transponder tracks. Green.')}
   ${row('passes', 'Where the radar looked', 'Outline of each Sentinel-1 scene in the day before the date shown. No outline means no radar pass, not empty water.')}
@@ -532,13 +647,16 @@ function pSources() {
 
 function renderPanel() {
   const b = $('#pbody'); const keep = S.panel === 'vessels' && document.activeElement && document.activeElement.id === 'vq';
-  b.innerHTML = ({ scenario: pScenario, selected: pSelected, watch: pWatch, vessels: pVessels, layers: pLayers, method: pMethod, sources: pSources }[S.panel] || pScenario)();
+  const wOnly = S.world && (S.panel === 'watch' || S.panel === 'vessels');
+  b.innerHTML = wOnly ? pWindowsOnly(S.panel === 'watch' ? 'Watch areas' : 'Vessel lists') : ({ scenario: pScenario, selected: pSelected, watch: pWatch, vessels: pVessels, layers: pLayers, method: pMethod, sources: pSources }[S.panel] || pScenario)();
   if (!keep) b.scrollTop = 0;
   if (keep) { const i = $('#vq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
 }
 $('#pbody').addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a;
   if (a === 'draw') setDrawing(true);
+  if (a === 'scen') { loadScenario(el.dataset.id); return; }
+  if (a === 'mode') { setHeatMode(el.dataset.v === 'heat'); return; }
   if (a === 'goto') setPanel(el.dataset.p);
   if (a === 'clearwatch') { setWatch(null); S.picture = null; renderPanel(); }
   if (a === 'vessel') { const vi = +el.dataset.v; if (vi < 0) return; S.panel = 'vessels'; S.vq = ''; S.vf = 'all'; [...document.querySelectorAll('.rail button')].forEach((x) => x.classList.toggle('on', x.dataset.p === 'vessels')); showVessel(vi, true); S.vq = vesselName(S.data.ves[vi]) === 'Unnamed vessel' ? '' : (S.data.ves[vi].imo || S.data.ves[vi].mmsi || S.data.ves[vi].n); renderPanel(); }
@@ -555,7 +673,7 @@ Object.assign(window.__sw, { setWatch, select, setPanel, loadScenario, showVesse
 
 // ---------- start ----------
 const sc = $('#scen');
-ORDER.forEach((id) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.innerHTML = `${esc(SCENARIOS[id].short)}<small>${esc(SCENARIOS[id].when)}</small>`; b.addEventListener('click', () => { if (S.id !== id) loadScenario(id); }); sc.appendChild(b); });
+[...ORDER, 'world'].forEach((id) => { const M = id === 'world' ? WORLD : SCENARIOS[id]; const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; if (id === 'world') b.className = 'world'; b.innerHTML = `${esc(M.short)}<small>${esc(M.when)}</small>`; b.addEventListener('click', () => { if (S.id !== id) loadScenario(id); }); sc.appendChild(b); });
 $('#aboutBtn').addEventListener('click', () => { $('#about').hidden = false; });
 $('#aboutClose').addEventListener('click', () => { $('#about').hidden = true; try { sessionStorage.setItem('sw-seen', '1'); } catch (e) { /* private mode */ } });
 $('#about').addEventListener('click', (e) => { if (e.target.id === 'about') $('#about').hidden = true; });
@@ -564,4 +682,4 @@ if (!seen) $('#about').hidden = false;
 viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(78, 12, 2.2e7) });
 initImagery();
 const want = (location.hash || '').slice(1);
-loadScenario(SCENARIOS[want] ? want : ORDER[0], true).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });
+loadScenario(SCENARIOS[want] || want === 'world' ? want : ORDER[0], true).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });

@@ -1,0 +1,117 @@
+// Shadow Watch — the world record. One frozen file of real public detections per day, loaded as the date moves,
+// and one frozen grid per month for the heat layer. Nothing here is generated: every point is a dated sighting.
+
+export function tailImage() {
+  const c = document.createElement('canvas'); c.width = 8; c.height = 48; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 24, 0, 48); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.strokeStyle = gr; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(4, 24); g.lineTo(4, 47); g.stroke();
+  return c;
+}
+
+export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
+  const W = { idx: null, days: new Map(), want: [], heat: new Map(), heatLayer: null, heatKey: null, loading: 0, counts: { seen: 0, dark: 0 } };
+  const TAIL = tailImage();
+  const AGE = [0.97, 0.55, 0.32, 0.22, 0.16, 0.12, 0.1];
+  const colours = { d: AGE.map((a) => cc(COL.dark, a)), a: AGE.map((a) => cc(COL.ais, a)) };
+  const near = new C.NearFarScalar(3e4, 1.7, 9e6, 0.42);
+  const tailScale = new C.NearFarScalar(3e4, 1.5, 2.5e6, 0.55);
+  const tailFade = new C.NearFarScalar(1.6e6, 1, 4.5e6, 0);
+
+  async function index() { if (!W.idx) W.idx = await (await fetch('data/world/index.json')).json(); return W.idx; }
+
+  function parse(buf) {
+    const v = new DataView(buf); const nO = v.getUint32(0, true), nR = v.getUint32(4, true); const n = nO + nR;
+    const lon = new Float32Array(n), lat = new Float32Array(n), m = new Uint8Array(n), len = new Uint16Array(n), hdg = new Int16Array(n), t = new Uint16Array(n), cnt = new Uint8Array(n);
+    let o = 8;
+    for (let i = 0; i < nO; i++, o += 8) { lon[i] = v.getInt16(o, true) / 182; lat[i] = v.getInt16(o + 2, true) / 364; m[i] = v.getUint8(o + 4); len[i] = v.getUint8(o + 5) * 2; const h = v.getUint8(o + 6); hdg[i] = h === 255 ? -1 : h * 2; t[i] = v.getUint8(o + 7) * 6; cnt[i] = 1; }
+    for (let i = nO; i < n; i++, o += 6) { lon[i] = v.getInt16(o, true) / 182; lat[i] = v.getInt16(o + 2, true) / 364; cnt[i] = v.getUint8(o + 4); m[i] = v.getUint8(o + 5); hdg[i] = -1; t[i] = 720; }
+    return { n, nO, lon, lat, m, len, hdg, t, cnt };
+  }
+
+  function build(k, R) {
+    const pts = scene.primitives.add(new C.PointPrimitiveCollection()); const tails = scene.primitives.add(new C.BillboardCollection());
+    const P = new Array(R.n), T = new Array(R.n);
+    for (let i = 0; i < R.n; i++) {
+      const opt = i < R.nO; const size = opt ? (R.len[i] >= 250 ? 6.5 : R.len[i] >= 120 ? 5.2 : R.len[i] >= 50 ? 3.8 : 2.8) : Math.min(5.5, 3 + (R.cnt[i] - 1) * 0.8);
+      const pos = C.Cartesian3.fromDegrees(R.lon[i], R.lat[i], 20);
+      P[i] = pts.add({ position: pos, pixelSize: size, color: R.m[i] ? colours.a[0] : colours.d[0], outlineColor: C.Color.BLACK.withAlpha(0.55), outlineWidth: 0.6, show: false, id: { k: 'w', day: k, i }, scaleByDistance: near });
+      T[i] = R.hdg[i] >= 0 ? tails.add({ position: pos, image: TAIL, alignedAxis: C.Cartesian3.UNIT_Z, rotation: -C.Math.toRadians(R.hdg[i]), color: R.m[i] ? colours.a[0] : colours.d[0], show: false, scaleByDistance: tailScale, translucencyByDistance: tailFade }) : null;
+    }
+    return { k, R, pts, tails, P, T, age: -2 };
+  }
+  function drop(k) { const d = W.days.get(k); if (!d) return; if (d.pts) { scene.primitives.remove(d.pts); scene.primitives.remove(d.tails); } W.days.delete(k); }
+  function clear() { [...W.days.keys()].forEach(drop); setHeat(false); }
+
+  async function ensure(k) {
+    const idx = W.idx; if (k < 0 || k >= idx.days.length) return null;
+    let d = W.days.get(k); if (d) return d.promise || d;
+    const rec = idx.days[k];
+    if (!rec.f) { d = { k, R: null, P: [], T: [], missing: true, age: -2 }; W.days.set(k, d); return d; }
+    const promise = (async () => {
+      W.loading++;
+      try { const buf = await (await fetch(`data/world/${rec.f}`)).arrayBuffer(); const day = build(k, parse(buf)); if (!W.days.has(k)) { scene.primitives.remove(day.pts); scene.primitives.remove(day.tails); return null; } W.days.set(k, day); return day; }
+      finally { W.loading--; }
+    })();
+    W.days.set(k, { k, promise, P: [], T: [], age: -2 });
+    return promise;
+  }
+
+  function visible(R, i) {
+    const L = S.layers; const opt = i < R.nO;
+    if (opt ? !L.optical : !L.radar) return false;
+    if (R.m[i] ? !L.matched : !L.dark) return false;
+    if (L.big && !(opt && R.len[i] >= 120)) return false;
+    return true;
+  }
+  function paint(day, age) {
+    const R = day.R; if (!R) return; let seen = 0, dark = 0; const on = age >= 0 && !S.heat; const ai = Math.min(AGE.length - 1, Math.max(0, age));
+    for (let i = 0; i < R.n; i++) {
+      const v = on && visible(R, i); const p = day.P[i];
+      if (v) { const col = R.m[i] ? colours.a[ai] : colours.d[ai]; p.color = col; seen += R.cnt[i]; if (!R.m[i]) dark += R.cnt[i]; const t = day.T[i]; if (t) { t.color = col; t.show = S.layers.tails; } } else if (day.T[i] && day.T[i].show) day.T[i].show = false;
+      if (p.show !== v) p.show = v;
+    }
+    day.age = age; day.seen = seen; day.dark = dark;
+  }
+
+  // Show the days ending on day k; trailDays of them. Days are fetched as needed and old ones released.
+  let token = 0;
+  async function show(k, trailDays, force) {
+    await index(); const my = ++token; const need = []; for (let a = 0; a < trailDays; a++) if (k - a >= 0) need.push(k - a);
+    for (const key of [...W.days.keys()]) if (key > k + 1 || key < k - trailDays - 1) drop(key);
+    const days = await Promise.all(need.map(ensure)); if (my !== token) return false;
+    let seen = 0, dark = 0;
+    for (const d of W.days.values()) { if (!d.R) continue; const age = k - d.k; const a = age >= 0 && age < trailDays ? age : -1; if (force || d.age !== a) paint(d, a); if (a >= 0) { seen += d.seen; dark += d.dark; } }
+    W.counts = { seen, dark, missing: days.some((d) => d && d.missing) }; render();
+    if (k + 1 < W.idx.days.length) ensure(k + 1);   // have tomorrow ready for the next step
+    return true;
+  }
+  const repaint = () => { for (const d of W.days.values()) if (d.R) d.age = -2; };
+  function record(id) { const d = W.days.get(id.day); if (!d || !d.R) return null; const R = d.R, i = id.i; return { opt: i < R.nO, lon: R.lon[i], lat: R.lat[i], matched: !!R.m[i], len: R.len[i], hdg: R.hdg[i], mins: R.t[i], cnt: R.cnt[i], day: id.day }; }
+
+  // ---------- heat layer: one grid per month of radar sightings that matched no transponder ----------
+  function ramp(c) { const t = Math.min(1, Math.log(1 + c) / Math.log(1 + 60)); const stops = [[110, 22, 14, 150], [200, 58, 30, 205], [240, 140, 46, 232], [255, 226, 150, 250]]; const x = t * 3, i = Math.min(2, Math.floor(x)), f = x - i; return stops[i].map((v, j) => Math.round(v + (stops[i + 1][j] - v) * f)); }
+  async function heatCanvas(key) {
+    if (W.heat.has(key)) return W.heat.get(key);
+    const buf = await (await fetch(`data/world/heat-${key}.bin`)).arrayBuffer(); const v = new DataView(buf); const n = v.getUint32(0, true);
+    const c = document.createElement('canvas'); c.width = 3600; c.height = 1600; const g = c.getContext('2d'); const im = g.createImageData(3600, 1600); let cells = 0, total = 0;
+    for (let i = 0, o = 4; i < n; i++, o += 6) {
+      const x = v.getInt16(o, true) + 1800, y = 800 - 1 - v.getInt16(o + 2, true), cnt = v.getUint16(o + 4, true);
+      if (x < 0 || x >= 3600 || y < 0 || y >= 1600 || !cnt) continue; const col = ramp(cnt), p = (y * 3600 + x) * 4;
+      im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = col[3]; cells++; total += cnt;
+    }
+    g.putImageData(im, 0, 0);
+    // a soft glow under the squares so the pattern reads from far out; the squares themselves stay sharp on top
+    const o = document.createElement('canvas'); o.width = 3600; o.height = 1600; const og = o.getContext('2d');
+    og.filter = 'blur(3px)'; og.globalAlpha = 0.9; og.drawImage(c, 0, 0); og.drawImage(c, 0, 0); og.drawImage(c, 0, 0); og.filter = 'none'; og.globalAlpha = 1; og.drawImage(c, 0, 0);
+    const out = { url: o.toDataURL('image/png'), cells, total }; W.heat.clear(); W.heat.set(key, out); return out;
+  }
+  async function setHeat(key) {
+    if (!key) { if (W.heatLayer) { viewer.imageryLayers.remove(W.heatLayer); W.heatLayer = null; } W.heatKey = null; render(); return null; }
+    if (W.heatKey === key && W.heatLayer) return W.heat.get(key);
+    const h = await heatCanvas(key); if (W.heatLayer) viewer.imageryLayers.remove(W.heatLayer);
+    W.heatLayer = viewer.imageryLayers.addImageryProvider(new C.SingleTileImageryProvider({ url: h.url, rectangle: C.Rectangle.fromDegrees(-180, -80, 180, 80), tileWidth: 3600, tileHeight: 1600 }));
+    W.heatKey = key; render(); return h;
+  }
+
+  return { W, index, show, repaint, record, clear, setHeat, drop };
+}
