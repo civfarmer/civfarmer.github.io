@@ -19,7 +19,7 @@ const S = {
   panel: 'scenario', sel: null, vessel: null, watch: null, picture: null, passSel: null, drawing: false,
   cargo: 'none', refM: 0, vq: '', vf: 'all',
   layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false, tails: true },
-  world: false, heat: false,
+  world: false, heat: false, area: null, wAll: false, poly: null,
   imagery: 'sat',
 };
 
@@ -73,7 +73,7 @@ const evPts = scene.primitives.add(new C.PointPrimitiveCollection());
 const tailC = scene.primitives.add(new C.BillboardCollection());
 const TAIL = tailImage();
 let detP = [], evP = [], tailP = [];
-const ents = { wboxes: [], bounds: null, passes: [], sel: null, track: null, watch: null, watchFill: null, shadows: [], draft: null };
+const ents = { wboxes: [], area: null, areaFill: null, draftPts: [], bounds: null, passes: [], sel: null, track: null, watch: null, watchFill: null, shadows: [], draft: null };
 const clearEnt = (k) => { const v = ents[k]; if (Array.isArray(v)) { v.forEach((e) => viewer.entities.remove(e)); ents[k] = []; } else if (v) { viewer.entities.remove(v); ents[k] = null; } };
 const ring = (w, s, e, n) => C.Cartesian3.fromDegreesArray([w, s, e, s, e, n, w, n, w, s]);
 
@@ -205,8 +205,8 @@ function stop() { S.playing = false; clearInterval(S.timer); $('#play').classLis
 function play() {
   if (S.now >= S.tMax) S.now = 0;
   S.playing = true; $('#play').classList.add('on'); $('#play').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'; $('#play').setAttribute('aria-label', 'Pause');
-  const step = () => { if (S.now >= S.tMax) { stop(); if (S.panel === 'watch') renderPanel(); return; } if (S.world && World.W.loading) return; setNow(S.now + (S.world ? 1440 : S.speed * 60), true); };
-  S.timer = setInterval(step, S.world ? 1100 : S.speed >= 24 ? 900 : 260);
+  const step = () => { if (S.now >= S.tMax) { stop(); if (S.panel === 'watch') renderPanel(); return; } if (S.world && World.W.loading && S.wAll) return; setNow(S.now + (S.world ? 1440 : S.speed * 60), true); };
+  S.timer = setInterval(step, S.world ? (S.wAll ? 1100 : 650) : S.speed >= 24 ? 900 : 260);
 }
 $('#play').addEventListener('click', () => (S.playing ? (stop(), S.panel === 'watch' && renderPanel()) : play()));
 $('#speed').addEventListener('change', (e) => { S.speed = +e.target.value; if (S.playing) { stop(); play(); } });
@@ -228,7 +228,7 @@ document.addEventListener('keydown', (e) => {
 // ---------- the world record ----------
 const World = makeWorld({ C, scene, viewer, S, cc, COL, render });
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const TRAILS = { win: [[24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[24, 'that day only'], [48, 'last 2 days'], [72, 'last 3 days'], [120, 'last 5 days']] };
+const TRAILS = { win: [[24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[24, 'that day only'], [48, 'last 2 days'], [72, 'last 3 days'], [120, 'last 5 days']], area: [[24, 'that day only'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
 function setTrailOptions(kind, value) { const t = $('#trail'); t.innerHTML = TRAILS[kind].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); t.value = String(value); S.trail = value; }
 const wDay = () => Math.max(0, Math.round(S.now / 1440) - 1);
 function monthSpan() { const d = dateOf(S.now - 720); const a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1), b = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return [Math.max(0, (a - S.t0) / 60000), Math.min(S.tMax, (b - S.t0) / 60000)]; }
@@ -247,13 +247,15 @@ async function refreshWorld() {
     render(); return;
   }
   await World.setHeat(null);
-  $('#nowSub').textContent = 'loading that day';
+  const empty = !S.area && !S.wAll; $('#wprompt').hidden = !empty || !!S.poly;
+  if (empty) { await World.show(k, 0, true); $('#nowSub').textContent = narrow() ? 'draw an area to load it' : 'no ships loaded · draw an area to load its sightings'; render(); return; }
+  $('#nowSub').textContent = 'loading';
   const ok = await World.show(k, Math.max(1, Math.round(S.trail / 24)), true); if (!ok || k !== wDay()) return;
   const c = World.W.counts;
-  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${nf(c.seen)} seen · ${nf(c.dark)} dark` : `${nf(c.seen)} seen worldwide · ${nf(c.dark)} not broadcasting`;
+  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${nf(c.seen)} seen · ${nf(c.dark)} dark` : `${nf(c.seen)} seen ${S.wAll ? 'worldwide' : 'in your area'} · ${nf(c.dark)} not broadcasting`;
 }
 function setHeatMode(on) {
-  S.heat = on; stop(); $('#modeDots').classList.toggle('on', !on); $('#modeHeat').classList.toggle('on', on); $('#heatNote').hidden = !on;
+  S.heat = on; stop(); if (on) { cancelPoly(); $('#wprompt').hidden = true; } $('#modeDots').classList.toggle('on', !on); $('#modeHeat').classList.toggle('on', on); $('#heatNote').hidden = !on;
   $('#legend').innerHTML = on ? '<span><i class="k heat"></i>radar sightings with no transponder match, per 11 km square, whole month</span><span><i class="k box"></i>brass boxes: the four detailed windows</span>' : (S.world ? WLEGEND : LEGEND);
   refresh(); if (S.panel === 'scenario') renderPanel();
 }
@@ -269,7 +271,8 @@ async function loadWorld(first) {
   buildScene();
   bins = { days: idx.days.length, a: idx.days.map((d) => d.m), d: idx.days.map((d) => d.u), p: idx.days.map(() => 0), max: Math.max(1, ...idx.days.map((d) => d.m + d.u)) };
   const open = Math.max(0, idx.days.findIndex((d) => d.d === '2026-03-10')); S.now = (open + 1) * 1440;
-  setTrailOptions('world', narrow() ? 24 : 48); document.getElementById('app').classList.add('is-world');
+  World.setArea(S.area, S.wAll); setTrailOptions(S.wAll ? 'world' : 'area', S.wAll ? 24 : 72); document.getElementById('app').classList.add('is-world'); drawArea();
+  $('#drawBtn').lastChild.textContent = 'Draw an area';
   $('#modeDots').classList.add('on'); $('#modeHeat').classList.remove('on'); $('#heatNote').hidden = true;
   $('#legend').innerHTML = WLEGEND;
   try { history.replaceState(null, '', '#world'); } catch (e) { /* file:// */ }
@@ -277,7 +280,7 @@ async function loadWorld(first) {
   home(first ? 3.2 : 1.8); await refreshWorld(); setPanel('scenario', true);
   setTimeout(() => $('#loading').classList.add('off'), 250);
 }
-function leaveWorld() { if (!S.world) return; World.clear(); S.world = false; S.heat = false; document.getElementById('app').classList.remove('is-world'); $('#heatNote').hidden = true; $('#legend').innerHTML = LEGEND; setTrailOptions('win', 72); }
+function leaveWorld() { if (!S.world) return; cancelPoly(); clearEnt('area'); clearEnt('areaFill'); $('#wprompt').hidden = true; $('#drawBtn').lastChild.textContent = 'Draw a watch area'; World.clear(); S.world = false; S.heat = false; document.getElementById('app').classList.remove('is-world'); $('#heatNote').hidden = true; $('#legend').innerHTML = LEGEND; setTrailOptions('win', 72); }
 
 // ---------- scenario ----------
 async function loadScenario(id, first) {
@@ -311,6 +314,7 @@ $('#homeBtn').addEventListener('click', () => home());
 // ---------- picking ----------
 const handler = new C.ScreenSpaceEventHandler(scene.canvas);
 handler.setInputAction((m) => {
+  if (S.poly) { addVertex(m.position); return; }
   if (S.drawing) return;
   const hit = scene.pick(m.position);
   if (hit && hit.id && hit.id.k) { select(hit.id); } else if (S.sel) { S.sel = null; clearEnt('sel'); renderPanel(); render(); }
@@ -350,11 +354,12 @@ function setDrawing(on) {
   if (on) document.getElementById('app').classList.remove('open');
   if (!on) clearEnt('draft');
 }
-$('#drawBtn').addEventListener('click', () => { if (!S.world) setDrawing(!S.drawing); });
+$('#drawBtn').addEventListener('click', () => { if (S.world) { if (S.poly) cancelPoly(); else startPoly(); } else setDrawing(!S.drawing); });
 let dStart = null, dRect = null;
 const carto = (p) => { const c = viewer.camera.pickEllipsoid(p, scene.globe.ellipsoid); if (!c) return null; const g = C.Cartographic.fromCartesian(c); return [C.Math.toDegrees(g.longitude), C.Math.toDegrees(g.latitude)]; };
 handler.setInputAction((m) => { if (!S.drawing) return; dStart = carto(m.position); dRect = null; }, C.ScreenSpaceEventType.LEFT_DOWN);
 handler.setInputAction((m) => {
+  if (S.poly) { if (S.poly.length) drawDraft(carto(m.endPosition)); return; }
   if (!S.drawing || !dStart) return; const p = carto(m.endPosition); if (!p) return;
   dRect = [Math.min(dStart[0], p[0]), Math.min(dStart[1], p[1]), Math.max(dStart[0], p[0]), Math.max(dStart[1], p[1])];
   clearEnt('draft');
@@ -366,6 +371,57 @@ handler.setInputAction(() => {
   if (!r || (r[2] - r[0]) < 0.004 || (r[3] - r[1]) < 0.004) { $('#hint').textContent = 'That was too small to read. Press and drag a wider box.'; return; }
   setDrawing(false); setWatch(r);
 }, C.ScreenSpaceEventType.LEFT_UP);
+
+
+// ---------- world: click round an area, and only that area is loaded ----------
+const closed = (p) => C.Cartesian3.fromDegreesArray([...p, p[0]].flat());
+function polyHint() {
+  const n = S.poly ? S.poly.length : 0; $('#polybar').hidden = !S.poly; if (!S.poly) return;
+  $('#polyMsg').textContent = n === 0 ? 'Click on the map to place the first corner' : n < 3 ? 'Click to place the next corner' : 'Add more corners, or finish the shape';
+  $('#polyDone').disabled = n < 3; $('#polyUndo').disabled = n === 0;
+}
+function drawDraft(extra) {
+  clearEnt('draft'); clearEnt('draftPts'); if (!S.poly || !S.poly.length) { render(); return; }
+  const p = extra ? [...S.poly, extra] : S.poly;
+  if (p.length > 1) ents.draft = viewer.entities.add({ polyline: { positions: p.length > 2 ? closed(p) : C.Cartesian3.fromDegreesArray(p.flat()), width: 2, arcType: C.ArcType.RHUMB, material: new C.PolylineDashMaterialProperty({ color: cc(COL.brass), dashLength: 10 }) } });
+  ents.draftPts = S.poly.map((q, i) => viewer.entities.add({ position: C.Cartesian3.fromDegrees(q[0], q[1], 30), point: { pixelSize: i === 0 ? 11 : 8, color: cc(i === 0 ? COL.brass : '#fff', 0.95), outlineColor: cc('#000', 0.8), outlineWidth: 1 } }));
+  render();
+}
+function startPoly() { stop(); if (S.heat) setHeatMode(false); S.poly = []; $('#wprompt').hidden = true; $('#drawBtn').classList.add('on'); scene.canvas.style.cursor = 'crosshair'; if (narrow()) document.getElementById('app').classList.remove('open'); polyHint(); }
+function cancelPoly() { if (!S.poly) return; S.poly = null; clearEnt('draft'); clearEnt('draftPts'); $('#drawBtn').classList.remove('on'); scene.canvas.style.cursor = ''; polyHint(); if (S.world && !S.heat) $('#wprompt').hidden = !!S.area || S.wAll; render(); }
+function addVertex(pos) {
+  const c = carto(pos); if (!c || !S.poly) return; const n = S.poly.length;
+  if (n) { const l = S.poly[n - 1]; if (Math.abs(l[0] - c[0]) < 1e-4 && Math.abs(l[1] - c[1]) < 1e-4) return; }   // the second half of a double click
+  if (n >= 3) { const f = C.SceneTransforms.worldToWindowCoordinates(scene, C.Cartesian3.fromDegrees(S.poly[0][0], S.poly[0][1])); if (f && Math.hypot(f.x - pos.x, f.y - pos.y) < 16) { finishPoly(); return; } }
+  S.poly.push(c); drawDraft(); polyHint();
+}
+function finishPoly() { if (!S.poly || S.poly.length < 3) return; const p = S.poly; cancelPoly(); setArea(p); }
+function drawArea() {
+  clearEnt('area'); clearEnt('areaFill'); if (!S.area) return;
+  ents.area = viewer.entities.add({ polyline: { positions: closed(S.area), width: 2.2, arcType: C.ArcType.RHUMB, material: cc(COL.brass, 0.95) } });
+}
+function setArea(poly, fly = true) {
+  S.area = poly; S.wAll = false; World.setArea(poly, false); drawArea(); setTrailOptions('area', 72); $('#wprompt').hidden = true;
+  if (fly && poly) { const xs = poly.map((q) => q[0]), ys = poly.map((q) => q[1]); const px = (Math.max(...xs) - Math.min(...xs)) * 0.25 + 0.05, py = (Math.max(...ys) - Math.min(...ys)) * 0.25 + 0.05; viewer.camera.flyTo({ destination: C.Rectangle.fromDegrees(Math.min(...xs) - px, Math.min(...ys) - py, Math.max(...xs) + px, Math.max(...ys) + py), duration: 1.3, complete: render }); }
+  S.sel = null; clearEnt('sel'); refresh(); if (S.panel === 'scenario' || S.panel === 'selected') { S.panel = 'scenario'; renderPanel(); }
+}
+function clearArea() { stop(); S.area = null; S.wAll = false; World.setArea(null, false); drawArea(); S.sel = null; clearEnt('sel'); refresh(); renderPanel(); }
+function loadWholeWorld() { stop(); S.area = null; S.wAll = true; World.setArea(null, true); drawArea(); setTrailOptions('world', 24); $('#wprompt').hidden = true; refresh(); renderPanel(); }
+$('#polyDone').addEventListener('click', finishPoly);
+$('#polyUndo').addEventListener('click', () => { if (S.poly && S.poly.length) { S.poly.pop(); drawDraft(); polyHint(); } });
+$('#polyCancel').addEventListener('click', cancelPoly);
+$('#wpDraw').addEventListener('click', startPoly);
+handler.setInputAction(() => { if (S.poly && S.poly.length >= 3) finishPoly(); }, C.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+
+// ---------- zoom slider ----------
+const zs = $('#zoom'); const ZMIN = Math.log(3e3), ZMAX = Math.log(2.6e7);
+const camH = () => viewer.camera.positionCartographic.height;
+function zoomTo(h) { const d = camH() - h; if (Math.abs(d) < 1) return; if (d > 0) viewer.camera.zoomIn(d); else viewer.camera.zoomOut(-d); render(); }
+zs.addEventListener('input', () => zoomTo(Math.exp(ZMAX - (zs.value / 1000) * (ZMAX - ZMIN))));
+$('#zoomIn').addEventListener('click', () => zoomTo(Math.max(3e3, camH() * 0.6)));
+$('#zoomOut').addEventListener('click', () => zoomTo(Math.min(2.6e7, camH() * 1.6)));
+viewer.camera.percentageChanged = 0.02;
+viewer.camera.changed.addEventListener(() => { if (document.activeElement !== zs) zs.value = String(Math.round((ZMAX - Math.log(Math.max(3e3, Math.min(2.6e7, camH())))) / (ZMAX - ZMIN) * 1000)); });
 
 function setWatch(r) {
   S.watch = r; S.passSel = null; clearEnt('watch'); clearEnt('watchFill');
@@ -495,22 +551,29 @@ function pScenario() {
 }
 
 function pWorld() {
-  const m = WORLD, st = S.data.stats;
+  const m = WORLD, st = S.data.stats; const c = World.W.counts || {};
+  const state = S.area ? `<div class="alert low"><h4>Your area is loaded</h4>Only sightings inside the brass shape are drawn, for any date on the timeline. Step a day at a time with the arrows, or press play.</div><div class="row"><button class="btn primary" data-a="wdraw">Draw a new area</button><button class="btn" data-a="wclear">Clear the area</button></div>`
+    : S.wAll ? `<div class="alert low"><h4>The whole world is loaded</h4>Every sighting for the date shown, up to about 100,000 points a day. This is slow on most devices. An area is much quicker.</div><div class="row"><button class="btn primary" data-a="wdraw">Draw an area instead</button><button class="btn" data-a="wclear">Unload</button></div>`
+      : `<div class="alert low"><h4>Nothing is loaded yet</h4>Click round a stretch of sea and only that area is loaded, which keeps it quick. Place as many corners as you like, then finish the shape.</div><div class="row"><button class="btn primary" data-a="wdraw">Draw an area</button></div>`;
   return `<div class="eyebrow">World · frozen record</div><h2>${esc(m.title)}</h2><p class="sub">${esc(m.where)}</p>
   <p>${m.intro}</p>
+  ${state}
+  <h3>Or start from a known area</h3>
+  <ul class="vlist">${ORDER.map((id) => `<li data-a="wbox" data-id="${id}"><b>${esc(SCENARIOS[id].short)}</b><small>load this box on the world timeline</small></li>`).join('')}</ul>
   <div class="facts">
-    <div class="fact d"><b>${nf(st.unmatched)}</b><span>sightings with no transponder match, of ${nf(st.all)}</span></div>
+    <div class="fact d"><b>${nf(st.unmatched)}</b><span>sightings worldwide with no transponder match, of ${nf(st.all)}</span></div>
     <div class="fact"><b>${nf(st.days)}</b><span>days in the record, one file each</span></div>
   </div>
   <h3>Two ways to look</h3>
   <div class="row"><span class="seg"><button data-a="mode" data-v="dots" class="${S.heat ? '' : 'on'}">Sightings by day</button><button data-a="mode" data-v="heat" class="${S.heat ? 'on' : ''}">Heat by month</button></span></div>
-  <p class="sub"><b>Sightings by day</b> draws every detection for the date shown, red where nothing matched a transponder and yellow where something did. Use the arrows beside the date to step one day at a time, or press play. Older days fade, so a group of ships under way reads as a trail. A short tail behind a point is the heading estimated from the optical image.</p>
-  <p class="sub"><b>Heat by month</b> replaces the points with a grid: radar sightings with no transponder match, added up over the whole calendar month, in squares about 11 km across. It shows where unmatched traffic gathers. It does not show individual ships or single days.</p>
+  <p class="sub"><b>Sightings by day</b> draws every detection inside your area for the date shown, red where nothing matched a transponder and yellow where something did. Older days fade, so a group of ships under way reads as a trail. A short tail behind a point is the heading estimated from the optical image.</p>
+  <p class="sub"><b>Heat by month</b> covers the whole world at once: radar sightings with no transponder match, added up over the calendar month, in squares about 11 km across. It is a quick way to see where to draw. It does not show individual ships or single days.</p>
   <div class="alert low"><h4>Read the gaps with care</h4>${m.caveat}</div>
   <h3>The four detailed windows</h3>
   <ul class="vlist">${ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(SCENARIOS[id].short)}</b><small>${esc(SCENARIOS[id].when)} · named vessels, events and watch areas</small></li>`).join('')}</ul>
   <h3>What the record holds</h3>
-  <p class="sub">${nf(st.optical)} optical detections from Sentinel-2 and ${nf(st.radar)} radar returns from Sentinel-1, as published by Global Fishing Watch. Positions are rounded to about 600 m for this view. Pulled on ${esc(fmtAccess(S.data.accessed))} and not changed since.${st.missing ? ` ${nf(st.missing)} days could not be pulled and are shown as empty on the timeline.` : ''}</p>`;
+  <p class="sub">${nf(st.optical)} optical detections from Sentinel-2 and ${nf(st.radar)} radar returns from Sentinel-1, as published by Global Fishing Watch. Positions are rounded to about 600 m for this view. Pulled on ${esc(fmtAccess(S.data.accessed))} and not changed since.</p>
+  <p class="sub"><button class="link" data-a="wall">Load the whole world instead (slow)</button></p>`;
 }
 function pWorldSel(id) {
   const r = World.record(id); if (!r) return `<div class="eyebrow">Selection</div><h2>Nothing selected</h2><p>Select any point on the globe to see what it is.</p>`;
@@ -657,6 +720,10 @@ $('#pbody').addEventListener('click', (ev) => {
   if (a === 'draw') setDrawing(true);
   if (a === 'scen') { loadScenario(el.dataset.id); return; }
   if (a === 'mode') { setHeatMode(el.dataset.v === 'heat'); return; }
+  if (a === 'wdraw') { startPoly(); return; }
+  if (a === 'wclear') { clearArea(); return; }
+  if (a === 'wall') { loadWholeWorld(); return; }
+  if (a === 'wbox') { const b = BOXES[el.dataset.id]; if (S.heat) setHeatMode(false); setArea([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]); return; }
   if (a === 'goto') setPanel(el.dataset.p);
   if (a === 'clearwatch') { setWatch(null); S.picture = null; renderPanel(); }
   if (a === 'vessel') { const vi = +el.dataset.v; if (vi < 0) return; S.panel = 'vessels'; S.vq = ''; S.vf = 'all'; [...document.querySelectorAll('.rail button')].forEach((x) => x.classList.toggle('on', x.dataset.p === 'vessels')); showVessel(vi, true); S.vq = vesselName(S.data.ves[vi]) === 'Unnamed vessel' ? '' : (S.data.ves[vi].imo || S.data.ves[vi].mmsi || S.data.ves[vi].n); renderPanel(); }

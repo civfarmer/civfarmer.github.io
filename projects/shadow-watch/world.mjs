@@ -9,7 +9,11 @@ export function tailImage() {
 }
 
 export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
-  const W = { idx: null, days: new Map(), want: [], heat: new Map(), heatLayer: null, heatKey: null, loading: 0, counts: { seen: 0, dark: 0 } };
+  const W = { idx: null, days: new Map(), want: [], heat: new Map(), heatLayer: null, heatKey: null, loading: 0, counts: { seen: 0, dark: 0 }, area: null, all: false };
+  const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  // Only sightings inside the area are kept and drawn. Null area with all=false draws nothing.
+  function setArea(poly, all) { [...W.days.keys()].forEach(drop); W.all = !!all; W.area = poly && poly.length >= 3 ? { poly, w: Math.min(...poly.map((q) => q[0])), e: Math.max(...poly.map((q) => q[0])), s: Math.min(...poly.map((q) => q[1])), n: Math.max(...poly.map((q) => q[1])) } : null; }
+  const keep = (x, y) => { if (W.all) return true; const A = W.area; return !!A && x >= A.w && x <= A.e && y >= A.s && y <= A.n && inPoly(x, y, A.poly); };
   const TAIL = tailImage();
   const AGE = [0.97, 0.55, 0.32, 0.22, 0.16, 0.12, 0.1];
   const colours = { d: AGE.map((a) => cc(COL.dark, a)), a: AGE.map((a) => cc(COL.ais, a)) };
@@ -20,12 +24,11 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   async function index() { if (!W.idx) W.idx = await (await fetch('data/world/index.json')).json(); return W.idx; }
 
   function parse(buf) {
-    const v = new DataView(buf); const nO = v.getUint32(0, true), nR = v.getUint32(4, true); const n = nO + nR;
-    const lon = new Float32Array(n), lat = new Float32Array(n), m = new Uint8Array(n), len = new Uint16Array(n), hdg = new Int16Array(n), t = new Uint16Array(n), cnt = new Uint8Array(n);
-    let o = 8;
-    for (let i = 0; i < nO; i++, o += 8) { lon[i] = v.getInt16(o, true) / 182; lat[i] = v.getInt16(o + 2, true) / 364; m[i] = v.getUint8(o + 4); len[i] = v.getUint8(o + 5) * 2; const h = v.getUint8(o + 6); hdg[i] = h === 255 ? -1 : h * 2; t[i] = v.getUint8(o + 7) * 6; cnt[i] = 1; }
-    for (let i = nO; i < n; i++, o += 6) { lon[i] = v.getInt16(o, true) / 182; lat[i] = v.getInt16(o + 2, true) / 364; cnt[i] = v.getUint8(o + 4); m[i] = v.getUint8(o + 5); hdg[i] = -1; t[i] = 720; }
-    return { n, nO, lon, lat, m, len, hdg, t, cnt };
+    const v = new DataView(buf); const nO = v.getUint32(0, true), nR = v.getUint32(4, true);
+    const lon = [], lat = [], m = [], len = [], hdg = [], t = [], cnt = []; let o = 8, kO = 0;
+    for (let i = 0; i < nO; i++, o += 8) { const x = v.getInt16(o, true) / 182, y = v.getInt16(o + 2, true) / 364; if (!keep(x, y)) continue; const h = v.getUint8(o + 6); lon.push(x); lat.push(y); m.push(v.getUint8(o + 4)); len.push(v.getUint8(o + 5) * 2); hdg.push(h === 255 ? -1 : h * 2); t.push(v.getUint8(o + 7) * 6); cnt.push(1); kO++; }
+    for (let i = 0; i < nR; i++, o += 6) { const x = v.getInt16(o, true) / 182, y = v.getInt16(o + 2, true) / 364; if (!keep(x, y)) continue; lon.push(x); lat.push(y); cnt.push(v.getUint8(o + 4)); m.push(v.getUint8(o + 5)); len.push(0); hdg.push(-1); t.push(720); }
+    return { n: lon.length, nO: kO, lon, lat, m, len, hdg, t, cnt };
   }
 
   function build(k, R) {
@@ -76,13 +79,13 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   // Show the days ending on day k; trailDays of them. Days are fetched as needed and old ones released.
   let token = 0;
   async function show(k, trailDays, force) {
-    await index(); const my = ++token; const need = []; for (let a = 0; a < trailDays; a++) if (k - a >= 0) need.push(k - a);
-    for (const key of [...W.days.keys()]) if (key > k + 1 || key < k - trailDays - 1) drop(key);
+    await index(); const my = ++token; const need = []; if (W.all || W.area) for (let a = 0; a < trailDays; a++) if (k - a >= 0) need.push(k - a);
+    for (const key of [...W.days.keys()]) if (key > k + 3 || key < k - trailDays - 1) drop(key);
     const days = await Promise.all(need.map(ensure)); if (my !== token) return false;
     let seen = 0, dark = 0;
     for (const d of W.days.values()) { if (!d.R) continue; const age = k - d.k; const a = age >= 0 && age < trailDays ? age : -1; if (force || d.age !== a) paint(d, a); if (a >= 0) { seen += d.seen; dark += d.dark; } }
     W.counts = { seen, dark, missing: days.some((d) => d && d.missing) }; render();
-    if (k + 1 < W.idx.days.length) ensure(k + 1);   // have tomorrow ready for the next step
+    if (W.all || W.area) for (let a = 1; a <= (W.all ? 1 : 3); a++) if (k + a < W.idx.days.length) ensure(k + a);   // have the next days ready for the next steps
     return true;
   }
   const repaint = () => { for (const d of W.days.values()) if (d.R) d.age = -2; };
@@ -113,5 +116,5 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
     W.heatKey = key; render(); return h;
   }
 
-  return { W, index, show, repaint, record, clear, setHeat, drop };
+  return { W, index, show, repaint, record, clear, setHeat, drop, setArea };
 }
