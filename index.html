@@ -353,6 +353,29 @@
   .lane-links a:hover{border-color:var(--accent);color:var(--ink)}
   @media(max-width:820px){ .heroframe{width:132px;height:132px} .hero.has-photo .herowrap{padding-right:0} }
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  /* Phones and tablets: menu fits the visible screen, CV and theme reachable from the top bar, type sized for a small screen */
+  @media(max-width:960px){
+    .side{height:100vh;height:100dvh;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+    .side.open{z-index:70} .scrim.on{z-index:65}
+    .side .foot{order:1} .side nav.main{order:2}
+    .topbar .brand{min-width:0} .topbar .brand .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tbacts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+    .tbacts .btn{padding:9px 12px;font-size:13.5px} .tbacts .btn.icon{padding:9px;width:40px}
+  }
+  @media(max-width:380px){ .topbar .brand .crest{display:none} }
+  @media(max-width:820px){
+    /* same pattern as the desktop: words on the left over the washed side of the picture, portrait top right */
+    .hero.has-photo .heroaside{position:absolute;top:0;right:0;order:0}
+    .heroframe{width:112px;height:112px;border-width:2px}
+    .hero.has-photo .heromain::before{content:"";float:right;width:124px;height:118px}
+    .eyebrow,.htag{text-shadow:0 0 5px var(--bg),0 0 10px var(--bg),0 0 16px var(--bg)}
+    .eyebrow{color:var(--accent-ink);font-weight:600}
+    .view>.wrap>h1,.view>.wrap>h2,.hero h1,.lead{text-shadow:0 0 8px var(--bg),0 0 14px var(--bg)}
+    .eyebrow{font-size:12px;letter-spacing:.11em;line-height:1.6}
+    .lead{font-size:16px} .hero .focus{font-size:14.5px}
+    .xp .job .when{white-space:normal;font-size:12.5px} .xp .job ul{font-size:15px}
+    .pbody p{font-size:15px} .tag{font-size:11.5px} .scen{font-size:11.5px;letter-spacing:.05em} .note{font-size:12.5px} .subtle{font-size:13px}
+  }
   /* Skip-to-content (keyboard) */
   .skip{position:fixed;left:12px;top:-100px;z-index:100;background:var(--accent);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;box-shadow:var(--shadow);transition:top .18s}
   .skip:focus{top:12px;outline:2px solid #fff;outline-offset:2px}
@@ -578,7 +601,11 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     </div>
     <div class="topbar">
       <div class="brand"><div class="crest" style="width:34px;height:34px;font-size:15px">CF</div><div class="nm" style="font-size:15px">Christopher Farmer</div></div>
-      <button class="btn icon menutgl" id="menutgl" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="tbacts">
+        <button class="btn primary" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')" aria-label="Open CV">CV</button>
+        <button class="btn icon" id="theme2" title="Toggle theme" aria-label="Toggle theme" onclick="document.getElementById('theme').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="btn icon menutgl" id="menutgl" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
     </div>
 
     <!-- OVERVIEW -->
