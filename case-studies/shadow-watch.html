@@ -245,7 +245,7 @@
 
       <figure class="shot" data-shot="shadow-watch">
         <video src="../projects/shadow-watch/demo.mp4" poster="img/shadow-watch.jpg" muted loop playsinline autoplay preload="metadata" style="width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)"></video>
-        <figcaption>Shadow Watch on the Port Klang window: the period played through, a watch area drawn over an anchorage, and the switch to the Strait of Hormuz. Red marks a detection with no transponder match; yellow marks one that matched.</figcaption>
+        <figcaption>Shadow Watch on the world view: an area clicked round the Gulf and the Strait of Hormuz, the sightings inside it stepped through by half days and then half hours, the monthly heat layer, and the Port Klang window. Red marks a detection with no transponder match; yellow marks one that matched.</figcaption>
       </figure>
 
       <section class="sec">
@@ -255,9 +255,12 @@
 
       <section class="sec">
         <h2><span class="secno">02</span>What I built</h2>
-        <p>An interactive globe with a timeline across the top and four historical windows to choose from: Port Klang and the Malacca Strait in July 2026, the Strait of Hormuz from February to April 2026, the Venezuelan oil coast from December 2025 to January 2026, and Novorossiysk and the Kerch Strait in January and February 2026.</p>
+        <p>An interactive globe with a timeline across the top. It opens on a world view covering every sea from 8 December 2025 to 21 July 2026: about 7.8 million dated sightings, of which 4.6 million matched no transponder. Four detailed windows go deeper, with named vessels and events at sea: Port Klang and the Malacca Strait in July 2026, the Strait of Hormuz from February to April 2026, the Venezuelan oil coast from December 2025 to January 2026, and Novorossiysk and the Kerch Strait in January and February 2026.</p>
         <ul>
           <li><b>Real observations only.</b> Every point is a dated public radar or optical vessel detection, pulled once and frozen. Nothing is simulated or filled in. The only derived value is the time of a radar cell, taken from the satellite scene that covered it that day.</li>
+          <li><b>Any stretch of sea, on request.</b> The world view opens empty. Click round an area, with as many corners as it needs, and only the sightings inside it are loaded, for any date in the period. That keeps a record of millions of points quick on a phone.</li>
+          <li><b>Time you can slow down.</b> Step from a day at a time down to six minutes. Older sightings fade, so a group of ships under way reads as a trail, and a short tail behind an optical detection shows the heading estimated from the image.</li>
+          <li><b>Heat by month.</b> One switch replaces the points with a grid of radar sightings that matched no transponder, added up over a calendar month. The label on the globe says exactly that, so a pattern is never mistaken for a ship.</li>
           <li><b>A watch area.</b> Draw a box over any water and the tool reads every satellite pass over it in turn: returns, how many had no transponder match, the number of hulls as a range, and groups of returns linked from one pass to the next.</li>
           <li><b>Alerts with rivals.</b> A sharp change between two passes of the same sensor is flagged, and shown beside every ordinary explanation that fits it: ships arrived or left, cloud or partial coverage, reception or jamming, small craft and fixed structures.</li>
           <li><b>Who was nearby.</b> For an unidentified detection, the vessels recorded close by in time and distance are listed as an inference, with a plain statement that time and distance are the only link.</li>
