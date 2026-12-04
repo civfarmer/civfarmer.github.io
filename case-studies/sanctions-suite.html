@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/sanctions-suite.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/sanctions-suite.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/sanctions-suite.html#article","headline":"Sanctions Suite — four offline screening tools on one dated snapshot","description":"Case study: a four-tool offline sanctions screening suite built on a dated, checksummed OpenSanctions snapshot — screening desk with attestations, ownership-exposure graph, vessel screener and portfolio console.","url":"https://civfarmer.github.io/case-studies/sanctions-suite.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/sanctions-suite.html"},"image":"https://civfarmer.github.io/case-studies/img/sanctions-suite.png","datePublished":"2026-08-02","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Sanctions Suite — four offline screening tools","url":"https://civfarmer.github.io/projects/sanctions-suite/index.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Sanctions Suite","item":"https://civfarmer.github.io/case-studies/sanctions-suite.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -250,12 +257,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>Can sanctions screening run offline, without a third-party service?</h2>
         <p>Sanctions screening is usually bought as a subscription to somebody else's black box, and the subscription is the point of failure: the moment it lapses, or the connection drops, or the matter is too sensitive to send to a third-party API, the screening stops — and the firm still has to answer the question. Most tools also answer &ldquo;hit / no hit&rdquo; against a name while leaving three things unsaid: <b>as at when</b>, <b>on what corpus</b>, and <b>why this record</b>. A compliance file needs all three, because what gets defended a year later is not the answer but the search: what was run, against what data, on what date. That is an evidential problem before it is a technical one.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>What are the four tools in the Sanctions Suite?</h2>
         <p>Four tools sharing one pipeline. A Python builder streams two dated OpenSanctions collections — sanctions (292,861 entities) and crime (522,965) — into deterministic data packs holding 308,597 distinct targets drawn from 147 source datasets; four single-file browser tools read those packs and never touch the network again.</p>
         <ul>
           <li><b>Sentinel Screen</b> — name, identifier or pasted-list screening against 308,597 distinct sanctions and crime entities, with a PEP overlay of 771,755 records loaded on demand in the local build (the overlay is 141 MB and is not published with the web demo). Produces a dated <b>attestation</b> carrying the SHA-256 of every source file, the snapshot version of each collection, and the method applied.</li>
@@ -266,12 +275,14 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>Three decisions that carry the legal judgement</h2>
+        <p class="seck"><span class="secno">03</span>Three decisions that carry the legal judgement</p>
+        <h2>How do you stop a screening tool giving a false &ldquo;no match&rdquo;?</h2>
         <p>First, <b>point-in-time is stated, never implied</b>. Every screen, export, dossier and attestation carries the snapshot version and build stamp, and that stamp is derived from the data rather than the clock, so the same snapshot reproduces byte-identical packs. An answer without a date is not evidence. Second, <b>the tool refuses to be quietly wrong</b>: the builder aborts rather than emit a short pack if a source file is missing or a row count disagrees with the snapshot's own index, because a truncated corpus produces a confident green &ldquo;no match&rdquo; for records that were never searched — the worst failure this class of tool has. In the same spirit, a single-token query that finds nothing is reported as <b>inconclusive</b>, not clear. Third, <b>candidates are not findings</b>: matching is deterministic token-set overlap with published guards, one rule shared by the builder and all four tools so the suite cannot give two answers for the same pair of names, and every surfaced record shows which name matched and why.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>What it proves to a regulated employer</h2>
+        <p class="seck"><span class="secno">04</span>What it proves to a regulated employer</p>
+        <h2>Why is screening calibration a judgement call, not a setting?</h2>
         <p>Screening calibration is a judgement call disguised as a setting. Building this end to end meant making those calls in the open and being measured on them: an early containment rule flooded the review queue to 591 of 1,317 companies, and the fix was not a threshold nudge but a rarity test — a lone token may carry a match only if it is rare in the corpus, which is what separates a designated <i>Rosneft</i> subsidiary from a coincidental surname. Successive independent audit passes drove corpus recall, alias handling, non-Latin script coverage and the false-positive rate on a realistic vessel manifest, which fell from nine in twenty to zero. For a sanctions or financial-crime function, that is the useful half of the skill set: someone who can interrogate a vendor's matching logic rather than accept it, and who knows what a regulator will ask of the file afterwards.</p>
       </section>
 

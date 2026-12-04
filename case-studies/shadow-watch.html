@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/shadow-watch.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/shadow-watch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/shadow-watch.html#article","headline":"Shadow Watch — ships seen by satellite but not broadcasting","description":"Case study: Shadow Watch, an interactive globe that sets public satellite radar and optical vessel detections against transponder records, with inference drawn differently from observation and competing explanations beside each alert. No legal determinations.","url":"https://civfarmer.github.io/case-studies/shadow-watch.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/shadow-watch.html"},"image":"https://civfarmer.github.io/case-studies/img/shadow-watch.jpg","datePublished":"2026-12-03","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Shadow Watch — vessels seen by satellite but not broadcasting","url":"https://civfarmer.github.io/projects/shadow-watch/index.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Shadow Watch","item":"https://civfarmer.github.io/case-studies/shadow-watch.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -249,12 +256,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>How do sanctioned oil tankers avoid being tracked at sea?</h2>
         <p>Sanctioned oil moves on ships that switch off their transponders, borrow another ship&rsquo;s identity, or pass cargo from hull to hull at sea. The public tools for seeing this are good at one thing each. Tracking sites show what ships broadcast. Satellite detections show what was physically there. <b>The interesting cases are in the gap between the two</b>, and that gap is also where over-reading is easiest: a red dot on a map looks like an accusation, when a vessel can fail to match for half a dozen ordinary reasons. An analyst needs the gap shown clearly and the uncertainty shown just as clearly.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>What is Shadow Watch, and what does it show?</h2>
         <p>An interactive globe with a timeline across the top. It opens on a world view covering every sea from 8 December 2025 to 21 July 2026: about 7.8 million dated sightings, of which 4.6 million matched no transponder. Four detailed windows go deeper, with named vessels and events at sea: Port Klang and the Malacca Strait in July 2026, the Strait of Hormuz from February to April 2026, the Venezuelan oil coast from December 2025 to January 2026, and Novorossiysk and the Kerch Strait in January and February 2026.</p>
         <ul>
           <li><b>Real observations only.</b> Every point is a dated public radar or optical vessel detection, pulled once and frozen. Nothing is simulated or filled in. The only derived value is the time of a radar cell, taken from the satellite scene that covered it that day.</li>
@@ -270,13 +279,15 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>The judgement in it</h2>
+        <p class="seck"><span class="secno">03</span>The judgement in it</p>
+        <h2>How do you show a suspicion without asserting a finding?</h2>
         <p>The design question was a legal one: <b>how do you show a suspicion without asserting a finding?</b> Three rules answer it. Observations and inferences are drawn differently, solid against dashed, so the eye can tell them apart before any text is read. Every alert carries its competing explanations in the same box, at the same size. And the tool makes no legal determination about any vessel, owner or cargo. The cargo estimate is switched off until the user asks for it, and then it is worded as a what-if.</p>
         <p>The same discipline applies to coverage. A stretch of water with no points may be empty, or may simply not have been looked at, so the tool draws where the radar passed and lists the passes that returned nothing. In the Hormuz window, where satellite navigation was being jammed, it says outright that an unmatched ship there may have been broadcasting honestly.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>Why it matters to an employer</h2>
+        <p class="seck"><span class="secno">04</span>Why it matters to an employer</p>
+        <h2>Why does this matter to a sanctions desk or an AI alerting team?</h2>
         <p>Any organisation that acts on monitoring output, whether a sanctions desk, a trade-finance team or an AI system raising alerts, faces the same risk: the output reads as more certain than the evidence behind it. Shadow Watch is a worked example of the controls that prevent that. They are the controls I would put round any automated alerting system: provenance for every data stream, a visible line between fact and inference, alternatives presented with the alert, and stated limits.</p>
       </section>
 

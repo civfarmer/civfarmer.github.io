@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/helm.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/helm.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/helm.html#article","headline":"Helm — Automated Project Manager","description":"Case study: Helm, a scheduling engine that turns a written brief into a live, re-planning programme — dependency graphs, capacity and critical-path planning as delivery governance for regulatory work. Synthetic data.","url":"https://civfarmer.github.io/case-studies/helm.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/helm.html"},"image":"https://civfarmer.github.io/case-studies/img/helm.png","datePublished":"2026-07-28","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Helm — Automated Project Manager","url":"https://civfarmer.github.io/projects/helm/helm-platform.dc.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Helm","item":"https://civfarmer.github.io/case-studies/helm.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -250,12 +257,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>Why do regulatory programmes miss their deadlines?</h2>
         <p>Regulatory programmes rarely fail for lack of intent — they fail on <b>sequencing and capacity</b>. A remediation plan, a licence application, a GDPR or AI-Act readiness rollout is a network of dependent obligations converging on dates that are often statutory, and therefore not negotiable. Yet in most organisations that network lives in slide decks: static, instantly stale, blind to the downstream effect of a single slip. When a milestone moves and a funder, auditor or supervisor asks <b>why, and what you did about it</b>, the answer is usually reconstructed after the fact rather than retrieved from a record. I ran an eight-site organisation's compliance delivery for years; this is the tool I wanted — plans that stay live, and change that stays evidenced.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>How does Helm turn a written brief into a costed schedule?</h2>
         <p>Helm's pipeline runs <b>brief-parser &rarr; dependency graph &rarr; capacity &amp; critical-path scheduler &rarr; multi-project programme view</b>: you write the brief in prose, and Helm turns it into a costed, sequenced, staffed schedule.</p>
         <ul>
           <li>Tasks are fully editable — <b>split, reorder, re-scope</b> — with role-based views and multi-project rollups above them.</li>
@@ -266,12 +275,14 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>Three judgements the scheduler encodes</h2>
+        <p class="seck"><span class="secno">03</span>Three judgements the scheduler encodes</p>
+        <h2>How should a project plan treat a deadline that has legal force?</h2>
         <p>Helm rests on three judgements. The first is that <b>a deadline with legal force is a constraint, not an aspiration</b> — so statutory and contractual dates anchor the graph, and legal risk is read directly off the critical path that leads to them: if the path breaches the date, that is a compliance fact, visible early enough to act on. The second is <b>capacity honesty</b>: a plan that quietly assumes more delivery capacity than exists misrepresents the position to everyone who relies on it — boards, funders, regulators — so the scheduler plans within declared capacity and surfaces the overload instead of absorbing it. The third is that <b>change control is the audit trail</b>: diligence has to be provable, which means the re-plan, its trigger and its escalation are recorded as events rather than overwritten — the difference between telling a supervisor what happened and showing them.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>Why it matters to a regulated employer</h2>
+        <p class="seck"><span class="secno">04</span>Why it matters to a regulated employer</p>
+        <h2>Why does this matter to a regulated employer?</h2>
         <p>Counsel and advisory work is, in large part, regulatory delivery: DPIA and records rollouts, sanctions-programme remediation, s.166-style review responses, AI-Act readiness — obligation networks with owners, dependencies and dates. Helm demonstrates the operating judgement behind that work: decomposing an obligation into an executable plan, staffing it against real capacity, protecting the statutory dates, and evidencing every change when scrutiny arrives. It reflects how I actually ran multi-site compliance delivery — and shows I can bring that governance to a programme as a working system, not a slide.</p>
       </section>
 

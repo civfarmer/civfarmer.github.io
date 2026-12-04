@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/vantage.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/vantage.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/vantage.html#article","headline":"Vantage — Forecasting & Predictive Analytics","description":"Case study: Vantage, a dependency-free demand-forecasting engine that shows its error before its forecast — rolling-origin back-testing, honest baselines and 80% and 95% prediction intervals as governance discipline. Synthetic data.","url":"https://civfarmer.github.io/case-studies/vantage.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/vantage.html"},"image":"https://civfarmer.github.io/case-studies/img/vantage.png","datePublished":"2026-07-28","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Vantage — Forecasting & Predictive Analytics","url":"https://civfarmer.github.io/projects/vantage/Vantage.dc.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Vantage","item":"https://civfarmer.github.io/case-studies/vantage.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -250,12 +257,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>How do you know whether a forecast can be relied on?</h2>
         <p>Organisations plan against demand they cannot see — stock, staffing, budgets, capacity — and the forecasts they plan on usually arrive as <b>unexplained point estimates</b>: no error history, no uncertainty band, no evidence the model beats a naive baseline on data it has never seen. In a regulated or funded environment, that is not a modelling quibble; it is a governance failure. A budget submitted to a board or funder, a capacity plan behind a service obligation, a threshold inside a monitoring system — each is a quantitative claim someone will eventually have to defend. The honest control question is always the same: <b>how wrong has this method been, measured fairly, and does it beat the simple alternative?</b> Most forecasting tools never make you ask it.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>What is Vantage, and which forecasting methods does it use?</h2>
         <p>Vantage is a <b>self-contained, dependency-free forecasting engine</b> wrapped in five industry skins — brewery, direct-to-consumer, education, manufacturing and SaaS — plus a free sandbox for your own numbers.</p>
         <ul>
           <li>The engine implements <b>Holt-Winters, ETS, Croston</b> (for intermittent demand), <b>seasonal-naive and OLS regression</b>, and selects the model per series by the <b>lowest back-tested error on rolling origins</b> — ranked on mean absolute error, with RMSE breaking ties (the same order as WAPE wherever WAPE is defined, and WAPE is the score shown), with sMAPE and bias reported alongside, all evaluated on data the model was not fitted to.</li>
@@ -265,12 +274,14 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>A lawyer's scepticism about expert numbers</h2>
+        <p class="seck"><span class="secno">03</span>A lawyer's scepticism about expert numbers</p>
+        <h2>How do you test a forecasting model fairly?</h2>
         <p>Vantage encodes a lawyer's scepticism about expert numbers. <b>Rolling-origin back-testing is the fair trial</b>: a model is judged only on observations it had not seen, repeatedly, from multiple starting points — the quantitative equivalent of testing a witness on facts they were not coached on. <b>The seasonal-naive baseline keeps every claim falsifiable</b>: if a sophisticated method cannot beat &ldquo;same as last season&rdquo;, the engine says so and uses the simpler model — accuracy is earned, never presumed. And <b>prediction intervals replace false precision</b>: a decision-maker is given a range, and the rule that sets it, not a single confident number. This is the same posture a model-validation function, an auditor or a cross-examining counsel takes towards any quantitative evidence — documented method, measured error, honest uncertainty — built into the tool instead of bolted on after the challenge arrives.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>Where this lands in a compliance function</h2>
+        <p class="seck"><span class="secno">04</span>Where this lands in a compliance function</p>
+        <h2>Where do model-reliability questions arise in a compliance function?</h2>
         <p>Compliance functions run on models — transaction-monitoring thresholds, risk scores, screening calibrations — and much of the advisory work around them is deciding whether a number can be relied on and evidenced. Because I have built and back-tested an engine of my own, I know which questions actually bite when a vendor makes an accuracy claim — out-of-sample error, baseline comparison, bias, drift — and I can document model choices in a way a validator or supervisor can follow, then translate the output into decisions a board can defend. Vantage is the numeracy layer of the portfolio: proof the analytical judgement runs deeper than the legal vocabulary.</p>
       </section>
 
