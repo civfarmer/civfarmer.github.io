@@ -17,7 +17,7 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   const hit = (x, y, A) => x >= A.w && x <= A.e && inPoly(x, y, A.poly);
   const keep = (x, y) => { if (W.all) return true; const A = W.area; return !!A && y >= A.s && y <= A.n && (hit(x, y, A) || hit(x + 360, y, A) || hit(x - 360, y, A)); };
   const TAIL = tailImage();
-  const AGE = [0.97, 0.55, 0.32, 0.22, 0.16, 0.12, 0.1];
+  const AGE = [0.97, 0.78, 0.6, 0.44, 0.3, 0.2];
   const colours = { d: AGE.map((a) => cc(COL.dark, a)), a: AGE.map((a) => cc(COL.ais, a)) };
   const near = new C.NearFarScalar(3e4, 1.7, 9e6, 0.42);
   const tailScale = new C.NearFarScalar(3e4, 1.5, 2.5e6, 0.55);
@@ -25,12 +25,13 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
 
   async function index() { if (!W.idx) W.idx = await (await fetch('data/world/index.json')).json(); return W.idx; }
 
-  function parse(buf) {
+  // tb: one byte per radar cell, the time of the Sentinel-1 scene that covered it (6-minute units), 255 where none was found
+  function parse(buf, tb) {
     const v = new DataView(buf); const nO = v.getUint32(0, true), nR = v.getUint32(4, true);
-    const lon = [], lat = [], m = [], len = [], hdg = [], t = [], cnt = []; let o = 8, kO = 0;
-    for (let i = 0; i < nO; i++, o += 8) { const x = v.getInt16(o, true) / 182, y = v.getInt16(o + 2, true) / 364; if (!keep(x, y)) continue; const h = v.getUint8(o + 6); lon.push(x); lat.push(y); m.push(v.getUint8(o + 4)); len.push(v.getUint8(o + 5) * 2); hdg.push(h === 255 ? -1 : h * 2); t.push(v.getUint8(o + 7) * 6); cnt.push(1); kO++; }
-    for (let i = 0; i < nR; i++, o += 6) { const x = v.getInt16(o, true) / 182, y = v.getInt16(o + 2, true) / 364; if (!keep(x, y)) continue; lon.push(x); lat.push(y); cnt.push(v.getUint8(o + 4)); m.push(v.getUint8(o + 5)); len.push(0); hdg.push(-1); t.push(720); }
-    return { n: lon.length, nO: kO, lon, lat, m, len, hdg, t, cnt };
+    const lon = [], lat = [], m = [], len = [], hdg = [], t = [], cnt = [], timed = []; let o = 8, kO = 0;
+    for (let i = 0; i < nO; i++, o += 8) { const x = v.getInt16(o, true) / 182, y = v.getInt16(o + 2, true) / 364; if (!keep(x, y)) continue; const h = v.getUint8(o + 6); lon.push(x); lat.push(y); m.push(v.getUint8(o + 4)); len.push(v.getUint8(o + 5) * 2); hdg.push(h === 255 ? -1 : h * 2); t.push(v.getUint8(o + 7) * 6); cnt.push(1); timed.push(1); kO++; }
+    for (let i = 0; i < nR; i++, o += 6) { const x = v.getInt16(o, true) / 182, y = v.getInt16(o + 2, true) / 364; if (!keep(x, y)) continue; const b = tb && i < tb.length ? tb[i] : 255; lon.push(x); lat.push(y); cnt.push(v.getUint8(o + 4)); m.push(v.getUint8(o + 5)); len.push(0); hdg.push(-1); t.push(b === 255 ? 720 : b * 6); timed.push(b === 255 ? 0 : 1); }
+    return { n: lon.length, nO: kO, lon, lat, m, len, hdg, t, cnt, timed };
   }
 
   function build(k, R) {
@@ -54,7 +55,7 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
     if (!rec.f) { d = { k, R: null, P: [], T: [], missing: true, age: -2 }; W.days.set(k, d); return d; }
     const promise = (async () => {
       W.loading++;
-      try { const buf = await (await fetch(`data/world/${rec.f}`)).arrayBuffer(); const day = build(k, parse(buf)); if (!W.days.has(k)) { scene.primitives.remove(day.pts); scene.primitives.remove(day.tails); return null; } W.days.set(k, day); return day; }
+      try { const [buf, tbuf] = await Promise.all([fetch(`data/world/${rec.f}`).then((r) => r.arrayBuffer()), rec.t ? fetch(`data/world/${rec.t}`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null) : null]); const day = build(k, parse(buf, tbuf ? new Uint8Array(tbuf) : null)); if (!W.days.has(k)) { scene.primitives.remove(day.pts); scene.primitives.remove(day.tails); return null; } W.days.set(k, day); return day; }
       finally { W.loading--; }
     })();
     W.days.set(k, { k, promise, P: [], T: [], age: -2 });
@@ -68,30 +69,31 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
     if (L.big && !(opt && R.len[i] >= 120)) return false;
     return true;
   }
-  function paint(day, age) {
-    const R = day.R; if (!R) return; let seen = 0, dark = 0; const on = age >= 0 && !S.heat; const ai = Math.min(AGE.length - 1, Math.max(0, age));
+  // Draw what was sighted in the span (now - trail, now], in minutes from the first day. Older sightings fade.
+  function paint(day, now, trail) {
+    const R = day.R; if (!R) return; let seen = 0, dark = 0; const base = day.k * 1440, lo = now - trail, on = trail > 0 && !S.heat;
     for (let i = 0; i < R.n; i++) {
-      const v = on && visible(R, i); const p = day.P[i];
-      if (v) { const col = R.m[i] ? colours.a[ai] : colours.d[ai]; p.color = col; seen += R.cnt[i]; if (!R.m[i]) dark += R.cnt[i]; const t = day.T[i]; if (t) { t.color = col; t.show = S.layers.tails; } } else if (day.T[i] && day.T[i].show) day.T[i].show = false;
+      const T = base + R.t[i]; const v = on && T <= now && T > lo && visible(R, i); const p = day.P[i];
+      if (v) { const ai = Math.min(AGE.length - 1, Math.floor((now - T) / trail * AGE.length)); const col = R.m[i] ? colours.a[ai] : colours.d[ai]; p.color = col; seen += R.cnt[i]; if (!R.m[i]) dark += R.cnt[i]; const t = day.T[i]; if (t) { t.color = col; t.show = S.layers.tails; } } else if (day.T[i] && day.T[i].show) day.T[i].show = false;
       if (p.show !== v) p.show = v;
     }
-    day.age = age; day.seen = seen; day.dark = dark;
+    day.seen = seen; day.dark = dark;
   }
 
-  // Show the days ending on day k; trailDays of them. Days are fetched as needed and old ones released.
   let token = 0;
-  async function show(k, trailDays, force) {
-    await index(); const my = ++token; const need = []; if (W.all || W.area) for (let a = 0; a < trailDays; a++) if (k - a >= 0) need.push(k - a);
-    for (const key of [...W.days.keys()]) if (key > k + 3 || key < k - trailDays - 1) drop(key);
+  async function show(now, trail) {
+    await index(); const my = ++token; const need = []; const k1 = Math.max(0, Math.floor((now - 1) / 1440)), k0 = Math.max(0, Math.floor((now - trail) / 1440));
+    if ((W.all || W.area) && trail > 0) for (let k = k0; k <= k1; k++) need.push(k);
+    for (const key of [...W.days.keys()]) if (key > k1 + 3 || key < k0 - 1) drop(key);
     const days = await Promise.all(need.map(ensure)); if (my !== token) return false;
     let seen = 0, dark = 0;
-    for (const d of W.days.values()) { if (!d.R) continue; const age = k - d.k; const a = age >= 0 && age < trailDays ? age : -1; if (force || d.age !== a) paint(d, a); if (a >= 0) { seen += d.seen; dark += d.dark; } }
+    for (const d of W.days.values()) { if (!d.R) continue; paint(d, now, d.k >= k0 && d.k <= k1 ? trail : 0); if (d.k >= k0 && d.k <= k1) { seen += d.seen; dark += d.dark; } }
     W.counts = { seen, dark, missing: days.some((d) => d && d.missing) }; render();
-    if (W.all || W.area) for (let a = 1; a <= (W.all ? 1 : 3); a++) if (k + a < W.idx.days.length) ensure(k + a);   // have the next days ready for the next steps
+    if ((W.all || W.area) && trail > 0) for (let a = 1; a <= (W.all ? 1 : 2); a++) if (k1 + a < W.idx.days.length) ensure(k1 + a);   // have the next days ready
     return true;
   }
-  const repaint = () => { for (const d of W.days.values()) if (d.R) d.age = -2; };
-  function record(id) { const d = W.days.get(id.day); if (!d || !d.R) return null; const R = d.R, i = id.i; return { opt: i < R.nO, lon: R.lon[i], lat: R.lat[i], matched: !!R.m[i], len: R.len[i], hdg: R.hdg[i], mins: R.t[i], cnt: R.cnt[i], day: id.day }; }
+  const repaint = () => {};
+  function record(id) { const d = W.days.get(id.day); if (!d || !d.R) return null; const R = d.R, i = id.i; return { opt: i < R.nO, lon: R.lon[i], lat: R.lat[i], matched: !!R.m[i], len: R.len[i], hdg: R.hdg[i], mins: R.t[i], timed: !!R.timed[i], cnt: R.cnt[i], day: id.day }; }
 
   // ---------- heat layer: one grid per month of radar sightings that matched no transponder ----------
   function ramp(c) { const t = Math.min(1, Math.log(1 + c) / Math.log(1 + 60)); const stops = [[110, 22, 14, 150], [200, 58, 30, 205], [240, 140, 46, 232], [255, 226, 150, 250]]; const x = t * 3, i = Math.min(2, Math.floor(x)), f = x - i; return stops[i].map((v, j) => Math.round(v + (stops[i + 1][j] - v) * f)); }

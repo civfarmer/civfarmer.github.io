@@ -15,7 +15,7 @@ const narrow = () => window.matchMedia('(max-width:860px)').matches;
 const nf = (n) => Number(n).toLocaleString('en-GB');
 
 const S = {
-  id: null, data: null, t0: 0, tMax: 0, now: 0, trail: 72, speed: 6, playing: false, timer: null,
+  id: null, data: null, t0: 0, tMax: 0, now: 0, trail: 72, speed: 360, playing: false, timer: null,
   panel: 'scenario', sel: null, vessel: null, watch: null, picture: null, passSel: null, drawing: false,
   cargo: 'none', refM: 0, vq: '', vf: 'all',
   layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false, tails: true },
@@ -27,6 +27,7 @@ const S = {
 const dateOf = (min) => new Date(S.t0 + min * 60000);
 const fmtDay = (min) => { const d = dateOf(min); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const fmtDT = (min) => { const d = dateOf(min); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC`; };
+const hhmm = (min) => { const d = dateOf(min); return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
 const iso = (min) => dateOf(min).toISOString();
 const span = (h) => { const a = Math.abs(h); return a < 1 ? `${Math.round(a * 60)} min` : a < 48 ? `${Math.round(a)} h` : `${Math.round(a / 24)} days`; };
 
@@ -144,7 +145,7 @@ function refresh() {
   if (ents.bounds) ents.bounds.show = S.layers.bounds;
   $('#nowDate').textContent = fmtDay(S.now);
   const d = dateOf(S.now);
-  $('#nowSub').textContent = narrow() ? `${nf(seen)} seen · ${nf(dark)} dark` : `${String(d.getUTCHours()).padStart(2, '0')}:00 UTC · ${nf(seen)} seen · ${nf(dark)} not broadcasting`;
+  $('#nowSub').textContent = narrow() ? `${nf(seen)} seen · ${nf(dark)} dark` : `${hhmm(S.now)} UTC · ${nf(seen)} seen · ${nf(dark)} not broadcasting`;
   drawTimeline(); drawShadows(); render();
 }
 
@@ -166,8 +167,8 @@ function drawTimeline() {
   const g = tl.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const W = r.width, H = r.height, top = 9, base = H - 15, bw = W / bins.days;
   g.clearRect(0, 0, W, H);
-  const x1 = (S.world ? S.now - 720 : S.now) / S.tMax * W, x0 = S.world && S.heat ? monthSpan()[0] / S.tMax * W : Math.max(0, (S.now - S.trail * 60) / S.tMax * W);
-  const xEnd = S.world && S.heat ? monthSpan()[1] / S.tMax * W : S.world ? S.now / S.tMax * W : x1;
+  const x1 = S.now / S.tMax * W, x0 = S.world && S.heat ? monthSpan()[0] / S.tMax * W : Math.max(0, (S.now - S.trail * 60) / S.tMax * W);
+  const xEnd = S.world && S.heat ? monthSpan()[1] / S.tMax * W : x1;
   g.fillStyle = 'rgba(201,163,92,.13)'; g.fillRect(x0, top - 3, xEnd - x0, base - top + 3);
   for (let i = 0; i < bins.days; i++) {
     const hA = bins.a[i] / bins.max * (base - top - 4), hD = bins.d[i] / bins.max * (base - top - 4), x = i * bw + 1, w = Math.max(1, bw - 2);
@@ -192,7 +193,7 @@ function drawTimeline() {
   g.fillStyle = COL.brass; g.beginPath(); g.arc(x1, base, 4.5, 0, 7); g.fill();
 }
 function setNow(min, quiet) {
-  S.now = S.world ? Math.max(1440, Math.min(S.tMax, Math.ceil(min / 1440) * 1440)) : Math.max(60, Math.min(S.tMax, Math.round(min / 60) * 60));
+  S.now = Math.max(6, Math.min(S.tMax, Math.round(min / 6) * 6));
   refresh(); if (!quiet && (S.panel === 'watch')) renderPanel();
 }
 let dragging = false;
@@ -205,8 +206,8 @@ function stop() { S.playing = false; clearInterval(S.timer); $('#play').classLis
 function play() {
   if (S.now >= S.tMax) S.now = 0;
   S.playing = true; $('#play').classList.add('on'); $('#play').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'; $('#play').setAttribute('aria-label', 'Pause');
-  const step = () => { if (S.now >= S.tMax) { stop(); if (S.panel === 'watch') renderPanel(); return; } if (S.world && World.W.loading && S.wAll) return; setNow(S.now + (S.world ? 1440 : S.speed * 60), true); };
-  S.timer = setInterval(step, S.world ? (S.wAll ? 1100 : 650) : S.speed >= 24 ? 900 : 260);
+  const step = () => { if (S.now >= S.tMax) { stop(); if (S.panel === 'watch') renderPanel(); return; } if (S.world && World.W.loading && S.wAll) return; setNow(S.now + S.speed, true); };
+  S.timer = setInterval(step, S.speed >= 1440 ? (S.world && S.wAll ? 1100 : 800) : S.world && S.wAll ? 600 : 260);
 }
 $('#play').addEventListener('click', () => (S.playing ? (stop(), S.panel === 'watch' && renderPanel()) : play()));
 $('#speed').addEventListener('change', (e) => { S.speed = +e.target.value; if (S.playing) { stop(); play(); } });
@@ -219,8 +220,8 @@ window.addEventListener('resize', () => { drawTimeline(); render(); });
 document.addEventListener('keydown', (e) => {
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
-  if (e.key === 'ArrowRight') { stop(); setNow(S.now + (S.world || e.shiftKey ? 1440 : S.speed * 60)); }
-  if (e.key === 'ArrowLeft') { stop(); setNow(S.now - (S.world || e.shiftKey ? 1440 : S.speed * 60)); }
+  if (e.key === 'ArrowRight') { stop(); setNow(S.now + (e.shiftKey ? 1440 : S.speed)); }
+  if (e.key === 'ArrowLeft') { stop(); setNow(S.now - (e.shiftKey ? 1440 : S.speed)); }
   if (e.key === 'Escape') { if (S.drawing) setDrawing(false); $('#about').hidden = true; }
 });
 
@@ -228,18 +229,18 @@ document.addEventListener('keydown', (e) => {
 // ---------- the world record ----------
 const World = makeWorld({ C, scene, viewer, S, cc, COL, render });
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const TRAILS = { win: [[24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[24, 'that day only'], [48, 'last 2 days'], [72, 'last 3 days'], [120, 'last 5 days']], area: [[24, 'that day only'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
+const TRAILS = { win: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[6, 'last 6 hours'], [24, 'last 24 hours'], [48, 'last 2 days'], [72, 'last 3 days']], area: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
 function setTrailOptions(kind, value) { const t = $('#trail'); t.innerHTML = TRAILS[kind].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); t.value = String(value); S.trail = value; }
-const wDay = () => Math.max(0, Math.round(S.now / 1440) - 1);
-function monthSpan() { const d = dateOf(S.now - 720); const a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1), b = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return [Math.max(0, (a - S.t0) / 60000), Math.min(S.tMax, (b - S.t0) / 60000)]; }
-const monthKey = () => { const d = dateOf(S.now - 720); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
-const monthName = () => { const d = dateOf(S.now - 720); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const wDay = () => Math.max(0, Math.floor((S.now - 1) / 1440));
+function monthSpan() { const d = dateOf(S.now - 1); const a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1), b = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return [Math.max(0, (a - S.t0) / 60000), Math.min(S.tMax, (b - S.t0) / 60000)]; }
+const monthKey = () => { const d = dateOf(S.now - 1); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+const monthName = () => { const d = dateOf(S.now - 1); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 async function refreshWorld() {
-  const k = wDay(); $('#nowDate').textContent = S.heat ? monthName() : fmtDay(S.now - 720);
+  const k = S.now; $('#nowDate').textContent = S.heat ? monthName() : fmtDay(S.now - 1);
   drawTimeline();
   if (S.heat) {
     $('#nowSub').textContent = 'whole month · loading';
-    const key = monthKey(); await World.show(k, 0, true);
+    const key = monthKey(); await World.show(S.now, 0);
     let h = null; try { h = await World.setHeat(key); } catch (e) { console.warn('[sw] heat', e); }
     if (key !== monthKey() || !S.heat) return;
     $('#nowSub').textContent = h ? (narrow() ? `${nf(h.total)} unmatched radar returns` : `whole month · ${nf(h.total)} radar returns with no transponder match, in ${nf(h.cells)} squares`) : 'no heat grid for this month';
@@ -248,11 +249,11 @@ async function refreshWorld() {
   }
   await World.setHeat(null);
   const empty = !S.area && !S.wAll; $('#wprompt').hidden = !empty || !!S.poly || S.promptOff;
-  if (empty) { await World.show(k, 0, true); $('#nowSub').textContent = narrow() ? 'draw an area to load it' : 'no ships loaded · draw an area to load its sightings'; render(); return; }
+  if (empty) { await World.show(S.now, 0); $('#nowSub').textContent = narrow() ? 'draw an area to load it' : 'no ships loaded · draw an area to load its sightings'; render(); return; }
   $('#nowSub').textContent = 'loading';
-  const ok = await World.show(k, Math.max(1, Math.round(S.trail / 24)), true); if (!ok || k !== wDay()) return;
+  const ok = await World.show(S.now, S.trail * 60); if (!ok || k !== S.now) return;
   const c = World.W.counts;
-  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${nf(c.seen)} seen · ${nf(c.dark)} dark` : `${nf(c.seen)} seen ${S.wAll ? 'worldwide' : 'in your area'} · ${nf(c.dark)} not broadcasting`;
+  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${hhmm(S.now)} · ${nf(c.seen)} seen · ${nf(c.dark)} dark` : `${hhmm(S.now)} UTC · ${nf(c.seen)} seen ${S.wAll ? 'worldwide' : 'in your area'} · ${nf(c.dark)} not broadcasting`;
 }
 function setHeatMode(on) {
   S.heat = on; stop(); if (on) { cancelPoly(); $('#wprompt').hidden = true; } $('#modeDots').classList.toggle('on', !on); $('#modeHeat').classList.toggle('on', on); $('#heatNote').hidden = !on;
@@ -270,7 +271,7 @@ async function loadWorld(first) {
   S.sel = null; S.vessel = null; S.watch = null; S.picture = null; S.passSel = null;
   buildScene();
   bins = { days: idx.days.length, a: idx.days.map((d) => d.m), d: idx.days.map((d) => d.u), p: idx.days.map(() => 0), max: Math.max(1, ...idx.days.map((d) => d.m + d.u)) };
-  const open = Math.max(0, idx.days.findIndex((d) => d.d === '2026-03-10')); S.now = (open + 1) * 1440;
+  const open = Math.max(0, idx.days.findIndex((d) => d.d === '2026-03-10')); S.now = open * 1440 + 720;
   World.setArea(S.area, S.wAll); setTrailOptions(S.wAll ? 'world' : 'area', S.wAll ? 24 : 72); document.getElementById('app').classList.add('is-world'); drawArea();
   $('#drawBtn').lastChild.textContent = 'Draw an area';
   $('#modeDots').classList.add('on'); $('#modeHeat').classList.remove('on'); $('#heatNote').hidden = true;
@@ -583,7 +584,7 @@ function pWorldSel(id) {
   const dayMin = r.day * 1440; const cls = r.opt && r.len ? tankerClass(r.len) : null;
   let h = `<div class="eyebrow">${r.opt ? 'Optical detection · Sentinel-2' : 'Radar detection · Sentinel-1'}</div>
   <h2>${r.matched ? 'Seen and matched' : 'Seen, not broadcasting'}</h2>
-  <p class="sub">${r.opt ? fmtDT(dayMin + r.mins) : fmtDay(dayMin) + ' (the day of the radar scene)'}<br>${r.lat.toFixed(2)}°, ${r.lon.toFixed(2)}°${r.opt ? ' (rounded to about 600 m)' : ' (cell centre, about 1 km)'}</p>
+  <p class="sub">${r.opt ? fmtDT(dayMin + r.mins) : r.timed ? fmtDT(dayMin + r.mins) + ' (time of the radar scene covering this cell)' : fmtDay(dayMin) + ' (no scene time found; shown at midday)'}<br>${r.lat.toFixed(2)}°, ${r.lon.toFixed(2)}°${r.opt ? ' (rounded to about 600 m)' : ' (cell centre, about 1 km)'}</p>
   <p>${r.opt ? `<span class="tag s2">Length ${r.len ? 'about ' + r.len + ' m' : 'not measured'}</span>${r.hdg >= 0 ? `<span class="tag s2">Heading about ${r.hdg}°</span>` : ''}` : `<span class="tag">${r.cnt} return${r.cnt > 1 ? 's' : ''} in this cell</span>`}</p>`;
   if (cls) h += `<p class="sub">A hull of about ${r.len} m sits in the size band of a <b>${esc(cls.name)}</b>. That is a size class, not an identification: container ships and bulk carriers come in the same lengths.</p>`;
   h += `<p class="sub">${r.matched ? 'The provider matched this sighting to a transponder. The world record keeps the match but not the name. Names are held in the four detailed windows.' : 'No transponder signal was matched to this sighting. Small craft, fixed structures the provider missed, and gaps in transponder reception all produce the same result.'}</p>`;
@@ -674,7 +675,7 @@ function pLayers() {
   return `<div class="eyebrow">Layers</div><h2>What is drawn</h2>
   ${row('dark', 'Seen, not broadcasting', 'Detections with no transponder match. Red.')}
   ${row('matched', 'Seen and matched', 'Detections matched to a transponder. Yellow.')}
-  ${row('radar', 'Radar detections', 'Sentinel-1. Works at night and through cloud. Positions are cell centres, about 1 km.')}
+  ${row('radar', 'Radar detections', 'Sentinel-1. Works at night and through cloud. Positions are cell centres, about 1 km. Each appears at the time of the radar scene that covered its cell.')}
   ${row('optical', 'Optical detections', 'Sentinel-2. Daylight and clear sky only. Each has a measured length and an exact position.')}
   ${row('tails', 'Heading tails', 'A short tail trailing behind each optical detection, along the heading the provider estimated from the image. Radar detections carry no heading.')}
   ${row('big', 'Only hulls of 120 m or more', 'Keeps optical detections of tanker size and hides the rest, including radar cells, which carry no length.')}
