@@ -247,7 +247,7 @@ async function refreshWorld() {
     render(); return;
   }
   await World.setHeat(null);
-  const empty = !S.area && !S.wAll; $('#wprompt').hidden = !empty || !!S.poly;
+  const empty = !S.area && !S.wAll; $('#wprompt').hidden = !empty || !!S.poly || S.promptOff;
   if (empty) { await World.show(k, 0, true); $('#nowSub').textContent = narrow() ? 'draw an area to load it' : 'no ships loaded · draw an area to load its sightings'; render(); return; }
   $('#nowSub').textContent = 'loading';
   const ok = await World.show(k, Math.max(1, Math.round(S.trail / 24)), true); if (!ok || k !== wDay()) return;
@@ -377,7 +377,7 @@ handler.setInputAction(() => {
 const closed = (p) => C.Cartesian3.fromDegreesArray([...p, p[0]].flat());
 function polyHint() {
   const n = S.poly ? S.poly.length : 0; $('#polybar').hidden = !S.poly; if (!S.poly) return;
-  $('#polyMsg').textContent = n === 0 ? 'Click on the map to place the first corner' : n < 3 ? 'Click to place the next corner' : 'Add more corners, or finish the shape';
+  $('#polyMsg').textContent = n === 0 ? 'Click to place the first corner. Drag to move the globe.' : n < 3 ? 'Click to place the next corner. Drag still moves the globe.' : 'Add more corners, or finish the shape';
   $('#polyDone').disabled = n < 3; $('#polyUndo').disabled = n === 0;
 }
 function drawDraft(extra) {
@@ -388,8 +388,8 @@ function drawDraft(extra) {
   ents.draftPts = S.poly.map((q, i) => viewer.entities.add({ position: C.Cartesian3.fromDegrees(q[0], q[1], 30), point: { pixelSize: i === 0 ? 11 : 8, color: cc(i === 0 ? COL.brass : '#fff', 0.95), outlineColor: cc('#000', 0.8), outlineWidth: 1 } }));
   render();
 }
-function startPoly() { stop(); if (S.heat) setHeatMode(false); S.poly = []; $('#wprompt').hidden = true; $('#drawBtn').classList.add('on'); scene.canvas.style.cursor = 'crosshair'; if (narrow()) document.getElementById('app').classList.remove('open'); polyHint(); }
-function cancelPoly() { if (!S.poly) return; S.poly = null; clearEnt('draft'); clearEnt('draftPts'); $('#drawBtn').classList.remove('on'); scene.canvas.style.cursor = ''; polyHint(); if (S.world && !S.heat) $('#wprompt').hidden = !!S.area || S.wAll; render(); }
+function startPoly() { stop(); if (S.heat) setHeatMode(false); S.poly = []; $('#wprompt').hidden = true; $('#drawBtn').classList.add('on'); if (narrow()) document.getElementById('app').classList.remove('open'); polyHint(); }
+function cancelPoly() { if (!S.poly) return; S.poly = null; clearEnt('draft'); clearEnt('draftPts'); $('#drawBtn').classList.remove('on'); scene.canvas.style.cursor = ''; polyHint(); if (S.world && !S.heat) $('#wprompt').hidden = !!S.area || S.wAll || S.promptOff; render(); }
 function addVertex(pos) {
   const c = carto(pos); if (!c || !S.poly) return; const n = S.poly.length;
   if (n) { while (c[0] - S.poly[n - 1][0] > 180) c[0] -= 360; while (c[0] - S.poly[n - 1][0] < -180) c[0] += 360; }   // keep going the short way round, so a shape can cross the 180° meridian
@@ -413,6 +413,7 @@ $('#polyDone').addEventListener('click', finishPoly);
 $('#polyUndo').addEventListener('click', () => { if (S.poly && S.poly.length) { S.poly.pop(); drawDraft(); polyHint(); } });
 $('#polyCancel').addEventListener('click', cancelPoly);
 $('#wpDraw').addEventListener('click', startPoly);
+$('#wpClose').addEventListener('click', () => { S.promptOff = true; $('#wprompt').hidden = true; });
 handler.setInputAction(() => { if (S.poly && S.poly.length >= 3) finishPoly(); }, C.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
 
 // ---------- zoom slider ----------
@@ -742,7 +743,7 @@ Object.assign(window.__sw, { setWatch, select, setPanel, loadScenario, showVesse
 
 // ---------- start ----------
 const sc = $('#scen');
-[...ORDER, 'world'].forEach((id) => { const M = id === 'world' ? WORLD : SCENARIOS[id]; const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; if (id === 'world') b.className = 'world'; b.innerHTML = `${esc(M.short)}<small>${esc(M.when)}</small>`; b.addEventListener('click', () => { if (S.id !== id) loadScenario(id); }); sc.appendChild(b); });
+['world', ...ORDER].forEach((id) => { const M = id === 'world' ? WORLD : SCENARIOS[id]; const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; if (id === 'world') b.className = 'world'; b.innerHTML = `${esc(M.short)}<small>${esc(M.when)}</small>`; b.addEventListener('click', () => { if (S.id !== id) loadScenario(id); }); sc.appendChild(b); });
 $('#aboutBtn').addEventListener('click', () => { $('#about').hidden = false; });
 $('#aboutClose').addEventListener('click', () => { $('#about').hidden = true; try { sessionStorage.setItem('sw-seen', '1'); } catch (e) { /* private mode */ } });
 $('#about').addEventListener('click', (e) => { if (e.target.id === 'about') $('#about').hidden = true; });
@@ -751,4 +752,4 @@ if (!seen) $('#about').hidden = false;
 viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(78, 12, 2.2e7) });
 initImagery();
 const want = (location.hash || '').slice(1);
-loadScenario(SCENARIOS[want] || want === 'world' ? want : ORDER[0], true).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });
+loadScenario(SCENARIOS[want] ? want : 'world', true).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });
