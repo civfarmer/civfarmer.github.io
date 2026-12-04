@@ -13,7 +13,9 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   // Only sightings inside the area are kept and drawn. Null area with all=false draws nothing.
   function setArea(poly, all) { [...W.days.keys()].forEach(drop); W.all = !!all; W.area = poly && poly.length >= 3 ? { poly, w: Math.min(...poly.map((q) => q[0])), e: Math.max(...poly.map((q) => q[0])), s: Math.min(...poly.map((q) => q[1])), n: Math.max(...poly.map((q) => q[1])) } : null; }
-  const keep = (x, y) => { if (W.all) return true; const A = W.area; return !!A && x >= A.w && x <= A.e && y >= A.s && y <= A.n && inPoly(x, y, A.poly); };
+  // A shape may run across the 180° meridian in the Pacific: its corners are then stored past ±180, so each sighting is tried one turn either way.
+  const hit = (x, y, A) => x >= A.w && x <= A.e && inPoly(x, y, A.poly);
+  const keep = (x, y) => { if (W.all) return true; const A = W.area; return !!A && y >= A.s && y <= A.n && (hit(x, y, A) || hit(x + 360, y, A) || hit(x - 360, y, A)); };
   const TAIL = tailImage();
   const AGE = [0.97, 0.55, 0.32, 0.22, 0.16, 0.12, 0.1];
   const colours = { d: AGE.map((a) => cc(COL.dark, a)), a: AGE.map((a) => cc(COL.ais, a)) };

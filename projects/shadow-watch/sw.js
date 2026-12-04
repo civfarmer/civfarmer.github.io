@@ -382,6 +382,7 @@ function polyHint() {
 }
 function drawDraft(extra) {
   clearEnt('draft'); clearEnt('draftPts'); if (!S.poly || !S.poly.length) { render(); return; }
+  if (extra) { const l = S.poly[S.poly.length - 1]; while (extra[0] - l[0] > 180) extra[0] -= 360; while (extra[0] - l[0] < -180) extra[0] += 360; }
   const p = extra ? [...S.poly, extra] : S.poly;
   if (p.length > 1) ents.draft = viewer.entities.add({ polyline: { positions: p.length > 2 ? closed(p) : C.Cartesian3.fromDegreesArray(p.flat()), width: 2, arcType: C.ArcType.RHUMB, material: new C.PolylineDashMaterialProperty({ color: cc(COL.brass), dashLength: 10 }) } });
   ents.draftPts = S.poly.map((q, i) => viewer.entities.add({ position: C.Cartesian3.fromDegrees(q[0], q[1], 30), point: { pixelSize: i === 0 ? 11 : 8, color: cc(i === 0 ? COL.brass : '#fff', 0.95), outlineColor: cc('#000', 0.8), outlineWidth: 1 } }));
@@ -391,6 +392,7 @@ function startPoly() { stop(); if (S.heat) setHeatMode(false); S.poly = []; $('#
 function cancelPoly() { if (!S.poly) return; S.poly = null; clearEnt('draft'); clearEnt('draftPts'); $('#drawBtn').classList.remove('on'); scene.canvas.style.cursor = ''; polyHint(); if (S.world && !S.heat) $('#wprompt').hidden = !!S.area || S.wAll; render(); }
 function addVertex(pos) {
   const c = carto(pos); if (!c || !S.poly) return; const n = S.poly.length;
+  if (n) { while (c[0] - S.poly[n - 1][0] > 180) c[0] -= 360; while (c[0] - S.poly[n - 1][0] < -180) c[0] += 360; }   // keep going the short way round, so a shape can cross the 180° meridian
   if (n) { const l = S.poly[n - 1]; if (Math.abs(l[0] - c[0]) < 1e-4 && Math.abs(l[1] - c[1]) < 1e-4) return; }   // the second half of a double click
   if (n >= 3) { const f = C.SceneTransforms.worldToWindowCoordinates(scene, C.Cartesian3.fromDegrees(S.poly[0][0], S.poly[0][1])); if (f && Math.hypot(f.x - pos.x, f.y - pos.y) < 16) { finishPoly(); return; } }
   S.poly.push(c); drawDraft(); polyHint();
