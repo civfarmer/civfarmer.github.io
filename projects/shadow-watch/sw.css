@@ -127,3 +127,25 @@ ol.lim{padding-left:18px;margin:8px 0;color:var(--paper2);font-size:13px} ol.lim
 }
 @media(max-width:400px){ .scen button{padding:5px 9px;font-size:12px} .now b{font-size:15px} .sel select{max-width:88px} }
 @media(prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+
+/* day stepping, world view and heat layer */
+.daystep{display:flex;gap:4px;flex:0 0 auto}
+.daystep button{width:30px;height:34px;border-radius:8px;border:1px solid var(--line2);background:var(--ink3);color:var(--paper);cursor:pointer;display:grid;place-items:center;transition:.15s}
+.daystep button:hover{border-color:var(--brass);color:var(--brass)}
+.daystep svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.scen button.world{border-style:dashed;border-color:var(--brass2)}
+.scen button.world.on{border-style:solid}
+.modes{position:absolute;left:14px;top:14px;z-index:5;display:none;border:1px solid var(--brass2);border-radius:10px;overflow:hidden;background:rgba(20,18,15,.88);backdrop-filter:blur(6px)}
+.modes button{background:none;border:0;padding:8px 13px;cursor:pointer;color:var(--paper2);font-weight:600;font-size:13.5px}
+.modes button.on{background:var(--brass);color:#1a1509}
+.is-world .modes{display:inline-flex}
+.is-world #drawBtn{display:none}
+.is-world .stage-tools{left:auto;right:14px}
+.is-world .sel.speed{display:none}
+.heatnote{position:absolute;left:14px;top:60px;z-index:5;max-width:min(430px,calc(100% - 28px));background:rgba(20,18,15,.9);backdrop-filter:blur(6px);border:1px solid var(--brass2);border-left:3px solid var(--brass);border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.45;color:var(--paper2)}
+.heatnote b{color:var(--paper)}
+.legend .k.heat{background:linear-gradient(90deg,#6e160e,#c83a1e,#f08c2e,#ffe296);width:34px;border-radius:2px;height:8px}
+.legend .k.box{background:none;border:1.5px solid var(--brass);border-radius:1px;width:11px;height:9px}
+@media(max-width:860px){ .modes{left:10px;top:10px} .modes button{padding:7px 10px;font-size:12.5px} .is-world .stage-tools{right:10px} .heatnote{left:10px;top:52px;font-size:12px} .daystep button{width:28px;height:32px} }
+.vlist small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:2px}
+.legend .k.tl{width:14px;height:0;border-radius:0;border-top:2px solid var(--dark);opacity:.8}
