@@ -462,10 +462,23 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
       <div class="sechead">
         <span class="ph">Interactive</span>
         <h2 id="demos-h">Interactive demonstrations</h2>
-        <span class="demos-cue"><span class="tri">&#9654;</span> 7 live tools &middot; run in-browser</span>
+        <span class="demos-cue"><span class="tri">&#9654;</span> 8 live tools &middot; run in-browser</span>
       </div>
-      <p class="ab" style="max-width:72ch">The seven differ in what they rest on. Four run the deposited, unit-tested v1.2.0 models directly, and the geomagnetic orbit screen checks itself against the deposited screen on load; the slew tradeoff reproduces the companion paper's reference case from the deposited orbit-mean field; the arena demo illustrates the robotics paper's architecture and has no deposited dataset; the Magnitsky simulator scores the legal paper's cascade argument on illustrative weights and is a reasoning aid, not a forecast.</p>
+      <p class="ab" style="max-width:72ch">The eight differ in what they rest on. Shadow Watch runs its model over a frozen public record of real satellite detections. Of the other seven, four run the deposited, unit-tested v1.2.0 models directly, and the geomagnetic orbit screen checks itself against the deposited screen on load; the slew tradeoff reproduces the companion paper's reference case from the deposited orbit-mean field; the arena demo illustrates the robotics paper's architecture and has no deposited dataset; the Magnitsky simulator scores the legal paper's cascade argument on illustrative weights and is a reasoning aid, not a forecast.</p>
       <div class="grid">
+        <article class="card">
+          <div class="meta"><span class="chip">Interactive 3D · real frozen data</span><span class="chip venue">Method shadows/1</span><span class="chip play"><span class="tri">&#9654;</span> Interactive</span></div>
+          <h3>Shadow Watch &mdash; the shadow model for ships that are seen but not broadcasting</h3>
+          <img class="demo-shot" src="assets/previews/shadow-watch.jpg" alt="Shadow Watch: the Strait of Hormuz with satellite sightings drawn in red where no transponder matched, inside a brass watch box" loading="lazy">
+          <div class="code">Sentinel-1 radar &middot; Sentinel-2 optical &middot; transponder matching &middot; 7.8 million sightings &middot; December 2025 to July 2026</div>
+          <p class="ab">A dark-fleet question asked honestly: what did satellites <b>see</b>, and what did ships <b>broadcast</b>? Every point is a dated public detection; nothing is simulated. The model then does four things, each kept visibly separate from the observations. <b>Clusters:</b> radar returns within 2.5 km on one pass are read as one shadow. <b>Tracks:</b> a shadow found again on a later pass is linked only if it could have got there at 20 knots or less, and the link is drawn dashed as an inference. <b>Hulls as a range:</b> a footprint more than 1.6 times the length of the registered vessels in the same picture is read as possibly more than one hull, so the count is a range, never a single figure. <b>Competing explanations:</b> each alert sits beside the ordinary reasons a ship fails to match, from small craft to jammed signals. Draw any stretch of sea on the world view and step through it six minutes at a time.</p>
+          <div class="foot">
+            <a class="read" href="../projects/shadow-watch/index.html" data-modal data-modal-title="Shadow Watch &mdash; ships seen by satellite but not broadcasting" target="_blank" rel="noopener" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> Open the globe</a>
+            <a class="cf-newtab" href="../projects/shadow-watch/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> <span>New tab</span></a>
+            <a class="cf-newtab" href="../case-studies/shadow-watch.html"><span>Case study</span></a>
+            <span class="fmt">Live · WebGL</span>
+          </div>
+        </article>
         <article class="card">
           <div class="meta"><span class="chip">Interactive 3D · illustrative</span><span class="chip venue">Spatial-intelligence paper</span><span class="chip play"><span class="tri">&#9654;</span> Interactive</span></div>
           <h3>Interpose, absorb, recover &mdash; protective spatial intelligence in 3D</h3>
