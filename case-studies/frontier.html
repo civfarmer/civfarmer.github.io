@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/frontier.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/frontier.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/frontier.html#article","headline":"Frontier — Cross-Border Data-Transfer & TIA Assessor","description":"Case study: Frontier, a cross-border data-transfer and Transfer Impact Assessment assessor — EU GDPR Chapter V, Swiss FADP and UK GDPR in one rules engine, with an audit-ready exportable record. Decision-support, not legal advice.","url":"https://civfarmer.github.io/case-studies/frontier.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/frontier.html"},"image":"https://civfarmer.github.io/case-studies/img/frontier.png","datePublished":"2026-07-28","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Frontier — Cross-border Data-Transfer & TIA Assessor","url":"https://civfarmer.github.io/projects/frontier/index.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Frontier","item":"https://civfarmer.github.io/case-studies/frontier.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -250,12 +257,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>What does a cross-border data transfer need after Schrems II?</h2>
         <p>Since <i>Schrems II</i>, an international transfer of personal data needs more than a signed mechanism — it needs a documented <b>Transfer Impact Assessment</b> of the destination and evidence of the supplementary safeguards applied. A Geneva-based organisation feels this three times over, because it typically straddles <b>EU GDPR Chapter V, the Swiss FADP and the UK GDPR</b> at once, and the three regimes diverge in detail: adequacy lists, the &ldquo;Swiss finish&rdquo;, the UK's IDTA and Data Bridge. Two failure modes dominate in practice. Teams treat the transfer question as settled once SCCs are signed, leaving no assessment to show a supervisory authority; and they miss that <b>physical carriage is a transfer too</b> — paper HR files, original passports, a laptop in hand luggage. The compliance failure is rarely ignorance of the law; it is the absence of a defensible record.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>How does Frontier assess a transfer under EU, Swiss and UK law?</h2>
         <p>Frontier takes a seven-input description of a transfer — exporter regime, destination, data categories and sensitivity, purpose, mechanism, context, and mode of movement, electronic or physical — and returns a reasoned determination.</p>
         <ul>
           <li><b>Three regimes in one engine:</b> it resolves adequacy (Art 45), Art 46 tools — SCCs 2021/914, BCRs, the UK IDTA — and Art 49 derogations, alongside the Swiss revFADP (Arts 16&ndash;18) with its Swiss-specific divergences and the UK-US Data Bridge interplay.</li>
@@ -266,12 +275,14 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>Where the law stops and judgement starts</h2>
+        <p class="seck"><span class="secno">03</span>Where the law stops and judgement starts</p>
+        <h2>Where does the law stop and judgement start in a transfer impact assessment?</h2>
         <p>The engine is a lawyer's decision tree made executable, and its most important property is <b>epistemic honesty about the boundary between law and judgement</b>. Every line of a determination is tagged <b>legal fact</b> or <b>reasoned assessment</b>; country-risk ratings are explicitly the latter. The encoded adequacy lists and case-law positions are dated (July 2026) and carry a standing instruction to <b>verify against the current Commission, FDPIC and ICO sources</b> before reliance — because transfer law is a moving target. Where the law is genuinely unstable, Frontier says so: the EU/Swiss/UK-US Data Privacy Framework is treated as <b>fragile, not safe</b>, with the Latombe appeal and <i>Trump v Slaughter</i> flagged rather than smoothed over. And the scope line is drawn precisely: personal data only — not money, goods or property — but personal data <b>in any form</b>, including the paper and devices people carry across borders.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>What it proves for a privacy function</h2>
+        <p class="seck"><span class="secno">04</span>What it proves for a privacy function</p>
+        <h2>Where do transfer assessments come up in day-to-day privacy work?</h2>
         <p>Transfer assessments are recurring, high-volume counsel work: vendor onboarding, intragroup agreements, SaaS support access, HR data moving between entities. Frontier shows I can take Chapter V from advice to <b>operation</b> — a control a privacy function can actually run, producing the record a supervisory authority will ask for — and that I hold the tri-regime fluency (EU, Swiss, UK) a Geneva employer needs daily. More broadly, it demonstrates the habit that matters most in regulated advisory work: separating what the law says from what I assess, dating both, and never letting a tool's confidence outrun its sources.</p>
       </section>
 

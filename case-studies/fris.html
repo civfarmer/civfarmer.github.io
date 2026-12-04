@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/fris.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/fris.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/fris.html#article","headline":"FRIS — Forensic & Regulatory Intelligence Suite","description":"Case study: FRIS, a 23-engine forensic and regulatory intelligence suite for financial-crime investigations — the problem, the architecture, and the legal reasoning behind the controls. Synthetic data; not a system of record; not legal advice.","url":"https://civfarmer.github.io/case-studies/fris.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/fris.html"},"image":"https://civfarmer.github.io/case-studies/img/fris.png","datePublished":"2026-07-28","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"FRIS — Forensic & Regulatory Intelligence Suite","url":"https://civfarmer.github.io/projects/fris/FRIS-Standalone.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"FRIS","item":"https://civfarmer.github.io/case-studies/fris.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -250,12 +257,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>Why does list-based sanctions screening miss hidden ownership?</h2>
         <p>Sanctions designations and AML obligations attach to <b>named parties</b> — but illicit value rarely stays with a named party. It moves through nominees, layered corporate ownership, related vendors and, increasingly, crypto peel chains, so a screening tool that answers &ldquo;hit / no hit&rdquo; against a list misses the exposure sitting two ownership hops away. The regulated firm feels this as three distinct pains: alerts that arrive with no tracing context; investigation tooling fragmented across screening, adverse media, graph analysis and recovery; and, worst of the three, financial evidence that does not reconcile exactly and therefore will not survive a regulator, an auditor or opposing counsel. My LL.M. dissertation on economic warfare examined the legal side of this gap: regimes that reach the principal but not the proxy. FRIS is the operational side of the same argument.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>What is FRIS, and what do its 23 engines do?</h2>
         <p>FRIS is roughly <b>20,000 lines of vanilla JavaScript</b> — no framework, and in the browser build no network — behind a single investigative interface: <b>23 pure analysis engines</b> spanning sanctions &amp; AML screening with adverse-media, beneficial-ownership and asset-tracing graphs, deterministic crypto <b>peel-chain simulation</b>, country and vendor risk, transaction surveillance and monitoring, onboarding and typology tooling, enforcement and GRC views, and an insolvency <b>liquidation waterfall</b>.</p>
         <ul>
           <li>In the engines that trace or distribute value, <b>money is handled as BigInt</b>, so every peel-chain trace reconciles exactly: initial = residual + peeled + fees.</li>
@@ -266,12 +275,14 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>Three decisions that carry the legal judgement</h2>
+        <p class="seck"><span class="secno">03</span>Three decisions that carry the legal judgement</p>
+        <h2>What makes a financial-crime finding defensible?</h2>
         <p>Three design decisions carry the legal judgement. First, the primary object is the <b>graph, not the name</b>: because evasion is organised through ownership and control structures, beneficial-ownership edges and asset-tracing paths are first-class citizens, and screening results are read in that structural context — which is how an investigator gets from an alert to a defensible suspicion. Second, the peel-chain engine is <b>deterministic</b>: a financial-crime finding has to be explainable and reproducible on demand, so FRIS simulates and traces value movements with exact arithmetic rather than scoring them with an opaque model — a trace that cannot be re-run identically is an exhibit that fails. Third, <b>data provenance is a legal boundary</b>: real regulatory reference material is dated and source-linked; every private party is synthetic and labelled. Illustrative data is never allowed to masquerade as evidence — the same discipline a court applies to exhibits.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>What it proves to a regulated employer</h2>
+        <p class="seck"><span class="secno">04</span>What it proves to a regulated employer</p>
+        <h2>What does building FRIS prove to a regulated employer?</h2>
         <p>A sanctions or financial-crime function needs people who hold both halves: the typologies and the detection logic. Having built the screening, tracing and waterfall engines myself, I can interrogate a vendor's screening calibration rather than accept it, read an alert and know its legal consequence — escalation, SAR-grade narrative, freeze, or file — and translate between the MLRO and the engineers who tune the rules. For a forensic-analytics or investigations team, the same build demonstrates throughput: graph evidence, exact reconciliation and audit-ready working papers, produced by someone who understands what a regulator will ask of them.</p>
       </section>
 

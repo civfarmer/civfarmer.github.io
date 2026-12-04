@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/sentinel.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/sentinel.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/sentinel.html#article","headline":"Sentinel — AI-Governance & Export-Control Readiness Assessor","description":"Case study: Sentinel, an AI-governance and export-control readiness assessor — EU AI Act risk classification and dual-use export screening (EU Reg. 2021/821, Wassenaar) answered in one deterministic pass. Decision-support, not legal advice.","url":"https://civfarmer.github.io/case-studies/sentinel.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/sentinel.html"},"image":"https://civfarmer.github.io/case-studies/img/sentinel.png","datePublished":"2026-07-28","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Sentinel — AI-Governance & Export-Control Readiness Assessor","url":"https://civfarmer.github.io/projects/sentinel/index.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Sentinel","item":"https://civfarmer.github.io/case-studies/sentinel.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -250,12 +257,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>Why should the EU AI Act and export control be assessed together?</h2>
         <p>A serious AI or autonomous-system programme sits under two bodies of law that are almost never assessed together. The <b>EU AI Act</b> asks whether the system is lawful to build and use — its risk tier and the obligations that tier triggers. <b>Export control</b> asks whether it is lawful to move the system, its source, its model weights or its compute across a border — the EU Dual-Use Regulation 2021/821 and the control lists of the Wassenaar Arrangement, one of the regimes its Annex I implements, with US EAR/ITAR exposure layered on top. In practice these are handled by different teams on different timelines, and <b>the seam between them is where a compliant-looking product becomes an unlawful export</b> — or an export-cleared item quietly breaches a prohibited-practice rule. Add a moving compliance calendar — staggered application dates, with the Digital Omnibus on AI reshuffling Annex III timing — and most organisations are answering yesterday's question.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>What does Sentinel check about an AI deployment?</h2>
         <p>Sentinel takes a nine-input description of a deployment — capability, sector, data, sensitivity and context, autonomy level, oversight model, role, jurisdictions of build and use, and dual-use context — and returns both answers in one pass.</p>
         <ul>
           <li><b>EU AI Act classifier:</b> prohibited (Art 5), high-risk (Annex III / Annex I), limited (Art 50) or minimal, with the exact provider/deployer obligations and a GPAI (Arts 53&ndash;55) overlay; the timeline follows the <b>Digital Omnibus on AI</b> (Regulation (EU) 2026/1744), including Annex III high-risk moving to 2 December 2027 and Annex I to 2 August 2028.</li>
@@ -266,12 +275,14 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>Two regimes, one set of facts</h2>
+        <p class="seck"><span class="secno">03</span>Two regimes, one set of facts</p>
+        <h2>Can one assessment answer both the AI Act question and the export-control question?</h2>
         <p>Sentinel's premise is a piece of legal analysis: the AI Act question and the export-control question <b>draw on almost identical facts</b> — what the system does, its data and autonomy, its sectors, its jurisdictions — so they can and should be answered together, early enough to change the design. The control philosophy is <b>&ldquo;regulated by design&rdquo;</b>: human authority, auditability and export screening treated as properties of the system, not paperwork appended to it. The engine is deterministic because a governance conclusion must be <b>reproducible and explainable</b> — the same inputs always give the same, traceable answer. And it is scrupulous about the state of the law: every reason line is tagged <b>legal fact, assessment, verify or action</b>, and every position is dated. While the Digital Omnibus on AI awaited Official Journal publication, the lines that depend on it were tagged &ldquo;verify&rdquo; rather than asserted as law; it has been in force since 27 July 2026, and in the current build, dated October 2026, those lines are legal fact. The tool does not launder a pending date into a settled rule.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>Why an employer deploying AI needs both halves</h2>
+        <p class="seck"><span class="secno">04</span>Why an employer deploying AI needs both halves</p>
+        <h2>Why does a business deploying AI need both answers at once?</h2>
         <p>Any bank, commodity house or technology business deploying AI now owns both problems at once — AI Act readiness and the export exposure of the models, code and compute it moves across borders. Sentinel demonstrates that I hold the full seam in one head: risk-tier classification, dual-use screening, and the human-oversight and logging controls that make a deployment defensible. That maps directly onto sanctions and export-control advisory, AI-governance counsel work, and the growing category of matters where the two collide — and it puts the assessment early enough in a programme to still change the design.</p>
       </section>
 

@@ -81,6 +81,8 @@
   section.sec{margin-top:clamp(28px,4.5vw,40px)}
   section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
   section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
   section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
   section.sec p b{color:var(--ink)}
   section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
@@ -187,6 +189,11 @@
   <link rel="stylesheet" href="../assets/chrome.css">
   <script defer src="../assets/chrome.js"></script>
   <script defer src="../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/case-studies/meridian.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/meridian.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/meridian.html#article","headline":"Meridian — Regulatory-Impact Market Tracker","description":"Case study: Meridian, a provenance-first regulatory and market-intelligence platform — which regulatory changes actually hit which issuers, with every figure carrying its own source and as-of date. Frozen real dataset; research instrument.","url":"https://civfarmer.github.io/case-studies/meridian.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/meridian.html"},"image":"https://civfarmer.github.io/case-studies/img/meridian.png","datePublished":"2026-07-28","dateModified":"2026-12-04","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Meridian — Regulatory & Market Intelligence","url":"https://civfarmer.github.io/projects/meridian/index.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Meridian","item":"https://civfarmer.github.io/case-studies/meridian.html"}]}]}</script>
 </head>
 <body>
 <div class="cftop">
@@ -250,12 +257,14 @@
       </figure>
 
       <section class="sec">
-        <h2><span class="secno">01</span>The problem</h2>
+        <p class="seck"><span class="secno">01</span>The problem</p>
+        <h2>Does a new rule or sanctions move affect our business, and how much?</h2>
         <p>Horizon-scanning feeds tell a legal or compliance team that a rule changed. They almost never answer the question the board actually asks: <b>does this touch our business, and how hard?</b> Mapping new rules, amendments and sanctions moves onto a specific issuer's activities is done by hand, late, and without an audit trail — and commercial data vendors make it worse by blending disclosed facts, estimates and model output into single numbers with no provenance. For a regulated firm that is a genuine hazard: a figure you cannot trace to a source is a figure you cannot put in front of a regulator, an auditor or a court. Regulatory-change management is a supervisory expectation; guesswork dressed as intelligence is not.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">02</span>What I built</h2>
+        <p class="seck"><span class="secno">02</span>What I built</p>
+        <h2>How does Meridian track regulatory change against real companies?</h2>
         <p>Meridian is a <b>Python + SQLite</b> platform with scheduled ingestion under a fixed API budget, tracking real issuers drawn from the <b>SIX Swiss Exchange directory</b> and benchmark-index constituent lists published on Wikipedia, against regulatory and sanctions sources including EUR-Lex/CELLAR, Fedlex, FINMA, SECO, legislation.gov.uk, the EU consolidated financial-sanctions list, UK OFSI, US OFAC and SEC EDGAR, and the UN Security Council consolidated list.</p>
         <ul>
           <li><b>Provenance per value:</b> every sourced row stores its source key, canonical URL, retrieval and publication timestamps, an immutable raw artifact, a SHA-256 content hash and the parser version.</li>
@@ -267,12 +276,14 @@
       </section>
 
       <section class="sec">
-        <h2><span class="secno">03</span>The rules of evidence, applied to data</h2>
+        <p class="seck"><span class="secno">03</span>The rules of evidence, applied to data</p>
+        <h2>How should a regulatory-intelligence tool handle what it does not know?</h2>
         <p>Meridian is the rules of evidence applied to data engineering. The governing judgement is that <b>an intelligence platform for regulated use must refuse to know things it does not know</b>: exposure and materiality stay marked &ldquo;insufficient evidence&rdquo; until disclosed figures — segment or geographic revenue — are actually ingested; they are never estimated. Semantic similarity alone never establishes a material relationship between a rule and a company; it only nominates candidates for review. Composite scores are labelled for what they are: a way of ordering a queue, not a view on what a security will do. And because every value keeps its capture timestamp, hash and source, any answer the platform gives can be taken apart claim by claim — the same way a lawyer builds a submission: assertion, source, date, weight. That discipline is the product; the charts are decoration.</p>
       </section>
 
       <section class="sec">
-        <h2><span class="secno">04</span>Why it matters to a regulated employer</h2>
+        <p class="seck"><span class="secno">04</span>Why it matters to a regulated employer</p>
+        <h2>Why does this matter to banks, commodity houses and listed issuers?</h2>
         <p>Regulatory-change management, sanctions monitoring and exposure assessment are standing obligations for banks, commodity houses and listed issuers — and they are exactly the process Meridian operationalises: what changed, who it touches, how material, and on what evidence. For a counsel or advisory role, the platform demonstrates the judgement those functions run on — knowing what counts as a fact, when the honest answer is &ldquo;we don't know yet&rdquo;, and how to keep an assessment challengeable rather than merely confident. It also shows I can specify and govern the data layer beneath a compliance function, not just consume its reports.</p>
       </section>
 
