@@ -66,12 +66,13 @@
     </div>
     <div class="heatnote" id="heatNote" hidden></div>
     <div class="wprompt" id="wprompt" hidden>
+      <button class="x" id="wpClose" type="button" aria-label="Close this note">&times;</button>
       <b>No ships are loaded yet</b>
-      <span>Click round the stretch of sea you want to see. Only that area is loaded, for every date on the timeline.</span>
+      <span>Move the globe to the sea you want, then draw round it. Only that area is loaded, for every date on the timeline.</span>
       <button class="primary" id="wpDraw" type="button">Draw an area</button>
     </div>
     <div class="polybar" id="polybar" hidden>
-      <span id="polyMsg">Click on the map to place the first corner</span>
+      <span id="polyMsg">Click to place the first corner. Drag to move the globe.</span>
       <button id="polyDone" type="button" class="primary" disabled>Finish shape</button>
       <button id="polyUndo" type="button" disabled>Undo corner</button>
       <button id="polyCancel" type="button">Cancel</button>

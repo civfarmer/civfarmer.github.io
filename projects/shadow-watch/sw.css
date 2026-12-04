@@ -166,3 +166,9 @@ ol.lim{padding-left:18px;margin:8px 0;color:var(--paper2);font-size:13px} ol.lim
 .zoomer input{width:150px;accent-color:var(--brass)}
 button.link{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
 @media(max-width:860px){ .is-world .stage-tools{right:10px;top:54px} .zoomer{right:10px;bottom:52px} .zoomer input{width:104px} .polybar{bottom:96px;font-size:12.5px} .wprompt{top:44%} }
+/* the opening note sits in the corner, out of the way of the globe, and can be closed */
+.wprompt{left:14px;top:auto;bottom:26px;transform:none;max-width:min(300px,calc(100% - 28px));padding:13px 34px 14px 15px;font-size:13px}
+.wprompt b{font-size:15.5px}
+.wprompt .x{position:absolute;right:6px;top:5px;width:26px;height:26px;padding:0;border:0;background:none;color:var(--mute);font-size:20px;line-height:1;font-weight:400}
+.wprompt .x:hover{color:var(--paper)}
+@media(max-width:860px){ .wprompt{left:10px;top:auto;bottom:96px;max-width:calc(100% - 20px)} }
