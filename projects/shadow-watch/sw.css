@@ -149,3 +149,20 @@ ol.lim{padding-left:18px;margin:8px 0;color:var(--paper2);font-size:13px} ol.lim
 @media(max-width:860px){ .modes{left:10px;top:10px} .modes button{padding:7px 10px;font-size:12.5px} .is-world .stage-tools{right:10px} .heatnote{left:10px;top:52px;font-size:12px} .daystep button{width:28px;height:32px} }
 .vlist small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:2px}
 .legend .k.tl{width:14px;height:0;border-radius:0;border-top:2px solid var(--dark);opacity:.8}
+
+/* world: draw an area, zoom slider */
+.is-world #drawBtn{display:inline-flex}
+.is-world .stage-tools{left:auto;right:14px}
+.wprompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:min(340px,calc(100% - 40px));background:rgba(20,18,15,.92);backdrop-filter:blur(6px);border:1px solid var(--brass2);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.45;color:var(--paper2);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.wprompt[hidden],.polybar[hidden]{display:none}
+.wprompt b{font-family:var(--serif);font-size:17px;color:var(--paper)}
+.wprompt button,.polybar button{border:1px solid var(--line2);background:var(--ink3);color:var(--paper);border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer}
+.wprompt button.primary,.polybar button.primary{background:var(--brass);border-color:var(--brass);color:#1a1509}
+.polybar button:disabled{opacity:.45;cursor:default}
+.polybar{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:calc(100% - 24px);background:rgba(20,18,15,.93);border:1px solid var(--brass);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--paper)}
+.zoomer{position:absolute;right:14px;bottom:26px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(20,18,15,.86);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:999px;padding:4px 6px}
+.zoomer button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:var(--ink3);color:var(--paper);font-size:17px;line-height:1;cursor:pointer}
+.zoomer button:hover{border-color:var(--brass);color:var(--brass)}
+.zoomer input{width:150px;accent-color:var(--brass)}
+button.link{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
+@media(max-width:860px){ .is-world .stage-tools{right:10px;top:54px} .zoomer{right:10px;bottom:52px} .zoomer input{width:104px} .polybar{bottom:96px;font-size:12.5px} .wprompt{top:44%} }

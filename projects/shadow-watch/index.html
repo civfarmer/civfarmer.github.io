@@ -65,6 +65,22 @@
       <button id="modeDots" class="on" type="button">Sightings by day</button><button id="modeHeat" type="button">Heat by month</button>
     </div>
     <div class="heatnote" id="heatNote" hidden></div>
+    <div class="wprompt" id="wprompt" hidden>
+      <b>No ships are loaded yet</b>
+      <span>Click round the stretch of sea you want to see. Only that area is loaded, for every date on the timeline.</span>
+      <button class="primary" id="wpDraw" type="button">Draw an area</button>
+    </div>
+    <div class="polybar" id="polybar" hidden>
+      <span id="polyMsg">Click on the map to place the first corner</span>
+      <button id="polyDone" type="button" class="primary" disabled>Finish shape</button>
+      <button id="polyUndo" type="button" disabled>Undo corner</button>
+      <button id="polyCancel" type="button">Cancel</button>
+    </div>
+    <div class="zoomer" role="group" aria-label="Zoom">
+      <button id="zoomOut" type="button" aria-label="Zoom out">&minus;</button>
+      <input id="zoom" type="range" min="0" max="1000" value="0" aria-label="Zoom level">
+      <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    </div>
     <div class="hint" id="hint" hidden></div>
     <div class="loading" id="loading"><div class="ld"><i></i><span>Loading the record…</span></div></div>
   </main>
