@@ -353,6 +353,10 @@
   .lane-links a:hover{border-color:var(--accent);color:var(--ink)}
   @media(max-width:820px){ .heroframe{width:132px;height:132px} .hero.has-photo .herowrap{padding-right:0} }
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  /* Small capital lines and headings over the backdrop: deeper teal, a little bolder, with a soft halo in the page colour */
+  .eyebrow,.htag{text-shadow:0 0 5px var(--bg),0 0 10px var(--bg),0 0 16px var(--bg)}
+  .eyebrow{color:var(--accent-ink);font-weight:600}
+  .view>.wrap>h1,.view>.wrap>h2,.hero h1,.lead{text-shadow:0 0 8px var(--bg),0 0 14px var(--bg)}
   /* Phones and tablets: menu fits the visible screen, CV and theme reachable from the top bar, type sized for a small screen */
   @media(max-width:960px){
     .side{height:100vh;height:100dvh;padding-bottom:max(20px,env(safe-area-inset-bottom))}
@@ -368,9 +372,6 @@
     .hero.has-photo .heroaside{position:absolute;top:0;right:0;order:0}
     .heroframe{width:112px;height:112px;border-width:2px}
     .hero.has-photo .heromain::before{content:"";float:right;width:124px;height:118px}
-    .eyebrow,.htag{text-shadow:0 0 5px var(--bg),0 0 10px var(--bg),0 0 16px var(--bg)}
-    .eyebrow{color:var(--accent-ink);font-weight:600}
-    .view>.wrap>h1,.view>.wrap>h2,.hero h1,.lead{text-shadow:0 0 8px var(--bg),0 0 14px var(--bg)}
     .eyebrow{font-size:12px;letter-spacing:.11em;line-height:1.6}
     .lead{font-size:16px} .hero .focus{font-size:14.5px}
     .xp .job .when{white-space:normal;font-size:12.5px} .xp .job ul{font-size:15px}
@@ -634,6 +635,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <aside class="heroaside">
             <div class="heroframe" id="heroframe">
               <picture><source media="(max-width:820px)" srcset="assets/img/profile-still-phone.webp" type="image/webp"><source media="(max-width:820px)" srcset="assets/img/profile-still-phone.jpg"><source srcset="assets/img/profile-still.webp" type="image/webp"><img class="herophoto" src="assets/img/profile-still.jpg" width="480" height="480" alt="Christopher Farmer"></picture>
+              <video class="herophoto-v" muted playsinline preload="none" data-plays="1" data-mp4="assets/video/profile.mp4" tabindex="-1" aria-hidden="true"></video>
             </div>
           </aside>
         </div>
@@ -1485,7 +1487,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     if(w&&v.canPlayType('video/webm')){ var s=document.createElement('source'); s.src=w; s.type='video/webm'; v.appendChild(s); }
     v.load(); }
 
-  /* Portrait: one play of the clip (the real phone shot, then the close-up), then it settles on the still. Click to play it again. */
+  /* Portrait: the still starts to move, plays once, and settles back on the still. Click to play it again. */
   (function(){
     var frame=document.getElementById('heroframe'); if(!frame) return; var v=frame.querySelector('video'); if(!v||!v.canPlayType) return;
     if(_reduceMotion||_saveData) return;
