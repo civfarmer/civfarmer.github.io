@@ -1,0 +1,189 @@
+/* Briefings: menu, motion, small interactive panels and the lake scene. No network calls. */
+(function(){
+  var D=document, root=D.documentElement;
+  var LIVE=false; try{ LIVE=(D.currentScript&&D.currentScript.dataset.sky)==='live'; }catch(e){}
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(t,c,h){ var e=D.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
+  function seen(node,fn,th){ if(!('IntersectionObserver' in window)){ fn(); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ io.disconnect(); fn(); } }); },{threshold:th||0.25}); io.observe(node); }
+
+  /* ---- slide-in menu on phones ---- */
+  function menu(){
+    var side=D.querySelector('.cfside'), btn=D.getElementById('bfmenu'); if(!side||!btn) return;
+    var scrim=el('div','bf-scrim'); D.body.appendChild(scrim);
+    var x=el('button','bf-close','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>');
+    x.type='button'; x.setAttribute('aria-label','Close menu'); side.appendChild(x);
+    function set(o){ side.classList.toggle('open',o); scrim.classList.toggle('on',o); btn.setAttribute('aria-expanded',o?'true':'false'); D.body.style.overflow=o?'hidden':''; if(o) x.focus(); }
+    btn.addEventListener('click',function(){ set(!side.classList.contains('open')); });
+    scrim.addEventListener('click',function(){ set(false); }); x.addEventListener('click',function(){ set(false); btn.focus(); });
+    D.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+    window.addEventListener('resize',function(){ if(window.innerWidth>=1080) set(false); });
+  }
+
+  /* ---- reading progress and reveal ---- */
+  function motion(){
+    var art=D.querySelector('article.paper'); if(!art) return;
+    if(!D.body.classList.contains('bf-index')){
+      var bar=el('div','bf-progress'); D.body.appendChild(bar);
+      var tick=function(){ var r=art.getBoundingClientRect(), tot=r.height-window.innerHeight*0.6; var p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0; bar.style.width=(p*100)+'%'; };
+      window.addEventListener('scroll',tick,{passive:true}); window.addEventListener('resize',tick); tick();
+    }
+    if(still||!('IntersectionObserver' in window)) return;
+    root.classList.add('bf-anim');
+    var kids=[].slice.call(art.children).concat([].slice.call(art.querySelectorAll('.blist>li')));
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    kids.forEach(function(k,i){ if(k.tagName==='SCRIPT') return; var r=k.getBoundingClientRect(); if(r.top<window.innerHeight*0.92) return;
+      k.classList.add('rv'); if(k.parentNode.classList.contains('blist')) k.style.transitionDelay=(i%4*70)+'ms'; io.observe(k); });
+  }
+
+  /* ---- dated rows: mark what applies today ---- */
+  function rows(){ var now=new Date();
+    D.querySelectorAll('table.tt tr[data-d]').forEach(function(tr){ tr.classList.add(new Date(tr.getAttribute('data-d'))<=now?'now':'soon'); }); }
+
+  /* ---- panels ---- */
+  var V={};
+  V.stats=function(box){
+    var items=JSON.parse(box.getAttribute('data-items')); box.appendChild(el('p','vh',box.getAttribute('data-title')||'In numbers'));
+    var g=el('div','stats'); box.appendChild(g);
+    items.forEach(function(it){ var t=el('div','stat-t'); var b=el('b',null,'0'); t.appendChild(b); t.appendChild(el('span',null,it.l)); if(it.s) t.appendChild(el('i',null,it.s)); g.appendChild(t);
+      var fmt=function(v){ return (it.d?v.toFixed(it.d):Math.round(v).toLocaleString('en-GB'))+(it.u||''); };
+      if(still){ b.textContent=fmt(it.n); return; }
+      seen(t,function(){ var t0=null,dur=1300; (function f(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3); b.textContent=fmt(it.n*e); if(p<1) requestAnimationFrame(f); })(performance.now()); });
+    });
+    if(box.getAttribute('data-foot')) box.appendChild(el('p','vf',box.getAttribute('data-foot')));
+  };
+  V.timeline=function(box){
+    var items=JSON.parse(box.getAttribute('data-items')), now=new Date(), n=0, placed=false;
+    box.appendChild(el('p','vh','The timetable at a glance'));
+    var ol=el('ol','tl');
+    items.forEach(function(it){ var past=new Date(it.d)<=now;
+      if(!past&&!placed){ placed=true; var td=el('li','today','<b>Today</b>'+now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})); ol.appendChild(td); }
+      if(past) n++; var k=it.t.lastIndexOf(' '); ol.appendChild(el('li',past?'now':'', '<b>'+it.t.slice(0,k)+' <span>'+it.t.slice(k+1)+'</span></b>'+it.l)); });
+    box.appendChild(ol); ol.style.gridTemplateColumns='repeat('+ol.children.length+',minmax(0,1fr))';
+    if(window.innerWidth<=760) ol.style.gridTemplateColumns='1fr';
+    window.addEventListener('resize',function(){ ol.style.gridTemplateColumns=window.innerWidth<=760?'1fr':'repeat('+ol.children.length+',minmax(0,1fr))'; });
+    box.appendChild(el('div','tlk','<span class="a">applies now</span><span class="c">today</span><span>still to come</span>'));
+    var go=function(){ ol.classList.add('go'); [].forEach.call(ol.children,function(li,i){ li.style.transitionDelay=(still?0:i*110)+'ms'; });
+      ol.style.setProperty('--done',(placed?((n+0.02)/ol.children.length*100):100)+'%'); };
+    if(still) go(); else seen(ol,go,0.3);
+  };
+  V.routes=function(box){
+    box.appendChild(el('p','vh','Which route reaches you?'));
+    var opts=[['We sell or supply an AI system or model to customers in the EU','Article 2(1)(a): you are a provider placing it on the EU market'],
+              ['What our system produces is used in the EU','Article 2(1)(c): the output route'],
+              ['We import, distribute or build AI into a product sold in the EU','Article 2(1)(d) and (e): the supply chain']];
+    var g=el('div','opts'), res=el('div','res','Tick what is true of your company.'); res.setAttribute('aria-live','polite'); var touched=false;
+    opts.forEach(function(o){ var b=el('button',null,'<span>'+o[0]+'</span>'); b.type='button'; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){ touched=true; b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'); upd(); }); g.appendChild(b); });
+    function upd(){ var on=[]; [].forEach.call(g.children,function(b,i){ if(b.getAttribute('aria-pressed')==='true') on.push(opts[i][1]); });
+      if(on.length){ res.className='res yes'; res.innerHTML='<b>Within the Act on these answers.</b><ul><li>'+on.join('</li><li>')+'</li></ul>'; }
+      else { res.className='res'+(touched?' no':''); res.innerHTML=touched?'<b>None of the three routes on these answers.</b> Check the exclusions, and expect EU customers to ask anyway.':'Tick what is true of your company.'; } }
+    box.appendChild(g); box.appendChild(res); box.appendChild(el('p','vf','A rough guide to Article 2. It does not settle your role or risk tier, and it is not a legal test.'));
+  };
+  V.loops=function(box){
+    box.appendChild(el('p','vh','Three ways to place the person'));
+    var g=el('div','loops');
+    [['in','In the loop','The output waits for a yes.',true],['on','On the loop','It acts. A person watches and can stop it.',true],['out','Out of the loop','It acts. Nobody reviews each one.',false]].forEach(function(x){
+      var c=el('div','loop '+x[0]); c.appendChild(el('h4',null,x[1]));
+      c.appendChild(el('div','trk','<span class="nd ai">AI</span>'+(x[3]?'<span class="nd hu" title="Person">P</span>':'')+'<span class="nd fx" title="Effect">FX</span><span class="dot"></span>'));
+      c.appendChild(el('p',null,x[2])); g.appendChild(c); });
+    box.appendChild(g); box.appendChild(el('p','vf','AI is the system, P is the person, FX is the effect in the world.'));
+  };
+  V.fifty=function(box){
+    box.appendChild(el('p','vh','Try the three ownership tests'));
+    var sl=el('div','sl'), a=mk('Listed person A owns',25), b=mk('Listed person B owns',25);
+    function mk(t,v){ var l=el('label',null,'<span>'+t+'</span>'), o=el('output',null,v+'%'), i=el('input'); i.type='range'; i.min=0; i.max=100; i.step=5; i.value=v; l.appendChild(o); l.appendChild(i); sl.appendChild(l); return {i:i,o:o}; }
+    var bar=el('div','bar','<i class="a"></i><i class="b"></i>'), ver=el('div','ver'); ver.setAttribute('aria-live','polite');
+    var cards=['United States','European Union','United Kingdom'].map(function(n){ var d=el('div',null,'<h4>'+n+'</h4><b></b><span></span>'); ver.appendChild(d); return d; });
+    function put(d,hit,t,s){ d.className=hit?'hit':'miss'; d.children[1].textContent=t; d.children[2].textContent=s; }
+    function upd(src){ var x=+a.i.value, y=+b.i.value; if(x+y>100){ if(src===a.i){ y=100-x; b.i.value=y; } else { x=100-y; a.i.value=x; } }
+      a.o.textContent=x+'%'; b.o.textContent=y+'%'; bar.children[0].style.width=x+'%'; bar.children[1].style.width=y+'%';
+      var tot=x+y, top=Math.max(x,y);
+      put(cards[0],tot>=50,tot>=50?'Blocked':'Not blocked by the rule','Stakes added together: '+tot+'%. Test: 50% or more.');
+      put(cards[1],tot>=50,tot>=50?'Treated as owned':'Ownership test not met','Stakes added together: '+tot+'%. Test: 50% or more.');
+      put(cards[2],top>50,top>50?'Owned':'Ownership test not met','Largest single stake: '+top+'%. Test: more than 50%.'); }
+    a.i.addEventListener('input',function(){ upd(a.i); }); b.i.addEventListener('input',function(){ upd(b.i); });
+    box.appendChild(sl); box.appendChild(bar); box.appendChild(ver); upd();
+    box.appendChild(el('p','vf','Ownership tests only. In the EU and the UK control is a separate test and can catch a company at any percentage. The UK adds stakes together only where the holders act under a joint arrangement.'));
+  };
+  V.tia=function(box){
+    box.appendChild(el('p','vh','Do you need one? Two questions'));
+    var st=el('div'); st.setAttribute('aria-live','polite'); box.appendChild(st);
+    function ask(n,q,yes,no){ st.innerHTML=''; st.appendChild(el('span','step','Question '+n+' of 2')); st.appendChild(el('p','q',q));
+      var yn=el('div','yn'), y=el('button',null,'Yes'), o=el('button',null,'No'); y.type=o.type='button'; y.onclick=yes; o.onclick=no; yn.appendChild(y); yn.appendChild(o); st.appendChild(yn); }
+    function end(cls,h){ st.innerHTML=''; var r=el('div','res '+cls,h); st.appendChild(r); var yn=el('div','yn'), b=el('button','again','Start again'); b.type='button'; b.onclick=q1; yn.appendChild(b); st.appendChild(yn); }
+    function q1(){ ask(1,'Does an adequacy decision cover the destination and this recipient?',
+      function(){ end('yes','<b>No transfer impact assessment is required.</b> Keep a note of the adequacy decision you relied on, and watch for changes to it.'); }, q2); }
+    function q2(){ ask(2,'Are you relying on standard contractual clauses, binding corporate rules or another Article 46 safeguard?',
+      function(){ end('no','<b>A transfer impact assessment is required</b> before the transfer starts, and it should be kept under review.'); },
+      function(){ end('','<b>That leaves the Article 49 exceptions.</b> No assessment of this kind is needed, but the exceptions are narrow and do not suit routine transfers.'); }); }
+    q1(); box.appendChild(el('p','vf','The general EU rule, not advice on a particular transfer.'));
+  };
+  function panels(){ D.querySelectorAll('.viz[data-viz]').forEach(function(b){ try{ var f=V[b.getAttribute('data-viz')]; if(f) f(b); }catch(e){ b.innerHTML=''; } }); }
+
+  /* ---- Geneva from the water: Mont Blanc, the Saleve, the quay, the Jet d'Eau, a paddle steamer ---- */
+  function sky(live){
+    var cvs=el('canvas','bf-sky'); cvs.setAttribute('aria-hidden','true'); D.body.appendChild(cvs);
+    var ctx=cvs.getContext('2d'); if(!ctx) return; var w=0,h=0,T=null,anim=live&&!still;
+    function tok(){ var cs=getComputedStyle(root), v=function(n,f){ return cs.getPropertyValue(n).trim()||f; };
+      T={ink:v('--muted','#7d8ba3'),acc:v('--accent','#43b3a6'),gold:v('--gold','#d4b24c'),light:root.getAttribute('data-theme')==='light'}; }
+    var jet=[],puffs=[],lastPuff=0, B=[], rnd=(function(s){ return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; })(20261204);
+    for(var i=0;i<26;i++) B.push({x:i/26+rnd()*0.012,w:0.026+rnd()*0.014,h:16+rnd()*30,m:rnd()>0.45,l:rnd()});
+    function J(){ this.r(true); } J.prototype.r=function(first){ this.x=w*0.2+(Math.random()*6-3); this.y=h-32; this.vx=0.15+Math.random()*0.5; this.vy=-(4+Math.random()*2.8); this.a=first?Math.random():0; this.l=0.5+Math.random()*0.6; this.s=0.6+Math.random()*1.5; };
+    function size(){ w=cvs.width=cvs.clientWidth; h=cvs.height=cvs.clientHeight; if(!jet.length&&w&&h){ for(var q=0;q<170;q++) jet.push(new J()); } if(!anim){ for(var k=0;k<60;k++) step(); draw(performance.now()); } }
+    function step(){ jet.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.085; p.vx+=0.012; p.a+=0.011; if(p.a>=p.l||p.y>h-28) p.r(); }); }
+    function poly(pts,base){ ctx.beginPath(); ctx.moveTo(0,base); pts.forEach(function(p){ ctx.lineTo(p[0]*w,h*p[1]); }); ctx.lineTo(w,base); ctx.closePath(); ctx.fill(); }
+    function draw(ts){ if(!w||!h) return; if(!T) tok(); var t=ts/1000, base=h-30, L=T.light; ctx.clearRect(0,0,w,h);
+      /* sun or moon */
+      var sx=w*0.86, sy=h*0.3; var g=ctx.createRadialGradient(sx,sy,2,sx,sy,70); g.addColorStop(0,L?'rgba(212,165,60,.55)':'rgba(230,220,190,.4)'); g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g; ctx.fillRect(sx-70,sy-70,140,140); ctx.globalAlpha=L?0.8:0.6; ctx.fillStyle=L?T.gold:'#e9e2c8'; ctx.beginPath(); ctx.arc(sx,sy,15,0,6.3); ctx.fill();
+      /* Mont Blanc massif, far */
+      var far=[[0,.6],[.07,.5],[.14,.55],[.24,.33],[.29,.4],[.36,.2],[.41,.3],[.46,.25],[.54,.4],[.64,.46],[.78,.42],[.9,.52],[1,.5]];
+      ctx.globalAlpha=L?0.42:0.16; ctx.fillStyle=L?'#b3b8ad':T.ink; poly(far,base);
+      ctx.globalAlpha=L?0.85:0.3; ctx.fillStyle=L?'#ffffff':'#dfe6f0';
+      [[.24,.33],[.36,.2],[.46,.25]].forEach(function(p){ var x=p[0]*w,y=p[1]*h; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-w*0.022,y+h*0.07); ctx.lineTo(x-w*0.006,y+h*0.05); ctx.lineTo(x+w*0.004,y+h*0.075); ctx.lineTo(x+w*0.02,y+h*0.06); ctx.closePath(); ctx.fill(); });
+      /* the Saleve: a long flat-topped cliff */
+      ctx.globalAlpha=L?0.7:0.26; ctx.fillStyle=L?'#9aa08f':T.ink; poly([[.4,1],[.47,.63],[.52,.6],[.7,.585],[.88,.6],[.95,.66],[1,.7]],base);
+      /* clouds */
+      ctx.globalAlpha=L?0.5:0.13; ctx.fillStyle=L?'#ffffff':T.ink;
+      [[.12,.2,1,.006],[.48,.12,.7,.004],[.7,.26,.9,.0075]].forEach(function(c){ var x=((c[0]+t*c[3])%1.3-0.15)*w, y=c[1]*h, s=c[2]*22; ctx.beginPath(); ctx.arc(x,y,s,Math.PI*.5,Math.PI*1.5); ctx.arc(x+s,y-s*.5,s,Math.PI,6.3); ctx.arc(x+s*2.2,y,s,Math.PI*1.5,Math.PI*.5); ctx.fill(); });
+      /* gulls */
+      ctx.globalAlpha=L?0.55:0.4; ctx.strokeStyle=T.ink; ctx.lineWidth=1.4;
+      [[.05,.34,.017],[.3,.26,.013],[.62,.4,.02]].forEach(function(b,k){ var x=((b[0]+t*b[2])%1.2-0.1)*w, y=b[1]*h+Math.sin(t*1.3+k)*5, f=3+Math.sin(t*7+k*2)*2.5; ctx.beginPath(); ctx.moveTo(x-7,y-f); ctx.quadraticCurveTo(x-3,y-1,x,y); ctx.quadraticCurveTo(x+3,y-1,x+7,y-f); ctx.stroke(); });
+      /* the quay */
+      ctx.globalAlpha=L?0.85:0.4; ctx.fillStyle=L?'#868b7b':T.ink; ctx.fillRect(0,base-4,w,4);
+      B.forEach(function(b){ var x=b.x*w, bw=Math.max(14,b.w*w), bh=b.h; ctx.fillRect(x,base-4-bh,bw,bh); if(b.m){ ctx.beginPath(); ctx.moveTo(x,base-4-bh); ctx.lineTo(x+bw*0.14,base-4-bh-7); ctx.lineTo(x+bw*0.86,base-4-bh-7); ctx.lineTo(x+bw,base-4-bh); ctx.closePath(); ctx.fill(); } });
+      /* St Pierre: two towers and a spire */
+      var cx=w*0.63; ctx.fillRect(cx,base-52,34,48); ctx.fillRect(cx-9,base-70,12,66); ctx.fillRect(cx+31,base-64,12,60);
+      ctx.fillStyle=T.acc; ctx.globalAlpha=L?0.75:0.55; ctx.beginPath(); ctx.moveTo(cx+11,base-52); ctx.lineTo(cx+17,base-98); ctx.lineTo(cx+23,base-52); ctx.closePath(); ctx.fill();
+      /* lit windows after dark */
+      if(!L){ ctx.fillStyle=T.gold; B.forEach(function(b,k){ if(b.l>0.5){ ctx.globalAlpha=0.35+0.25*Math.sin(t*0.6+k); ctx.fillRect(b.x*w+4,base-4-b.h*0.6,2,2); ctx.fillRect(b.x*w+10,base-4-b.h*0.35,2,2); } }); }
+      /* lake */
+      ctx.globalAlpha=0.22; ctx.fillStyle=T.acc; ctx.fillRect(0,base,w,30);
+      ctx.globalAlpha=L?0.5:0.35; ctx.strokeStyle=L?'#ffffff':T.acc; ctx.lineWidth=1;
+      for(var k=0;k<16;k++){ var lx=((k/16+t*0.006*(k%3+1))%1)*w, ly=base+5+(k%5)*5; ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(lx+14+(k%4)*5,ly); ctx.stroke(); }
+      /* sailing boats */
+      ctx.globalAlpha=L?0.9:0.6;
+      [[.44,1],[.8,.8]].forEach(function(s,k){ var x=s[0]*w+Math.sin(t*0.2+k)*6, y=base+7+Math.sin(t*1.1+k*2)*1.2, z=s[1]; ctx.fillStyle=L?'#ffffff':'#dfe6f0'; ctx.beginPath(); ctx.moveTo(x,y-20*z); ctx.lineTo(x,y-2); ctx.lineTo(x+11*z,y-2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle=T.ink; ctx.fillRect(x-7*z,y-2,20*z,2.5); });
+      /* paddle steamer, crossing right to left */
+      var px=(1.12-((t/95)%1.3))*w, py=base+13; ctx.globalAlpha=L?0.95:0.7;
+      ctx.fillStyle=L?'#ffffff':'#e6ebf2'; ctx.fillRect(px+10,py-12,52,6); ctx.fillRect(px+18,py-17,30,5);
+      ctx.fillStyle=L?'#5b6156':T.ink; ctx.beginPath(); ctx.moveTo(px,py-6); ctx.lineTo(px+78,py-6); ctx.lineTo(px+72,py); ctx.lineTo(px+6,py); ctx.closePath(); ctx.fill();
+      ctx.fillStyle=T.gold; ctx.fillRect(px+30,py-27,7,10); ctx.fillStyle='#b4533c'; ctx.fillRect(px+30,py-27,7,3);
+      ctx.fillStyle=L?'#868b7b':T.ink; ctx.beginPath(); ctx.arc(px+40,py-5,8,Math.PI,6.3); ctx.fill();
+      if(anim&&ts-lastPuff>650){ lastPuff=ts; puffs.push({x:px+33,y:py-29,a:0}); }
+      ctx.fillStyle=L?'#ffffff':T.ink; puffs=puffs.filter(function(p){ return p.a<1; });
+      puffs.forEach(function(p){ if(anim){ p.a+=0.006; p.y-=0.22; p.x+=0.28; } ctx.globalAlpha=(1-p.a)*(L?0.7:0.3); ctx.beginPath(); ctx.arc(p.x,p.y,3+p.a*9,0,6.3); ctx.fill(); });
+      ctx.globalAlpha=L?0.6:0.4; ctx.strokeStyle=L?'#ffffff':T.acc; ctx.beginPath(); ctx.moveTo(px+80,py+1); ctx.lineTo(px+128,py+3); ctx.stroke();
+      /* the Jet d'Eau, leaning with the wind */
+      ctx.fillStyle=L?'#ffffff':T.acc; jet.forEach(function(p){ ctx.globalAlpha=Math.max(0,1-p.a/p.l)*(L?0.95:0.8); ctx.beginPath(); ctx.arc(p.x,p.y,p.s,0,6.3); ctx.fill(); });
+      ctx.globalAlpha=1; }
+    function loop(ts){ if(!D.hidden){ step(); draw(ts); } requestAnimationFrame(loop); }
+    window.addEventListener('resize',size); try{ new MutationObserver(function(){ T=null; if(!anim) draw(performance.now()); }).observe(root,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
+    size(); if(anim) requestAnimationFrame(loop);
+  }
+
+  function boot(){ try{ menu(); }catch(e){} try{ rows(); }catch(e){} try{ panels(); }catch(e){} try{ motion(); }catch(e){} try{ sky(LIVE); }catch(e){} }
+  if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',boot); else boot();
+})();
