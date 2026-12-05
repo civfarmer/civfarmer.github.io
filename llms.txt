@@ -1,8 +1,8 @@
 # Christopher I. V. Farmer
 
-> AI governance adviser and systems builder, legally trained, based in Geneva (Swiss B permit — work-authorised, no sponsorship needed). I solve problems; I don't just flag them: I find the lawful, practical route to what an organisation wants to achieve, then build the processes and systems that make it work. Ten years at Red Spark Learning, seven and a half heading legal and compliance, statutory director from 2021, and acting managing director from 2023 to 2025. Target roles: AI governance and enablement, regulatory systems and legal engineering, legal operations and regulatory change, risk and controls, strategy and operations, and programme delivery. This site is my portfolio: ten platforms, eight of which run live in the browser alongside two client builds, case studies on how each was built and the legal reasoning behind it, a corpus of 26 open-access works (preprints, publication editions, working drafts and a submission) on economic coercion and sanctions law, autonomous systems, verification and space law, with a practitioner handbook on crisis, compliance and capital, and a Research Lab of interactive models and 3D demonstrations. LL.M. in Legal Practice, awarded with Merit (dissertation: Distinction); Python/SQL. Strongest where strategy, operations, regulation and technology intersect: agentic AI governance, legal operations, cross-border data transfer, sanctions exposure and audit-ready control frameworks.
+> AI governance adviser and systems builder, legally trained, based in Geneva (Swiss B permit — work-authorised, no sponsorship needed). I solve problems; I don't just flag them: I find the lawful, practical route to what an organisation wants to achieve, then build the processes and systems that make it work. Ten years at Red Spark Learning, seven and a half heading legal and compliance, statutory director from 2021, and acting managing director from 2023 to 2025. Target roles: AI governance and enablement, regulatory systems and legal engineering, legal operations and regulatory change, risk and controls, strategy and operations, and programme delivery. This site is my portfolio: ten platforms, case studies on how each was built and the legal reasoning behind it, a corpus of 26 open-access works (preprints, publication editions, working drafts and a submission) on economic coercion and sanctions law, autonomous systems, verification and space law, with a practitioner handbook on crisis, compliance and capital, and a Research Lab of interactive models and 3D demonstrations. LL.M. in Legal Practice, awarded with Merit (dissertation: Distinction); Python/SQL. Strongest where strategy, operations, regulation and technology intersect: agentic AI governance, legal operations, cross-border data transfer, sanctions exposure and audit-ready control frameworks.
 
-The nine platforms on this site run client-side: everything computes in the visitor's browser, so no subject data ever leaves the page. All platform data is synthetic or a dated, frozen local dataset. The tools are decision-support, not legal advice, and not systems of record.
+The live platforms on this site run client-side: everything computes in the visitor's browser, so no subject data ever leaves the page. All platform data is synthetic or a dated, frozen local dataset. The tools are decision-support, not legal advice, and not systems of record.
 
 - Home: https://civfarmer.github.io/
 - CV (PDF): https://civfarmer.github.io/docs/CV-Christopher-Farmer.pdf
@@ -25,7 +25,7 @@ Also on the site: Morris Anderson Construction — a commercial client build (pu
 
 ## Case studies
 
-Nine working platforms read as case studies in regulatory judgement. Each names a compliance failure mode, the control designed for it, and the legal reasoning behind the build.
+Case studies from the ten platforms, read as evidence of regulatory judgement. Each names a compliance failure mode, the control designed for it, and the legal reasoning behind the build.
 
 - All case studies: https://civfarmer.github.io/case-studies/index.html
 - Shadow Watch — satellite vessel detections set against transponder records, built so that an inference is never mistaken for an observation — https://civfarmer.github.io/case-studies/shadow-watch.html
@@ -37,6 +37,17 @@ Nine working platforms read as case studies in regulatory judgement. Each names 
 - Meridian — a provenance-first intelligence platform that answers the board's real question: which regulatory changes actually hit us, and does it matter — https://civfarmer.github.io/case-studies/meridian.html
 - Ground Truth — three questions, four open registers, and no network call once the data has loaded — https://civfarmer.github.io/case-studies/ground-truth.html
 - Vantage — a forecasting engine that shows its error before it shows its forecast — https://civfarmer.github.io/case-studies/vantage.html
+
+## Briefings
+
+Short answers to commonly asked questions on AI governance, sanctions and data transfers, and longer briefings. Each page is dated and gives its sources. General information, not legal advice.
+
+- Index: https://civfarmer.github.io/briefings/
+- Does the EU AI Act apply to companies outside the EU?: https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html
+- What is the shadow fleet, and how does it work?: https://civfarmer.github.io/briefings/what-is-the-shadow-fleet.html
+- What is human in the loop in AI, and is it required by law?: https://civfarmer.github.io/briefings/what-is-human-in-the-loop-ai.html
+- When do you need a transfer impact assessment?: https://civfarmer.github.io/briefings/when-do-you-need-a-transfer-impact-assessment.html
+- What is the OFAC 50 Percent Rule?: https://civfarmer.github.io/briefings/what-is-the-ofac-50-percent-rule.html
 
 ## Publications
 

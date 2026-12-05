@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Briefings by Christopher Farmer</title><link>https://civfarmer.github.io/briefings/</link><atom:link href="https://civfarmer.github.io/briefings/feed.xml" rel="self" type="application/rss+xml"/><description>Short answers to the questions people ask most about AI governance, sanctions and data transfers, and longer briefings. By Christopher Farmer.</description><language>en-gb</language><lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0100</lastBuildDate>
+<item><title>Does the EU AI Act apply to companies outside the EU?</title><link>https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html</link><guid isPermaLink="true">https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html</guid><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Briefing</category><description>Yes, in defined cases. How the EU AI Act reaches UK, US and Swiss companies, which role you are in, and the dates after the 2026 Digital Omnibus delay.</description><content:encoded><![CDATA[<p>Yes, in defined cases. The EU AI Act applies to a company outside the EU that places an AI system or a general-purpose AI model on the EU market, or whose system's output is used in the EU.</p><div class="short"><p class="lab">In brief</p>
+<ul>
+<li>For a company outside the EU, what counts is where its AI system is sold or used and where its output goes.</li>
+<li>Being in scope is only the first question. Duties depend on your role and the system's risk tier, and most systems carry few.</li>
+<li>The bans, the transparency duties and the rules for general-purpose models already apply.</li>
+<li>The 2026 amendment moved the main high-risk duties. They now apply from 2 December 2027 for listed uses such as recruitment and credit scoring, and from 2 August 2028 for AI built into regulated products such as medical devices.</li>
+</ul></div>
+
+<h2>How does a company outside the EU come within the Act?</h2>
+<p>Article 2 sets the scope. Three parts of it matter to a company with no office in the EU.</p>
+<p><strong>Selling into the EU.</strong> The Act applies to providers who place an AI system or a general-purpose AI model on the EU market, or put a system into service there, wherever the provider is established (Article 2(1)(a)). A general-purpose model is a large model that other products are built on. A provider is whoever develops a system, or has one developed, and places it on the market or puts it into service under its own name or trade mark (Article 3(3)). A UK or Swiss firm that builds a product on an American model and sells it to EU customers under its own brand is the provider of that product.</p>
+<p><strong>Output used in the EU.</strong> The Act also applies to providers and deployers based outside the EU "where the output produced by the AI system is used in the Union" (Article 2(1)(c)). A deployer is an organisation using a system in the course of its work. This is the widest route. The system can run entirely on servers abroad and never be sold in Europe. If what it produces is used in the EU, whether a score, a ranking, a decision or generated content, the Act can apply.</p>
+<p><strong>The supply chain.</strong> Importers, distributors, product manufacturers and the authorised representatives of non-EU providers have duties of their own (Article 2(1)(d) to (f)). An EU customer or reseller therefore has its own reason to ask a non-EU supplier for evidence.</p>
+<p>Together these give the Act its extraterritorial reach: it applies beyond the EU's borders.</p>
+<h2>How far does "output used in the Union" reach?</h2>
+<p>The point is unsettled. The article contains no requirement of intention. Recital 22, which explains it, describes output that is intended for use in the Union, and gives the example of an EU business contracting work out to an operator abroad.</p>
+<p>On the recital's reading, a US firm whose report happens to be read in Paris is outside the Act. On the bare words of the article, it might not be. No court has ruled.</p>
+<p>Until one does, a company that knows its output is going to users in the EU should assume it is in scope. Where EU use is only a possibility, a sensible course is to record the reasoning, say in the terms of service that the product is not offered for use in the EU, and look again if that changes.</p>
+
+<h2>Which role are you in?</h2>
+<p>Duties follow the role. Providers carry most of them. For a high-risk system that means risk management, technical documentation, a conformity assessment (a check against the requirements before sale) and registration. Deployers have fewer: use the system as instructed, assign human oversight, keep logs and tell the people affected (Article 26).</p>
+<p>Roles can change. Under Article 25, a company is treated as the provider if it puts its own name on a high-risk system, changes one substantially, or changes a system's purpose so that it becomes high-risk.</p>
+<p>A provider outside the EU must appoint an authorised representative in the EU, by written mandate, before making a high-risk system available there (Article 22). Providers of general-purpose models have the same duty under Article 54, unless the model is open-source and carries no systemic risk.</p>
+
+<h2>What counts as high-risk under the EU AI Act?</h2>
+<p>Two groups (Article 6). The first is AI used for a purpose listed in Annex III. The list includes recruitment and managing workers, access to education, credit scoring, and certain uses in law enforcement, migration and the courts. A system in a listed area can fall outside if it does not materially influence decisions, for example because it only carries out a narrow procedural task (Article 6(3)). A system that profiles individuals always stays in.</p>
+<p>The second is AI that is a safety component of a product already regulated under the laws in Annex I, such as medical devices, toys and lifts.</p>
+<p>Most AI systems are in neither group.</p>
+
+<h2>What already applies?</h2>
+<p>Two sets of duties apply now, whatever the risk tier. The Article 5 bans cover practices such as social scoring and manipulation that causes harm. The Article 50 transparency duties have applied since 2 August 2026. A company outside the EU whose chatbot serves users in the EU must already make sure they know they are dealing with a machine, unless that is obvious.</p>
+<p>Providers of general-purpose models have had their own duties since 2 August 2025.</p>
+
+<h2>What falls outside the Act?</h2>
+<ul>
+<li>Systems used exclusively for military, defence or national security purposes (Article 2(3)).</li>
+<li>Systems and models developed and used solely for scientific research (Article 2(6)).</li>
+<li>Research, testing and development before a system goes on the market, other than testing in real-world conditions (Article 2(8)).</li>
+<li>Individuals using AI for purely personal, non-professional purposes. They are not treated as deployers, though the provider of the system is still covered (Article 2(10)).</li>
+<li>Free and open-source systems, unless they are high-risk, prohibited or caught by the transparency duties (Article 2(12)).</li>
+</ul>
+
+<h2>When does the EU AI Act apply, and has it been delayed?</h2>
+<p>Parts of it have been delayed. The dates below reflect Regulation (EU) 2026/1744, the Digital Omnibus on AI. It was signed on 8 July 2026, published on 24 July and has been in force since 27 July 2026.</p>
+<div class="tw"><table class="tt">
+<thead><tr><th>Date</th><th>What applies</th></tr></thead>
+<tbody>
+<tr data-d="2025-02-02"><th>2 February 2025</th><td>Prohibited practices (Article 5). AI literacy (Article 4). The 2026 amendment softened this to a duty to take supporting measures, with no set level guaranteed.</td></tr>
+<tr data-d="2025-08-02"><th>2 August 2025</th><td>Duties for providers of general-purpose AI models.</td></tr>
+<tr data-d="2026-08-02"><th>2 August 2026</th><td>Transparency duties (Article 50). The Commission may fine providers of general-purpose models.</td></tr>
+<tr data-d="2026-12-02"><th>2 December 2026</th><td>Two new prohibitions began to apply, on AI that generates non-consensual intimate imagery or child sexual abuse material. Generative systems already on the market before 2 August 2026 had until this date to mark AI-generated content.</td></tr>
+<tr data-d="2027-08-02"><th>2 August 2027</th><td>General-purpose models placed on the market before 2 August 2025 must meet their duties.</td></tr>
+<tr data-d="2027-12-02"><th>2 December 2027</th><td>High-risk requirements for the uses listed in Annex III, such as recruitment, credit scoring and education. This was 2 August 2026.</td></tr>
+<tr data-d="2028-08-02"><th>2 August 2028</th><td>High-risk requirements for AI built into regulated products under Annex I, such as medical devices, toys and lifts. This was 2 August 2027.</td></tr>
+</tbody></table></div>
+<p>The high-risk dates apply to systems placed on the market from those dates. A system already on the market before then is caught only if its design is significantly changed afterwards (Article 111(2)). Systems used by public authorities have until 2 August 2030.</p>
+
+<h2>Does the EU AI Act apply to UK companies?</h2>
+<p>Yes, where one of the routes above is met. The UK has no AI Act and, when this briefing was written, no government bill to create one. AI is governed through existing regulators and existing law, above all data protection law. For the EU Act, a UK company is a third-country company, meaning one based outside the EU.</p>
+<p>Take a London firm that sells a CV-screening tool to an employer in Dublin. It is a provider placing a system on the EU market, and recruitment is one of the listed high-risk uses. On those facts it would normally need an authorised representative. A tool first placed on the EU market from 2 December 2027 has to meet the high-risk requirements from day one. One already on the market before then is caught only if its design is significantly changed afterwards.</p>
+<p>Northern Ireland raises separate questions under the Windsor Framework, which this briefing leaves aside.</p>
+
+<h2>Does the EU AI Act apply to US companies?</h2>
+<p>Yes, in the same way. US companies meet the Act by two main routes.</p>
+<p>The first is as providers of general-purpose models. Those duties have applied since 2 August 2025. Models already on the market before then have until 2 August 2027, and the Commission has been able to fine providers since 2 August 2026. The Commission's Code of Practice, published in July 2025, is the usual way to show the duties are met. The most capable models, classed as carrying systemic risk, have extra ones.</p>
+<p>The second is the output route. A US company that scores job applicants for a German client on its own servers is within Article 2(1)(c), because the scores are used in Germany.</p>
+
+<h2>Does the EU AI Act apply to Swiss companies?</h2>
+<p>Yes, on the same footing. Switzerland is outside the EU and the European Economic Area, so Swiss companies are third-country companies too. There is no Swiss AI Act. On 12 February 2025 the Federal Council decided to ratify the Council of Europe's AI convention and to amend existing laws sector by sector. The consultation draft, first expected by the end of 2026, is now scheduled to go to consultation in spring 2027. Until then Swiss law reaches AI mainly through the Federal Act on Data Protection and sector rules.</p>
+<p>A Swiss firm that uses AI only on Swiss staff and Swiss customers should be outside the EU Act. One that exports AI-enabled products to the EU, or whose output is used by EU clients, is inside it.</p>
+<p>The Act's extension to Iceland, Liechtenstein and Norway through the EEA Agreement is a separate process that this briefing does not cover.</p>
+
+<h2>What are the penalties?</h2>
+<div class="tw"><table class="tt">
+<thead><tr><th>Breach</th><th>Ceiling</th></tr></thead>
+<tbody>
+<tr><th>A prohibited practice</th><td>EUR 35 million or 7 percent of worldwide annual turnover</td></tr>
+<tr><th>Most other duties</th><td>EUR 15 million or 3 percent</td></tr>
+<tr><th>Incorrect information given to authorities</th><td>EUR 7.5 million or 1 percent</td></tr>
+</tbody></table></div>
+<p>The higher of the two figures applies, except for smaller companies, which get the lower. Providers of general-purpose models face a separate ceiling of EUR 15 million or 3 percent, with no reduction for size (Article 101).</p>
+<p>National market surveillance authorities enforce the rules for most AI systems. The Commission's AI Office enforces them for general-purpose models.</p>
+<p>A regulator cannot easily collect a fine from a company with nothing in the EU. In practice the pressure falls on the people who are there: the authorised representative, the importer and the EU customer, who will pass it back through contracts.</p>
+
+<h2>What should a company outside the EU do now?</h2>
+<ol>
+<li><strong>Map where outputs go, not where servers are.</strong> List each AI system and who uses what it produces.</li>
+<li><strong>Fix your role for each system.</strong> Provider, deployer, importer or distributor. Check whether your own branding or changes make you the provider.</li>
+<li><strong>Classify each system.</strong> Prohibited, high-risk, subject to transparency duties, general-purpose model, or none of these.</li>
+<li><strong>Deal first with what already applies.</strong> The bans, the transparency duties and, for model providers, the general-purpose duties.</li>
+<li><strong>Appoint an authorised representative and settle the contracts.</strong> A general-purpose model provider needs a representative now. A high-risk system provider needs one before first supplying the EU. EU customers will pass their duties down through procurement well before December 2027.</li>
+</ol>
+<p class="work"><strong>Where this meets my work.</strong> <a href="https://civfarmer.github.io/case-studies/sentinel.html">Sentinel</a>, a readiness assessor I built, works out a system's likely tier under the Act using the amended dates and lists the controls that tier calls for. It is decision support, not legal advice. Its <a href="https://civfarmer.github.io/publications/sentinel-positioning-note.html">methods note</a> explains how it works and what it does not do.</p><p><em>First published at <a href="https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
+<item><title>What is the shadow fleet, and how does it work?</title><link>https://civfarmer.github.io/briefings/what-is-the-shadow-fleet.html</link><guid isPermaLink="true">https://civfarmer.github.io/briefings/what-is-the-shadow-fleet.html</guid><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Weekly answer</category><description>The shadow fleet is the loose group of tankers carrying sanctioned oil outside normal shipping oversight. How it works, how it hides and how it is found.</description><content:encoded><![CDATA[<p><strong>Short answer.</strong> The shadow fleet is the loose collection of mostly older tankers that carry oil for sellers under sanctions, chiefly Russia, Iran and Venezuela. They work outside the insurance, flagging and tracking arrangements the rest of shipping relies on. It is not one organisation and nobody keeps a register of it. It works by hiding who owns a ship, where it has been and whose oil it carries.</p><h2>Is there an official definition of the shadow fleet?</h2>
+<p>The closest is a resolution of the International Maritime Organization, the UN's shipping agency: Resolution A.1192(33), adopted on 6 December 2023. It describes the dark fleet or shadow fleet as ships engaged in illegal operations to get around sanctions, dodge safety or environmental rules, avoid insurance costs, or carry out other illegal activity.</p>
+<p>A resolution urges states to act. It does not make a ship unlawful to deal with. What changes a ship's legal position is a government putting it on a sanctions list, and then only for the people and businesses that government's rules bind.</p>
+
+<h2>How big is the shadow fleet?</h2>
+<p>Nobody can count it exactly, because belonging to it is a judgement about behaviour, not a status a ship declares. Published estimates run from under 1,000 to more than 1,900 tankers, depending on the definition used.</p>
+<p>The number of ships on sanctions lists is easier to pin down, and it has risen quickly. AFP reported on 4 December 2026 that the EU had listed 677 vessels and the UK 655. In June 2024 the EU's list stood at 27.</p>
+<h2>How does the shadow fleet work?</h2>
+<p>The same habits turn up again and again.</p>
+<ul>
+<li><strong>Ownership nobody can trace.</strong> Each ship sits in its own company, managers change often, and registered addresses lead nowhere.</li>
+<li><strong>Flag hopping.</strong> Ships move between registries that ask few questions, or claim a flag the state never granted.</li>
+<li><strong>Going dark.</strong> Ships switch off AIS (the Automatic Identification System), the transponder that broadcasts a ship's identity and position, or broadcast a false position.</li>
+<li><strong>Transfers at sea.</strong> Cargo is moved from one tanker to another offshore, so its origin is harder to follow.</li>
+<li><strong>Insurance that cannot be checked.</strong> Cover comes from insurers whose ability to pay after a spill is unknown.</li>
+</ul>
+
+<h2>Why do ships go dark, and does it prove sanctions evasion?</h2>
+<p>It does not prove it. International safety rules (SOLAS) require larger ships to carry AIS and keep it on. IMO guidance lets a master switch it off where it would put the ship's safety or security at risk, for example in waters where pirates use the signal to find targets. A gap can also come from a faulty transponder or patchy satellite coverage.</p>
+<p>A gap is a reason to look more closely. It is not a finding.</p>
+
+<h2>How is the shadow fleet found?</h2>
+<p>A transponder reports only what the crew lets it. Radar and optical satellites record hulls on the water whether or not those hulls are broadcasting. Setting what the satellites saw against what ships reported shows where the unreported traffic is.</p>
+
+<h2>What does this mean if you buy, carry, insure or finance cargo?</h2>
+<p>Checking a ship's name against a sanctions list is the minimum, and lists run behind events. Guidance from OFAC, the US Treasury's sanctions office, and OFSI, its UK counterpart, treats the habits above as warning signs to follow up: gaps in tracking, transfers at sea, sudden changes of flag or name, ownership nobody can explain. The practical question is whether your records would show that you noticed and asked.</p>
+<p class="work"><strong>Where this meets my work.</strong> <a href="https://civfarmer.github.io/projects/shadow-watch/index.html">Shadow Watch</a>, a tool I built, does this worldwide for a fixed window, 8 December 2025 to 21 July 2026. It holds about 7.8 million satellite detections, and about 4.6 million of them match no broadcast. Many of those will be fishing boats and other vessels with nothing to hide. The tool shows where to look, sets the competing explanations beside each alert, and makes no finding about any single ship. The <a href="https://civfarmer.github.io/case-studies/shadow-watch.html">case study</a> explains how it works.</p><p><em>First published at <a href="https://civfarmer.github.io/briefings/what-is-the-shadow-fleet.html">https://civfarmer.github.io/briefings/what-is-the-shadow-fleet.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
+<item><title>What is human in the loop in AI, and is it required by law?</title><link>https://civfarmer.github.io/briefings/what-is-human-in-the-loop-ai.html</link><guid isPermaLink="true">https://civfarmer.github.io/briefings/what-is-human-in-the-loop-ai.html</guid><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Weekly answer</category><description>Human in the loop means a person must act before an AI system's output takes effect. How it differs from human on the loop, and what EU and UK law require.</description><content:encoded><![CDATA[<p><strong>Short answer.</strong> Human in the loop (HITL) means a person has to act before an AI system's output takes effect. The system proposes and a person decides. It differs from human on the loop, where the system acts by itself and a person supervises and can step in. No law requires it in those words, but EU and UK rules on human oversight come close. What matters most is whether that person has the information, the time and the authority to say no.</p><p>In machine learning the phrase also covers people labelling data or correcting a model while it is trained. This page is about the other meaning: oversight of decisions.</p>
+
+<h2>Human in the loop vs human on the loop: what is the difference?</h2>
+<ul>
+<li><strong>In the loop.</strong> Nothing happens until a person approves it. A model drafts a lending decision and an underwriter signs it off.</li>
+<li><strong>On the loop.</strong> The system acts by itself while a person watches and can pause, reverse or stop it. A fraud model blocks card payments as they happen, and an analyst can release them.</li>
+<li><strong>Out of the loop.</strong> The system acts and nobody reviews individual decisions. A spam filter works this way.</li>
+</ul>
+<p>Which one fits depends on how much harm a wrong output can do and whether it can be undone.</p>
+
+<h2>Does the law require a human in the loop?</h2>
+<p>Not in those words. Three sets of rules come close.</p>
+<p><strong>The EU AI Act.</strong> Article 14 requires high-risk AI systems to be built so that people can oversee them effectively. Those people must be able to understand the system's limits, read its output correctly, decline to use it or override it, and stop it. They must also stay alert to automation bias, the habit of trusting an answer because a machine gave it. Article 26 requires whoever deploys the system to give that job to people with the competence, training and authority to do it. For most high-risk uses these duties apply from 2 December 2027. The date was 2 August 2026 until a 2026 amendment moved it.</p>
+<p><strong>The EU GDPR.</strong> Article 22 gives people the right not to be subject to a decision based solely on automated processing where it has a legal or similarly significant effect on them. There are exceptions, and where the main ones apply the person can still ask for a human to intervene.</p>
+<p><strong>The UK GDPR.</strong> Since 5 February 2026, Articles 22A to 22D have replaced the old Article 22. A decision is solely automated if there is "no meaningful human involvement" in taking it. Significant decisions made that way are allowed with safeguards: the person must be told, and must be able to make representations, obtain human intervention and contest the decision. Tighter limits remain where special category data is used, such as health or biometric data. A system that makes significant decisions with that kind of data still needs a specific legal ground before it can run without a person.</p>
+
+<h2>When does a human in the loop not count?</h2>
+<p>When the person cannot change the outcome. A reviewer is a signature, not oversight, if they approve every case, cannot see why the system reached its answer, have a few seconds per decision or lack the authority to overrule.</p>
+<p>The EU Court of Justice has looked at what happens in practice. In SCHUFA (Case C-634/21, 7 December 2023) a scoring agency produced a credit score and a lender formally decided. The Court held that producing the score was itself an automated decision where the lender "draws strongly" on it.</p>
+<p>A few questions show whether a review is real.</p>
+<ul>
+<li>Can the reviewer see the inputs and the reasons, or only the answer?</li>
+<li>Do they have enough time on each case to disagree?</li>
+<li>Can they overrule without asking permission?</li>
+<li>Does anyone measure how often they do? If the answer is never, the review is probably not doing anything.</li>
+</ul>
+
+<h2>What is human in the loop in agentic AI?</h2>
+<p>An agent takes many small actions in sequence, so asking a person to approve each one defeats the point of using it. The workable pattern is to sort actions by what they can break. Reversible, low-stakes actions run on their own. Actions that are hard to undo wait for approval: sending money, sending a message outside the organisation, deleting records. Everything is logged, and someone can always stop the run.</p>
+<p class="work"><strong>Where this meets my work.</strong> <a href="https://civfarmer.github.io/case-studies/sentinel.html">Sentinel</a>, a readiness assessor I built, works out a system's likely risk tier under the EU AI Act and lists the oversight controls that tier calls for, including override, pause and stop authority. It is decision support, not a legal classification.</p><p><em>First published at <a href="https://civfarmer.github.io/briefings/what-is-human-in-the-loop-ai.html">https://civfarmer.github.io/briefings/what-is-human-in-the-loop-ai.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
+<item><title>When do you need a transfer impact assessment?</title><link>https://civfarmer.github.io/briefings/when-do-you-need-a-transfer-impact-assessment.html</link><guid isPermaLink="true">https://civfarmer.github.io/briefings/when-do-you-need-a-transfer-impact-assessment.html</guid><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Weekly answer</category><description>You need a transfer impact assessment (TIA) when personal data leaves the EU under standard contractual clauses. When it is required and what goes in it.</description><content:encoded><![CDATA[<p><strong>Short answer.</strong> You need a transfer impact assessment (TIA) when you send personal data from the EU to a country the European Commission has not judged adequate, and you rely on a contractual safeguard, most often the standard contractual clauses. Where the Commission has judged a country adequate, which is called an adequacy decision, you do not need one. The UK asks for the same kind of assessment and calls it a transfer risk assessment (TRA). Switzerland expects one too.</p><h2>What is a transfer impact assessment?</h2>
+<p>It is a written answer to one question. Would the law and practice of the destination country, above all government access to data, stop the recipient from keeping the promises in the transfer contract? If the answer is yes, the assessment records what extra measures close the gap, or that the transfer should not go ahead.</p>
+<p>The phrase appears nowhere in the GDPR. The duty comes from the EU Court of Justice in Schrems II (Case C-311/18, 16 July 2020). The standard contractual clauses are model contract terms the Commission publishes for these transfers, and the 2021 version wrote the duty into the contract. Under Clause 14 both parties confirm they have assessed the destination's laws and practices, and they must document that assessment and give it to a regulator who asks.</p>
+
+<h2>When is a transfer impact assessment required?</h2>
+<ul>
+<li><strong>Required.</strong> Transfers that rely on a safeguard under Article 46 of the GDPR: the standard contractual clauses, binding corporate rules, or another approved mechanism.</li>
+<li><strong>Not required.</strong> Transfers covered by an adequacy decision under Article 45. The European Commission has already judged the destination, so the exporter does not repeat the exercise.</li>
+<li><strong>A different test.</strong> Transfers under an Article 49 exception, such as explicit consent. No assessment of this kind is needed, but the exceptions are narrow and are not a basis for routine transfers.</li>
+</ul>
+
+<h2>Do you need a transfer impact assessment for transfers to the United States?</h2>
+<p>It depends on the recipient. A US organisation certified under the EU-US Data Privacy Framework is covered by the adequacy decision of 10 July 2023, so no transfer impact assessment is required. A US recipient that is not certified needs the clauses and the assessment.</p>
+<p>The framework has been challenged. The General Court upheld it on 3 September 2025 (Latombe v Commission, Case T-553/23). An appeal to the Court of Justice (Case C-703/25 P) was still pending when this page was written. The decision stays in force unless the Court or the Commission says otherwise.</p>
+<p>Two earlier arrangements, Safe Harbour and Privacy Shield, were struck down in 2015 and 2020. Many exporters therefore keep an assessment on file for their important US transfers even where the framework covers them. I would do the same for any transfer the business cannot run without.</p>
+
+<h2>Is a transfer impact assessment the same in the UK and Switzerland?</h2>
+<p><strong>United Kingdom.</strong> The regulator, the ICO, calls it a transfer risk assessment. It is needed when you rely on the International Data Transfer Agreement or the UK Addendum to the EU clauses. Since 5 February 2026 the statute calls the underlying standard the data protection test: protection after the transfer must be "not materially lower" than under UK law. That replaced the earlier test, which followed EU case law.</p>
+<p><strong>Switzerland.</strong> The Federal Act on Data Protection works on similar lines. Where the Federal Council has not listed the destination as adequate, exporters normally use the EU clauses with Swiss amendments, and the federal data protection commissioner expects an assessment of the destination's law. Certified US recipients have been covered by the Swiss-US Data Privacy Framework since 15 September 2024.</p>
+
+<h2>What goes into a transfer impact assessment?</h2>
+<p>The European Data Protection Board's Recommendations 01/2020 set out six steps. In plain terms:</p>
+<ol>
+<li>Map the transfer: what data, to whom, where it is stored and who can reach it, including onward transfers and remote access.</li>
+<li>Name the transfer tool you rely on.</li>
+<li>Assess the destination: which laws let public authorities reach the data, how those laws are used in practice, and what remedy an individual has.</li>
+<li>Decide on extra measures if there is a gap. Technical measures carry most weight, such as encryption where the keys stay in Europe.</li>
+<li>Take any formal steps those measures need.</li>
+<li>Record the conclusion and set a date to review it.</li>
+</ol>
+
+<h2>Is there a transfer impact assessment template?</h2>
+<p>There is no single official form. The EDPB's recommendations set out the steps, not a form. France's regulator, the CNIL, publishes a practical guide to carrying one out, and the UK's ICO publishes guidance on its transfer risk assessment.</p>
+<p>A template is a starting point. The failure I would look for first is one template filled in once and reused for every transfer. An assessment shows a regulator that someone looked at a transfer only if it describes that particular transfer.</p>
+<p class="work"><strong>Where this meets my work.</strong> <a href="https://civfarmer.github.io/case-studies/frontier.html">Frontier</a> is a transfer assessor I built. It takes a transfer through the EU, Swiss and UK rules in one pass and exports a record of its reasoning for review. It is decision support, not legal advice.</p><p><em>First published at <a href="https://civfarmer.github.io/briefings/when-do-you-need-a-transfer-impact-assessment.html">https://civfarmer.github.io/briefings/when-do-you-need-a-transfer-impact-assessment.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
+<item><title>What is the OFAC 50 Percent Rule?</title><link>https://civfarmer.github.io/briefings/what-is-the-ofac-50-percent-rule.html</link><guid isPermaLink="true">https://civfarmer.github.io/briefings/what-is-the-ofac-50-percent-rule.html</guid><pubDate>Sat, 05 Dec 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Weekly answer</category><description>The OFAC 50 Percent Rule blocks any entity owned 50 percent or more by blocked persons, even if it is on no list. How it works, and the EU and UK versions.</description><content:encoded><![CDATA[<p><strong>Short answer.</strong> The OFAC 50 Percent Rule is a US sanctions rule. Any entity owned 50 percent or more by one or more blocked persons is itself treated as blocked, even though its name appears on no sanctions list. A blocked person is someone whose property must be frozen under US sanctions, usually because they are on the SDN list kept by OFAC, the US Treasury's sanctions office. The rule counts direct and indirect ownership and adds the stakes of different blocked persons together. It does not look at control.</p><h2>How does the 50 Percent Rule work?</h2>
+<p>Four examples cover most cases.</p>
+<ol>
+<li>A blocked person owns 50 percent of Company A. Company A is blocked.</li>
+<li>Two blocked persons each own 25 percent of Company B. Their stakes are added together, so Company B is blocked. It makes no difference that they were listed under different sanctions programmes.</li>
+<li>A blocked person owns 50 percent of Company A, and Company A owns 50 percent of Company C. Company C is blocked, because Company A is itself a blocked person.</li>
+<li>A blocked person owns 49 percent of Company D and chooses its directors. Company D is not blocked by the rule.</li>
+</ol>
+<p>OFAC's guidance dates from 13 August 2014. It is separate from the US Commerce Department's Affiliates Rule, which applies a similar 50 percent test to export-control lists and is suspended until 10 January 2027.</p>
+
+<h2>Does the 50 Percent Rule cover control?</h2>
+<p>No. OFAC says the rule "speaks only to ownership and not to control". A company run by a blocked person who owns less than half of it is not automatically blocked. OFAC still urges caution with such companies, because it can list them directly and because dealing with them may involve the blocked person in other ways.</p>
+<p>On 31 March 2026 OFAC added an advisory on sham transactions. Where a blocked person keeps a real interest behind a formal transfer, or behind a holding kept under 50 percent, OFAC may still treat the property as blocked.</p>
+<p>The rule follows current ownership. Property that was frozen while an entity was blocked generally stays frozen until OFAC says otherwise.</p>
+
+<h2>Is the 50 Percent Rule the same in the EU and the UK?</h2>
+<p>No. The three tests differ on the threshold, on adding stakes together, and on control.</p>
+<div class="tw"><table class="tt">
+<thead><tr><th></th><th>Ownership threshold</th><th>Stakes added together?</th><th>Control</th></tr></thead>
+<tbody>
+<tr><th>United States</th><td>50 percent or more</td><td>Yes</td><td>Not part of the rule</td></tr>
+<tr><th>European Union</th><td>50 percent or more of ownership rights, or a majority interest</td><td>Yes</td><td>A separate test. Ownership or control is enough.</td></tr>
+<tr><th>United Kingdom</th><td>More than 50 percent of shares or voting rights</td><td>Not automatically</td><td>A separate test. Ownership or control is enough.</td></tr>
+</tbody></table></div>
+<p>So a company owned exactly 50 percent by a listed person is caught in the United States and presumed to be caught in the EU. It falls outside the UK ownership test, though the UK control test may still catch it.</p>
+<p>The EU position is set out mainly in Council guidance, the Best Practices. They moved from "more than 50 percent" to "50 percent or more" in July 2024 and confirmed that the holdings of several listed persons are added together. In EM System (Case C-84/24, 12 March 2026) the EU Court of Justice held that a listed person's 50 percent holding raises a presumption of control over the company and its funds, which the company or the listed person can rebut.</p>
+<p>In the UK, holdings are combined only where there is something like a joint arrangement between the holders. The UK test is under review: OFSI ran a call for evidence on ownership and control in 2026, and the test had not changed when this page was written. OFAC and OFSI, its UK counterpart, published a joint comparison of the two regimes on 23 June 2026.</p>
+
+<h2>Is sanctions screening enough to meet the 50 Percent Rule?</h2>
+<p>Not if screening means checking a name against a list. The company the rule catches is, by definition, on no list. Screening a name tells you whether that name is listed. It does not tell you who owns the company, or who owns its owners.</p>
+<p>Meeting the rule means getting ownership information, following it up the chain, adding the stakes together, and keeping a dated record of what you checked. Ownership changes, so the record needs a date.</p>
+<p class="work"><strong>Where this meets my work.</strong> This is the gap my <a href="https://civfarmer.github.io/case-studies/sanctions-suite.html">Sanctions Suite</a> was built around. It pairs a screening desk with an ownership-exposure graph, and it works from a dated, checksummed snapshot of the lists so a result can be reproduced later.</p><p><em>First published at <a href="https://civfarmer.github.io/briefings/what-is-the-ofac-50-percent-rule.html">https://civfarmer.github.io/briefings/what-is-the-ofac-50-percent-rule.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
+</channel>
+</rss>
