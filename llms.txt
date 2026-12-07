@@ -93,7 +93,7 @@ Applied systems and forecasting:
 - Mapping Real-Time Regulatory Impacts to Asset Vulnerability Under Strict API Budgets (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24885872) — https://civfarmer.github.io/publications/phase1-preprints/meridian-regulatory-impact-mapping.html — PDF (17 pages): https://civfarmer.github.io/publications/phase1-preprints/meridian-regulatory-impact-mapping.pdf
 - Comparative Efficacy of Holt-Winters, ETS and Croston Methods in Multi-Industry Rolling-Origin Backtesting (2026, preprint, Version 1.1, October 2026; DOI: https://doi.org/10.5281/zenodo.23462158) — https://civfarmer.github.io/publications/phase1-preprints/vantage-forecasting-backtesting.html — PDF (18 pages): https://civfarmer.github.io/publications/phase1-preprints/vantage-forecasting-backtesting.pdf
 
-Practitioner handbook (grey literature):
+Practitioner handbook:
 
 - Nobody Else Is Coming: An Operator's Playbook for Crisis, Compliance and Capital (first edition, October 2026, corrected December 2026; DOI: https://doi.org/10.5281/zenodo.24864664) — a method for taking charge of a problem nobody owns in a small organisation, applied to crisis and cash, compliance architecture and project finance; its worked cases are invented illustrations, not records — https://civfarmer.github.io/publications/nobody-else-is-coming.html
   The three worked cases, as case studies (illustrations, not records: the organisations, figures and people are invented; each links to its chapter):
