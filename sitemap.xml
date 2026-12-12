@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://civfarmer.github.io/</loc>
-    <lastmod>2026-12-12T03:45:00+01:00</lastmod>
+    <lastmod>2026-12-12T22:00:00+01:00</lastmod>
   </url>
   <url>
     <loc>https://civfarmer.github.io/privacy.html</loc>
@@ -10,7 +10,11 @@
   </url>
   <url>
     <loc>https://civfarmer.github.io/docs/CV-Christopher-Farmer.pdf</loc>
-    <lastmod>2026-07-28T23:57:57+02:00</lastmod>
+    <lastmod>2026-12-12T22:00:00+01:00</lastmod>
+  </url>
+  <url>
+    <loc>https://civfarmer.github.io/docs/CV-Christopher-Farmer.md</loc>
+    <lastmod>2026-12-12T22:00:00+01:00</lastmod>
   </url>
   <url>
     <loc>https://civfarmer.github.io/case-studies/index.html</loc>
@@ -398,7 +402,7 @@
   </url>
   <url>
     <loc>https://civfarmer.github.io/fr/</loc>
-    <lastmod>2026-12-12T03:45:00+01:00</lastmod>
+    <lastmod>2026-12-12T22:00:00+01:00</lastmod>
   </url>
   <url>
     <loc>https://civfarmer.github.io/fr/case-studies/index.html</loc>
@@ -498,7 +502,7 @@
   </url>
   <url>
     <loc>https://civfarmer.github.io/de/</loc>
-    <lastmod>2026-12-12T03:45:00+01:00</lastmod>
+    <lastmod>2026-12-12T22:00:00+01:00</lastmod>
   </url>
   <url>
     <loc>https://civfarmer.github.io/de/case-studies/index.html</loc>

@@ -5,6 +5,7 @@
 The live platforms on this site run client-side: everything computes in the visitor's browser, so no subject data ever leaves the page. All platform data is synthetic or a dated, frozen local dataset. The tools are decision-support, not legal advice, and not systems of record.
 
 - Home: https://civfarmer.github.io/
+- CV (plain text, the same wording as the PDF; read this one first): https://civfarmer.github.io/docs/CV-Christopher-Farmer.md
 - CV (PDF): https://civfarmer.github.io/docs/CV-Christopher-Farmer.pdf
 - Sitemap: https://civfarmer.github.io/sitemap.xml
 - Contact card (phone-friendly): https://civfarmer.github.io/CV/
