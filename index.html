@@ -319,8 +319,8 @@
   .herobg-alt{display:none}
   body[data-view="experience"] .herobg-alt[data-for="experience"],body[data-view="warroom"] .herobg-alt[data-for="warroom"],body[data-view="expertise"] .herobg-alt[data-for="expertise"],body[data-view="credentials"] .herobg-alt[data-for="credentials"]{display:block}
   .herobg{position:absolute;left:0;right:0;top:0;height:clamp(420px,64vh,700px);z-index:0;overflow:hidden;pointer-events:none}
-  .herobg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:.72}
-  html[data-theme="light"] .herobg video{opacity:.6}
+  .herobg video,.herobg img.herobg-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:.72}
+  html[data-theme="light"] .herobg video,html[data-theme="light"] .herobg img.herobg-v{opacity:.6}
   .herobg-wash{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in oklab,var(--bg) 92%,transparent) 0%,color-mix(in oklab,var(--bg) 55%,transparent) 34%,color-mix(in oklab,var(--bg) 14%,transparent) 66%,transparent 100%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 58%,transparent) 0%,transparent 26%,transparent 60%,var(--bg) 100%)}
   #v-overview .wrap.hero{z-index:1}
   .herobg-alt video{opacity:.55}
@@ -541,6 +541,14 @@
   /* Phone: one line of small capitals above the headline, not three blocks */
 
   .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+  /* phones: the four headline figures drift past slowly in a loop; drag, swipe or scroll to move them faster either way */
+  @media(max-width:820px){
+    #v-overview .hero>.stats{display:flex;grid-template-columns:none;overflow-x:auto;gap:12px;padding:2px 0 4px;margin-inline:-16px;scroll-snap-type:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+    #v-overview .hero>.stats::-webkit-scrollbar{display:none}
+    #v-overview .hero>.stats .stat{flex:0 0 62%;max-width:250px;scroll-snap-align:none}
+  }
+  @media(min-width:821px){ #v-overview .hero>.stats .stat.clone{display:none} }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","jobTitle":"AI Governance Adviser and Systems Builder","description":"A legally trained adviser and systems builder who takes ownership of ambiguous, high-stakes problems spanning law, enterprise risk, finance, people, operations and technology — converting analysis into decisions, control architecture and working systems. Specialist depth in legal operations and regulatory change, enterprise risk and internal controls, financial-crime and sanctions compliance, AI governance and cross-border data transfer.","url":"https://civfarmer.github.io/","image":"https://civfarmer.github.io/assets/img/portrait-2026-12.jpg","email":"mailto:civfarmer@gmail.com","telephone":"+33682913780","homeLocation":{"@type":"Place","name":"Geneva, Switzerland","address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"}},"address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"},"sameAs":["https://www.linkedin.com/in/civfarmer","https://github.com/civfarmer","https://orcid.org/0009-0009-4995-2516","https://independent.academia.edu/civfarmer","https://dev.to/civfarmer","https://medium.com/@civfarmer","https://civfarmer.substack.com","https://www.goodreads.com/civfarmer","https://vimeo.com/civfarmer"],"identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0009-4995-2516"},"alumniOf":["University of Worcester","Goldsmiths, University of London"],"knowsAbout":["Enterprise Transformation","Executive Advisory","Legal Operations","Regulatory Change","Enterprise Risk Management","Internal Controls","Business Continuity","Organisational Resilience","Operating Model Design","RegTech","Legal Engineering","Compliance Technology","Sanctions","Anti-Money Laundering","Financial Crime Compliance","Export Controls","AI Governance","Internal Investigations","Asset Tracing","Beneficial Ownership","Risk Intelligence","Economic Coercion","Regulatory Compliance","GDPR","Python"]}
@@ -720,7 +728,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
   <main id="maincontent" tabindex="-1">
     <!-- the washed clip behind the Overview, Projects and Contact views (one element, shared) -->
     <div class="herobg" aria-hidden="true">
-      <video class="herobg-v" muted loop playsinline preload="none" poster="assets/video/hero-backdrop-poster.jpg" data-mp4="assets/video/hero-backdrop.mp4" data-webm="assets/video/hero-backdrop.webm" tabindex="-1"></video>
+      <img class="herobg-v" src="assets/video/hero-backdrop-poster.jpg" alt="" decoding="async">
       <div class="herobg-wash"></div>
     </div>
     <!-- one clip each for Experience, Crisis playbook, Expertise and Credentials (only the one on screen is loaded) -->
@@ -1812,5 +1820,32 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
 <script>(function(){document.querySelectorAll('.langdd').forEach(function(d){var b=d.querySelector('.langbtn'),m=d.querySelector('.langmenu');b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');});});document.addEventListener('click',function(){document.querySelectorAll('.langmenu').forEach(function(m){m.hidden=true;});document.querySelectorAll('.langbtn').forEach(function(b){b.setAttribute('aria-expanded','false');});});})();</script><script>document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-open]');if(l&&!(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)){e.preventDefault();}var a=e.target.closest&&e.target.closest('a[data-doc]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(typeof openDoc!=='function')return;e.preventDefault();e.stopPropagation();openDoc(a.getAttribute('href'),a.getAttribute('data-doc'));},true);</script><script>(function(){var dlg=null;function open(b){var lane=b.closest('.lane'),d=document.getElementById(b.getAttribute('aria-controls'));if(!lane||!d)return;if(!dlg){dlg=document.createElement('dialog');dlg.className='lanedlg';dlg.innerHTML='<div class="ld-top"><div><h3></h3><p></p></div><button class="ld-x" type="button">Close</button></div><div class="ld-body"></div>';document.body.appendChild(dlg);dlg.querySelector('.ld-x').addEventListener('click',function(){dlg.close();});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});}
 dlg.querySelector('h3').textContent=lane.querySelector('h3').textContent;dlg.querySelector('.ld-top p').textContent=lane.querySelector('.lane-t p').textContent;var body=dlg.querySelector('.ld-body');body.innerHTML='';var c=d.cloneNode(true);c.hidden=false;c.removeAttribute('id');body.appendChild(c);body.scrollTop=0;dlg.showModal();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lane-more');if(b){e.preventDefault();e.stopImmediatePropagation();open(b);return;}var a=e.target.closest&&e.target.closest('.lanedlg a');if(a&&dlg&&dlg.open){dlg.close();}},true);})();</script>
+<script>
+(function(){
+  var row=document.querySelector('#v-overview .hero>.stats'); if(!row) return;
+  var tiles=[].slice.call(row.querySelectorAll('.stat')); if(tiles.length<2) return;
+  var mq=window.matchMedia('(max-width:820px)'), still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still) return;
+  /* a second copy of the tiles makes the loop seamless; a tap on a copy opens the original's pop-up */
+  tiles.forEach(function(t){ var c=t.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden','true'); c.removeAttribute('tabindex');
+    c.addEventListener('click',function(){ t.click(); }); row.appendChild(c); });
+  var SPEED=20, pos=0, last=0, holdUntil=0, down=false, mine=-1;
+  function span(){ return row.children[tiles.length].offsetLeft-row.children[0].offsetLeft; }
+  function wrap(){ var w=span(); if(w<=0) return; if(pos>=w*1.5) pos-=w; else if(pos<w*0.5) pos+=w; }
+  row.addEventListener('scroll',function(){ if(Math.abs(row.scrollLeft-mine)>1.5){ pos=row.scrollLeft; wrap(); if(Math.abs(pos-row.scrollLeft)>1){ mine=Math.round(pos); row.scrollLeft=mine; } holdUntil=performance.now()+1400; } },{passive:true});
+  ['pointerdown','touchstart'].forEach(function(e){ row.addEventListener(e,function(){down=true},{passive:true}); });
+  ['pointerup','pointercancel','touchend','touchcancel','mouseleave'].forEach(function(e){ row.addEventListener(e,function(){down=false;holdUntil=performance.now()+1400},{passive:true}); });
+  row.addEventListener('wheel',function(e){ if(!mq.matches) return; var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; if(!d) return; e.preventDefault(); pos+=d; wrap(); mine=Math.round(pos); row.scrollLeft=mine; holdUntil=performance.now()+1400; },{passive:false});
+  function frame(now){
+    var dt=Math.min(64,now-(last||now)); last=now;
+    if(mq.matches&&!down&&now>holdUntil&&!document.hidden&&row.offsetParent&&!document.querySelector('dialog[open]')){
+      var r=row.getBoundingClientRect();
+      if(r.bottom>0&&r.top<innerHeight){ pos+=SPEED*dt/1000; wrap(); mine=Math.round(pos); if(row.scrollLeft!==mine) row.scrollLeft=mine; }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
