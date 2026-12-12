@@ -214,6 +214,14 @@ html[data-theme="light"] .bf-plane.a{opacity:.5}
 html[data-theme="light"] .bf-plane.b{opacity:.32}
 @keyframes bf-fly-a{0%{transform:translate(-60vw,2vh) rotate(-3deg)}62%{transform:translate(112vw,-7vh) rotate(-3deg)}100%{transform:translate(112vw,-7vh) rotate(-3deg)}}
 @keyframes bf-fly-b{0%{transform:translate(118vw,0) scaleX(-1)}55%{transform:translate(-50vw,3vh) scaleX(-1)}100%{transform:translate(-50vw,3vh) scaleX(-1)}}
-@media(max-width:820px){.bf-plane.b{display:none}.bf-plane svg{width:34px}}
+.bf-plane.c{top:8%;opacity:.3;animation:bf-fly-a 96s linear infinite;animation-delay:-52s}
+.bf-plane.c svg{width:32px}
+.bf-plane.c .trail{width:min(26vw,320px);height:1.5px}
+.bf-plane.d{top:22%;opacity:.2;animation:bf-fly-b 150s linear infinite;animation-delay:-20s}
+.bf-plane.d svg{width:20px}
+.bf-plane.d .trail{width:min(16vw,190px);height:1px}
+html[data-theme="light"] .bf-plane.c{opacity:.38}
+html[data-theme="light"] .bf-plane.d{opacity:.26}
+@media(max-width:820px){.bf-plane.b,.bf-plane.d{display:none}.bf-plane svg{width:34px}}
 @media (prefers-reduced-motion:reduce){.bf-air{display:none}}
 @media print{.bf-air{display:none !important}}
