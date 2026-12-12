@@ -467,7 +467,10 @@
   .cqr small{display:block;font-weight:500;color:var(--muted);font-family:var(--font-mono);font-size:11.5px;margin-top:3px}
   /* Reviewer fixes: name on the first desktop screen, lanes three across with one proof line each, headed link panel on desktop only, figures two by two on phones */
   .heroname{display:none}
-  @media(min-width:961px){ .heroname{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(20px,1.9vw,25px);letter-spacing:.01em;color:var(--ink);margin-bottom:12px} }
+  @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url('../assets/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2')}
+  @media(min-width:961px){ .heroname{display:block;font-family:"Cormorant Garamond","Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(34px,3.2vw,44px);letter-spacing:.005em;line-height:1.05;color:var(--ink);margin-bottom:10px;text-shadow:0 0 8px var(--bg),0 0 14px var(--bg)} .side .brand .nm{font-size:14.5px;letter-spacing:0;white-space:nowrap} }
+  @media(max-width:960px){ .topbar .brand .nm{font-size:14px!important;letter-spacing:0} }
+  @media(max-width:380px){ .topbar .brand .nm .mi{display:none} }
   @media(min-width:821px){ .hero.has-photo .heromain::before{width:calc(clamp(150px,15vw,206px) + 52px)} }
   .lane-wide{grid-column:1/-1}
   @media(min-width:1180px){ .lanes-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch} .lanes-grid .lane-wide{grid-column:auto} }
@@ -687,19 +690,19 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     <div class="brand">
       <div class="crest">CF</div>
       <img class="portrait" alt="Christopher Farmer">
-      <div><div class="nm">Christopher Farmer</div><div class="rl">Berater für KI-Governance und Systementwickler, juristisch ausgebildet</div></div>
+      <div><div class="nm">Christopher <span class="mi">I.&#8239;V.&nbsp;</span>Farmer</div><div class="rl">Berater für KI-Governance und Systementwickler, juristisch ausgebildet</div></div>
     </div>
     <nav class="main" id="nav">
       <a href="#overview" data-view="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Übersicht</span><span class="kbd">1</span></a>
       <a href="#projects" data-view="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projekte</span><span class="kbd">2</span></a>
-      <a href="case-studies/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Fallstudien</span></a>
+      <a href="../case-studies/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Fallstudien</span></a>
       <a href="#experience" data-view="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Erfahrung</span><span class="kbd">3</span></a>
       <a href="#warroom" data-view="warroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Krisenhandbuch</span><span class="kbd">4</span></a>
       <a href="#expertise" data-view="expertise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 3.3 1-6.1L3 8.9 9 8z"/></svg><span>Expertise</span><span class="kbd">5</span></a>
       <a href="#credentials" data-view="credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span>Qualifikationen</span><span class="kbd">6</span></a>
-      <a href="briefings/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg><span>Briefings</span></a>
-      <a href="publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg><span>Publikationen</span></a>
-      <a href="publications/research-lab.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v7L5 20h14l-5-10V3"/><path d="M8 15h8"/></svg><span>Forschungslabor</span></a>
+      <a href="../briefings/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg><span>Briefings</span></a>
+      <a href="../publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg><span>Publikationen</span></a>
+      <a href="../publications/research-lab.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v7L5 20h14l-5-10V3"/><path d="M8 15h8"/></svg><span>Forschungslabor</span></a>
       <a href="#contact" data-view="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Kontakt</span><span class="kbd">7</span></a>
     </nav>
     <div class="foot">
@@ -739,7 +742,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     </div>
     <div class="langdd desk"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache: Deutsch"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>DE</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-desk" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../index.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="../fr/index.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="true" data-lang="de"><a href="#" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
     <div class="topbar">
-      <a class="brand" href="#overview" aria-label="Christopher Farmer, zur Übersicht"><div class="nm" style="font-size:15px">Christopher Farmer</div></a>
+      <a class="brand" href="#overview" aria-label="Christopher Farmer, zur Übersicht"><div class="nm" style="font-size:15px">Christopher <span class="mi">I.&#8239;V.&nbsp;</span>Farmer</div></a>
       <div class="tbacts">
         <div class="langdd bar"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache: Deutsch"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>DE</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-bar" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../index.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="../fr/index.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="true" data-lang="de"><a href="#" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
         <a class="btn primary" href="../docs/CV-Christopher-Farmer.pdf" data-doc="Christopher Farmer – CV" target="_blank" rel="noopener" aria-label="CV öffnen">CV</a>
@@ -753,7 +756,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
       <div class="wrap hero has-photo">
         <div class="herowrap">
           <div class="heromain">
-            <div class="heroname">Christopher Farmer</div>
+            <div class="heroname">Christopher&nbsp;I.&#8239;V.&nbsp;Farmer</div>
             <div class="eyebrow">Genf · Schweizer Aufenthaltsbewilligung B – arbeitsberechtigt, kein Bewilligungsgesuch des Arbeitgebers nötig · ab sofort verfügbar</div>
         <h1 class="htag htag-h1" style="margin-top:14px">Berater für KI-Governance und Systementwickler, juristisch ausgebildet</h1>
         <div class="eyebrow" style="margin-top:6px">Agentische Workflows, Leitplanken und menschliche Überprüfung · Regulatorische Vorgaben als funktionierende Werkzeuge · Governance, Risiko und Forschung</div>
@@ -816,7 +819,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p class="subtle" style="margin-top:12px">Wie ich arbeite</p>
               <p>Die Einführung ist zuerst ein Governance-Problem und erst danach ein Schulungsproblem. Ich lege fest, was das System selbstständig tun darf, wofür es seinen Lösungsweg offenlegen muss und wo ein Mensch unterschreibt – entsprechend baue oder konfiguriere ich dann und messe die Nutzung statt der Lizenzen. Die Plattformen auf dieser Seite sind mit KI-gestützten Werkzeugen nach genau diesen Regeln entwickelt worden, und jede einzelne sagt ebenso klar, was sie nicht sehen kann, wie was sie sehen kann. Meine veröffentlichten Arbeiten zur Regulierung von KI, zu Sanktionen und zu wirtschaftlichem Zwang sind die rechtspolitische Seite desselben Arguments.</p>
               <p class="subtle" style="margin-top:12px">Belege auf dieser Website</p>
-              <div class="lane-links"><a href="case-studies/sentinel.html">Fallstudie – Sentinel, Prüfwerkzeug für KI-Governance</a><a href="publications/index.html">Publikationen – das Magnitsky-Modell für KI</a><a href="#expertise" onclick="show('expertise');return false">Expertise – Technologie-Stack und Kontrollen</a></div>
+              <div class="lane-links"><a href="../case-studies/sentinel.html">Fallstudie – Sentinel, Prüfwerkzeug für KI-Governance</a><a href="../publications/index.html">Publikationen – das Magnitsky-Modell für KI</a><a href="#expertise" onclick="show('expertise');return false">Expertise – Technologie-Stack und Kontrollen</a></div>
             </div>
           </article>
 
@@ -836,7 +839,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <li><b>Sanctions Suite.</b> Gleicht einen Namen, ein Unternehmen, ein Schiff oder eine ganze eingefügte Liste mit den Sanktions- und Kriminalitätslisten ab und zeigt die kürzeste Kette von Eigentümern, Organmitgliedern und verbundenen Personen zwischen einer unauffällig wirkenden Gegenpartei und einer gelisteten. Einmal geladen, läuft sie auch bei gekappter Internetverbindung; der geprüfte Name verlässt also nie den Raum. Sie liefert einen datierten Nachweis darüber, was gesucht wurde.</li>
               <li><b>FRIS.</b> Die Arbeitsumgebung eines Ermittlers. Verfolgen Sie durch alle Ebenen, wem ein Unternehmen gehört, zeichnen Sie Geldflüsse durch Ketten von Kryptowährungs-Wallets nach, wobei jede Einheit ausgewiesen bleibt, und ermitteln Sie, wer bei der Liquidation eines Unternehmens wie viel erhält. Die Version hier arbeitet mit erfundenen Falldaten.</li>
               <li><b>Meridian.</b> Verfolgt Änderungen der Aufsichts- und Sanktionsbehörden der Schweiz, der EU, des Vereinigten Königreichs und der USA und markiert die börsenkotierten Unternehmen, die von einer Änderung betroffen sein könnten, zur Prüfung durch einen Menschen. Jede Zahl trägt Quelle und Datum. Die Version hier ist ein eingefrorener Export.</li>
-                            <li><b>Walsingham.</b> In grosse Systeme wird heute nur noch selten durch Hacking eingebrochen. Jemand verschafft sich Zugang über die Menschen, die dort arbeiten. 2023 verschaffte ein Anruf beim Helpdesk Angreifern Zugang zu MGM Resorts. Im selben Jahr wurden nach Darstellung von Clorox Anrufern, die sich als Mitarbeitende ausgaben, die Passwörter des Unternehmens einfach herausgegeben; Clorox verklagt deshalb seinen IT-Dienstleister auf USD 380 Millionen. 2026 übergab Revolut Kundendaten an jemanden, der sich als Behörde ausgab, und das E-Mail-Konto eines einzigen Mitarbeiters war der Zugang zu einer der grössten Banken Indiens. Oft beginnt es mit einem alten, geleakten Passwort, das an jedem Konto ausprobiert wird, das sich mit Ihnen in Verbindung bringen lässt. Sind die Angreifer einmal in einem Konto, arbeiten sie sich von dort in den Rest Ihres Lebens vor, nicht nur in Ihre E-Mails. Ihre Gewohnheiten beim Posten können verraten, wo Sie wohnen. Die Angreifer fertigen womöglich Standbilder von Ihnen aus öffentlichen Strassenkameras an, vielleicht mit Ihren Kindern darauf, und setzen diese ein, um Sie bei der Arbeit zu etwas zu bringen, das Sie sonst nicht tun würden. Ein Angriff kann heute mit einer Drohung in der realen Welt verbunden sein. Fehler haben hier einen hohen Preis, und Walsingham ist dafür gebaut, Ihnen diesen Preis zu ersparen. Es zeigt Mitarbeitenden in sensiblen Funktionen, was ein Fremder über sie herausfinden könnte: geleakte Passwörter, ihre Wohnadresse, ihre Reisen und, wenn sie es selbst einschalten, wo öffentliche Kameras sie erfassen. Nur sie selbst sehen den Bericht; so können sie aufräumen und eine Bedrohung erkennen, wenn sie kommt. Der Risikoverantwortliche des Unternehmens erfährt nur dann etwas, wenn sofort etwas behoben werden muss, etwa ein geleaktes Passwort, das noch in Gebrauch ist. Ich habe es auf der Grundlage des Datenschutzrechts der EU, des Vereinigten Königreichs und der Schweiz konzipiert. Es ist privat und wird auf dieser Website nicht gezeigt.</li>
+                            <li><b>Walsingham.</b> In grosse Systeme wird heute nur noch selten durch Hacking eingebrochen. Jemand verschafft sich Zugang über einen der Menschen, die dort arbeiten. 2023 verschaffte ein einziger Anruf bei einem Helpdesk Angreifern Zugang zu MGM Resorts. Im selben Jahr wurden nach Darstellung von Clorox Anrufern, die sich als Mitarbeitende ausgaben, die Passwörter des Unternehmens einfach herausgegeben; Clorox verklagt deshalb seinen IT-Dienstleister auf USD 380 Millionen. 2026 übergab Revolut Kundendaten an jemanden, der sich als Behörde ausgab, und das E-Mail-Konto eines einzigen Mitarbeiters war der Zugang zu einer der grössten Banken Indiens. Jedes Mal war ein einzelner Mensch die Schwachstelle. Oft beginnt es mit einem alten, geleakten Passwort, das an jedem Konto ausprobiert wird, das sich mit dieser Person in Verbindung bringen lässt. Von dort arbeitet sich ein Angreifer weiter vor: wo sie wohnt, wie sie reist, was öffentliche Strassenkameras von ihrem Tagesablauf zeigen. Das genügt, um jemanden in der realen Welt unter Druck zu setzen, damit er bei der Arbeit etwas tut, das er sonst nicht tun würde. Fehler haben hier einen hohen Preis, und Walsingham ist dafür gebaut, dieses Risiko so weit wie möglich zu mindern. Es zeigt Mitarbeitenden in sensiblen Funktionen, was ein Fremder über sie herausfinden könnte, damit sie aufräumen und eine Bedrohung erkennen können, wenn sie kommt. Nur sie selbst sehen den Bericht, und der Risikoverantwortliche erfährt nur dann etwas, wenn sofort etwas behoben werden muss. Konzipiert auf der Grundlage des Datenschutzrechts der EU, des Vereinigten Königreichs und der Schweiz. Das Live-System ist privat. <a href="../projects/walsingham/index.html" target="_blank" rel="noopener">Rundgang mit erfundenen Daten ansehen</a>.</li>
               <li><b>Lineage.</b> Zeigt, welches Unternehmen in einer Unternehmensgruppe über welchem steht, anhand des Registers, das die Banken selbst verwenden müssen.</li>
             </ul>
                 <p class="subtle" style="margin-top:12px">Belege</p>
@@ -850,7 +853,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p class="subtle" style="margin-top:12px">Wie ich arbeite</p>
               <p>Das Recht ist der Input, nicht der Output: Ich übersetze die Pflicht in die Kontrolle, die Kontrolle in den Workflow und den Workflow in Nachweise, die einer Inspektion standhalten. LL.M. in Legal Practice (Masterarbeit mit Distinction bewertet) und die regulatorische Bandbreite, die ein Genfer Team tatsächlich braucht – Datenschutzrecht des Vereinigten Königreichs, der EU und der Schweiz, Sanktionen und Exportkontrollen, die KI-Verordnung der EU (AI Act), Entwicklungen bei FINMA und DORA –, wobei das Vertragsmanagement über den gesamten Lebenszyklus sowie die Berichterstattung an Verwaltungsrat und Revision zur selben Aufgabe gehören.</p>
               <p class="subtle" style="margin-top:12px">Belege auf dieser Website</p>
-              <div class="lane-links"><a href="case-studies/frontier.html">Fallstudie – Frontier</a><a href="case-studies/sanctions-suite.html">Fallstudie – Sanctions Suite</a><a href="case-studies/fris.html">Fallstudie – FRIS</a><a href="case-studies/meridian.html">Fallstudie – Meridian</a><a href="case-studies/ground-truth.html">Fallstudie – Ground Truth (Veritas, Lineage)</a><a href="#expertise" onclick="show('expertise');return false">Expertise – Regelwerke, Kontrollen, Technologie-Stack</a><a href="#warroom" onclick="show('warroom');return false">Krisenhandbuch</a><a href="case-studies/index.html">Alle Fallstudien</a></div>
+              <div class="lane-links"><a href="../case-studies/frontier.html">Fallstudie – Frontier</a><a href="../case-studies/sanctions-suite.html">Fallstudie – Sanctions Suite</a><a href="../case-studies/fris.html">Fallstudie – FRIS</a><a href="../case-studies/meridian.html">Fallstudie – Meridian</a><a href="../case-studies/ground-truth.html">Fallstudie – Ground Truth (Veritas, Lineage)</a><a href="#expertise" onclick="show('expertise');return false">Expertise – Regelwerke, Kontrollen, Technologie-Stack</a><a href="#warroom" onclick="show('warroom');return false">Krisenhandbuch</a><a href="../case-studies/index.html">Alle Fallstudien</a></div>
             </div>
           </article>
 
@@ -885,7 +888,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p class="subtle" style="margin-top:12px">Wie ich arbeite</p>
               <p>Ich beginne bei der entscheidenden Einschränkung – der gesetzlichen Pflicht, der Auflage des Geldgebers, der Liquiditätslage oder dem System, auf das alles andere wartet – und richte das Betriebsmodell danach aus: wer entscheidet, welche Nachweise diese Person braucht und welche Schritte eine Maschine übernehmen sollte, damit Menschen sie nicht erledigen müssen. Die Geschäftsleitung erhält eine Entscheidungsvorlage, die Fachleute erhalten einen Workflow, den sie tatsächlich ausführen können, und der Verwaltungsrat erhält ein Register, das er vertreten kann. Die Transformation bei Red Spark fand unter Krisenbedingungen statt, ohne Spielraum für einen Pilotversuch; deshalb sind mir Kontinuitätspläne und die tatsächliche Nutzung ebenso wichtig wie das Zielmodell.</p>
               <p class="subtle" style="margin-top:12px">Belege auf dieser Website</p>
-              <div class="lane-links"><a href="#experience" onclick="show('experience');return false">Erfahrung – das Betriebsmodell mit acht Standorten</a><a href="#warroom" onclick="show('warroom');return false">Krisenhandbuch – Krise, Compliance und Kapital</a><a href="case-studies/helm.html">Fallstudie – Helm</a><a href="../projects/morris-anderson/index.html">Morris Anderson – Portale und Kostenrechner</a><a href="case-studies/vantage.html">Fallstudie – Vantage</a></div>
+              <div class="lane-links"><a href="#experience" onclick="show('experience');return false">Erfahrung – das Betriebsmodell mit acht Standorten</a><a href="#warroom" onclick="show('warroom');return false">Krisenhandbuch – Krise, Compliance und Kapital</a><a href="../case-studies/helm.html">Fallstudie – Helm</a><a href="../projects/morris-anderson/index.html">Morris Anderson – Portale und Kostenrechner</a><a href="../case-studies/vantage.html">Fallstudie – Vantage</a></div>
             </div>
           </article>
           <article class="lane">
@@ -916,7 +919,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p class="subtle" style="margin-top:12px">Wie ich arbeite</p>
               <p>Jede Arbeit mündet in etwas Überprüfbares: ein Mustergesetz, eine messbare Regel oder einen Datensatz. Die Arbeiten sind Preprints, jede mit einem DOI hinterlegt. Forschung und Plattformen sind zwei Seiten desselben Arguments: Die Arbeiten sagen, wie die Regel lauten sollte, und die Werkzeuge zeigen, dass sie sich anwenden lässt.</p>
               <p class="subtle" style="margin-top:12px">Belege auf dieser Website</p>
-              <div class="lane-links"><a href="publications/index.html">Publikationen – die vollständige Liste mit DOI</a><a href="publications/research-lab.html">Forschungslabor – interaktive Modelle</a><a href="case-studies/ground-truth.html">Fallstudie – Ground Truth</a><a href="case-studies/shadow-watch.html">Fallstudie – Shadow Watch</a><a href="publications/map.html">Die Beziehungskarte</a><a href="publications/nobody-else-is-coming.html">Nobody Else Is Coming</a></div>
+              <div class="lane-links"><a href="../publications/index.html">Publikationen – die vollständige Liste mit DOI</a><a href="../publications/research-lab.html">Forschungslabor – interaktive Modelle</a><a href="../case-studies/ground-truth.html">Fallstudie – Ground Truth</a><a href="../case-studies/shadow-watch.html">Fallstudie – Shadow Watch</a><a href="../publications/map.html">Die Beziehungskarte</a><a href="../publications/nobody-else-is-coming.html">Nobody Else Is Coming</a></div>
             </div>
           </article>
 
@@ -926,14 +929,14 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
         <p class="wf-head">Alles auf dieser Website</p>
         <nav class="wayfind" aria-label="Alles auf dieser Website">
           <a href="#projects" onclick="show('projects');return false"><b>Projekte</b><span>Zehn Plattformen – Live-Werkzeuge auf dieser Seite sowie Kundenprojekte</span><i>10</i></a>
-          <a href="case-studies/index.html"><b>Fallstudien</b><span>Wie jede Plattform gebaut ist – und die Dokumente im Härtetest&nbsp;&#8599;</span></a>
+          <a href="../case-studies/index.html"><b>Fallstudien</b><span>Wie jede Plattform gebaut ist – und die Dokumente im Härtetest&nbsp;&#8599;</span></a>
           <a href="#experience" onclick="show('experience');return false"><b>Erfahrung</b><span>Recht, Compliance &amp; Betrieb auf Stufe Verwaltungsrat – die Rollen hinter den Plattformen</span></a>
           <a href="#warroom" onclick="show('warroom');return false"><b>Krisenhandbuch</b><span>Krise, Compliance und Kapital: die Methode, mit drei durchgearbeiteten Fällen</span><i>3</i></a>
           <a href="#expertise" onclick="show('expertise');return false"><b>Expertise</b><span>Wo das Recht auf die Technik trifft – Technologie-Stack, Kontrollen, Rechtsordnungen</span></a>
           <a href="#credentials" onclick="show('credentials');return false"><b>Qualifikationen</b><span>LL.M. (Masterarbeit mit Distinction), Erfahrung in Leitungsgremien, Sprachen</span></a>
-          <a href="publications/index.html"><b>Publikationen</b><span>Das Forschungskorpus – Recht des wirtschaftlichen Zwangs, autonome Systeme, Weltraum&nbsp;&#8599;</span><i>26</i></a>
-          <a href="publications/research-lab.html"><b>Forschungslabor</b><span>Interaktive Modelle, 3D-Demonstrationen und technische Notizen&nbsp;&#8599;</span><i>8</i></a>
-          <a href="briefings/index.html"><b>Briefings</b><span>Kurze Antworten zu KI-Governance, Sanktionen und Datenübermittlungen, jede Woche eine&nbsp;&#8599;</span></a>
+          <a href="../publications/index.html"><b>Publikationen</b><span>Das Forschungskorpus – Recht des wirtschaftlichen Zwangs, autonome Systeme, Weltraum&nbsp;&#8599;</span><i>26</i></a>
+          <a href="../publications/research-lab.html"><b>Forschungslabor</b><span>Interaktive Modelle, 3D-Demonstrationen und technische Notizen&nbsp;&#8599;</span><i>8</i></a>
+          <a href="../briefings/index.html"><b>Briefings</b><span>Kurze Antworten zu KI-Governance, Sanktionen und Datenübermittlungen, jede Woche eine&nbsp;&#8599;</span></a>
           <a href="#contact"><b>Kontakt</b><span>Genf &middot; E-Mail, LinkedIn und Kontaktkarte</span></a>
         </nav>
         <p class="wf-contact"><a href="mailto:civfarmer@gmail.com">civfarmer@gmail.com</a> · <a href="https://www.linkedin.com/in/civfarmer" target="_blank" rel="noopener">linkedin.com/in/civfarmer</a> · Genf · Schweizer Aufenthaltsbewilligung B – arbeitsberechtigt</p>
@@ -970,7 +973,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/shadow-watch/index.html">Starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/shadow-watch/index.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/shadow-watch.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/shadow-watch.html">Fallstudie</a>
                 <span class="note">Eingefrorener öffentlicher Datenbestand · keine rechtlichen Feststellungen</span>
               </div>
             </div>
@@ -989,7 +992,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/sentinel/index.html">Starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/sentinel/index.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/sentinel.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/sentinel.html">Fallstudie</a>
                 <span class="note">Offline · Entscheidungshilfe, keine Rechtsberatung</span>
               </div>
             </div>
@@ -1008,7 +1011,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/helm/helm-platform.dc.html">Starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/helm/helm-platform.dc.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/helm.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/helm.html">Fallstudie</a>
                 <span class="note">Live-App · läuft offline · synthetische Daten</span>
               </div>
             </div>
@@ -1027,7 +1030,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/fris/FRIS-Standalone.html">Starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/fris/FRIS-Standalone.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/fris.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/fris.html">Fallstudie</a>
                 <span class="note">Synthetische Daten</span>
               </div>
             </div>
@@ -1046,7 +1049,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/sanctions-suite/index.html">Öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/sanctions-suite/index.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/sanctions-suite.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/sanctions-suite.html">Fallstudie</a>
                 <span class="note">Läuft vom Netz getrennt (air-gapped) · OpenSanctions, CC BY-NC 4.0</span>
               </div>
             </div>
@@ -1065,7 +1068,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/frontier/index.html">Starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/frontier/index.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/frontier.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/frontier.html">Fallstudie</a>
                 <span class="note">Offline · Entscheidungshilfe, keine Rechtsberatung</span>
               </div>
             </div>
@@ -1083,7 +1086,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/meridian/index.html">Öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/meridian/index.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/meridian.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/meridian.html">Fallstudie</a>
                 <span class="note">Vollständige Plattform · eingefrorener Datensatz</span>
               </div>
             </div>
@@ -1102,7 +1105,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/ground-truth/index.html">Öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/ground-truth/index.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/ground-truth.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/ground-truth.html">Fallstudie</a>
                 <span class="note">Läuft vom Netz getrennt (air-gapped) &middot; datierte Open-Data-Snapshots</span>
               </div>
             </div>
@@ -1121,7 +1124,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <div class="pactions">
                 <a class="plink" data-open href="../projects/vantage/Vantage.dc.html">Starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="../projects/vantage/Vantage.dc.html" target="_blank" rel="noopener">Neuer Tab</a>
-                <a class="plink ghost" href="case-studies/vantage.html">Fallstudie</a>
+                <a class="plink ghost" href="../case-studies/vantage.html">Fallstudie</a>
                 <span class="note">Live-App · läuft offline · synthetische Daten</span>
               </div>
             </div>
@@ -1239,33 +1242,33 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <p><b>Veranschaulichungen, keine Akten.</b> Die Fallbeispiele des Handbuchs beruhen auf erfundenen Organisationen und Zahlen und zeigen die Methode in der Anwendung – eine falsche Abzweigung, ein Dilemma, das die Methode nicht aufgelöst hat, und was es gekostet hat. Es sind keine anonymisierten echten Fälle, und sie enthalten keine Informationen früherer Arbeitgeber, Kunden oder Geldgeber.</p>
         </div>
         <div class="wgrid">
-          <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam – Fallstudie öffnen" onclick="openDoc('publications/cases/charity-that-lost-its-forecast.html','A charity that lost its forecast — worked case')">
+          <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam – Fallstudie öffnen" onclick="openDoc('../publications/cases/charity-that-lost-its-forecast.html','A charity that lost its forecast — worked case')">
             <img class="exthumb" src="../publications/cases/charity-that-lost-its-forecast.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
             <div class="scen">Kapitel 10 · Krise und Liquidität · Fallstudie, 6 Seiten</div>
-            <h3><a class="cardlink" href="publications/cases/charity-that-lost-its-forecast.html" data-doc="Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam – Fallbeispiel">Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam</a></h3>
+            <h3><a class="cardlink" href="../publications/cases/charity-that-lost-its-forecast.html" data-doc="Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam – Fallbeispiel">Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam</a></h3>
             <p>Eine gemeinnützige Gesellschaft ohne Liquiditätsplanung, eine Finanzleitung, die kündigt, und in sechzehn Tagen sind die Löhne fällig. Dreizehn Wochen bis zu einer unterzeichneten Fortführungsannahme: die Dreizehn-Wochen-Planung, die Gläubiger nach Klassen, eine Optionenbewertung mit einer leeren Zeile bei den Pensionsverpflichtungen und das Dilemma, das die Methode nicht aufgelöst hat.</p>
             <div class="wacts">
-              <a class="go" href="publications/cases/charity-that-lost-its-forecast.html" data-doc="Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam – Fallbeispiel" target="_blank" rel="noopener">Fallstudie öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+              <a class="go" href="../publications/cases/charity-that-lost-its-forecast.html" data-doc="Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam – Fallbeispiel" target="_blank" rel="noopener">Fallstudie öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
               <a class="go alt" href="../publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=33" data-doc="Nobody Else Is Coming – Kapitel 10, der Fall">Im Handbuch nachlesen, S. 32–33</a>
             </div>
           </div>
-          <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Vier Wochen, um zu belegen, was geleistet wurde – Fallstudie öffnen" onclick="openDoc('publications/cases/four-weeks-to-prove-what-it-delivered.html','Four weeks to prove what it delivered — worked case')">
+          <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Vier Wochen, um zu belegen, was geleistet wurde – Fallstudie öffnen" onclick="openDoc('../publications/cases/four-weeks-to-prove-what-it-delivered.html','Four weeks to prove what it delivered — worked case')">
             <img class="exthumb" src="../publications/cases/four-weeks-to-prove-what-it-delivered.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
             <div class="scen">Kapitel 11 · Compliance-Architektur · Fallstudie, 6 Seiten</div>
-            <h3><a class="cardlink" href="publications/cases/four-weeks-to-prove-what-it-delivered.html" data-doc="Vier Wochen, um zu belegen, was geleistet wurde – Fallbeispiel">Vier Wochen, um zu belegen, was geleistet wurde</a></h3>
+            <h3><a class="cardlink" href="../publications/cases/four-weeks-to-prove-what-it-delivered.html" data-doc="Vier Wochen, um zu belegen, was geleistet wurde – Fallbeispiel">Vier Wochen, um zu belegen, was geleistet wurde</a></h3>
             <p>Ein Bildungsanbieter, dem eine Prüfung der Fördermittelverwendung mit vier Wochen Vorlauf angekündigt wird, während ein Drittel seiner Lernenden von Subunternehmern unterrichtet wird und niemand für deren Nachweise zuständig ist. Der Selbsttest, die schriftliche Weisung, dass nachträglich nichts erstellt wird, ein Chatbot in den Fortschrittsgesprächen und eine Bestätigungsquote, die nur das Klicken mass.</p>
             <div class="wacts">
-              <a class="go" href="publications/cases/four-weeks-to-prove-what-it-delivered.html" data-doc="Vier Wochen, um zu belegen, was geleistet wurde – Fallbeispiel" target="_blank" rel="noopener">Fallstudie öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+              <a class="go" href="../publications/cases/four-weeks-to-prove-what-it-delivered.html" data-doc="Vier Wochen, um zu belegen, was geleistet wurde – Fallbeispiel" target="_blank" rel="noopener">Fallstudie öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
               <a class="go alt" href="../publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=44" data-doc="Nobody Else Is Coming – Kapitel 11, der Fall">Im Handbuch nachlesen, S. 43–44</a>
             </div>
           </div>
-          <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen – Fallstudie öffnen" onclick="openDoc('publications/cases/founder-who-nearly-sold-the-plant.html','A founder who nearly sold the plant to build it — worked case')">
+          <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen – Fallstudie öffnen" onclick="openDoc('../publications/cases/founder-who-nearly-sold-the-plant.html','A founder who nearly sold the plant to build it — worked case')">
             <img class="exthumb" src="../publications/cases/founder-who-nearly-sold-the-plant.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
             <div class="scen">Kapitel 12 · Kapital und Struktur · Fallstudie, 6 Seiten</div>
-            <h3><a class="cardlink" href="publications/cases/founder-who-nearly-sold-the-plant.html" data-doc="Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen – Fallbeispiel">Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen</a></h3>
+            <h3><a class="cardlink" href="../publications/cases/founder-who-nearly-sold-the-plant.html" data-doc="Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen – Fallbeispiel">Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen</a></h3>
             <p>Ein 3-MW-Solarprojekt in Mindanao, ein Venture-Fonds, der USD 3,4 Millionen für 55 Prozent bietet, und eine Präsentation, die „81 Prozent Wirkungsgrad“ verspricht. Venture oder Anlageobjekt; die drei Zahlen hinter der Behauptung; die Struktur, mit der die Gründer die Kontrolle behielten; der Pachtvertrag über neunundneunzig Jahre, an dem die Bankfinanzierung beinahe gescheitert wäre.</p>
             <div class="wacts">
-              <a class="go" href="publications/cases/founder-who-nearly-sold-the-plant.html" data-doc="Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen – Fallbeispiel" target="_blank" rel="noopener">Fallstudie öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+              <a class="go" href="../publications/cases/founder-who-nearly-sold-the-plant.html" data-doc="Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen – Fallbeispiel" target="_blank" rel="noopener">Fallstudie öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
               <a class="go alt" href="../publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=54" data-doc="Nobody Else Is Coming – Kapitel 12, der Fall">Im Handbuch nachlesen, S. 53–54</a>
             </div>
           </div>
@@ -1379,7 +1382,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <p style="color:var(--ink2);font-size:14.5px;margin-top:12px"><b style="color:var(--ink)">Forschungsrichtung (im Aufbau).</b> Ich entwickle ein eigenes Projekt zur <b>Regulierung von KI</b> – aufbauend auf meiner Arbeit zu KI als autonomem Drittakteur –, das in Genf neben meiner beruflichen Tätigkeit entsteht. Es ist der nächste Schritt über die privaten Militärfirmen und Stellvertreter meiner Masterarbeit hinaus: Systeme, die handeln und Schaden anrichten können, losgelöst von jedem verantwortlichen Auftraggeber. Meine These: Die Antwort liegt nicht allein in der Neuauslegung des geltenden Völkerrechts, sondern in <b>kleinen, modularen innerstaatlichen Regelungen, die viele Staaten rasch übernehmen können</b> – im Geist des Magnitsky Act –, damit die Regulierung mit dem Tempo der Technologie mithält, die sie erfasst.</p>
           <p class="subtle" style="margin-top:12px">Forschungsinteressen</p>
           <div class="chips" style="margin-top:6px"><span class="chip">KI-Verantwortlichkeit &amp; autonome Akteure</span><span class="chip">Wirtschafts- &amp; Cyberkonflikte und das Recht</span><span class="chip">Adaptive / modulare Regulierung</span><span class="chip">Sanktionen &amp; Stellvertreterfinanzierung</span><span class="chip">Legal-Tech &amp; computergestützte Compliance</span><span class="chip">Geldwäschereibekämpfung &amp; Datenschutz-Governance</span></div>
-          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn sm" href="../The%20Unregulated%20War.pdf" data-doc="Economic Warfare: The Unregulated War" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Masterarbeit lesen</a><a class="btn sm" href="publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Preprints &amp; Arbeitspapiere</a><a class="btn sm" href="publications/research-lab.html#interactive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg> Acht interaktive &amp; 3D-Demos</a></div>
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn sm" href="../The%20Unregulated%20War.pdf" data-doc="Economic Warfare: The Unregulated War" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Masterarbeit lesen</a><a class="btn sm" href="../publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Preprints &amp; Arbeitspapiere</a><a class="btn sm" href="../publications/research-lab.html#interactive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg> Acht interaktive &amp; 3D-Demos</a></div>
         </div>
         <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between">
           <div><h3 style="font-size:16px">CV &amp; Referenzen</h3><p style="color:var(--ink2);font-size:13.5px;margin-top:4px">Bewusst nur ein CV – die Tiefe steckt in den Fallstudien und Publikationen, nicht in einem längeren Dokument. Referenzschreiben unten; weitere Referenzen auf Anfrage.</p></div>
@@ -1422,7 +1425,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           </div>
         </div>
         <div class="footer">
-          <span>© <span id="yr"></span> Christopher I. V. Farmer · <a href="privacy.html" style="color:var(--ink2)">Datenschutz</a></span>
+          <span>© <span id="yr"></span> Christopher I. V. Farmer · <a href="../privacy.html" style="color:var(--ink2)">Datenschutz</a></span>
           <span class="mono">Selbst entwickelt &amp; integriert · FRIS · Sanctions Suite · Ground Truth · Meridian · Vantage · Helm · Frontier · Sentinel · Shadow Watch</span>
         </div>
       </div>
