@@ -90,3 +90,22 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
 body:has(.herobg) .eyebrow{text-shadow:0 0 5px var(--bg),0 0 10px var(--bg),0 0 16px var(--bg)}
 body:has(.herobg) h1,body:has(.herobg) .lead,body:has(.herobg) .lede>p{text-shadow:0 0 8px var(--bg),0 0 14px var(--bg)}
 @media print{body:has(.herobg) .eyebrow,body:has(.herobg) h1,body:has(.herobg) .lead,body:has(.herobg) .lede>p{text-shadow:none}}
+
+
+/* wide screens: draw the page larger so it fills the window; fixed and full-height pieces are sized back to the real window */
+@supports (zoom:1){
+@media (min-width:1800px) and (min-height:850px){ html{zoom:1.25;--pz:1.25} }
+@media (min-width:2300px) and (min-height:1020px){ html{zoom:1.5;--pz:1.5} }
+@media (min-width:3000px) and (min-height:1190px){ html{zoom:1.75;--pz:1.75} }
+@media (min-width:3600px) and (min-height:1500px){ html{zoom:2;--pz:2} }
+@media (min-width:1800px) and (min-height:850px){
+  .app{min-height:calc(100vh / var(--pz))}
+  .side{height:calc(100vh / var(--pz))}
+  .sheet .box{max-height:calc(84vh / var(--pz))}
+  .lanedlg{max-height:calc(88vh / var(--pz))}
+  .lanedlg .ld-body{max-height:calc(88vh / var(--pz) - 84px)}
+  .cfmodal__dialog{width:calc(92vw / var(--pz));height:calc(92vh / var(--pz))}
+  .skyline-canvas.cf-fixed,.bf-sky{zoom:calc(1 / var(--pz))}
+  .bf-air{height:calc(46vh / var(--pz))}
+}
+}
