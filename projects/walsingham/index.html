@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walsingham staff exposure — showcase on invented data</title>
+<meta name="description" content="A walk-through of Walsingham's staff exposure report on an invented company: leaked passwords, linked accounts, and a map of the public cameras along a person's own routes. Nothing on this page is real and nothing leaves it.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--ink:#14120f;--ink2:#1c1915;--ink3:#262219;--ink4:#302b22;--paper:#ece4d2;--dim:#c2b9a4;--mute:#8d8573;--brass:#c9a35c;--brassdim:#8a6f3c;--wax:#b5533c;--sage:#7fa98a;--plum:#3a2233;--red:#d5452f;
+--serif:'Source Serif 4',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:15px;line-height:1.5;color-scheme:dark}
+body{margin:0;min-height:100vh}
+#grid{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 60px}
+header.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:22px 0 16px}
+.brand{font-family:var(--serif);font-size:22px;color:var(--brass);letter-spacing:.01em}
+.sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.back{margin-left:auto;color:var(--brass);font-size:13px}
+.banner{background:var(--plum);border-top:1px solid #6a3f5d;border-bottom:1px solid #6a3f5d;color:#f0dcea;text-align:center;padding:9px 14px;font-size:13.5px;position:relative;z-index:1}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin:34px 0 14px;max-width:20ch}
+.lede{color:var(--dim);max-width:68ch;margin:0 0 8px;font-size:17px}
+.note{color:var(--mute);font-size:13px;max-width:68ch;margin:0 0 26px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.steps button{font:inherit;font-size:13.5px;background:var(--ink2);color:var(--dim);border:1px solid var(--ink4);border-radius:4px;padding:8px 13px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.steps button b{font-family:var(--mono);font-weight:400;color:var(--brassdim);font-size:11px}
+.steps button[aria-selected=true]{color:var(--ink);background:var(--brass);border-color:var(--brass)}
+.steps button[aria-selected=true] b{color:var(--ink3)}
+.steps button:focus-visible,.chip:focus-visible,.place:focus-visible,button:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+.card{background:color-mix(in srgb,var(--ink2) 80%,transparent);border:1px solid var(--ink4);border-radius:5px;padding:22px 24px;backdrop-filter:blur(2px)}
+.card h2{font-family:var(--serif);font-weight:500;font-size:23px;margin:0 0 6px}
+.card p.say{color:var(--dim);max-width:70ch;margin:0 0 16px}
+.panel[hidden]{display:none}
+.who{display:flex;gap:14px;align-items:center;margin:0 0 16px;font-size:13.5px;color:var(--dim)}
+.who .av{width:38px;height:38px;border-radius:50%;background:var(--ink4);display:grid;place-items:center;font-family:var(--serif);color:var(--brass)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{font:inherit;font-family:var(--mono);font-size:12.5px;background:var(--ink3);color:var(--paper);border:1px solid var(--ink4);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+.find{border-top:1px solid var(--ink4);padding:14px 0}
+.find:first-child{border-top:0}
+.find h3{font-size:15px;font-weight:600;margin:0 0 3px}
+.find .d{color:var(--dim);margin:0 0 9px}
+.todo{background:var(--ink3);border-left:2px solid var(--brass);padding:8px 12px}
+.todo span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--mute)}
+.sev{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;padding:2px 7px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.sev.hi{background:var(--wax);color:#fff}.sev.lo{background:var(--ink4);color:var(--dim)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}svg.map{aspect-ratio:4/5}.place text{font-size:26px;stroke-width:5}.place circle{r:12px}.cam .dot{r:9px}#grid{opacity:.45}}
+@media(min-width:901px){.mapgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 300px;grid-template-rows:auto auto 1fr auto;gap:14px 18px}.mapgrid>.side{display:contents}.mapbox{grid-column:1/3;grid-row:1/4;align-self:start}.side>.box{margin:0}.side>.box:nth-of-type(1){grid-column:3;grid-row:1}.side>.play{grid-column:3;grid-row:2}.side>.tog{grid-column:3;grid-row:3;margin:0}.side>.box:nth-of-type(2){grid-column:1;grid-row:4}.side>.box:nth-of-type(3){grid-column:2/4;grid-row:4}.log{max-height:112px}}
+svg.map image{filter:brightness(.92) contrast(1.1) saturate(.6)}
+.mapbox{position:relative;min-width:0}.credit{position:absolute;right:6px;bottom:6px;font-size:10px;line-height:1;color:#b9b19e;background:rgba(16,15,12,.72);padding:3px 6px;border-radius:2px}.credit a{color:inherit}
+svg.map{width:100%;height:auto;display:block;background:#100f0c;border:1px solid var(--ink4);border-radius:4px}
+.st{stroke:#3a3529;stroke-width:9;stroke-linecap:round;fill:none}
+.st.minor{stroke-width:5;stroke:#322d23}
+.blk{fill:#1d1a14}
+.water{fill:#141b1c;stroke:#1f2a2b}
+.park{fill:#171c15}
+.lbl{font-family:var(--mono);font-size:9.5px;fill:#8a826f;letter-spacing:.14em}
+.route{fill:none;stroke:var(--brass);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:1;filter:drop-shadow(0 0 2.5px #000)}
+.route.off{display:none}
+.cone{fill:var(--red);fill-opacity:.10;stroke:var(--red);stroke-opacity:.5;stroke-width:1;transition:all .25s}
+.cam .dot{fill:#e8452c;stroke:#100f0c;stroke-width:1.5;transition:all .25s}
+.cam.on .cone{fill-opacity:.3;stroke-opacity:1}
+.cam.on .dot{fill:#ff6a4d;stroke:var(--paper);r:8px}
+.cam.dim{opacity:.92}
+.camsoff .cam{display:none}
+.place{cursor:pointer}
+.place circle{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.place text{font-family:var(--sans);font-size:17px;font-weight:600;fill:var(--paper);paint-order:stroke;stroke:#100f0c;stroke-width:3}
+.place.sel circle{fill:var(--brass)}
+.me{fill:var(--paper);stroke:var(--brass);stroke-width:3;filter:drop-shadow(0 0 5px var(--brass))}
+.side h3{font-size:12px;font-family:var(--mono);font-weight:400;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;margin:0 0 8px}
+.side .box{background:var(--ink3);border:1px solid var(--ink4);border-radius:4px;padding:13px 14px;margin:0 0 12px}
+.big{font-family:var(--serif);font-size:34px;color:var(--brass);line-height:1}
+.big small{font-family:var(--sans);font-size:13px;color:var(--dim);margin-left:6px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg button{font:inherit;font-size:13.5px;text-align:left;background:var(--ink2);color:var(--dim);border:1px solid var(--ink4);border-radius:4px;padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--brass);color:var(--paper)}
+.tog{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--dim);margin:6px 0}
+.log{list-style:none;margin:0;padding:0;max-height:168px;overflow:auto;font-size:12.5px;color:var(--dim)}
+.log li{padding:4px 0;border-top:1px solid var(--ink4)}
+.log li:first-child{border-top:0}
+.log b{color:var(--paper);font-weight:600}
+.play{font:inherit;background:var(--brass);color:var(--ink);border:0;border-radius:4px;padding:9px 14px;font-weight:600;cursor:pointer;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.share{display:flex;flex-direction:column;gap:8px;margin:0 0 6px}
+.share label{display:flex;gap:10px;align-items:flex-start;background:var(--ink3);border:1px solid var(--ink4);border-radius:4px;padding:10px 12px;cursor:pointer}
+.share input{margin-top:3px;accent-color:var(--brass)}
+.share small{display:block;color:var(--mute)}
+.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink4);padding:9px 0;font-size:14px}
+.row:first-of-type{border-top:0}
+.hid{color:var(--mute);font-style:italic}
+.alert{background:color-mix(in srgb,var(--wax) 22%,var(--ink3));border:1px solid var(--wax);border-radius:4px;padding:11px 13px;margin:0 0 12px}
+footer{color:var(--mute);font-size:12.5px;margin-top:26px;max-width:80ch}
+footer a,.back{color:var(--brass)}
+@media(prefers-reduced-motion:reduce){.cone,.cam circle{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="grid" aria-hidden="true"></canvas>
+<div class="banner" role="note">Showcase. The person, the company, her places and every finding on this page are invented. Nothing you click is looked up, and nothing leaves this page.</div>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Walsingham</span><span class="sub">Staff exposure</span>
+    <a class="back" href="../../index.html">Back to the portfolio</a>
+  </header>
+
+  <h1>What could a stranger find out about you?</h1>
+  <p class="lede">Walsingham shows a member of staff their own exposure before someone else uses it: leaked passwords, accounts tied to their email, and the public cameras along the routes they take every day. Only they see the report. The company's risk officer hears only when something must be fixed at once.</p>
+  <p class="note">The working system is private and is not published. This page is a walk-through on an invented company, Hale Marine, and an invented employee, Anna Vogel, so you can see what it looks like and what it does.</p>
+
+  <ul class="steps" role="tablist" aria-label="Walk-through">
+    <li><button role="tab" aria-selected="true" data-p="map"><b>01</b>Places and cameras</button></li>
+    <li><button role="tab" aria-selected="false" data-p="mail"><b>02</b>Email and passwords</button></li>
+    <li><button role="tab" aria-selected="false" data-p="cro"><b>03</b>What the risk officer sees</button></li>
+  </ul>
+
+  <section class="panel card" id="p-map" role="tabpanel">
+    <h2>Cameras where you go</h2>
+    <p class="say">Anna marks the places she goes and the routes between them. Walsingham lays those over a register of public cameras and shows where she passes one. No face is recognised and no footage is opened. It is a map of where the lenses are, so she knows which parts of her day a stranger could watch. The streets here are central London and each red dot is a real, published traffic-camera location. Anna, her home and her routes are made up.</p>
+    <div class="mapgrid">
+      <div class="mapbox"><svg class="map" id="map" viewBox="0 0 1280 768" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Street map of central London with an invented person's routes and published traffic-camera locations"></svg><span class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Powered by TfL Open Data · Contains OS data © Crown copyright</span></div>
+      <div class="side">
+        <div class="box"><h3>Journey</h3>
+          <div class="seg" id="routes"></div>
+        </div>
+        <div class="box"><h3>On this journey</h3>
+          <div class="big"><span id="ncam">0</span><small>cameras within 100 m</small></div>
+          <p style="margin:8px 0 0;color:var(--dim);font-size:13.5px" id="gap"></p>
+        </div>
+        <div class="box"><h3>Passed so far</h3><ul class="log" id="log"><li>Press play to walk the journey.</li></ul></div>
+        <button class="play" id="play">Play the journey</button>
+        <label class="tog"><input type="checkbox" id="showcams" checked> Show all cameras</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel card" id="p-mail" role="tabpanel" hidden>
+    <h2>Email and passwords</h2>
+    <p class="say">Anna picks one of her own addresses. Walsingham checks it against breach records and shows which old passwords are in circulation and which accounts hang off the address. A password is never shown in full and never stored in readable form.</p>
+    <div class="who"><div class="av">AV</div><div><b style="color:var(--paper)">Anna Vogel</b> · Board secretariat, Hale Marine<br>Her own report. Nobody else can open it.</div></div>
+    <div class="chips" id="chips"></div>
+    <div id="finds"></div>
+  </section>
+
+  <section class="panel card" id="p-cro" role="tabpanel" hidden>
+    <h2>What the risk officer sees</h2>
+    <p class="say">Anna decides how much the company sees. Change her choice on the left and watch the risk officer's view on the right. Whatever she chooses, a leaked password that is still in use raises an alert, because that cannot wait.</p>
+    <div class="two">
+      <div>
+        <div class="share" id="share">
+          <label><input type="radio" name="s" value="0" checked><span>Alerts only<small>The company hears only when something must be fixed now.</small></span></label>
+          <label><input type="radio" name="s" value="1"><span>Kinds of finding<small>The company sees how many, and of what kind, with no detail.</small></span></label>
+          <label><input type="radio" name="s" value="2"><span>Everything<small>Anna opens her full report to the risk office, and can close it again.</small></span></label>
+        </div>
+        <p style="color:var(--mute);font-size:13px">Every time the risk officer opens her record, it appears in Anna's "Who has looked" list.</p>
+      </div>
+      <div>
+        <div class="alert"><b>Open alert.</b> A leaked password for Anna Vogel matches one still in use on a company system. The account has been locked and she has been asked to change it.</div>
+        <div class="box" style="background:var(--ink3);border:1px solid var(--ink4);border-radius:4px;padding:6px 14px" id="croview"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Walsingham staff exposure is designed around EU, UK and Swiss data-protection law: every check starts from the person it is about, they choose what the company sees, and they can leave and delete everything. Designed and built by Christopher Farmer. The live system is not published.</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function S(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+/* ---------- tabs ---------- */
+var tabs=[].slice.call(document.querySelectorAll('.steps button'));
+tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');document.getElementById('p-'+x.dataset.p).hidden=x!==b})})});
+
+/* ---------- the map: real streets and real published camera locations; the person and her places are invented ---------- */
+var map=document.getElementById('map');
+S('image',{href:'map.jpg',x:0,y:0,width:1280,height:768,preserveAspectRatio:'xMidYMid slice'},map);
+var PX={"home":[480.5,79.2],"office":[904.6,401.3],"school":[457.2,270.2],"gym":[734.5,180.4],"cafe":[813.7,311.4]},RT={"commute":{"m":2025,"pts":[[476,83],[481,90],[485,95],[481,98],[500,126],[502,129],[504,132],[505,136],[509,148],[509,151],[511,156],[514,163],[518,176],[521,179],[524,180],[527,181],[529,190],[532,197],[534,202],[540,215],[542,220],[543,223],[545,226],[546,229],[559,260],[560,263],[566,276],[568,279],[578,305],[580,308],[585,321],[592,336],[594,339],[595,344],[596,348],[610,345],[622,345],[625,346],[632,347],[641,352],[652,360],[655,363],[658,365],[668,389],[670,396],[673,404],[674,408],[676,414],[676,418],[679,421],[682,423],[683,427],[691,427],[703,425],[711,424],[715,423],[719,423],[729,423],[748,422],[771,422],[800,422],[810,422],[813,421],[816,420],[824,420],[836,420],[839,420],[850,421],[854,420],[859,421],[866,421],[869,420],[874,418],[877,416],[884,411],[888,407],[894,399],[896,401],[900,405],[903,406],[905,402],[905,401]]},"school":{"m":2405,"pts":[[476,83],[481,90],[485,95],[481,98],[500,126],[502,129],[504,132],[505,136],[509,148],[509,151],[511,156],[514,163],[518,176],[518,181],[516,183],[505,186],[491,190],[488,191],[490,196],[493,204],[494,207],[496,212],[498,216],[499,220],[494,224],[487,229],[482,234],[479,239],[472,244],[470,247],[465,252],[460,256],[456,260],[455,263],[458,266],[455,268],[458,266],[465,273],[475,284],[480,290],[482,288],[485,291],[487,293],[499,302],[511,311],[521,317],[528,322],[532,325],[543,332],[547,334],[550,336],[552,338],[559,342],[562,344],[566,347],[571,350],[576,349],[582,345],[585,348],[587,351],[592,349],[596,348],[610,345],[622,345],[625,346],[632,347],[641,352],[652,360],[655,363],[658,365],[668,389],[670,396],[673,404],[674,408],[676,414],[676,418],[679,421],[682,423],[683,427],[691,427],[703,425],[711,424],[715,423],[719,423],[729,423],[748,422],[771,422],[800,422],[810,422],[813,421],[816,420],[824,420],[836,420],[839,420],[850,421],[854,420],[859,421],[866,421],[869,420],[874,418],[877,416],[884,411],[888,407],[894,399],[896,401],[900,405],[903,406],[905,402],[905,401]]},"gym":{"m":1874,"pts":[[476,83],[481,90],[485,95],[481,98],[500,126],[502,129],[504,132],[505,136],[509,148],[509,151],[511,156],[514,163],[518,176],[521,179],[524,180],[527,181],[532,180],[541,179],[551,179],[556,179],[561,179],[569,177],[579,175],[590,173],[593,172],[632,165],[641,164],[659,161],[667,160],[673,159],[677,159],[682,159],[696,157],[708,158],[712,159],[723,162],[727,163],[726,178],[726,186],[735,187],[738,185],[738,181],[739,178],[735,178],[738,178],[738,181],[738,184],[735,187],[728,187],[725,187],[722,189],[714,193],[701,201],[708,213],[712,222],[716,228],[719,235],[720,238],[721,242],[723,245],[730,265],[733,277],[735,290],[736,293],[737,297],[739,308],[741,318],[743,320],[754,320],[763,318],[774,314],[778,313],[782,312],[800,310],[804,310],[811,310],[814,311]]}};
+var P={home:{x:PX.home[0],y:PX.home[1],n:'Home'},office:{x:PX.office[0],y:PX.office[1],n:'Hale Marine office'},school:{x:PX.school[0],y:PX.school[1],n:'School'},gym:{x:PX.gym[0],y:PX.gym[1],n:'Gym'},cafe:{x:PX.cafe[0],y:PX.cafe[1],n:'Café'}};
+var R={
+ commute:{n:'Weekday commute',s:'Home to the office',pts:RT.commute.pts,m:RT.commute.m,ends:['home','office']},
+ school:{n:'School run',s:'Home to school, then the office',pts:RT.school.pts,m:RT.school.m,ends:['home','school','office']},
+ gym:{n:'Saturday morning',s:'Home, gym, café',pts:RT.gym.pts,m:RT.gym.m,ends:['home','gym','cafe']}
+};
+var CAMS=[[186,480,"Piccadilly Circus"],[1106,660,"Southwark St/Southwark Bdge Rd"],[646,439,"Victoria Embkmt/Temple Place"],[338,416,"Charing Cross Rd/Cranbourne St"],[657,678,"York Road opp Mepham St"],[895,570,"Blackfriars Rd/Stamford St"],[550,412,"Strand/Lancaster Place"],[390,252,"Shaftesbury Ave/High Holborn"],[861,90,"Farringdon Rd/Cowcross St"],[54,547,"Piccadilly/St James St"],[505,124,"Southampton Row/Vernon Place"],[31,180,"Mortimer St/Gt Portland St"],[801,581,"Stamford St/Broadwall"],[319,349,"Charing Cross Rd / Cambridge Circus"],[291,222,"St Giles Circus"],[45,345,"Regent St/Conduit St"],[262,386,"Shaftesbury Ave / Macclesfield St"],[1229,660,"Borough High St/Southwark St"],[519,177,"Kingsway/High Holborn"],[889,656,"Blackfriars Rd/Dolben St"],[480,600,"Northumberland Ave/Victoria Emb"],[617,749,"York Road/Leake Street"],[671,641,"Waterloo Bridge south"],[354,562,"Trafalgar Square"],[527,106,"Theobalds Rd/Boswell St"]];
+var RANGE=34,MPP=2.97;
+var camG=S('g',{},map),camEls=[];
+CAMS.forEach(function(c){
+  var gg=S('g',{class:'cam'},camG);
+  S('circle',{class:'cone',cx:c[0],cy:c[1],r:RANGE},gg);
+  S('circle',{class:'dot',cx:c[0],cy:c[1],r:7},gg);var t=S('title',{},gg);t.textContent=c[2];camEls.push(gg);
+});
+var routeEl=S('path',{class:'route'},map);
+var placeG=S('g',{},map),placeEls={};
+Object.keys(P).forEach(function(k){var p=P[k],gg=S('g',{class:'place',tabindex:0,role:'button','aria-label':p.n},placeG);S('circle',{cx:p.x,cy:p.y,r:9},gg);var t=S('text',p.x>850?{x:p.x-14,y:p.y-12,'text-anchor':'end'}:{x:p.x+14,y:p.y-12},gg);t.textContent=p.n;placeEls[k]=gg});
+var me=S('circle',{class:'me',r:9,cx:-20,cy:-20},map);
+
+function sees(c,x,y){return Math.hypot(x-c[0],y-c[1])<=RANGE}
+function sample(pts,step){var out=[];for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/step));for(var k=0;k<n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}out.push(pts[pts.length-1]);return out}
+var cur='commute',pts=[],seen=[],timer=null,idx=0;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setRoute(k){
+  cur=k;stop();var r=R[k];pts=sample(r.pts,3);
+  routeEl.setAttribute('d','M'+r.pts.map(function(p){return p.join(' ')}).join(' L'));
+  seen=CAMS.map(function(c){for(var i=0;i<pts.length;i++)if(sees(c,pts[i][0],pts[i][1]))return i;return -1});
+  var n=seen.filter(function(s){return s>=0}).length;document.getElementById('ncam').textContent=n;
+  camEls.forEach(function(e,i){e.classList.toggle('dim',seen[i]<0);e.classList.remove('on')});
+  Object.keys(placeEls).forEach(function(p){placeEls[p].classList.toggle('sel',r.ends.indexOf(p)>=0)});
+  var first=Math.min.apply(null,seen.filter(function(s){return s>=0}));
+  document.getElementById('gap').textContent='The first camera is about '+Math.round(first*3*MPP/10)*10+' metres from her front door, on a walk of about '+(Math.round(r.m/100)/10)+' km. '+(CAMS.length-n)+' other cameras on this map never see this journey.';
+  document.getElementById('log').innerHTML='<li>Press play to walk the journey.</li>';
+  me.setAttribute('cx',pts[0][0]);me.setAttribute('cy',pts[0][1]);
+  [].forEach.call(document.querySelectorAll('#routes button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+}
+function stop(){if(timer){cancelAnimationFrame(timer);timer=null}document.getElementById('play').textContent='Play the journey'}
+function play(){
+  if(timer){stop();return}
+  idx=0;var log=document.getElementById('log');log.innerHTML='';camEls.forEach(function(e){e.classList.remove('on')});
+  document.getElementById('play').textContent='Stop';var logged={};
+  if(reduce){seen.forEach(function(s,i){if(s>=0){camEls[i].classList.add('on');var li=document.createElement('li');li.innerHTML='<b></b>';li.firstChild.textContent=CAMS[i][2];log.appendChild(li)}});stop();return}
+  (function tick(){
+    var p=pts[idx];me.setAttribute('cx',p[0]);me.setAttribute('cy',p[1]);
+    CAMS.forEach(function(c,i){var on=sees(c,p[0],p[1]);camEls[i].classList.toggle('on',on);
+      if(on&&!logged[i]){logged[i]=1;var li=document.createElement('li');li.innerHTML='<b></b><br>about '+Math.round(idx*3*MPP/10)*10+' m into the journey';li.firstChild.textContent=c[2];log.insertBefore(li,log.firstChild)}});
+    idx+=2;if(idx>=pts.length){timer=null;document.getElementById('play').textContent='Play again';return}
+    timer=requestAnimationFrame(tick);
+  })();
+}
+var rb=document.getElementById('routes');
+Object.keys(R).forEach(function(k){var b=document.createElement('button');b.dataset.k=k;b.innerHTML='<b style="color:var(--paper)">'+R[k].n+'</b><br><span style="font-size:12.5px">'+R[k].s+'</span>';b.addEventListener('click',function(){setRoute(k)});rb.appendChild(b)});
+document.getElementById('play').addEventListener('click',play);
+document.getElementById('showcams').addEventListener('change',function(e){camG.classList.toggle('camsoff',false);camEls.forEach(function(el,i){el.style.display=(e.target.checked||seen[i]>=0)?'':'none'})});
+Object.keys(placeEls).forEach(function(p){function go(){var k=Object.keys(R).filter(function(k){return R[k].ends.indexOf(p)>=0&&k!==cur})[0];if(k)setRoute(k)}placeEls[p].addEventListener('click',go);placeEls[p].addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+setRoute('commute');
+
+/* ---------- email and passwords (all invented) ---------- */
+var MAIL={
+ 'anna.vogel@hale-marine.example':[
+  ['A leaked password is still in use','hi','A password ending “…ow22” appears in the Larkspur Forum breach of 2019 and matches the one on her company sign-in today.','Change it now. The risk office has been alerted and the account is locked until she does.'],
+  ['Appears registered at Larkspur Forum','lo','Listed in breach records from 2019. The account still exists.','Close the account, or change its password and remove the work address.'],
+  ['Company access assigned to Harbour Calendar','lo','In the company directory since December 2026. Assignment does not show that she uses it.','Ask IT to remove access she does not need.']],
+ 'a.vogel.home@mailhaven.example':[
+  ['This address can reset her work account','hi','Her personal address is set as the recovery address for her company sign-in. Whoever gets into one gets into the other.','Replace it with a company-held recovery method.'],
+  ['Two old passwords in circulation','lo','Both appear in the Tidewater Tickets breach of 2021. Neither matches a password in use today.','Nothing urgent. Do not reuse either.'],
+  ['Home address visible on a seller profile','lo','A marketplace profile under this address shows a street and postcode.','Hide the address in the profile settings, or delete the profile.']]
+};
+var chips=document.getElementById('chips'),finds=document.getElementById('finds');
+function showMail(a){
+  [].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c.textContent===a?'true':'false')});
+  finds.innerHTML='';MAIL[a].forEach(function(f){var d=document.createElement('div');d.className='find';
+    d.innerHTML='<h3></h3><p class="d"></p><div class="todo"><span>WHAT TO DO</span><div></div></div>';
+    d.querySelector('h3').textContent=f[0];var s=document.createElement('span');s.className='sev '+f[1];s.textContent=f[1]==='hi'?'FIX NOW':'REVIEW';d.querySelector('h3').appendChild(s);
+    d.querySelector('.d').textContent=f[2];d.querySelector('.todo div').textContent=f[3];finds.appendChild(d)});
+}
+Object.keys(MAIL).forEach(function(a){var b=document.createElement('button');b.className='chip';b.textContent=a;b.addEventListener('click',function(){showMail(a)});chips.appendChild(b)});
+showMail(Object.keys(MAIL)[0]);
+
+/* ---------- risk officer view ---------- */
+var ROWS=[['Leaked passwords',['hidden','3 found, 1 in use','3 found: 1 in use (locked), 2 retired']],['Linked accounts',['hidden','4 found','Larkspur Forum, Harbour Calendar, a marketplace profile, Tidewater Tickets']],['Recovery routes',['hidden','1 weak route','Personal address can reset the work account']],['Places and cameras',['hidden','hidden','Hidden. Anna has not shared her map, and can keep it private at every level.']]];
+function cro(n){var v=document.getElementById('croview');v.innerHTML='';ROWS.forEach(function(r){var d=document.createElement('div');d.className='row';var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('span');b.textContent=r[1][n]==='hidden'?'Not shared':r[1][n];if(r[1][n]==='hidden'||/^Hidden/.test(r[1][n]))b.className='hid';b.style.textAlign='right';d.appendChild(a);d.appendChild(b);v.appendChild(d)})}
+[].forEach.call(document.querySelectorAll('#share input'),function(i){i.addEventListener('change',function(){cro(+i.value)})});cro(0);
+
+/* ---------- the grid: squares open up under the pointer ---------- */
+var cv=document.getElementById('grid'),cx=cv.getContext('2d'),W,Hh,dpr,CELL=34,heat={},mx=-999,my=-999,raf=null,last=0;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=W*dpr;cv.height=Hh*dpr;cx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function draw(){
+  cx.clearRect(0,0,W,Hh);var cols=Math.ceil(W/CELL)+1,rows=Math.ceil(Hh/CELL)+1,live=false;
+  cx.lineWidth=1;
+  for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){
+    var x=i*CELL,y=j*CELL,k=i+','+j,d=Math.hypot(x+CELL/2-mx,y+CELL/2-my),t=Math.exp(-d*d/(2*95*95));
+    var h=Math.max(heat[k]||0,t);if(h>0.012){heat[k]=h*0.955;live=true}else if(heat[k])delete heat[k];
+    cx.strokeStyle='rgba(236,228,210,'+(0.035+h*0.05)+')';cx.strokeRect(x+.5,y+.5,CELL,CELL);
+    if(h>0.03){var s=CELL*(0.18+h*0.86),o=(CELL-s)/2;
+      cx.fillStyle='rgba(201,163,92,'+(h*0.10)+')';cx.fillRect(x+o,y+o,s,s);
+      cx.strokeStyle='rgba(201,163,92,'+(h*0.85)+')';cx.strokeRect(x+o+.5,y+o+.5,s,s);
+      if(h>0.5){var q=s*0.34*(h-0.5)*2,c=(CELL-q)/2;cx.clearRect(x+c,y+c,q,q);cx.strokeStyle='rgba(236,228,210,'+(h*0.5)+')';cx.strokeRect(x+c+.5,y+c+.5,q,q)}}
+  }
+  raf=live?requestAnimationFrame(draw):null;
+}
+function kick(){if(!raf)raf=requestAnimationFrame(draw)}
+addEventListener('resize',size);
+if(!reduce){addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;kick()},{passive:true});
+  addEventListener('pointerleave',function(){mx=my=-999;kick()});document.addEventListener('mouseleave',function(){mx=my=-999;kick()})}
+size();
+})();
+</script>
+</body>
+</html>
