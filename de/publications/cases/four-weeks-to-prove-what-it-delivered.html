@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vier Wochen, um zu belegen, was geleistet wurde – Fallbeispiel</title>
+<meta name="description" content="Fallbeispiel aus Nobody Else Is Coming, Kapitel 11: ein Bildungsanbieter, dem eine Prüfung der Fördermittelverwendung mit vier Wochen Vorlauf angekündigt wird, während ein Drittel seiner Lernenden von Subunternehmern unterrichtet wird und niemand für deren Nachweise zuständig ist. Eine Veranschaulichung: Der Anbieter, seine Zahlen und seine Personen sind erfunden.">
+<meta name="author" content="Christopher I. V. Farmer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='700' fill='%2343b3a6' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;src:url('../../../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;src:url('../../../assets/fonts/source-serif-4-latin-400-italic.woff2') format('woff2')}
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;src:url('../../../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2')}
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;src:url('../../../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('../../../assets/fonts/inter-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('../../../assets/fonts/inter-latin-600-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('../../../assets/fonts/inter-latin-700-normal.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;src:url('../../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2')}
+  :root{--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+    --ink:#1c1a17;--ink2:#46423b;--muted:#6f685d;--line:#e3ddd2;--line2:#cfc7b9;--paper:#fff;--tint:#e9eef7;
+    --acc:#1e3f74;--acc2:#17315c;--s1:#2e5fae;--s2:#cf5d2a;--good:#0e7a52;--warn:#b7791f;--serious:#b23a3a}
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;font-family:var(--sans);color:var(--ink);font-size:10.1pt;line-height:1.48;-webkit-font-smoothing:antialiased}
+  p{margin:0 0 7pt}
+  a{color:var(--acc2)}
+  
+  body{background:#e9e5de;padding:0 0 48px}
+  .webbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:10px clamp(14px,3vw,28px);background:#1b1916;color:#f3efe7;font-size:13px}
+  .webbar a{color:#f3efe7;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #4a453d;border-radius:9px}
+  .webbar a:hover{border-color:#bdb3a2}
+  .webbar .wb-title{font-family:var(--serif);font-size:15px;font-weight:600}
+  .webbar .wb-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .webbar svg{width:15px;height:15px}
+  .page{width:min(100%,210mm);margin:18px auto 0;padding:clamp(18px,4vw,15mm) clamp(16px,4.5vw,17mm) clamp(16px,3vw,13mm);
+    background:#fff;box-shadow:0 10px 30px -18px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column;min-height:auto}
+  @media print{body{background:#fff;padding:0}.webbar{display:none}.page{box-shadow:none;margin:0;width:210mm;height:297mm;page-break-after:always;break-after:page}}
+
+  .page.cover{padding:0}
+  .run{display:flex;justify-content:space-between;align-items:baseline;gap:12px;white-space:nowrap;font-family:var(--mono);font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:6pt;margin-bottom:12pt}
+  .run b{color:var(--acc2);font-weight:400}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:7.2pt;letter-spacing:.04em;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:6pt}
+  .foot .pn{color:var(--ink2)}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;color:var(--ink);letter-spacing:-.005em}
+  h2{font-size:19pt;margin:0 0 8pt}
+  h3{font-size:12.5pt;margin:12pt 0 5pt;color:var(--acc2)}
+  h4{font-family:var(--sans);font-size:9.6pt;font-weight:700;margin:0 0 3pt;color:var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:7.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);margin-bottom:5pt}
+  .lede{font-family:var(--serif);font-size:12pt;line-height:1.42;color:var(--ink2);margin:0 0 10pt}
+  .sec{margin-bottom:11pt}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14pt}
+  .two.wide{grid-template-columns:1.35fr 1fr}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;margin:6pt 0 10pt}
+  .tiles.three{grid-template-columns:repeat(3,1fr)}
+  .tile{border:1px solid var(--line);border-radius:7pt;padding:8pt 9pt;background:#fff}
+  .tile .lab{font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3pt}
+  .tile .val{font-family:var(--sans);font-weight:600;font-size:17pt;line-height:1.1;color:var(--ink)}
+  .tile .val small{font-size:9.5pt;font-weight:600;color:var(--ink2);margin-left:2pt}
+  .tile .note{font-size:8.4pt;color:var(--ink2);margin-top:3pt;line-height:1.35}
+  .tile.acc{background:var(--tint);border-color:transparent}
+  .panel{background:var(--tint);border-radius:8pt;padding:10pt 12pt;margin:0 0 10pt}
+  .panel h4{color:var(--acc2)}
+  .callout{border-left:3pt solid var(--acc);padding:6pt 0 4pt 10pt;margin:0 0 10pt}
+  .callout.bad{border-left-color:var(--serious)}
+  .callout.gold{border-left-color:var(--warn)}
+  .callout.good{border-left-color:var(--good)}
+  .callout .tag{font-family:var(--mono);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5pt;margin-bottom:3pt;color:var(--muted)}
+  .callout.bad .tag{color:var(--serious)} .callout.gold .tag{color:var(--warn)} .callout.good .tag{color:var(--good)}
+  .callout .tag svg{width:10pt;height:10pt}
+  .callout p{margin:0 0 4pt;font-size:9.4pt}
+  .callout p:last-child{margin:0}
+  .quote{font-family:var(--serif);font-size:13pt;line-height:1.35;color:var(--ink);margin:0 0 8pt}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{position:relative;padding-left:14pt;margin:0 0 3.5pt;font-size:9.5pt}
+  ul.clean li::before{content:'';position:absolute;left:0;top:7pt;width:6pt;height:6pt;border-radius:50%;background:var(--acc)}
+  ul.check li::before{width:7pt;height:7pt;border-radius:2pt;background:var(--good)}
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+  ol.steps li{counter-increment:s;position:relative;padding-left:22pt;margin:0 0 5pt;font-size:9.5pt}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:1pt;width:15pt;height:15pt;border-radius:50%;background:var(--acc);color:#fff;font-family:var(--mono);font-size:8pt;display:grid;place-items:center}
+  table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:4pt 0 10pt}
+  th{text-align:left;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);background:var(--tint);padding:5pt 7pt;border-bottom:1px solid var(--line2)}
+  td{padding:5pt 7pt;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+  td.k{font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:1px solid var(--line2)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;padding:2pt 6pt;border-radius:4pt;background:var(--tint);color:var(--acc2)}
+  .pill.good{background:#e6f3ec;color:var(--good)} .pill.warn{background:#f7eede;color:#8a5a0a} .pill.bad{background:#f6e4e4;color:var(--serious)}
+  .fig{margin:4pt 0 10pt}
+  .fig .cap{font-family:var(--mono);font-size:7.2pt;letter-spacing:.04em;color:var(--muted);margin-top:3pt;line-height:1.4}
+  .fig svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:14pt;flex-wrap:wrap;font-size:8.4pt;color:var(--ink2);margin:2pt 0 4pt}
+  .legend span{display:inline-flex;align-items:center;gap:5pt}
+  .legend i{width:10pt;height:10pt;border-radius:3pt;display:inline-block}
+  .small{font-size:8.8pt;color:var(--ink2)}
+  .muted{color:var(--muted)}
+  .hero{font-family:var(--sans);font-weight:600;font-size:34pt;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3pt 10pt;font-size:9.3pt}
+  .kv b{font-family:var(--mono);font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;padding-top:2pt}
+  /* cover */
+  .cover .band{background:var(--acc);color:#fff;padding:15mm 17mm 12mm;position:relative;overflow:hidden}
+  .cover .band::after{content:'';position:absolute;right:-60mm;top:-60mm;width:150mm;height:150mm;border-radius:50%;background:rgba(255,255,255,.07)}
+  .cover .band .doc{font-family:var(--mono);font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:22mm}
+  .cover .band .doc b{font-weight:400;opacity:1}
+  .cover h1{color:#fff;font-size:34pt;font-weight:600;letter-spacing:-.01em;max-width:150mm;position:relative}
+  .cover .stand{font-family:var(--serif);font-size:13.5pt;line-height:1.4;color:rgba(255,255,255,.9);max-width:150mm;margin:7mm 0 0;position:relative}
+  .cover .body{padding:11mm 17mm 12mm;display:flex;flex-direction:column;flex:1}
+  .cover .illus{font-family:var(--serif);font-style:italic;font-size:10.5pt;color:var(--ink2);border-left:3pt solid var(--warn);padding-left:9pt;margin:0 0 9mm}
+  .cover .ctx{display:grid;grid-template-columns:1.2fr 1fr;gap:9mm;margin-bottom:8mm}
+  .cover .meta{margin-top:auto;border-top:1px solid var(--line);padding-top:6pt;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10pt;font-size:8.6pt;color:var(--ink2)}
+  .cover .meta b{display:block;font-family:var(--mono);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2pt;font-weight:400}
+  .cover .outc{background:var(--tint);border-radius:8pt;padding:10pt 12pt}
+  .cover .outc .lab{font-family:var(--mono);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);margin-bottom:5pt}
+  .cover .outc ul.clean li{font-size:9.6pt}
+  /* back page */
+  .back .cta{background:var(--acc);color:#fff;border-radius:10pt;padding:12pt 14pt;margin:6pt 0 10pt}
+  .back .cta h3{color:#fff;font-size:15pt;margin:0 0 4pt}
+  .back .cta p{color:rgba(255,255,255,.9);margin:0 0 6pt;font-size:9.4pt}
+  .back .cta a{color:#fff;font-weight:600}
+  .back .cta .btn{display:inline-block;margin-top:4pt;padding:6pt 10pt;border:1px solid rgba(255,255,255,.6);border-radius:7pt;text-decoration:none;font-size:9.4pt;margin-right:6pt}
+  .back .fine{font-size:8.2pt;color:var(--ink2);line-height:1.45}
+  .back .fine p{margin:0 0 5pt}
+  .copy{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
+  .copy .col{border-top:2pt solid var(--good);padding-top:6pt}
+  .copy .col.no{border-top-color:var(--serious)}
+  .copy h4{margin-bottom:4pt}
+  .chip{display:inline-flex;align-items:center;gap:6pt;font-size:8.8pt;font-weight:600;color:var(--acc2);background:var(--tint);padding:4pt 9pt;border-radius:20pt;margin:0 0 8pt}
+  .chip svg{width:11pt;height:11pt}
+  .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt;margin:4pt 0 10pt}
+  .steps-row .st{border-top:2pt solid var(--acc);padding-top:5pt;font-size:8.8pt;line-height:1.35}
+  .steps-row .st b{display:block;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);font-weight:400;margin-bottom:2pt}
+  .svgtxt{font-family:var(--sans)}
+
+  @media (max-width:640px){
+    body{font-size:14px;line-height:1.5}
+    .run{white-space:normal;font-size:9px}
+    .tiles,.tiles.three{grid-template-columns:1fr 1fr}
+    .tiles[style]{grid-template-columns:1fr 1fr !important}
+    .two,.two.wide,.copy,.cover .ctx{grid-template-columns:1fr}
+    .cover .meta{grid-template-columns:1fr}
+    .steps-row,.steps-row[style]{grid-template-columns:1fr 1fr !important}
+    .cover h1{font-size:30px}.cover .stand{font-size:17px}
+    h2{font-size:22px}.lede{font-size:16px}
+    .tile .val{font-size:22px}
+    .back .cta .btn{display:block;margin:6px 0 0}
+  }
+
+  .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+</style>
+<link rel="canonical" href="https://civfarmer.github.io/de/publications/cases/four-weeks-to-prove-what-it-delivered.html">
+<link rel="alternate" hreflang="en" href="https://civfarmer.github.io/publications/cases/four-weeks-to-prove-what-it-delivered.html">
+<link rel="alternate" hreflang="fr" href="https://civfarmer.github.io/fr/publications/cases/four-weeks-to-prove-what-it-delivered.html">
+<link rel="alternate" hreflang="de" href="https://civfarmer.github.io/de/publications/cases/four-weeks-to-prove-what-it-delivered.html">
+<link rel="alternate" hreflang="x-default" href="https://civfarmer.github.io/publications/cases/four-weeks-to-prove-what-it-delivered.html">
+<meta property="og:title" content="Vier Wochen, um zu belegen, was geleistet wurde – Fallbeispiel">
+<meta property="og:description" content="Fallbeispiel aus Nobody Else Is Coming, Kapitel 11: ein Bildungsanbieter, dem eine Prüfung der Fördermittelverwendung mit vier Wochen Vorlauf angekündigt wird, während ein Drittel seiner Lernenden von Subunternehmern unterrichtet wird und niemand für deren Nachweise zuständig ist. Eine Veranschaulichung: Der Anbieter, seine Zahlen und seine Personen sind erfunden.">
+<meta property="og:url" content="https://civfarmer.github.io/de/publications/cases/four-weeks-to-prove-what-it-delivered.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://civfarmer.github.io/publications/cases/four-weeks-to-prove-what-it-delivered.html#article","headline":"Vier Wochen, um zu belegen, was geleistet wurde","description":"Fallbeispiel aus Nobody Else Is Coming, Kapitel 11: ein Bildungsanbieter, dem eine Prüfung der Fördermittelverwendung mit vier Wochen Vorlauf angekündigt wird, während ein Drittel seiner Lernenden von Subunternehmern unterrichtet wird und niemand für deren Nachweise zuständig ist. Eine Veranschaulichung: Der Anbieter, seine Zahlen und seine Personen sind erfunden.","url":"https://civfarmer.github.io/de/publications/cases/four-weeks-to-prove-what-it-delivered.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/publications/cases/four-weeks-to-prove-what-it-delivered.html"},"datePublished":"2026-10-19","inLanguage":"de","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"genre":"Fallbeispiel (Veranschaulichung)"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Publications","item":"https://civfarmer.github.io/publications/index.html"},{"@type":"ListItem","position":3,"name":"Vier Wochen, um zu belegen, was geleistet wurde","item":"https://civfarmer.github.io/publications/cases/four-weeks-to-prove-what-it-delivered.html"}]}]}</script>
+</head>
+<body class="web">
+<div class="langdd sub"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache: Deutsch"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>DE</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-sub" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../../../publications/cases/four-weeks-to-prove-what-it-delivered.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="../../../fr/publications/cases/four-weeks-to-prove-what-it-delivered.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="true" data-lang="de"><a href="#" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
+<div class="webbar"><span class="wb-title">Vier Wochen, um zu belegen, was geleistet wurde</span><span class="wb-acts"><a href="../../../publications/cases/four-weeks-to-prove-what-it-delivered.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>PDF</a><a href="../../../publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=44" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Vollständiger Fall im Handbuch</a><a href="../../index.html#warroom" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Portfolio</a></span></div>
+
+<section class="page cover">
+  <div class="band">
+    <div class="doc">Vorbereitungsdossier &nbsp;·&nbsp; Compliance-Architektur &nbsp;·&nbsp; Fallbeispiel <b>Nr. 2</b></div>
+    <h1>Vier Wochen, um zu belegen, was geleistet wurde</h1>
+    <p class="stand">Eine Prüfung der Fördermittelverwendung trifft einen Anbieter, der überzeugt ist, dass alles in Ordnung ist. Vier Wochen, um herauszufinden, ob die Unterlagen belegen können, was die Lernenden erreicht haben, ohne ein einziges Dokument nachträglich zu erstellen.</p>
+  </div>
+  <div class="body">
+    <p class="illus">Eine Veranschaulichung. Der Anbieter, seine Zahlen und seine Personen sind erfunden, um die Methode in der Anwendung zu zeigen: eine falsche Abzweigung, ein Dilemma, das die Methode nicht aufgelöst hat, und was es gekostet hat.</p>
+    <div class="ctx">
+      <div>
+        <div class="eyebrow">Die Organisation</div>
+        <div class="kv">
+          <b>Rechtsform</b><span>Eine Gesellschaft mit Garantiehaftung (company limited by guarantee)</span>
+          <b>Einnahmen</b><span>Rund £4 Millionen</span>
+          <b>Angebot</b><span>Berufslehren und Erwachsenenbildung an vier Standorten im Norden Englands</span>
+          <b>Subunternehmer</b><span>Ein Drittel der Lernenden wird von zwei Subunternehmern unterrichtet</span>
+          <b>Ansehen</b><span>Eine gute letzte Inspektion; die Lernenden schliessen ab, die Arbeitgeber verlängern</span>
+          <b>Situation</b><span>Eine Neuausrichtung unter Termindruck. Das Risiko ist Ungläubigkeit, nicht Panik.</span>
+        </div>
+      </div>
+      <div class="outc">
+        <div class="lab">Die Konturen des Ergebnisses</div>
+        <ul class="clean">
+          <li>Die Stichprobe fällt <b>zufriedenstellend aus, unter der Fünf-Prozent-Grenze</b>, mit Feststellungen zu den Nachweisen für die Ausbildung ausserhalb des Arbeitsplatzes beim Subunternehmer; die auf die einzelnen Fehler entfallenden Mittel werden durch Verrechnung zurückgefordert</li>
+          <li>Ein vollständiges Lernendendossier liegt in <b>Minuten</b> vor, wenn der Anbieter selbst unterrichtet, und <b>noch am selben Tag</b>, wenn ein Subunternehmer unterrichtet</li>
+          <li>Den wiederholten Verständnistest bestehen <b>neun von zehn</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="lab">Prüfung vor Ort</div><div class="val">4<small>Wochen</small></div><div class="note">ab der Ankündigung in der dritten Septemberwoche 2026</div></div>
+      <div class="tile"><div class="lab">Selbsttest</div><div class="val"><small>ca.</small> 8%</div><div class="note">hochgerechnete Fehlerquote im Beruf, den der Subunternehmer unterrichtet</div></div>
+      <div class="tile"><div class="lab">Die Grenze</div><div class="val">5%</div><div class="note">die Fehlerquote, an der sich die Prüfung entscheidet</div></div>
+      <div class="tile"><div class="lab">Mitten in der Ausbildung</div><div class="val">40</div><div class="note">Auszubildende beim Subunternehmer</div></div>
+    </div>
+    <div class="meta">
+      <div><b>Erstellt von</b>Christopher I. V. Farmer · Genf</div>
+      <div><b>Quelle</b><i>Nobody Else Is Coming</i>, erste Auflage, Kapitel 11, S. 43–44</div>
+      <div><b>Referenz</b>doi:10.5281/zenodo.24864664</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Vorbereitungsdossier</b> &nbsp;·&nbsp; Vier Wochen, um zu belegen, was geleistet wurde</span><span>Eine Veranschaulichung</span></div>
+  <div class="eyebrow">1 · Die Ankündigung</div>
+  <h2>„Das ist vermutlich in Ordnung“</h2>
+  <p class="lede">Die Ankündigung trifft in der dritten Septemberwoche 2026 ein: eine Prüfung der Fördermittelverwendung, Prüfung vor Ort in vier Wochen, die Stichprobe folgt ein bis zwei Wochen davor. Der Geschäftsführer leitet sie an die neue Compliance-Managerin weiter, die seit drei Wochen im Amt ist.</p>
+  <div class="two wide">
+    <div>
+      <p>Nach seinen eigenen Massstäben ist der Anbieter erfolgreich. Die Lernenden schliessen ab, die Arbeitgeber verlängern, der Inspektor war wohlwollend, und der Verwaltungsrat hält die Prüfung für eine Formsache. Die fünf Eröffnungsfragen ergeben eine Frist, einen Entscheidungsträger, verstreute Unterlagen und eine Definition von „erledigt“, die über die Prüfung selbst hinausreicht.</p>
+      <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
+        <div class="tile"><div class="lab">Die Uhr</div><div class="val">4 Wochen</div><div class="note">bis zur Prüfung vor Ort; kurz danach die letzte Meldung der Lernendendaten für das Jahr</div></div>
+        <div class="tile"><div class="lab">Die Entscheidungsinstanz</div><div class="val">Der Geschäftsführer</div><div class="note">und ein fünfköpfiger Verwaltungsrat, dem die beiden Gründer angehören</div></div>
+        <div class="tile"><div class="lab">Zugang</div><div class="val">3 Systeme</div><div class="note">die nicht miteinander kommunizieren, die Aktenschränke zweier Subunternehmer und sehr viele Posteingänge</div></div>
+        <div class="tile"><div class="lab">Art der Situation</div><div class="val">Neuausrichtung</div><div class="note">unter Termindruck; das Risiko ist Ungläubigkeit, nicht Panik</div></div>
+      </div>
+      <h3>Die erste Woche: der Selbsttest</h3>
+      <p>Die operativ Verantwortliche wartet nicht auf die Stichprobe. Mit der vom Ministerium veröffentlichten Liste häufiger Feststellungen als Checkliste prüft das Team bei allen Lernenden, die im letzten Förderjahr begonnen haben, die fünf Felder, die in den Feststellungen am häufigsten genannt werden (umseitig). Zweierlei kommt in der ersten Woche zum Vorschein.</p>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>Definition von „erledigt“</h4>
+        <ul class="clean check">
+          <li>Ein zufriedenstellendes Ergebnis der Stichprobe</li>
+          <li>Kein nachträglich erstelltes Dokument</li>
+          <li>Die Nachweise der Subunternehmer in die eigenen Unterlagen des Anbieters überführt</li>
+          <li>Ein System, das dieselbe Prüfung im nächsten Jahr ohne vierwöchigen Sprint bestehen würde</li>
+        </ul>
+      </div>
+      <div class="callout bad"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.8L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg>In der ersten Woche gefunden</div><p>In den Dossiers eines Subunternehmers zu den Auszubildenden eines Berufs <b>lassen sich die Aufzeichnungen zur Ausbildung ausserhalb des Arbeitsplatzes (off-the-job training) nicht mit den geltend gemachten Stunden abstimmen</b>.</p><p>Derselbe Subunternehmer hat mit dem Anbieter <b>überhaupt keinen Auftragsverarbeitungsvertrag</b>, obwohl er die Personendaten der Lernenden im Auftrag des Anbieters aufbewahrt.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Erstellt von Christopher I. V. Farmer · aus <i>Nobody Else Is Coming</i> (2026), Kapitel 11</span><span class="pn">2 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Vorbereitungsdossier</b> &nbsp;·&nbsp; Vier Wochen, um zu belegen, was geleistet wurde</span><span>Eine Veranschaulichung</span></div>
+  <div class="eyebrow">2 · Diagnose</div>
+  <h2>Die Aktenlage ist der Engpass</h2>
+  <div class="callout"><div class="tag">Der entscheidende Engpass</div><p class="quote">Der Anbieter kann ein vollständiges Lernendendossier nicht in weniger als einem Tag vorlegen, und für die Nachweise der Subunternehmer ist niemand zuständig.</p></div>
+  <h3 style="margin-top:4pt">Die fünf Felder, die der Selbsttest prüfte, aus der vom Ministerium veröffentlichten Liste häufiger Feststellungen</h3>
+  <div class="steps-row" style="grid-template-columns:repeat(5,1fr)">
+    <div class="st"><b>Feld 1</b>Ausbildungsbeginn, mit Nachweis der Lernaktivität</div>
+    <div class="st"><b>Feld 2</b>Unterbrüche der Ausbildung</div>
+    <div class="st"><b>Feld 3</b>Geplante Stunden</div>
+    <div class="st"><b>Feld 4</b>Förderberechtigung und Vorbildung</div>
+    <div class="st"><b>Feld 5</b>Lernunterstützung, mit monatlichem Nachweis der vorgenommenen Anpassungen</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Die drei Risiken</h3>
+      <ol class="steps">
+        <li><b>Die Lücke bei der Ausbildung ausserhalb des Arbeitsplatzes</b>, die die Fehlerquote über die Fünf-Prozent-Grenze treibt.</li>
+        <li><b>Der fehlende Auftragsverarbeitungsvertrag</b>: Personendaten, die im Auftrag des Anbieters aufbewahrt werden, ohne dass irgendetwas dies regelt.</li>
+        <li><b>Mitarbeitende, die unter Druck Dossiers nachträglich vervollständigen könnten</b>, was aus einem Förderfehler etwas weit Schlimmeres machen würde.</li>
+      </ol>
+      <h3>Die Rechnung, die den Geschäftsführer überzeugte</h3>
+      <p>Für den Geschäftsführer ist Compliance die Abteilung des Neinsagens. Ihn überzeugt die Rechnung, nicht das Argument: Der Selbsttest ergibt hochgerechnet eine Fehlerquote von rund acht Prozent im Beruf, den der Subunternehmer unterrichtet, und ein ungenügendes Ergebnis würde an zurückgeforderten Fördermitteln und Selbstprüfung mehr kosten, als der Subunternehmervertrag in einem Jahr einbringt.</p>
+      <div class="callout gold"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg>Warum Ungläubigkeit das Risiko ist</div><p>Ein Anbieter, der nach seinen eigenen Massstäben erfolgreich ist, rechnet nicht damit, dass seine Unterlagen versagen. Die Prüfung beurteilt nicht noch einmal den Unterricht; sie fragt, ob sich der Nachweis dafür am Prüfungstag vorlegen lässt, Feld für Feld.</p></div>
+    </div>
+    <div>
+      <div class="fig">
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="44" y1="164.0" x2="346" y2="164.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="167.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">0%</text><line x1="44" y1="126.5" x2="346" y2="126.5" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="129.5" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">2.5%</text><line x1="44" y1="89.0" x2="346" y2="89.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="92.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">5%</text><line x1="44" y1="51.5" x2="346" y2="51.5" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="54.5" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">7.5%</text><line x1="44" y1="14.0" x2="346" y2="14.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="17.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">10%</text><path d="M183.0,164.0 v-116.0 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v116.0 z" fill="#cf5d2a"/><text x="195.0" y="39.0" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="middle" fill="#1c1a17" font-weight="600" >8%</text><text x="195.0" y="186.0" font-family="Inter,system-ui,sans-serif" font-size="9.4" text-anchor="middle" fill="#46423b" font-weight="400" >Subcontracted trade, projected from the self-test</text><line x1="44" y1="89.0" x2="346" y2="89.0" stroke="#b23a3a" stroke-width="1.5" stroke-dasharray="4 3"/><text x="344.0" y="84.0" font-family="Inter,system-ui,sans-serif" font-size="8.8" text-anchor="end" fill="#b23a3a" font-weight="600" >the 5% line</text></svg>
+        <div class="cap">Fehlerquote im Beruf, den der Subunternehmer unterrichtet, hochgerechnet aus dem Selbsttest der ersten Woche, gegenüber der Fünf-Prozent-Grenze, an der sich die Prüfung entscheidet. Die Stichprobe der Prüfung lag später unter der Grenze. Zahlen erfunden.</div>
+      </div>
+      <div class="tiles" style="grid-template-columns:1fr 1fr;margin-top:0">
+        <div class="tile acc"><div class="lab">Ein vollständiges Lernendendossier</div><div class="val">Ein Tag<small>oder mehr</small></div><div class="note">bis es vorliegt, vor dem Sprint</div></div>
+        <div class="tile acc"><div class="lab">Zuständig für die Nachweise der Subunternehmer</div><div class="val">Keine</div><div class="note">vor dem Sprint</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Erstellt von Christopher I. V. Farmer · aus <i>Nobody Else Is Coming</i> (2026), Kapitel 11</span><span class="pn">3 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Vorbereitungsdossier</b> &nbsp;·&nbsp; Vier Wochen, um zu belegen, was geleistet wurde</span><span>Eine Veranschaulichung</span></div>
+  <div class="eyebrow">3 · Stabilisieren, dann aufbauen</div>
+  <h2>Nichts wird nachträglich erstellt</h2>
+  <div class="fig">
+    <svg viewBox="0 0 660 216" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="44.0" y1="24" x2="44.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="104.0" y1="24" x2="104.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="164.0" y1="24" x2="164.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="224.0" y1="24" x2="224.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="284.0" y1="24" x2="284.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="344.0" y1="24" x2="344.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="404.0" y1="24" x2="404.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="464.0" y1="24" x2="464.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="524.0" y1="24" x2="524.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="584.0" y1="24" x2="584.0" y2="202" stroke="#ece7de" stroke-width="1"/><line x1="644.0" y1="24" x2="644.0" y2="202" stroke="#ece7de" stroke-width="1"/><text x="74.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">1</text><text x="134.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">2</text><text x="194.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">3</text><text x="254.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">4</text><text x="314.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">5</text><text x="374.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">6</text><text x="434.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">7</text><text x="494.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">8</text><text x="554.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">9</text><text x="614.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">10</text><text x="38.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="7.6" letter-spacing=".06em" text-anchor="end" fill="#6f685d">Week</text><line x1="44" y1="42.0" x2="644" y2="42.0" stroke="#f1ede6" stroke-width="1"/><circle cx="74.0" cy="42.0" r="5.5" fill="var(--acc)" stroke="#fff" stroke-width="2"/><text x="85.0" y="45.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Notice; self-test against the published common findings; two findings surface</text><line x1="44" y1="66.0" x2="644" y2="66.0" stroke="#f1ede6" stroke-width="1"/><circle cx="74.0" cy="66.0" r="5.5" fill="#0e7a52" stroke="#fff" stroke-width="2"/><text x="85.0" y="69.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Written instruction: correct, record what is missing, create nothing from the past</text><line x1="44" y1="90.0" x2="644" y2="90.0" stroke="#f1ede6" stroke-width="1"/><circle cx="74.0" cy="90.0" r="5.5" fill="#b23a3a" stroke="#fff" stroke-width="2"/><text x="85.0" y="93.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >A dozen chatbot-written progress reviews found; breach logged that day, reported within 72 hours</text><line x1="44" y1="114.0" x2="644" y2="114.0" stroke="#f1ede6" stroke-width="1"/><circle cx="134.0" cy="114.0" r="5.5" fill="#0e7a52" stroke="#fff" stroke-width="2"/><text x="145.0" y="117.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Data-processing agreement signed; subcontractor’s access restricted until it was</text><line x1="44" y1="138.0" x2="644" y2="138.0" stroke="#f1ede6" stroke-width="1"/><circle cx="314.0" cy="138.0" r="5.5" fill="var(--acc)" stroke="#fff" stroke-width="2"/><text x="325.0" y="141.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Fieldwork, four weeks from the notice</text><line x1="44" y1="162.0" x2="644" y2="162.0" stroke="#f1ede6" stroke-width="1"/><circle cx="314.0" cy="162.0" r="5.5" fill="#b23a3a" stroke="#fff" stroke-width="2"/><text x="325.0" y="165.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Attestation workflow automated before the policy library was merged</text><line x1="44" y1="186.0" x2="644" y2="186.0" stroke="#f1ede6" stroke-width="1"/><circle cx="554.0" cy="186.0" r="5.5" fill="#b23a3a" stroke="#fff" stroke-width="2"/><text x="543.0" y="189.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="end" fill="#1c1a17" font-weight="500" >Comprehension check a month later: barely six in ten</text></svg>
+    <div class="cap">Datierte Ereignisse des Falls, ab der Woche, in der die Ankündigung eintraf. Die Zusammenführung der Richtliniensammlung und die wiederholten Bestätigungen folgten auf den Verständnistest; die Pflichten-Pipeline wurde nach der Fördermittelprüfung sechs Wochen lang von Hand betrieben und dann automatisiert.</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Stabilisieren: vor der Stichprobe</h3>
+      <ul class="clean">
+        <li>Die erste Weisung an das gesamte Team, schriftlich erteilt, ist die wichtigste: <b>Korrigieren Sie die Lernendendaten, wo die Daten falsch sind, halten Sie fest, was fehlt, und erstellen Sie nichts, das vorgibt, aus der Vergangenheit zu stammen.</b></li>
+        <li>Das <b>Nachweispaket</b> wird für jede Förderlinie definiert und indexiert.</li>
+        <li>Fehler in den Lernendendaten, die sich vor dem endgültigen Meldeschluss ordnungsgemäss korrigieren lassen, werden korrigiert, <b>jeder einzelne protokolliert und genehmigt</b>.</li>
+        <li>Der <b>Auftragsverarbeitungsvertrag</b> wird in der zweiten Woche unterzeichnet, und bis dahin bleibt der Zugriff des Subunternehmers auf die Systeme des Anbieters eingeschränkt.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Aufbauen: nach der Prüfung, nicht davor</h3>
+      <ul class="clean">
+        <li><b>Validierung bei der Erfassung.</b></li>
+        <li>Ein <b>wöchentlicher Ausnahmebericht</b>.</li>
+        <li>Eine <b>vierteljährliche Dossierstichprobe</b> bei jedem Subunternehmer.</li>
+        <li>Die <b>Pflichten-Pipeline</b>, sechs Wochen lang von Hand betrieben und dann automatisiert, mit der operativ Verantwortlichen als namentlich bezeichneter Entscheidungsträgerin.</li>
+        <li>Eine <b>KI-Regel</b>: Das Protokoll eines Fortschrittsgesprächs ist der eigene Bericht der Lehrperson darüber, was die lernende Person getan hat, von der Lehrperson unterzeichnet und, falls überhaupt mit einem Tool entworfen, dann mit einem genehmigten.</li>
+      </ul>
+      <div class="callout good"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>Was die Prüfung im nächsten Jahr zur Routine machen würde</div><p>Validierung dort, wo die Daten erfasst werden, ein Ausnahmebericht, der jede Woche läuft, und jedes Quartal eine Stichprobe aus den Dossiers der Subunternehmer, damit der Sprint nicht noch einmal nötig wird.</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:4pt">
+    <div class="eyebrow">Die wichtigste Weisung, schriftlich, an das gesamte Team</div>
+    <p class="quote" style="margin:0">Korrigieren Sie die Lernendendaten, wo die Daten falsch sind, halten Sie fest, was fehlt, und erstellen Sie nichts, das vorgibt, aus der Vergangenheit zu stammen.</p>
+  </div>
+  <div class="foot"><span>Erstellt von Christopher I. V. Farmer · aus <i>Nobody Else Is Coming</i> (2026), Kapitel 11</span><span class="pn">4 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Vorbereitungsdossier</b> &nbsp;·&nbsp; Vier Wochen, um zu belegen, was geleistet wurde</span><span>Eine Veranschaulichung</span></div>
+  <div class="eyebrow">4 · Die KI-Episode und die falsche Abzweigung</div>
+  <h2>Klicken ist nicht Verstehen</h2>
+  <div class="two">
+    <div>
+      <div class="callout bad"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.8L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg>Im Selbsttest gefunden</div><p>Ein Dutzend Protokolle von Fortschrittsgesprächen, von einer vielbeschäftigten Lehrperson mit einem öffentlichen Chatbot verfasst: Sie lesen sich hervorragend, enthalten die Namen und Arbeitgeber der Lernenden und beschreiben Fortschritte, die sich in den eigenen Unterlagen der Lernenden nicht finden.</p><p>Weil die Nutzungsbedingungen des Tools diesem erlaubten, Eingaben zu behalten und zu verwenden, wurde der Vorfall noch am selben Tag als <b>Verletzung des Schutzes von Personendaten</b> protokolliert und der Aufsichtsbehörde <b>innert zweiundsiebzig Stunden</b> nach der Entdeckung gemeldet. Die Protokolle wurden zurückgezogen und mit den Lernenden neu erstellt; die Lehrperson wurde nachgeschult, nicht entlassen.</p></div>
+      <div class="panel"><h4>Die KI-Regel, wie sie eingeführt wurde</h4><p style="margin:0">Das Protokoll eines Fortschrittsgesprächs ist der eigene Bericht der Lehrperson darüber, was die lernende Person getan hat, von der Lehrperson unterzeichnet und, falls überhaupt mit einem Tool entworfen, dann mit einem genehmigten.</p></div>
+      <div class="callout bad"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.8L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg>Was schiefging</div><p>Die operativ Verantwortliche automatisierte den Ablauf für die Richtlinienbestätigungen in der fünften Woche, bevor die Richtliniensammlung zusammengeführt worden war. Die Mitarbeitenden erhielten <b>einundvierzig Bestätigungsanfragen in vierzehn Tagen</b>. Die Abschlussquote erreichte achtundneunzig Prozent; der Verständnistest einen Monat später ergab, dass kaum sechs von zehn die Grundfragen zur Richtlinie zum Schutz gefährdeter Personen (Safeguarding) beantworten konnten, die sie bestätigt hatten.</p><p><b>Die Bestätigungsquote hatte das Klicken gemessen.</b> Die Sammlung wurde zu neun Richtlinien zusammengeführt, die Bestätigungen wurden wiederholt, und die operativ Verantwortliche ergänzte ihre eigenen Notizen um eine Zeile darüber, einen Prozess erst zu bereinigen und dann zu automatisieren: eine Regel, die man ihr schliesslich beigebracht hatte.</p></div>
+    </div>
+    <div>
+      <div class="fig">
+        <div class="legend"><span><i style="background:#cf5d2a"></i>Vor der Zusammenführung der Sammlung</span><span><i style="background:#2e5fae"></i>Nach Zusammenführung und Wiederholung</span></div>
+        <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="44" y1="174.0" x2="386" y2="174.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="177.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">0%</text><line x1="44" y1="134.0" x2="386" y2="134.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="137.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">25%</text><line x1="44" y1="94.0" x2="386" y2="94.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="97.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">50%</text><line x1="44" y1="54.0" x2="386" y2="54.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="57.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">75%</text><line x1="44" y1="14.0" x2="386" y2="14.0" stroke="#ece7de" stroke-width="1"/><text x="38.0" y="17.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="end" fill="#6f685d">100%</text><path d="M117.5,174.0 v-152.8 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v152.8 z" fill="#cf5d2a"/><text x="129.5" y="12.2" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="middle" fill="#1c1a17" font-weight="600" >98%</text><text x="129.5" y="196.0" font-family="Inter,system-ui,sans-serif" font-size="9.4" text-anchor="middle" fill="#46423b" font-weight="400" >Attestations completed</text><path d="M275.5,174.0 v-92.0 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v92.0 z" fill="#cf5d2a"/><text x="287.5" y="73.0" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="middle" fill="#1c1a17" font-weight="600" >60%</text><path d="M301.5,174.0 v-140.0 a4,4 0 0 1 4,-4 h16.0 a4,4 0 0 1 4,4 v140.0 z" fill="#2e5fae"/><text x="313.5" y="25.0" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="middle" fill="#1c1a17" font-weight="600" >90%</text><text x="300.5" y="196.0" font-family="Inter,system-ui,sans-serif" font-size="9.4" text-anchor="middle" fill="#46423b" font-weight="400" >Could answer the basic questions</text></svg>
+        <div class="cap">Abschluss gegenüber Verständnis bei der Safeguarding-Richtlinie: achtundneunzig Prozent schlossen ab; kaum sechs von zehn konnten einen Monat später die Grundfragen beantworten; neun von zehn nach der Wiederholung. Zahlen erfunden, um das Muster des Befunds zu zeigen.</div>
+      </div>
+      <div class="tiles" style="grid-template-columns:1fr 1fr;margin-top:0">
+        <div class="tile acc"><div class="lab">Bestätigungsanfragen</div><div class="val">41</div><div class="note">in vierzehn Tagen, in der fünften Woche</div></div>
+        <div class="tile acc"><div class="lab">Richtlinien nach der Zusammenführung</div><div class="val">9</div><div class="note">aus einer Sammlung, die nie zusammengeführt worden war</div></div>
+      </div>
+    </div>
+  </div>
+  <h3>Die Datenschutzverletzung, Schritt für Schritt</h3>
+  <div class="steps-row" style="grid-template-columns:repeat(5,1fr)">
+    <div class="st"><b>In der ersten Woche</b>Ein Dutzend Protokolle im Selbsttest gefunden, mit einem öffentlichen Chatbot verfasst</div>
+    <div class="st"><b>Am selben Tag</b>Als Verletzung des Schutzes von Personendaten protokolliert: Die Nutzungsbedingungen des Tools erlaubten diesem, Eingaben zu behalten und zu verwenden</div>
+    <div class="st"><b>Innert 72 Stunden</b>Der Aufsichtsbehörde gemeldet</div>
+    <div class="st"><b>Danach</b>Protokolle zurückgezogen und mit den Lernenden neu erstellt</div>
+    <div class="st"><b>Die Lehrperson</b>Nachgeschult, nicht entlassen; die KI-Regel eingeführt</div>
+  </div>
+  <div class="foot"><span>Erstellt von Christopher I. V. Farmer · aus <i>Nobody Else Is Coming</i> (2026), Kapitel 11</span><span class="pn">5 / 6</span></div>
+</section>
+
+<section class="page back">
+  <div class="run"><span><b>Vorbereitungsdossier</b> &nbsp;·&nbsp; Vier Wochen, um zu belegen, was geleistet wurde</span><span>Eine Veranschaulichung</span></div>
+  <div class="eyebrow">5 · Das Dilemma, das Ergebnis und was daraus mitzunehmen ist</div>
+  <h2>Ob der Subunternehmervertrag beendet werden soll</h2>
+  <div class="two">
+    <div>
+      <div class="callout gold"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg>Das Dilemma, das die Methode nicht aufgelöst hat</div><p>Die Nachweise beim Subunternehmer waren schwach, und der Verwaltungsrat neigte spontan zur Kündigung. Aber <b>vierzig Auszubildende steckten mitten in der Ausbildung</b>, bei Arbeitgebern, die diesen Subunternehmer wegen seiner Fachkompetenz im Beruf gewählt hatten, und eine Beendigung hätte den Lernenden für ein Versäumnis geschadet, das ebenso sehr beim Anbieter lag wie beim Subunternehmer.</p><p>Der Verwaltungsrat entschied sich für einen <b>Massnahmenplan mit Frist</b>, eine vollständige Dossierprüfung nach sechs Monaten und die Kündigung als ausdrücklich festgehaltene Folge, falls die Frist verfehlt wird, und protokollierte die Minderheitsmeinung, der Vertrag hätte auf der Stelle beendet werden sollen. Die Methode machte die Wahl sichtbar und die Gründe dauerhaft nachvollziehbar. Treffen konnte sie die Wahl nicht.</p></div>
+      <div class="panel">
+        <h4>Die Konturen des Ergebnisses</h4>
+        <ul class="clean">
+          <li>Die Stichprobe fällt zufriedenstellend aus, unter der Fünf-Prozent-Grenze, mit Feststellungen zu den Nachweisen für die Ausbildung ausserhalb des Arbeitsplatzes beim Subunternehmer; die auf die einzelnen Fehler entfallenden Mittel werden durch Verrechnung zurückgefordert.</li>
+          <li>Vollständige Dossiers lassen sich in Minuten vorlegen, wenn der Anbieter selbst unterrichtet, und noch am selben Tag, wenn ein Subunternehmer unterrichtet.</li>
+          <li>Den wiederholten Verständnistest bestehen neun von zehn.</li>
+        </ul>
+        <p class="small" style="margin:4pt 0 0">Diese Zahlen sind erfunden, um die Konturen eines Ergebnisses zu zeigen, nicht um eines zu beschreiben.</p>
+      </div>
+    </div>
+    <div>
+      <div class="copy">
+        <div class="col"><h4>Übernehmen</h4><ul class="clean"><li>Der Selbsttest anhand der veröffentlichten Feststellungen, bevor die Stichprobe eintrifft</li><li>Die schriftliche Weisung, dass nachträglich nichts erstellt wird</li><li>Auftragsverarbeitungsverträge, bevor Daten fliessen</li><li>Die KI-Regel</li><li>Verständnis ebenso messen wie Abschluss</li></ul></div>
+        <div class="col no"><h4>Nicht übernehmen</h4><ul class="clean"><li>Die Tools, die Schwellenwerte oder der Zeitplan</li><li>Auf eine Prüfungsankündigung warten, um herauszufinden, ob man eine Prüfung bestehen würde</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <h3>Den vollständigen Fall im Handbuch lesen</h3>
+    <p>Diese Fallstudie folgt dem Fallbeispiel am Ende von Kapitel 11, „Compliance-Architektur“, von <i>Nobody Else Is Coming: An Operator’s Playbook for Crisis, Compliance and Capital</i> (erste Auflage), S. 43–44. Das Kapitel legt das Betriebsmodell dar, das der Fall anwendet: Kultur, die Pflichten-Pipeline, KI hinter einer menschlichen Freigabe, Nachweis der Fördermittelverwendung, Datenschutz nach dem Gesetz von 2025, Schutz gefährdeter Personen (Safeguarding) und Meldewege (Speak-up).</p>
+    <a class="btn" href="../../../publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=44">Kapitel 11 beim Fallbeispiel öffnen ›</a><a class="btn" href="https://doi.org/10.5281/zenodo.24864664">doi:10.5281/zenodo.24864664</a><a class="btn" href="../../../publications/cases/four-weeks-to-prove-what-it-delivered.pdf">Diese Fallstudie als PDF</a>
+  </div>
+  <div class="fine">
+    <p><b>Status.</b> Eine Veranschaulichung: Der Anbieter, seine Zahlen und seine Personen sind erfunden, und sie enthält keine Informationen früherer Arbeitgeber, Kunden oder Geldgeber. Keine Rechtsberatung. Recht und Leitlinien sind für England auf dem Stand von Oktober 2026 wiedergegeben, wie im Handbuch. <b>Lizenz</b> CC BY-NC 4.0, wie für das Handbuch; die kommerzielle Nutzung erfordert eine Lizenz des Autors. <b>Autor</b> Christopher I. V. Farmer, LL.M. (University of Worcester), unabhängiger Forscher, Genf · https://civfarmer.github.io/</p>
+  </div>
+  <div class="foot"><span>Erstellt von Christopher I. V. Farmer · aus <i>Nobody Else Is Coming</i> (2026), Kapitel 11</span><span class="pn">6 / 6</span></div>
+</section>
+<script>if(window.self!==window.top){var a=document.querySelector('.webbar a[href$="#warroom"]');if(a)a.style.display='none';}</script>
+<script>(function(){document.querySelectorAll(".langdd").forEach(function(d){var b=d.querySelector(".langbtn"),m=d.querySelector(".langmenu");if(!b||b.dataset.w)return;b.dataset.w=1;b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");});});document.addEventListener("click",function(){document.querySelectorAll(".langmenu").forEach(function(m){m.hidden=true;});});})();</script>
+</body>
+</html>

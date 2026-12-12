@@ -433,6 +433,111 @@
     .pmedia{display:none}
     @page{margin:14mm}
   }
+
+  /* The menu carries the portrait on every view except Overview, where the hero already shows it; the monogram is no longer used */
+  .side .brand .crest,.topbar .brand .crest{display:none!important}
+  body:not([data-view]) .side .brand .portrait,body[data-view="overview"] .side .brand .portrait{display:none}
+  /* Desktop: the menu rests as an icon rail and opens over the page on hover or keyboard focus */
+  @media(min-width:961px){
+    .app{grid-template-columns:76px 1fr}
+    .side{width:76px;padding:24px 16px;overflow:hidden;z-index:60;transition:width .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,background-color .3s ease}
+    .side>*{width:224px;flex-shrink:0}
+    .side .brand{min-height:58px}
+    .side nav.main{flex-shrink:1;margin-right:0;padding-right:0}
+    .side .brand>div:last-child,.side nav.main a>span,.side .sidebtns .btn.primary{opacity:0;transition:opacity .18s ease}
+    .side .sidebtns{flex-direction:row-reverse;justify-content:flex-end}
+    .side:hover,.side:focus-within{width:264px;padding:24px 20px;box-shadow:var(--shadow);background:var(--bg2)}
+    .side:hover .brand>div:last-child,.side:focus-within .brand>div:last-child,.side:hover nav.main a>span:not(.kbd),.side:focus-within nav.main a>span:not(.kbd),.side:hover .sidebtns .btn.primary,.side:focus-within .sidebtns .btn.primary{opacity:1;transition:opacity .25s ease .08s}
+    .side:hover nav.main a:hover .kbd{opacity:.7}
+  }
+  /* With the rail closed the page is wider: intro paragraphs outside the hero use the width */
+  .view:not(#v-overview) .lead{max-width:100ch}
+  @media(min-width:1100px){ .leadcols{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;align-items:start} .leadcols .lead{max-width:none;margin-top:12px!important} }
+  /* Text beside and below the hero portrait uses the width that the closed menu frees */
+  @media(min-width:961px){ #v-overview .hero h1{max-width:none} #v-overview .hero .lead{max-width:none} .lanes-sub{max-width:none} .exrow .exnote{max-width:none} }
+  /* Overview text wraps round the portrait and then runs the full width */
+  @media(min-width:821px){
+    .hero.has-photo .herowrap{padding-right:0;display:block}
+    .hero.has-photo .heromain::before{content:"";float:right;width:calc(clamp(150px,15vw,206px) + 34px);height:calc(clamp(150px,15vw,206px) + 6px);shape-outside:circle(50% at 58% 50%)}
+  }
+  .cardlink{color:inherit;text-decoration:none}
+  a.plink{text-decoration:none}
+  .cqr{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:600}
+  .cqr img{width:104px;height:104px;border-radius:12px;background:#fff;flex:0 0 auto}
+  .cqr small{display:block;font-weight:500;color:var(--muted);font-family:var(--font-mono);font-size:11.5px;margin-top:3px}
+  /* Reviewer fixes: name on the first desktop screen, lanes three across with one proof line each, headed link panel on desktop only, figures two by two on phones */
+  .heroname{display:none}
+  @media(min-width:961px){ .heroname{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(20px,1.9vw,25px);letter-spacing:.01em;color:var(--ink);margin-bottom:12px} }
+  @media(min-width:821px){ .hero.has-photo .heromain::before{width:calc(clamp(150px,15vw,206px) + 52px)} }
+  .lane-wide{grid-column:1/-1}
+  @media(min-width:1180px){ .lanes-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch} .lanes-grid .lane-wide{grid-column:auto} }
+  .lane-ev.lane-face{margin-bottom:12px}
+  .wf-head{margin:22px 0 0;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+  .wf-head+.wayfind{margin-top:10px}
+  @media(max-width:820px){ .wf-head,.wayfind{display:none} }
+  @media(max-width:520px){ #v-overview .stats{grid-template-columns:1fr 1fr;gap:10px} #v-overview .stat{padding:12px 12px} }
+  /* Contact: the detail rows spread to fill the card so it ends level with the card beside it */
+  @media(min-width:961px){ .contact.has-photo>.card:nth-of-type(1){display:flex;flex-direction:column;justify-content:space-between} .contact.has-photo>.card:nth-of-type(1) .cline{flex:1 1 auto;align-items:center} }
+  .hero h1.htag-h1{font-size:clamp(22px,2.6vw,30px);max-width:none;line-height:1.2;color:var(--gold)}
+  /* Four lanes: four across on wide screens, two by two below that */
+  @media(min-width:1180px){ .lanes-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important} }
+  @media(min-width:821px) and (max-width:1179px){ .lanes-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media(max-width:520px){ #v-overview .impact{grid-template-columns:1fr 1fr} }
+  /* Figures row one sits under the hero buttons; second row two by two on phones */
+  #v-overview .hero>.stats{margin-top:26px}
+  @media(max-width:820px){ #v-overview .impact{display:grid!important;grid-template-columns:1fr 1fr;gap:14px 16px;overflow:visible!important} #v-overview .impact .il{flex:none!important;min-width:0;white-space:normal} #v-overview .impact .il b{white-space:normal} }
+  /* The resting menu shows a small label under each icon; hover or focus still opens it fully */
+  @media(min-width:961px){
+    .app{grid-template-columns:92px 1fr}
+    .side{width:92px;padding:24px 10px}
+    .side:not(:hover):not(:focus-within) nav.main a{flex-direction:column;gap:3px;padding:7px 2px;width:72px;text-align:center}
+    .side:not(:hover):not(:focus-within) nav.main a>span:not(.kbd){opacity:1;font-size:9.5px;line-height:1.15;letter-spacing:.01em;white-space:normal;max-width:72px}
+    .side:not(:hover):not(:focus-within) nav.main a>.kbd{display:none}
+    .side:not(:hover):not(:focus-within) .brand{justify-content:center;width:72px}
+    .side:not(:hover):not(:focus-within) .sidebtns{width:72px;justify-content:center}
+  }
+  @media(min-width:961px){
+    .side:not(:hover):not(:focus-within) nav.main{gap:0;margin-top:0}
+    .side:not(:hover):not(:focus-within) nav.main a{padding:5px 2px 6px;gap:2px}
+    .side:not(:hover):not(:focus-within) .brand{min-height:0}
+    body:not([data-view]) .side:not(:hover):not(:focus-within) .brand,body[data-view="overview"] .side:not(:hover):not(:focus-within) .brand{display:none}
+    .side:not(:hover):not(:focus-within) .sidebtns .btn.primary{display:none}
+    .side:not(:hover):not(:focus-within){gap:10px}
+  }
+  /* "More" buttons line up along the bottom of the lane cards */
+  @media(min-width:821px){ .lanes-grid .lane{display:flex;flex-direction:column} .lanes-grid .lane>.lane-more{margin-top:auto;align-self:flex-start} }
+  @media(min-width:961px){ .side:not(:hover):not(:focus-within) .brand>div:last-child{display:none} }
+  @media(min-width:1180px){ .wayfind{grid-template-columns:repeat(5,minmax(0,1fr))} }
+  .lane-ev.lane-face{list-style:none;padding-left:0;margin-left:0} .lane-ev.lane-face li{font-size:13.5px;line-height:1.5}
+  @media(min-width:1180px){ .lanes-grid .lane .lane-head{flex-direction:column;gap:2px} }
+  /* Lane detail opens as a large box over the page */
+  .lanedlg{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:0;width:min(1040px,94vw);max-height:88vh;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .lanedlg::backdrop{background:rgba(20,18,15,.55);backdrop-filter:blur(2px)}
+  .lanedlg .ld-top{position:sticky;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 24px 12px;background:var(--surface);border-bottom:1px solid var(--line);z-index:1}
+  .lanedlg .ld-top h3{margin:0;font-size:22px} .lanedlg .ld-top p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+  .lanedlg .ld-x{font:inherit;font-size:13px;font-weight:650;border:1px solid var(--line2);border-radius:999px;background:none;color:var(--accent-ink);padding:6px 14px;cursor:pointer;white-space:nowrap}
+  .lanedlg .ld-body{padding:16px 24px 22px;overflow:auto;max-height:calc(88vh - 84px);font-size:14.5px;line-height:1.55;color:var(--ink2)}
+  .lanedlg .ld-body .lane-detail{display:block!important;margin:0;padding:0;border:0}
+  .lanedlg .ld-body .subtle{margin-top:14px;font-weight:650}
+  @media(min-width:900px){ .lanedlg .ld-body ul.lane-ev{columns:2;column-gap:34px} .lanedlg .ld-body ul.lane-ev li{break-inside:avoid;margin-bottom:8px} }
+  @media(max-width:600px){ .lanedlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0} .lanedlg .ld-body{max-height:calc(100dvh - 96px);padding:14px 16px 20px} .lanedlg .ld-top{padding:14px 16px 10px} }
+  /* Language menu: top right on desktop, in the top bar on phones */
+  .langdd{position:relative;display:inline-block}
+  .langbtn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;cursor:pointer}
+  .langdd .flag{width:20px;height:14px;border-radius:2px;flex:0 0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .langbtn .car{width:13px;height:13px;opacity:.7}
+  .langmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:168px;margin:0;padding:6px;list-style:none;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);box-shadow:var(--shadow);z-index:80}
+  .langmenu li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:14px;color:var(--ink2);cursor:pointer}
+  .langmenu li:hover,.langmenu li[aria-selected="true"]{background:var(--surface2);color:var(--ink)}
+  main{position:relative}
+  .langdd.desk{position:absolute;top:16px;right:22px;z-index:45}
+  @media(max-width:960px){ .langdd.desk{display:none} }
+  @media(min-width:961px){ .topbar .langdd{display:none} }
+  @media(max-width:480px){ .langbtn{padding:0 7px;gap:4px;height:38px} .langbtn>span{display:none} .topbar{padding-inline:12px} .topbar .tbacts{gap:6px} .topbar .brand{text-decoration:none;color:var(--ink);min-width:0} .topbar .brand .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
+  @media(max-width:380px){ .topbar .brand .nm{font-size:13px!important} .topbar .btn.primary{padding:10px 10px} .topbar .tbacts{gap:5px} }
+  /* Phone: one line of small capitals above the headline, not three blocks */
+
+  .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","jobTitle":"AI Governance Adviser and Systems Builder","description":"A legally trained adviser and systems builder who takes ownership of ambiguous, high-stakes problems spanning law, enterprise risk, finance, people, operations and technology — converting analysis into decisions, control architecture and working systems. Specialist depth in legal operations and regulatory change, enterprise risk and internal controls, financial-crime and sanctions compliance, AI governance and cross-border data transfer.","url":"https://civfarmer.github.io/","image":"https://civfarmer.github.io/assets/img/portrait-2026-12.jpg","email":"mailto:civfarmer@gmail.com","telephone":"+33682913780","homeLocation":{"@type":"Place","name":"Geneva, Switzerland","address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"}},"address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"},"sameAs":["https://www.linkedin.com/in/civfarmer","https://github.com/civfarmer","https://orcid.org/0009-0009-4995-2516","https://independent.academia.edu/civfarmer","https://dev.to/civfarmer","https://medium.com/@civfarmer","https://civfarmer.substack.com","https://www.goodreads.com/civfarmer","https://vimeo.com/civfarmer"],"identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0009-4995-2516"},"alumniOf":["University of Worcester","Goldsmiths, University of London"],"knowsAbout":["Enterprise Transformation","Executive Advisory","Legal Operations","Regulatory Change","Enterprise Risk Management","Internal Controls","Business Continuity","Organisational Resilience","Operating Model Design","RegTech","Legal Engineering","Compliance Technology","Sanctions","Anti-Money Laundering","Financial Crime Compliance","Export Controls","AI Governance","Internal Investigations","Asset Tracing","Beneficial Ownership","Risk Intelligence","Economic Coercion","Regulatory Compliance","GDPR","Python"]}
@@ -565,8 +670,13 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     #avload .plume{animation:none;stroke-opacity:.7} #avload .drop{animation:none;fill-opacity:.8} }
 </style>
 <link rel="canonical" href="https://civfarmer.github.io/">
+<link rel="alternate" hreflang="en" href="https://civfarmer.github.io/">
+<link rel="alternate" hreflang="fr" href="https://civfarmer.github.io/fr/">
+<link rel="alternate" hreflang="de" href="https://civfarmer.github.io/de/">
+<link rel="alternate" hreflang="x-default" href="https://civfarmer.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Briefings by Christopher Farmer" href="https://civfarmer.github.io/briefings/feed.xml">
 <meta property="og:site_name" content="Christopher Farmer">
+<link rel="alternate" type="application/pdf" href="docs/CV-Christopher-Farmer.pdf" title="Christopher Farmer, CV (PDF)">
 </head>
 <body>
 <a class="skip" href="#maincontent">Skip to main content</a>
@@ -580,22 +690,22 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
       <div><div class="nm">Christopher Farmer</div><div class="rl">AI Governance Adviser and Systems Builder, legally trained</div></div>
     </div>
     <nav class="main" id="nav">
-      <a data-view="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Overview</span><span class="kbd">1</span></a>
-      <a data-view="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projects</span><span class="kbd">2</span></a>
+      <a href="#overview" data-view="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Overview</span><span class="kbd">1</span></a>
+      <a href="#projects" data-view="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projects</span><span class="kbd">2</span></a>
       <a href="case-studies/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Case studies</span></a>
-      <a data-view="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Experience</span><span class="kbd">3</span></a>
-      <a data-view="warroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Crisis playbook</span><span class="kbd">3</span></a>
-      <a data-view="expertise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 3.3 1-6.1L3 8.9 9 8z"/></svg><span>Expertise</span><span class="kbd">5</span></a>
-      <a data-view="credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span>Credentials</span><span class="kbd">6</span></a>
+      <a href="#experience" data-view="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Experience</span><span class="kbd">3</span></a>
+      <a href="#warroom" data-view="warroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Crisis playbook</span><span class="kbd">4</span></a>
+      <a href="#expertise" data-view="expertise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 3.3 1-6.1L3 8.9 9 8z"/></svg><span>Expertise</span><span class="kbd">5</span></a>
+      <a href="#credentials" data-view="credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span>Credentials</span><span class="kbd">6</span></a>
       <a href="briefings/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg><span>Briefings</span></a>
       <a href="publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg><span>Publications</span></a>
       <a href="publications/research-lab.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v7L5 20h14l-5-10V3"/><path d="M8 15h8"/></svg><span>Research Lab</span></a>
-      <a data-view="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span><span class="kbd">7</span></a>
+      <a href="#contact" data-view="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span><span class="kbd">7</span></a>
     </nav>
     <div class="foot">
       <div class="sidebtns">
-        <button class="btn primary" style="flex:1" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</button>
+        <a class="btn primary" style="flex:1" href="docs/CV-Christopher-Farmer.pdf" data-doc="Christopher Farmer — CV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</a>
         <button class="btn icon" id="theme" title="Toggle theme" aria-label="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
@@ -627,10 +737,12 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
       <video class="herobg-v2" muted loop playsinline preload="none" data-poster="assets/video/hero-backdrop-cred-poster.jpg" data-mp4="assets/video/hero-backdrop-cred.mp4" data-webm="assets/video/hero-backdrop-cred.webm" tabindex="-1" style="object-position:50% 50%"></video>
       <div class="herobg-wash"></div>
     </div>
+    <div class="langdd desk"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>EN</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-desk" hidden><li role="option" aria-selected="true" data-lang="en"><a href="#" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="fr/index.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="false" data-lang="de"><a href="de/index.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
     <div class="topbar">
-      <div class="brand"><div class="crest" style="width:34px;height:34px;font-size:15px">CF</div><div class="nm" style="font-size:15px">Christopher Farmer</div></div>
+      <a class="brand" href="#overview" aria-label="Christopher Farmer, go to Overview"><div class="nm" style="font-size:15px">Christopher Farmer</div></a>
       <div class="tbacts">
-        <button class="btn primary" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')" aria-label="Open CV">CV</button>
+        <div class="langdd bar"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>EN</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-bar" hidden><li role="option" aria-selected="true" data-lang="en"><a href="#" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="fr/index.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="false" data-lang="de"><a href="de/index.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
+        <a class="btn primary" href="docs/CV-Christopher-Farmer.pdf" data-doc="Christopher Farmer — CV" target="_blank" rel="noopener" aria-label="Open CV">CV</a>
         <button class="btn icon" id="theme2" title="Toggle theme" aria-label="Toggle theme" onclick="document.getElementById('theme').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
         <button class="btn icon menutgl" id="menutgl" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
@@ -641,20 +753,19 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
       <div class="wrap hero has-photo">
         <div class="herowrap">
           <div class="heromain">
+            <div class="heroname">Christopher Farmer</div>
             <div class="eyebrow">Geneva · Swiss B permit — work-authorised, no sponsorship needed · available now</div>
-        <div class="htag" style="margin-top:14px">AI Governance Adviser and Systems Builder, legally trained</div>
+        <h1 class="htag htag-h1" style="margin-top:14px">AI Governance Adviser and Systems Builder, legally trained</h1>
         <div class="eyebrow" style="margin-top:6px">Agentic workflows, guardrails and human review · Regulatory rules turned into working tools · Governance, risk and research</div>
-        <h1>I turn strategy into operating reality — programmes delivered, operating models redesigned, and the systems that make the change stick.</h1>
-        <p class="lead"><b>I solve problems; I don&rsquo;t just flag them.</b> Nearly eleven years at <b>Red Spark Learning</b>, almost eight of them heading legal and compliance, statutory director from 2021, and acting managing director from 2023 to 2025. I identify the decisive constraint, align executives and specialists, and convert analysis into decisions, control architecture, working systems and measurable delivery.</p>
-        <p class="lead" style="margin-top:10px">Strongest where <b style="color:var(--ink)">transformation meets regulation</b> — legal operations, business continuity and organisational resilience, AI governance — and unusually hands-on with the technology: the <b style="color:var(--ink)">ten platforms</b> on this site are mine, engines and interfaces included, so the plan, the controls and the tooling come from one pair of hands.</p>
+        <p class="lead"><b>I don&rsquo;t stop at what is wrong. I work out the lawful fix, then build it myself.</b> Nearly eleven years at <b>Red Spark Learning</b>, almost eight of them heading legal and compliance, statutory director from 2021, and acting managing director from 2023 to 2025. Strongest where <b>transformation meets regulation</b> &mdash; legal operations, business continuity and organisational resilience, AI governance &mdash; and hands-on with the technology: the <b>ten platforms</b> on this site are mine, engines and interfaces included.</p>
         <div class="cta">
-          <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
-          <button class="btn" onclick="openDoc('docs/Christopher-Farmer-publications.pdf','Christopher Farmer — Publications list')">Publications list</button>
-          <button class="btn primary" onclick="show('experience')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg> Experience</button>
-          <button class="btn" onclick="show('projects')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> The ten platforms</button>
+          <a class="btn gold" href="docs/CV-Christopher-Farmer.pdf" data-doc="Christopher Farmer — CV" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</a>
+          <a class="btn" href="docs/Christopher-Farmer-publications.pdf" data-doc="Christopher Farmer — Publications list" target="_blank" rel="noopener">Publications list</a>
+          <a class="btn primary" href="#experience">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg> Experience</a>
+          <a class="btn" href="#projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> The ten platforms</a>
           <a class="btn" href="https://www.linkedin.com/in/civfarmer" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.64 4.75 6.06V21H21v-5.6c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94V21H13z"/></svg> LinkedIn</a>
         </div>
@@ -666,81 +777,153 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           </aside>
         </div>
 
-        <div class="lanes" id="lanes">
+        <div class="stats">
+          <div class="stat" data-metric="audit" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>100%</b> audit pass</div><div class="l">Every funder audit and external inspection passed. No clawback, no adverse findings, contracts met in full through COVID.</div></div>
+          <div class="stat" data-metric="org" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>8</b>-site org</div><div class="l">Statutory director and acting managing director. Legal, compliance, data protection and operations owned end to end.</div></div>
+          <div class="stat" data-metric="funding" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>£700k+</b> secured</div><div class="l">£500k+ in competitive bids won, ESF and government contracts, plus a £200k National Lottery partnership.</div></div>
+          <div class="stat" data-metric="platforms" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>15</b> builds</div><div class="l">Ten viewable here. AI governance, sanctions screening, legal-tech and analytics platforms, designed and built by me.</div></div>
+        </div>
+      <div class="lanes" id="lanes">
           <div class="lanes-head">
             <div class="eyebrow" style="margin-bottom:6px">Where I fit</div>
             <h2 class="lanes-title">The roles I am aiming for, and the evidence behind each</h2>
-            <p class="lanes-sub">Three lanes, one CV. Open a lane for the titles it covers, how I work in it, and where the proof sits on this site.</p>
+            <p class="lanes-sub">Four lanes, one CV. Open a lane for what I built, the titles it covers and where the proof sits on this site.</p>
           </div>
           <div class="lanes-grid">
 
           <article class="lane">
             <div class="lane-head">
               <div class="lane-k">01</div>
-              <div class="lane-t"><h3>AI governance &amp; enablement</h3><p>Agentic AI and deterministic decision systems — adopted with controls, not hype.</p></div>
+              <div class="lane-t"><h3>AI governance &amp; enablement</h3><p>Putting AI to work in a regulated business, with the rules built in from the start.</p></div>
             </div>
-            <ul class="lane-ev">
-              <li>Advanced practical fluency in agentic workflow architecture: retrieval and decision logic, tool constraints, source provenance, evaluation, audit trails and human review — the parts that make an AI system defensible in a regulated business.</li>
-              <li>Built <b>Sentinel</b>, an EU AI Act and export-control readiness assessor, and apply the same discipline to every platform here: dated, evidence-tagged, exportable outputs that never purport to replace the decision-maker.</li>
-              <li>Led technology adoption for real — paper to cloud across eight sites with the training, policies and controls that made it stick — with working Python, SQL and REST/JSON, and advanced Excel, Power BI, Jira and Confluence.</li>
+            <ul class="lane-ev lane-face">
+              <li>Before a business switches an AI system on, it needs three answers: is this allowed, what has to be in place first, and can we sell it abroad? I built <b>Sentinel</b> to give them these answers. Since 2022 I have also advised companies in several countries on where their software agents may act alone and where a person has to decide.</li>
             </ul>
-            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane1-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
-            <div class="lane-detail" id="lane1-more" hidden>
+            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane1-more"><span class="lm-open">More: what I built, roles and proof</span><span class="lm-close">Close</span></button><div class="lane-detail" id="lane1-more" hidden>
+                <p class="subtle">What the tools do</p>
+                <ul class="lane-ev">
+              <li><b>Sentinel.</b> You describe the system in nine answers. It tells you whether the EU AI Act bans it, treats it as high risk, asks only for transparency or leaves it alone, whether export controls may apply, and what human oversight and record keeping it needs. It works from fixed rules, not AI, so the same answers always give the same result. Every reason is marked as law, judgement, something to verify or something to do.</li>
+              <li><b>Keystone Analytics.</b> Adviser to the founder since 2022 on AI agents that handle regulated information: where the data comes from, what the agent may use, what is logged, and when it must hand over to a person. I designed some of those workflows, and originated the concept and signal logic behind DipRadar, its market-intelligence tool.</li>
+            </ul>
+                <p class="subtle" style="margin-top:12px">Evidence</p>
+                <ul class="lane-ev">
+              <li>Advanced practical fluency in agentic workflow architecture: retrieval and decision logic, tool constraints, source provenance, evaluation, audit trails and human review — the parts that make an AI system defensible in a regulated business.</li>
+              
+              <li>Led technology adoption: paper to cloud across eight sites with the training, policies and controls that made it stick — with working Python, SQL and REST/JSON, and advanced Excel, Power BI, Jira and Confluence.</li>
+            </ul>
               <p class="subtle">Titles this covers</p>
-              <div class="chips"><span class="chip">AI Governance Adviser / Manager</span><span class="chip">Responsible AI / AI Risk</span><span class="chip">AI Enablement Manager</span><span class="chip">Legal Engineer</span><span class="chip">Regulatory Systems / RegTech Product</span><span class="chip">Technology Governance Manager</span><span class="chip">Technology Adoption Manager</span></div>
+              <div class="chips"><span class="chip">AI Governance Adviser / Manager</span><span class="chip">Responsible AI / AI Risk</span><span class="chip">AI Enablement Manager</span><span class="chip">Technology Governance Manager</span><span class="chip">Technology Adoption Manager</span></div>
               <p class="subtle" style="margin-top:12px">How I work</p>
               <p>Adoption is a governance problem before it is a training problem. I decide what the system may do on its own, what it must show its working for, and where a person signs — then build or configure to that, and measure use rather than licences. The platforms on this page were engineered with AI-assisted tooling under exactly those rules, and every one states what it cannot see as plainly as what it can. My published work on the regulation of AI, sanctions and economic coercion is the policy side of the same argument.</p>
               <p class="subtle" style="margin-top:12px">Proof on this site</p>
-              <div class="lane-links"><a href="case-studies/sentinel.html">Case study — Sentinel, AI-governance assessor</a><a href="case-studies/frontier.html">Case study — Frontier</a><a href="publications/index.html">Publications — the Magnitsky model for AI</a><a href="#expertise" onclick="show('expertise');return false">Expertise — stack and controls</a></div>
+              <div class="lane-links"><a href="case-studies/sentinel.html">Case study — Sentinel, AI-governance assessor</a><a href="publications/index.html">Publications — the Magnitsky model for AI</a><a href="#expertise" onclick="show('expertise');return false">Expertise — stack and controls</a></div>
             </div>
           </article>
 
           <article class="lane">
             <div class="lane-head">
               <div class="lane-k">02</div>
-              <div class="lane-t"><h3>Legal operations, regulatory change, risk &amp; controls</h3><p>The legal, commercial and people-risk backbone, owned end to end.</p></div>
+              <div class="lane-t"><h3>Regulatory &amp; legal systems engineering</h3><p>Turning legal and regulatory rules into working tools, so the lawful way is also the fast way.</p></div>
             </div>
-            <ul class="lane-ev">
-              <li>Almost eight years heading legal and compliance: supplier, partner and funding agreements; GDPR, safeguarding and policy architecture; disputes, grievances, capability processes and restructuring, all with defensible records.</li>
-              <li>As a trustee, steered a sensitive employment dispute to early, documented resolution — averting more than <b>£70,000</b> in tribunal exposure — and supported the board through two deficit years and back to surplus.</li>
-              <li>Built the tooling a legal-operations team would otherwise buy: <b>FRIS</b> (financial-crime forensics, 23 engines), the <b>Sanctions Suite</b>, <b>Frontier</b> (cross-border data transfer and TIAs) and <b>Meridian</b> (regulatory-impact tracking) across UK, EU and Swiss regimes.</li>
+            <ul class="lane-ev lane-face">
+              <li>Legal teams face the same questions every week. Are the cases cited in this document real? Can this personal data leave the country? Is this customer, company or ship under sanctions? Who really owns this business? I built <b>Veritas</b>, <b>Frontier</b>, the <b>Sanctions Suite</b> and <b>FRIS</b> to answer them and keep a dated record of each answer.</li>
             </ul>
-            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane2-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
-            <div class="lane-detail" id="lane2-more" hidden>
+            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane2-more"><span class="lm-open">More: what I built, roles and proof</span><span class="lm-close">Close</span></button><div class="lane-detail" id="lane2-more" hidden>
+                <p class="subtle">What the tools do</p>
+                <ul class="lane-ev">
+              <li><b>Veritas.</b> Courts are receiving filings that cite cases which do not exist. Paste in a document and Veritas checks every citation against about 76,000 UK judgments, and every cited paper against a database of retractions. It also catches a real citation pinned to the wrong case. Anything outside its index is reported as unconfirmed, never as false.</li>
+              <li><b>Frontier.</b> Says whether sending personal data abroad is lawful under EU, Swiss and UK law, which safeguards are missing, and produces the record a regulator would ask for. A laptop or a paper file carried over a border counts as a transfer too.</li>
+              <li><b>Sanctions Suite.</b> Checks a name, a company, a ship or a whole pasted list against the sanctions and crime lists, and shows the shortest chain of owners, directors and associates between a clean-looking counterparty and a listed one. Once loaded it runs with the internet unplugged, so the name being checked never leaves the room. It gives a dated record of what was searched.</li>
+              <li><b>FRIS.</b> An investigator&rsquo;s workbench. Follow who owns a company through its layers, trace money through chains of cryptocurrency wallets with every unit accounted for, and work out who is paid what when a company is wound up. The copy here runs on made-up case data.</li>
+              <li><b>Meridian.</b> Tracks changes from the regulators and sanctions authorities of Switzerland, the EU, the UK and the US, and flags the listed companies each change may affect, for a person to review. Every figure carries its source and date. The copy here is a frozen export.</li>
+                            <li><b>Walsingham.</b> Big systems are rarely broken into by hacking now. Someone gets at the people who work there. In 2023 a phone call to the help desk got attackers into MGM Resorts. The same year, Clorox alleges, callers posing as staff were simply given its passwords, and it is suing its IT contractor for $380 million. In 2026 Revolut handed customer records to someone posing as a government agency, and a single employee&rsquo;s email account was the way into one of India&rsquo;s largest banks. It often starts with an old leaked password, tried on every account that can be linked to you. Once they are into one, they work outwards into the rest of your life, and not only your email. Your posting habits can show where you live. They may take screenshots of you from public street cameras, perhaps with your children in them, and use those to make you do something at work you would not normally do. An attack can now carry a real-world threat. Getting this wrong has a large price tag, and Walsingham is built to take that price tag away. It shows staff in sensitive roles what a stranger could find out about them: leaked passwords, their home address, their travel and, if they choose to switch it on, where public cameras pick them up. Only they see the report, so they can clean it up and recognise a threat when one comes. The company&rsquo;s risk officer hears only when something has to be fixed at once, such as a leaked password that is still in use. I designed it around EU, UK and Swiss data-protection law. It is private and is not shown on this site.</li>
+              <li><b>Lineage.</b> Shows which company sits above which in a corporate group, from the register banks themselves have to use.</li>
+            </ul>
+                <p class="subtle" style="margin-top:12px">Evidence</p>
+                <ul class="lane-ev">
+              <li>Almost eight years heading legal and compliance: supplier, partner and funding agreements; GDPR, safeguarding and policy architecture; disputes, grievances, capability processes and restructuring, all with defensible records.</li>
+              
+              <li>As a trustee, steered sensitive redundancy and employment matters to early, documented resolution, mitigating more than <b>£70,000</b> in tribunal exposure, handled property and estate matters, and supported the board through two deficit years and back to surplus.</li>
+            </ul>
               <p class="subtle">Titles this covers</p>
-              <div class="chips"><span class="chip">Legal Operations Manager</span><span class="chip">Legal Technology Manager</span><span class="chip">Regulatory Change Manager</span><span class="chip">Risk and Controls / Internal Controls Manager</span><span class="chip">Business Continuity / Organisational Resilience Manager</span><span class="chip">Compliance Operations / Compliance Programme Manager</span><span class="chip">Policy Programme Manager / Regulatory Policy Lead</span></div>
+              <div class="chips"><span class="chip">Legal Engineer</span><span class="chip">Regulatory Systems / RegTech Product</span><span class="chip">Legal Operations Manager</span><span class="chip">Legal Technology Manager</span><span class="chip">Regulatory Change Manager</span><span class="chip">Risk and Controls / Internal Controls Manager</span><span class="chip">Business Continuity / Organisational Resilience Manager</span><span class="chip">Compliance Operations / Compliance Programme Manager</span><span class="chip">Policy Programme Manager / Regulatory Policy Lead</span></div>
               <p class="subtle" style="margin-top:12px">How I work</p>
               <p>Law is the input, not the output: I translate the duty into the control, the control into the workflow, and the workflow into evidence that survives an inspection. LL.M. in Legal Practice (dissertation awarded a Distinction), and the regulatory range a Geneva team actually needs — UK, EU and Swiss data protection, sanctions and export controls, the EU AI Act, FINMA and DORA developments — with contract lifecycle and board and audit reporting handled as part of the same job.</p>
               <p class="subtle" style="margin-top:12px">Proof on this site</p>
-              <div class="lane-links"><a href="#projects" onclick="show('projects');return false">Projects — FRIS, Sanctions Suite, Frontier, Meridian</a><a href="#expertise" onclick="show('expertise');return false">Expertise — regimes, controls, stack</a><a href="#warroom" onclick="show('warroom');return false">Crisis playbook</a><a href="case-studies/index.html">All case studies</a></div>
+              <div class="lane-links"><a href="case-studies/frontier.html">Case study — Frontier</a><a href="case-studies/sanctions-suite.html">Case study — Sanctions Suite</a><a href="case-studies/fris.html">Case study — FRIS</a><a href="case-studies/meridian.html">Case study — Meridian</a><a href="case-studies/ground-truth.html">Case study — Ground Truth (Veritas, Lineage)</a><a href="#expertise" onclick="show('expertise');return false">Expertise — regimes, controls, stack</a><a href="#warroom" onclick="show('warroom');return false">Crisis playbook</a><a href="case-studies/index.html">All case studies</a></div>
             </div>
           </article>
 
-          <article class="lane" style="grid-column:1/-1">
+          <article class="lane">
             <div class="lane-head">
               <div class="lane-k">03</div>
-              <div class="lane-t"><h3>Strategy, operations &amp; programme delivery</h3><p>Operating models designed and run, with governance that works in practice.</p></div>
+              <div class="lane-t"><h3>Leadership, advisory &amp; delivery</h3><p>Running the organisation, advising the board, and building what the plan needs.</p></div>
             </div>
-            <ul class="lane-ev">
-              <li>Moved an eight-site organisation from paper to cloud in under three months during COVID — every learner kept active online, and operating costs cut by about <b>30%</b>.</li>
+            <ul class="lane-ev lane-face">
+              <li>Some organisations need one person who can run things, advise the board and build the tool that is missing. At a training provider I rose to acting managing director, with full authority over hiring, spending and contracts. While there I built a tool that tracked changes in government policy, the COVID rules for example, and checked each one against our own policies, so I knew at once what to update and which staff to train.</li>
+            </ul>
+            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane3-more"><span class="lm-open">More: what I built, roles and proof</span><span class="lm-close">Close</span></button><div class="lane-detail" id="lane3-more" hidden>
+                <p class="subtle">What I built</p>
+                <ul class="lane-ev">
+              <li><b>Policy tracker.</b> Built while I was a director. It followed changes in government policy, the COVID rules for example, and checked each one against our own policies, then told me what needed updating and which staff needed training.</li>
+              <li><b>Advisory work.</b> Adviser to companies in several countries since 2022, some under confidentiality agreements. They include Keystone Analytics, a US AI company with a base in the Philippines, and UK firms such as Morris Anderson Construction and Brick &amp; Branch Botanical Landscaping.</li>
+              <li><b>Helm.</b> You write the brief in ordinary prose. Helm works out the tasks, their order, who is free to do them and what it costs. Log a delay and it re-plans everything and keeps the reason.</li>
+              <li><b>Vantage.</b> Forecasts demand from past figures, and shows how wrong each method was on past data before it shows the forecast.</li>
+              <li><b>Client builds.</b> For Morris Anderson Construction, the website, a cost estimator that gives a price range, and a client portal for milestones, decisions and change control. A preview is shown here. For Brick &amp; Branch, the public site.</li>
+            </ul>
+                <p class="subtle" style="margin-top:12px">Evidence</p>
+                <ul class="lane-ev">
+              <li>As acting managing director, held full executive authority over recruitment, dismissal, performance, spending, procurement and contract execution, and designed and ran the governance framework behind it.</li>
+              
               <li>Designed the split operating model that materially reduced a developer-led business's capital burn, and helped shape emergency-directory and ambulance-dispatch systems for Philippine island communities.</li>
-              <li>Built <b>Helm</b>, a scheduler that reads a brief, plans, staffs and re-plans around blockers, and <b>Vantage</b>, a forecasting engine that shows its error before its forecast.</li>
+              <li>Moved an eight-site organisation from paper to cloud in under three months during COVID — every learner kept active online, and operating costs cut by about <b>30%</b>.</li>
               <li>Converted government, statutory and funder obligations into approval gates, risk registers, escalation routes, evidence logs and accountable workflows — an unblemished audit and inspection record, with audit retrieval in <b>under 15 minutes</b>.</li>
               <li>Wrote bids that won more than <b>£500,000</b> in public contracts and grants, secured a <b>£200,000</b> National Lottery partnership, and governed restricted funding against demanding evidence and reporting conditions — no funding clawed back.</li>
             </ul>
-            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane3-more"><span class="lm-open">More — roles, method, proof</span><span class="lm-close">Less</span></button>
-            <div class="lane-detail" id="lane3-more" hidden>
               <p class="subtle">Titles this covers</p>
-              <div class="chips"><span class="chip">Strategy &amp; Operations Manager</span><span class="chip">Strategy Execution / Delivery</span><span class="chip">Business Transformation Manager</span><span class="chip">Transformation Programme Manager</span><span class="chip">Digital Transformation Manager</span><span class="chip">Operating Model Lead</span><span class="chip">Business Process Manager</span><span class="chip">Process Improvement / Operational Excellence</span><span class="chip">Transformation, Management or Strategy Consultant</span><span class="chip">Programme Manager / Senior Programme Manager</span><span class="chip">Strategic Projects Manager</span><span class="chip">Grant Operations / Grant Management</span></div>
+              <div class="chips"><span class="chip">Director / Non-Executive Director / Trustee</span><span class="chip">Adviser to founders and boards</span><span class="chip">Project and build work</span><span class="chip">Strategy &amp; Operations Manager</span><span class="chip">Strategy Execution / Delivery</span><span class="chip">Business Transformation Manager</span><span class="chip">Transformation Programme Manager</span><span class="chip">Digital Transformation Manager</span><span class="chip">Operating Model Lead</span><span class="chip">Business Process Manager</span><span class="chip">Process Improvement / Operational Excellence</span><span class="chip">Transformation, Management or Strategy Consultant</span><span class="chip">Programme Manager / Senior Programme Manager</span><span class="chip">Strategic Projects Manager</span><span class="chip">Grant Operations / Grant Management</span></div>
               <p class="subtle" style="margin-top:12px">How I work</p>
               <p>I start with the decisive constraint — the legal duty, the funder condition, the cash position or the system that everything else waits on — and design the operating model around it: who decides, what evidence they need, and which steps a machine should do so people do not have to. Executives get a decision paper; specialists get a workflow they can actually run; the board gets a register they can defend. The transformation at Red Spark was done under crisis conditions with no room for a pilot, which is why I care about continuity plans and adoption as much as the target design.</p>
               <p class="subtle" style="margin-top:12px">Proof on this site</p>
               <div class="lane-links"><a href="#experience" onclick="show('experience');return false">Experience — the eight-site operating model</a><a href="#warroom" onclick="show('warroom');return false">Crisis playbook — crisis, compliance and capital</a><a href="case-studies/helm.html">Case study — Helm</a><a href="projects/morris-anderson/index.html">Morris Anderson — portals and estimator</a><a href="case-studies/vantage.html">Case study — Vantage</a></div>
             </div>
           </article>
+          <article class="lane">
+            <div class="lane-head">
+              <div class="lane-k">04</div>
+              <div class="lane-t"><h3>Research &amp; policy</h3><p>Law for harm that has no obvious author.</p></div>
+            </div>
+            <ul class="lane-ev lane-face">
+              <li>I research harm the law struggles to pin on anyone. One state squeezes another through banks and shipping. A machine acts long after the last human decision. An AI claim costs nothing to make and a great deal to check. The law papers each end in a rule that could be passed or measured. I check the ideas against real data. <b>Shadow Watch</b>, open here, sets what satellites saw at sea against what ships said about themselves.</li>
+            </ul>
+            <button class="lane-more" type="button" aria-expanded="false" aria-controls="lane4-more"><span class="lm-open">More: what I built, roles and proof</span><span class="lm-close">Close</span></button><div class="lane-detail" id="lane4-more" hidden>
+                <p class="subtle">What I research, and how I test it</p>
+                <ul class="lane-ev">
+              <li><b>Sanctions and economic coercion.</b> Nine papers that grew out of my LL.M. dissertation and include a draft UK Act. Pressure between states now runs through private banks, satellites and infrastructure, where the law of armed conflict does not reach. The papers set out what a single country could enact without waiting for a treaty.</li>
+              <li><b>Autonomous machines.</b> Five works. One argues for regulating the time between the last human decision and its effect, since nobody can agree what autonomy is. One shows that a robot left in place falls outside the duties the law puts on landmines. One proposes that the state keeps a stake in robots, and went to the Swiss Confederation as a submission.</li>
+              <li><b>Checking and proof.</b> Who pays to check what AI produces, what the law can do when coercion has no provable author, and national laws on the Magnitsky model for cross-border misuse of AI.</li>
+              <li><b>Outer space.</b> Three papers on what the Outer Space Treaty allows in orbit, and how a planetary-defence system would be authorised under it.</li>
+              <li><b>Shadow Watch.</b> A globe of about 7.8 million satellite sightings of ships, of which 4.6 million matched no transponder, that you can move through day by day. A sister build showing global sanctions over the same period comes next, so the change in trade movements can be read beside the sanctions as they were brought in. A third will set both against economic data.</li>
+              <li><b>Chokepoint.</b> I built it to test the coercion papers on a year of world trade. For any country and product it shows who the main supplier is and whether anyone else could replace them.</li>
+            </ul>
+                <p class="subtle" style="margin-top:12px">Evidence</p>
+                <ul class="lane-ev">
+              <li><b>26 works</b>, 2024 to 2026: preprints with DOIs on Zenodo, most over 10,000 words and one a 100,000-word monograph, and one practitioner&rsquo;s book, <i>Nobody Else Is Coming</i>. One paper was considered by the Swiss Federal Office for National Economic Supply and two by national delegations to the CCW.</li>
+              <li>LL.M. in Legal Practice; dissertation awarded a Distinction.</li>
+            </ul>
+              <p class="subtle">Titles this covers</p>
+              <div class="chips"><span class="chip">Doctoral research</span><span class="chip">Research Fellow / Research Associate</span><span class="chip">Policy Researcher / Policy Analyst</span><span class="chip">Research Lead, AI governance</span></div>
+              <p class="subtle" style="margin-top:12px">How I work</p>
+              <p>Each paper ends in something that can be tested: a model statute, a measurable rule or a dataset. The papers are preprints, each deposited with a DOI. The research and the platforms are two sides of one argument: the papers say what the rule should be, and the tools show it can be run.</p>
+              <p class="subtle" style="margin-top:12px">Proof on this site</p>
+              <div class="lane-links"><a href="publications/index.html">Publications — the full list with DOIs</a><a href="publications/research-lab.html">Research Lab — interactive models</a><a href="case-studies/ground-truth.html">Case study — Ground Truth</a><a href="case-studies/shadow-watch.html">Case study — Shadow Watch</a><a href="publications/map.html">The relationship map</a><a href="publications/nobody-else-is-coming.html">Nobody Else Is Coming</a></div>
+            </div>
+          </article>
+
           </div>
         </div>
 
+        <p class="wf-head">Everything on this site</p>
         <nav class="wayfind" aria-label="Everything on this site">
           <a href="#projects" onclick="show('projects');return false"><b>Projects</b><span>Ten platforms — live tools in this page, plus client builds</span><i>10</i></a>
           <a href="case-studies/index.html"><b>Case studies</b><span>How each platform is built — and the documents under pressure&nbsp;&#8599;</span></a>
@@ -749,31 +932,28 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <a href="#expertise" onclick="show('expertise');return false"><b>Expertise</b><span>Where the law meets the build — stack, controls, jurisdictions</span></a>
           <a href="#credentials" onclick="show('credentials');return false"><b>Credentials</b><span>LL.M. (dissertation Distinction), board experience, languages</span></a>
           <a href="publications/index.html"><b>Publications</b><span>The research corpus — economic warfare law, autonomous systems, space&nbsp;&#8599;</span><i>26</i></a>
-          <a href="publications/research-lab.html"><b>Research Lab</b><span>Interactive models, 3D demonstrations and technical notes&nbsp;&#8599;</span><i>16</i></a>
+          <a href="publications/research-lab.html"><b>Research Lab</b><span>Interactive models, 3D demonstrations and technical notes&nbsp;&#8599;</span><i>8</i></a>
+          <a href="briefings/index.html"><b>Briefings</b><span>Short answers on AI governance, sanctions and data transfers, one each week&nbsp;&#8599;</span></a>
+          <a href="#contact"><b>Contact</b><span>Geneva &middot; email, LinkedIn and contact card</span></a>
         </nav>
         <p class="wf-contact"><a href="mailto:civfarmer@gmail.com">civfarmer@gmail.com</a> · <a href="https://www.linkedin.com/in/civfarmer" target="_blank" rel="noopener">linkedin.com/in/civfarmer</a> · Geneva · Swiss B permit — work-authorised</p>
-        <div class="stats">
-          <div class="stat" data-metric="audit" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>100%</b> audit pass</div><div class="l">Every funder audit and external inspection passed. No clawback, no adverse findings, contracts met in full through COVID.</div></div>
-          <div class="stat" data-metric="org" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>8</b>-site org</div><div class="l">Statutory director and acting managing director. Legal, compliance, data protection and operations owned end to end.</div></div>
-          <div class="stat" data-metric="funding" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>£700k+</b> secured</div><div class="l">£500k+ in competitive bids won, ESF and government contracts, plus a £200k National Lottery partnership.</div></div>
-          <div class="stat" data-metric="platforms" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><div class="n"><b>15</b> builds</div><div class="l">Ten viewable here. AI governance, sanctions screening, legal-tech and analytics platforms, designed and built by me.</div></div>
-        </div>
-        <div class="impact">
-          <div class="il" data-metric="cost" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>&minus;30%</b> operating cost<span class="d">Eight paper-based sites moved to a compliance-led digital model in under three months, with every learner kept active.</span></div>
+      <div class="impact">
+          <div class="il" data-metric="cost" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>&minus;30%</b> operating cost<span class="d">Paper-based teaching and administration moved to a compliance-led digital model in under three months, with every learner kept active.</span></div>
           <div class="il" data-metric="tribunal" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>£70k+</b> tribunal exposure mitigated<span class="d">Redundancy and employment matters settled early and on the evidence, before any reached a tribunal.</span></div>
-          <div class="il" data-metric="retrieval" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>&lt;15 min</b> audit retrieval<span class="d">Any record produced for an auditor or funder in under fifteen minutes. No funding clawed back.</span></div>
+          <div class="il" data-metric="retrieval" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>&lt;15 min</b> audit retrieval<span class="d">Any record produced for an auditor or funder in under fifteen minutes. No known reportable data breaches over the period.</span></div>
           <div class="il" data-metric="solar" tabindex="0" role="button" aria-haspopup="dialog" title="What this means"><b>$2M</b> solar project<span class="d">Funding offers sourced for a public&ndash;private solar venture, then a structure that let the owners keep control.</span></div>
         </div>
+      
       </div>
-    </section>
+</section>
 
     <!-- PROJECTS -->
     <section class="view" id="v-projects">
       <div class="wrap pad">
         <div class="eyebrow">Portfolio — live regulatory tooling</div>
         <h2 class="h-sec">Ten platforms I designed and built</h2>
-        <p class="lead" style="margin-top:12px">For a RegTech or legal-engineering team, this is the part of the portfolio that carries the weight: working tools where I own both the regulatory reasoning and the code that runs it — <b>FRIS</b>, the <b>Sanctions Suite</b>, <b>Ground Truth</b>, <b>Frontier</b> and <b>Sentinel</b> are the compliance-tech proof; <b>Meridian</b>, <b>Vantage</b> and <b>Helm</b> extend the range. Each opens <b>right here in the page</b> — click a card to launch it, read a short <b>“How it’s built”</b> note, or pop it out to a new tab.</p>
-        <p class="lead" style="margin-top:10px">Architected and built by me: the analysis engines, data models and interfaces are mine. Ten are shown here. The live tools open in this page and <b>every one of them runs client-side</b>; the client builds follow below — everything (including a locally-vendored React where it is used) computes entirely in your browser, so <b>no subject data ever leaves the page</b>. All data is synthetic or a dated, frozen local dataset.</p>
+        <div class="leadcols"><p class="lead" style="margin-top:12px">For a RegTech or legal-engineering team, this is the part of the portfolio that carries the weight: working tools where I own both the regulatory reasoning and the code that runs it — <b>FRIS</b>, the <b>Sanctions Suite</b>, <b>Ground Truth</b>, <b>Frontier</b> and <b>Sentinel</b> are the compliance-tech proof; <b>Meridian</b>, <b>Vantage</b> and <b>Helm</b> extend the range. Each opens <b>right here in the page</b> — click a card to launch it, read a short <b>“How it’s built”</b> note, or pop it out to a new tab.</p>
+        <p class="lead" style="margin-top:10px">Architected and built by me: the analysis engines, data models and interfaces are mine. Ten are shown here. The live tools open in this page and <b>every one of them runs client-side</b>; the client builds follow below — everything (including a locally-vendored React where it is used) computes entirely in your browser, so <b>no subject data ever leaves the page</b>. All data is synthetic or a dated, frozen local dataset.</p></div>
         <div class="pgrid" id="pgrid">
 
           <article class="pcard" data-project="shadowwatch" data-href="projects/shadow-watch/index.html" data-title="Shadow Watch — vessels seen by satellite but not broadcasting" data-icon="assets/img/shadow-watch-crest.svg">
@@ -788,7 +968,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>A globe that sets what satellites <b>saw</b> against what ships <b>broadcast</b>. Four frozen historical windows &mdash; Port Klang, Hormuz, the Venezuelan oil coast and the Black Sea &mdash; and a day-by-day view of every sea across the months that join them, built only from real public radar and optical detections. Move through the dates, draw a box round a cluster, and read it pass by pass: returns, hulls as a range, and sharp changes with the <b>competing explanations</b> beside them. Inference is drawn differently from observation, and nothing is simulated.</p>
               <div class="tags"><span class="tag">Sentinel-1 radar · Sentinel-2 optical</span><span class="tag">Transponder matching</span><span class="tag">Inference labelled</span><span class="tag">Frozen record</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/shadow-watch/index.html">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/shadow-watch/index.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/shadow-watch.html">Case study</a>
                 <span class="note">Frozen public record · no legal determinations</span>
@@ -807,7 +987,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>Describe an AI / autonomous-system deployment; Sentinel returns its <b>EU AI Act risk class</b> (prohibited / high-risk / limited / minimal) with the obligations triggered, a <b>dual-use export screen</b> — EU Reg. 2021/821 cyber-surveillance catch-all, Wassenaar Cat 3/4/5, with an honest US ITAR/EAR flag — the <b>meaningful-human-control</b> and <b>auditability</b> controls needed, a clear verdict, and an <b>audit-ready control record</b>. Positions are dated and labelled legal-fact vs assessment.</p>
               <div class="tags"><span class="tag">EU AI Act · Annex III</span><span class="tag">Dual-use 2021/821 · Wassenaar</span><span class="tag">Human control · logging</span><span class="tag">Offline</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/sentinel/index.html">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/sentinel/index.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/sentinel.html">Case study</a>
                 <span class="note">Offline · decision-support, not legal advice</span>
@@ -826,7 +1006,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>A <b>project-management platform</b> that turns a written brief into a live schedule — dependency graphs, capacity and critical-path planning, editable tasks you can split, reorder and re-scope, blocker tracking, and a multi-project portfolio view. Log a delay and every view re-plans around it.</p>
               <div class="tags"><span class="tag">Scheduling engine</span><span class="tag">Dependency graph</span><span class="tag">Brief parser</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/helm/helm-platform.dc.html">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/helm/helm-platform.dc.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/helm.html">Case study</a>
                 <span class="note">Live app · runs offline · synthetic data</span>
@@ -845,7 +1025,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>A forensic workbench for financial-crime investigations — <b>23 analysis engines</b> spanning beneficial-ownership tracing, sanctions &amp; adverse-media screening, crypto peel-chain tracing and an insolvency-recovery waterfall. A single-author codebase of ~20,000 lines of JavaScript.</p>
               <div class="tags"><span class="tag">23 engines · ~20k LOC</span><span class="tag">Vanilla JS</span><span class="tag">Graph engine</span><span class="tag">Offline</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/fris/FRIS-Standalone.html">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/fris/FRIS-Standalone.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/fris.html">Case study</a>
                 <span class="note">Synthetic data</span>
@@ -864,7 +1044,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>Four tools on one dated, checksummed OpenSanctions snapshot — <b>308,597 sanctions and crime entities</b> (73,026 of them sanctions-listed), 12,113 ownership and association records, 2,347 vessels and aircraft. Screen a name or a manifest, trace a counterparty's route to a designated party, and produce a <b>dated attestation</b> with source checksums. No API, no subscription, no data leaving the page &mdash; so it still works where the network is unavailable, untrusted, or where the query itself is the sensitive part.</p>
               <div class="tags"><span class="tag">Python pipeline</span><span class="tag">Vanilla JS</span><span class="tag">Deterministic matching</span><span class="tag">Offline</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/sanctions-suite/index.html">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/sanctions-suite/index.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/sanctions-suite.html">Case study</a>
                 <span class="note">Runs air-gapped · OpenSanctions, CC BY-NC 4.0</span>
@@ -883,7 +1063,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>Determines the <b>lawful basis</b> for moving personal data across a border — <b>EU GDPR Chapter V</b>, the <b>Swiss FADP</b> and <b>UK GDPR</b> — runs a <b>Schrems II-style Transfer Impact Assessment</b> on the destination, lists the supplementary safeguards you need, and exports an <b>audit-ready record</b>. Handles electronic and physical transfers alike; positions are labelled legal-fact vs assessment and dated, with a &ldquo;verify current lists&rdquo; caveat.</p>
               <div class="tags"><span class="tag">GDPR Ch. V · FADP · UK</span><span class="tag">Schrems II TIA</span><span class="tag">Adequacy · SCCs · derogations</span><span class="tag">Offline</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/frontier/index.html">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/frontier/index.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/frontier.html">Case study</a>
                 <span class="note">Offline · decision-support, not legal advice</span>
@@ -901,7 +1081,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>A market tracker that flags the <b>regulatory changes most likely to hit a company</b> — matching new rules, amendments and sanctions moves to each issuer's actual business and pipelines, then showing whether the exposure could move the share price, and why. Provenance-first: every figure carries its own source and as-of date, and gaps are shown, never invented.</p>
               <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Provenance model</span><span class="tag">Frozen dataset</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/meridian/index.html">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/meridian/index.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/meridian.html">Case study</a>
                 <span class="note">Full platform · frozen dataset</span>
@@ -920,7 +1100,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>Three instruments that check a claim against the authoritative record with the network disconnected. <b>Chokepoint</b> scores economic coercion exposure across <b>323,929</b> importer-product cells of 2024 trade. <b>Veritas</b> tests whether a cited authority exists, resolves to the case it is attributed to, and has not been retracted. <b>Lineage</b> walks <b>479,762</b> filed corporate control relationships. Each states what it cannot see as plainly as what it can.</p>
               <div class="tags"><span class="tag">Python pipeline</span><span class="tag">Vanilla JS</span><span class="tag">BACI &middot; GLEIF &middot; Find Case Law</span><span class="tag">Air-gapped</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/ground-truth/index.html">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/ground-truth/index.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/ground-truth.html">Case study</a>
                 <span class="note">Runs air-gapped &middot; dated open-data snapshots</span>
@@ -939,7 +1119,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>A multi-industry <b>demand-forecasting sandbox</b> — brewery, DTC, education, manufacturing and SaaS — with a dependency-free engine (Holt-Winters, ETS, Croston, OLS) back-tested on rolling origins and planned over operationally sensible weekly or monthly horizons. Load a worked scenario or bring your own numbers.</p>
               <div class="tags"><span class="tag">Forecasting engine</span><span class="tag">Holt-Winters · ETS</span><span class="tag">Back-testing</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/vantage/Vantage.dc.html">Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/vantage/Vantage.dc.html" target="_blank" rel="noopener">New tab</a>
                 <a class="plink ghost" href="case-studies/vantage.html">Case study</a>
                 <span class="note">Live app · runs offline · synthetic data</span>
@@ -979,7 +1159,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
               <p>A production system built end-to-end for a UK construction firm — public site, a ten-step range-based <b>build-cost estimator</b> with confidence bands and server-side PDF export, and a <b>client portal</b> for milestones, client decisions and change control with a running approved-cost total. Confirmed-facts-only content governance: unverified claims stay unpublished by rule.</p>
               <div class="tags"><span class="tag">Next.js 15 · TypeScript</span><span class="tag">Prisma · PostgreSQL</span><span class="tag">Client portal</span><span class="tag">Privacy-by-design</span></div>
               <div class="pactions">
-                <button class="plink" data-open>Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                <a class="plink" data-open href="projects/morris-anderson/index.html">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
                 <a class="plink ghost" data-newtab href="projects/morris-anderson/index.html" target="_blank" rel="noopener">New tab</a>
                 <span class="note">Client build · design &amp; estimator preview with demo data</span>
               </div>
@@ -1016,7 +1196,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <ul>
               <li>Advise on legal, compliance, financial and strategic matters while shaping data and risk logic, compliance frameworks and governance — contributing proprietary tooling and IP, including scraping and analyst tooling carried over from my Victory Finance quantitative work.</li>
               <li>Advise on the governance of agentic-LLM workflows with human-in-the-loop over REST/JSON and webhooks, and designed selected workflows; working familiarity with OneTrust, ServiceNow GRC, TrustArc and NAVEX — under controls aligned to the group&rsquo;s governing regimes (US federal &amp; Texas money-services; Philippine BSP, AMLA and Data Privacy Act), with FINMA-aligned controls (readiness) and EU DORA awareness.</li>
-              <li>Advised a Philippine <b>solar project seeking USD 2 million</b> — co-authored the white paper and investor materials, and recommended a smaller first phase over an equity offer that would have cost the owners 64% of the company — and shaped the compliance and rollout framework for <b>AidNow</b>, a verified emergency-services directory app (Philippines).</li>
+              <li>Advised a Philippine <b>solar project seeking USD 2 million</b> — successfully sourced funding offers for the full amount, co-authored the white paper and investor materials, and wrote the recommendation for a smaller first phase over an equity offer that would have cost the owners 64% of the company — and shaped the compliance and rollout framework for <b>AidNow</b>, a verified emergency-services directory app (Philippines).</li>
               <li>Conceived <b>DipRadar</b> — a personal-research equity screener that scans the S&amp;P 500 for discounts to analyst price targets and ranks the candidates by a composite signal score, with watchlists and diff-based alerts. I brought the concept, market intelligence and initial IP (from my Victory Finance quantitative work); it was <b>built and delivered by Keystone Analytics</b> as its market-intelligence tool, and we share the IP in the delivered app. It ships an explicit &ldquo;not financial advice&rdquo; disclaimer, with signal definitions credited to publicly available Pristine Capital / Andrew O&rsquo;Connell educational material.</li>
             </ul>
           </div>
@@ -1024,11 +1204,11 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <div class="top"><div><h3 class="role">Director · Head of Legal, Compliance &amp; Operations</h3><div class="org">Red Spark Learning C.I.C. — eight-site UK adult-education social enterprise</div></div><div class="when">2015 – 2025 · Statutory director from Jul 2021 · Acting MD 2023–2025, through the close in 2025</div></div>
             <figure class="jobphoto"><picture><source media="(max-width:560px)" type="image/webp" srcset="assets/img/experience-portrait-phone.webp"><source media="(max-width:560px)" srcset="assets/img/experience-portrait-phone.jpg"><source type="image/webp" srcset="assets/img/experience-portrait.webp"><img src="assets/img/experience-portrait.jpg" alt="Christopher Farmer in an office" loading="lazy" width="640" height="920"></picture></figure>
             <ul>
-              <li>Central to the organisation from 2015; formally appointed Director in July 2021. Owned legal, compliance and operations at board level across eight sites — the largest in Herefordshire outside the state colleges, and larger than comparable providers across three counties. Built and led the team through a compliant restructuring to a <b>100% audit pass</b>, with no adverse findings.</li>
+              <li>Central to the organisation from 2015; formally appointed Director in July 2021. Owned legal, compliance and operations at board level across eight sites — the largest provider in Herefordshire, and the largest of its kind across three counties, outside the state colleges. Built and led the team through a compliant restructuring to a <b>100% audit pass</b>, with no adverse findings.</li>
               <li>Ran early-stage dispute resolution and settlement strategy on vendor and employment matters — resolving them before tribunal or formal proceedings.</li>
               <li>Ran contract lifecycle management end-to-end through CLM and e-signature systems, and delivered the full GDPR programme (DPIAs, DSARs, RoPA, retention).</li>
               <li>Built Python regulatory-monitoring pipelines that flag policy changes and trigger tasks, approvals and records — feeding risk registers, dashboards and board-level reporting with cross-site trend analysis.</li>
-              <li>Delivered a paper-to-cloud implementation in under three months (&minus;30% operating cost, full continuity); secured £200,000 ESF / Lottery funding and authored £500k+ in competitive bids.</li>
+              <li>Delivered a paper-to-cloud implementation in under three months (&minus;30% operating cost, full continuity); secured a £200,000 National Lottery partnership and authored £500k+ in competitive bids, European Social Fund contracts among them.</li>
             </ul>
           </div>
           <div class="job">
@@ -1062,31 +1242,31 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="A charity that lost its forecast — open the case study" onclick="openDoc('publications/cases/charity-that-lost-its-forecast.html','A charity that lost its forecast — worked case')">
             <img class="exthumb" src="publications/cases/charity-that-lost-its-forecast.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
             <div class="scen">Chapter 10 · crisis and cash · case study, 6 pages</div>
-            <h3>A charity that lost its forecast</h3>
+            <h3><a class="cardlink" href="publications/cases/charity-that-lost-its-forecast.html" data-doc="A charity that lost its forecast — worked case">A charity that lost its forecast</a></h3>
             <p>A charitable company with no cash forecast, a resigning finance manager and payroll in sixteen days. Thirteen weeks to a signed going-concern basis: the thirteen-week forecast, creditors by class, an options appraisal with a blank pensions line, and the dilemma the method did not settle.</p>
             <div class="wacts">
-              <button type="button" class="go">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-              <a class="go alt" href="publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=33" onclick="event.stopPropagation();openDoc('publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=33','Nobody Else Is Coming — chapter 10, the case');return false;">Read it in the playbook, pp. 32–33</a>
+              <a class="go" href="publications/cases/charity-that-lost-its-forecast.html" data-doc="A charity that lost its forecast — worked case" target="_blank" rel="noopener">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+              <a class="go alt" href="publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=33" data-doc="Nobody Else Is Coming — chapter 10, the case">Read it in the playbook, pp. 32–33</a>
             </div>
           </div>
           <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Four weeks to prove what it delivered — open the case study" onclick="openDoc('publications/cases/four-weeks-to-prove-what-it-delivered.html','Four weeks to prove what it delivered — worked case')">
             <img class="exthumb" src="publications/cases/four-weeks-to-prove-what-it-delivered.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
             <div class="scen">Chapter 11 · compliance architecture · case study, 6 pages</div>
-            <h3>Four weeks to prove what it delivered</h3>
+            <h3><a class="cardlink" href="publications/cases/four-weeks-to-prove-what-it-delivered.html" data-doc="Four weeks to prove what it delivered — worked case">Four weeks to prove what it delivered</a></h3>
             <p>A training provider given four weeks’ notice of a funding assurance review, with a third of its learners taught by subcontractors and no one owning their evidence. The self-test, the written instruction that nothing is created after the event, a chatbot in the progress reviews, and an attestation rate that measured clicking.</p>
             <div class="wacts">
-              <button type="button" class="go">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-              <a class="go alt" href="publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=44" onclick="event.stopPropagation();openDoc('publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=44','Nobody Else Is Coming — chapter 11, the case');return false;">Read it in the playbook, pp. 43–44</a>
+              <a class="go" href="publications/cases/four-weeks-to-prove-what-it-delivered.html" data-doc="Four weeks to prove what it delivered — worked case" target="_blank" rel="noopener">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+              <a class="go alt" href="publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=44" data-doc="Nobody Else Is Coming — chapter 11, the case">Read it in the playbook, pp. 43–44</a>
             </div>
           </div>
           <div class="wcard ex" tabindex="0" role="button" aria-haspopup="dialog" aria-label="A founder who nearly sold the plant to build it — open the case study" onclick="openDoc('publications/cases/founder-who-nearly-sold-the-plant.html','A founder who nearly sold the plant to build it — worked case')">
             <img class="exthumb" src="publications/cases/founder-who-nearly-sold-the-plant.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
             <div class="scen">Chapter 12 · capital and structure · case study, 6 pages</div>
-            <h3>A founder who nearly sold the plant to build it</h3>
+            <h3><a class="cardlink" href="publications/cases/founder-who-nearly-sold-the-plant.html" data-doc="A founder who nearly sold the plant to build it — worked case">A founder who nearly sold the plant to build it</a></h3>
             <p>A 3 MW solar project in Mindanao, a venture fund offering USD 3.4 million for 55 per cent, and a deck promising “81 per cent efficiency”. Venture or asset; the three numbers behind the claim; the structure that let the founders keep control; the ninety-nine-year lease that nearly stopped the bank.</p>
             <div class="wacts">
-              <button type="button" class="go">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-              <a class="go alt" href="publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=54" onclick="event.stopPropagation();openDoc('publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=54','Nobody Else Is Coming — chapter 12, the case');return false;">Read it in the playbook, pp. 53–54</a>
+              <a class="go" href="publications/cases/founder-who-nearly-sold-the-plant.html" data-doc="A founder who nearly sold the plant to build it — worked case" target="_blank" rel="noopener">Open the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+              <a class="go alt" href="publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=54" data-doc="Nobody Else Is Coming — chapter 12, the case">Read it in the playbook, pp. 53–54</a>
             </div>
           </div>
         </div>
@@ -1097,21 +1277,21 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <div class="wcard ex" onclick="openDoc('publications/examples/example-charity-crisis-intervention.pdf','Insolvency Avoidance and Crisis Intervention — simulated worked example')">
               <img class="exthumb" src="publications/examples/example-charity-crisis-intervention.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
               <div class="scen">Simulated worked example · 7 pages</div>
-              <h3>Insolvency Avoidance and Crisis Intervention</h3>
+              <h3><a class="cardlink" href="publications/examples/example-charity-crisis-intervention.pdf" data-doc="Insolvency Avoidance and Crisis Intervention — simulated worked example">Insolvency Avoidance and Crisis Intervention</a></h3>
               <p>A crisis-intervention plan for a charity facing a &pound;450k structural deficit after two senior executives left suddenly: the trustees&rsquo; duties, emergency governance and controls, a thirteen-week cash plan and the board&rsquo;s options appraisal. The organisation and every figure in it are invented.</p>
-              <button type="button" class="go">Open the PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+              <a class="go" href="publications/examples/example-charity-crisis-intervention.pdf" data-doc="Insolvency Avoidance and Crisis Intervention — simulated worked example" target="_blank" rel="noopener">Open the PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
             </div>
             <div class="wcard ex" onclick="openDoc('publications/examples/example-operating-model-red-spark.pdf','Red Spark Learning C.I.C. — Operational Scaling: Portfolio Brief')">
               <img class="exthumb" src="publications/examples/example-operating-model-red-spark.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
               <div class="scen">Real controls, redacted · 4 pages</div>
-              <h3>Red Spark Learning C.I.C. &mdash; Operational Scaling</h3>
+              <h3><a class="cardlink" href="publications/examples/example-operating-model-red-spark.pdf" data-doc="Red Spark Learning C.I.C. — Operational Scaling: Portfolio Brief">Red Spark Learning C.I.C. &mdash; Operational Scaling</a></h3>
               <p>A representation of the documentation of the compliance and operating controls I ran as Director and Head of Legal &amp; Compliance at Red Spark Learning C.I.C., 2018&ndash;2025 (statutory director from July 2021): eight sites moved to remote learning, funding assurance, safeguarding and data protection. Not simulated: the figures are real, and confidential details are redacted.</p>
               <button type="button" class="go">Open the PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
             </div>
             <div class="wcard ex" onclick="openDoc('publications/examples/example-solar-project-finance.pdf','Project Finance and Structuring Advisory: a utility-scale solar project')">
               <img class="exthumb" src="publications/examples/example-solar-project-finance.webp" alt="" width="640" height="926" loading="lazy" decoding="async">
               <div class="scen">Worked example, names removed · 5 pages</div>
-              <h3>Project Finance and Structuring Advisory</h3>
+              <h3><a class="cardlink" href="publications/examples/example-solar-project-finance.pdf" data-doc="Project Finance and Structuring Advisory: a utility-scale solar project">Project Finance and Structuring Advisory</a></h3>
               <p>A project-finance and structuring worked example for a utility-scale solar project in a Philippine island province: the technical claims normalised, the foreign-ownership and land-lease rules, the project vehicle and contract stack, and financing routes other than venture capital. Client and place names are removed.</p>
               <button type="button" class="go">Open the PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
             </div>
@@ -1159,7 +1339,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
         <div class="card" style="margin-top:20px">
           <h3>Implementation ownership</h3>
           <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">Confident to own an intake build and CLM rollout end-to-end — templates, intake logic, approval workflows and permissions, playbooks, fallback language and clause libraries — with self-service contracting, legal-review gates and full post-signature auditability, wired over REST/JSON and webhooks into executive dashboards for matter volumes, SLA performance, privacy-risk trends and compliance readiness. I have scoped exactly this kind of rollout: a Streamline intake build and a Juro CLM rollout, with Catylex clause enrichment across ServiceNow, OneTrust and Close. Governing it was a multi-jurisdiction privacy matrix — EU, UK, US, Australia and New Zealand, with EU AI Act role analysis — that maps every data flow to its controlling regime before a record moves. The same regime-by-regime structure extends to the Swiss FADP (nFADP), with its Swiss-specific divergences, for a Geneva deployment.</p>
-          <div style="margin-top:14px"><button class="btn sm" onclick="openDoc('first-90-days.pdf','First 90 Days — Operating Framework')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg> See how I'd run the first 90 days</button></div>
+          <div style="margin-top:14px"><a class="btn sm" href="first-90-days.pdf" data-doc="First 90 Days — Operating Framework" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg> See how I'd run the first 90 days</a></div>
         </div>
         <div class="card" style="margin-top:20px">
           <h3>Confidentiality, AI &amp; jurisdictions</h3>
@@ -1180,7 +1360,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <h3>Education</h3>
             <div style="margin-top:10px">
               <div class="kv"><div class="k">2022 – 2024</div><div class="v"><b>LL.M. Legal Practice</b> — awarded with Merit, specialising in international and business law<br><span style="color:var(--ink2)">University of Worcester. Dissertation: <i>“Economic Warfare: The Unregulated War”</i> (<a href="https://doi.org/10.5281/zenodo.23462116" target="_blank" rel="noopener">doi:10.5281/zenodo.23462116</a>) — awarded a <b>Distinction</b>. It proposes a legislative framework (UK-EWPRA) against cyber-economic aggression, market manipulation and proxy financial tactics.</span>
-                <div style="margin-top:10px"><button class="btn sm" onclick="openDoc('The%20Unregulated%20War.pdf','Economic Warfare: The Unregulated War')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> View thesis</button></div>
+                <div style="margin-top:10px"><a class="btn sm" href="The%20Unregulated%20War.pdf" data-doc="Economic Warfare: The Unregulated War" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> View thesis</a></div>
               </div></div>
               <div class="kv"><div class="k">2016 – 2020</div><div class="v"><b>B.A. (Hons) Politics, Philosophy &amp; Economics</b> — Economics major (2:1)<br><span style="color:var(--ink2)">Goldsmiths, University of London. Focus areas: Macroeconomics, International Economics, Banking, Political Theory, African Conflict &amp; Peacekeeping, Game Theory. Model UN &amp; debate; university radio commentator on macro-policy.</span></div></div>
             </div>
@@ -1199,15 +1379,15 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
           <p style="color:var(--ink2);font-size:14.5px;margin-top:12px"><b style="color:var(--ink)">Research direction (in development).</b> I am developing my own project on <b>the regulation of AI</b> — building on my work on AI as an autonomous third-party actor — written in Geneva alongside professional work. It is the next step beyond the private military companies and proxies of my dissertation: systems that can act, and cause harm, at arm's length from any accountable principal. My argument is that the answer is not only reinterpreting existing international law, but <b>small, modular internal policies that many states can adopt quickly</b> — in the spirit of the Magnitsky Act — so regulation moves at the speed of the technology it governs.</p>
           <p class="subtle" style="margin-top:12px">Research interests</p>
           <div class="chips" style="margin-top:6px"><span class="chip">AI accountability &amp; autonomous actors</span><span class="chip">Economic &amp; cyber warfare and the law</span><span class="chip">Adaptive / modular regulation</span><span class="chip">Sanctions &amp; proxy-finance</span><span class="chip">Legal-tech &amp; computational compliance</span><span class="chip">AML &amp; privacy governance</span></div>
-          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn sm" onclick="openDoc('The%20Unregulated%20War.pdf','Economic Warfare: The Unregulated War')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Read the dissertation</button><a class="btn sm" href="publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Preprints &amp; working papers</a><a class="btn sm" href="publications/research-lab.html#interactive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg> Six interactive &amp; 3D demos</a></div>
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn sm" href="The%20Unregulated%20War.pdf" data-doc="Economic Warfare: The Unregulated War" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Read the dissertation</a><a class="btn sm" href="publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Preprints &amp; working papers</a><a class="btn sm" href="publications/research-lab.html#interactive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg> Eight interactive &amp; 3D demos</a></div>
         </div>
         <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between">
           <div><h3 style="font-size:16px">Curriculum vitae &amp; references</h3><p style="color:var(--ink2);font-size:13.5px;margin-top:4px">A single CV, deliberately — the depth sits in the case studies and publications rather than in a longer document. Reference letters below; further references on request.</p></div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
-            <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
-          <button class="btn" onclick="openDoc('docs/Christopher-Farmer-publications.pdf','Christopher Farmer — Publications list')">Publications list</button>
-            <button class="btn" onclick="openDoc('reference-redspark-redacted.pdf','Reference — Red Spark Learning C.I.C. (referee details withheld)')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Reference — Red Spark</button>
-            <button class="btn" onclick="openDoc('reference-keystone-redacted.pdf','Reference — Keystone Analytics (referee details withheld)')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Reference — Keystone</button>
+            <a class="btn gold" href="docs/CV-Christopher-Farmer.pdf" data-doc="Christopher Farmer — CV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</a>
+          <a class="btn" href="docs/Christopher-Farmer-publications.pdf" data-doc="Christopher Farmer — Publications list" target="_blank" rel="noopener">Publications list</a>
+            <a class="btn" href="reference-redspark-redacted.pdf" data-doc="Reference — Red Spark Learning C.I.C. (referee details withheld)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Reference — Red Spark</a>
+            <a class="btn" href="reference-keystone-redacted.pdf" data-doc="Reference — Keystone Analytics (referee details withheld)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg> Reference — Keystone</a>
           </div>
         </div>
       </div>
@@ -1226,16 +1406,19 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
             <div class="cline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:civfarmer@gmail.com">civfarmer@gmail.com</a></div>
             <div class="cline"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.64 4.75 6.06V21H21v-5.6c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94V21H13z"/></svg><a href="https://www.linkedin.com/in/civfarmer" target="_blank" rel="noopener">linkedin.com/in/civfarmer</a></div>
             <div class="cline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#A6CE39"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#fff">iD</text></svg><a href="https://orcid.org/0009-0009-4995-2516" target="_blank" rel="noopener">ORCID 0009-0009-4995-2516</a></div>
+
           </div>
           <div class="card">
             <h3>Currently</h3>
             <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">Open to <b>AI governance, regulatory systems and legal engineering</b> roles — Geneva, hybrid or remote — and to strategy, operations and regulatory-change work where owning both the regulatory outcome and the build is the advantage.</p>
+            <p style="color:var(--ink2);font-size:14.5px;margin-top:10px">Also open to <b>research positions</b>, <b>directorships</b>, <b>advisory roles</b>, and <b>build and project work</b>.</p>
             <div class="cta" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px">
-              <button class="btn gold" onclick="openDoc('docs/CV-Christopher-Farmer.pdf','Christopher Farmer — CV')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</button>
-          <button class="btn" onclick="openDoc('docs/Christopher-Farmer-publications.pdf','Christopher Farmer — Publications list')">Publications list</button>
+              <a class="btn gold" href="docs/CV-Christopher-Farmer.pdf" data-doc="Christopher Farmer — CV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</a>
+          <a class="btn" href="docs/Christopher-Farmer-publications.pdf" data-doc="Christopher Farmer — Publications list" target="_blank" rel="noopener">Publications list</a>
               <a class="btn" href="mailto:civfarmer@gmail.com?subject=Intro%20%E2%80%94%20legal%2C%20strategy%20%26%20AI%20role">Email me</a>
               <a class="btn" href="christopher-farmer.vcf" type="text/vcard" title="Adds my details, photo and links to your address book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg> Save contact</a>
             </div>
+            <a class="cqr" href="https://civfarmer.github.io/CV/" target="_blank" rel="noopener"><img src="assets/img/cv-qr.png" width="325" height="325" alt="QR code for Christopher Farmer's contact card" loading="lazy"><span>Scan or tap for my contact card<small>civfarmer.github.io/CV</small></span></a>
           </div>
         </div>
         <div class="footer">
@@ -1394,7 +1577,7 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
   appv.addEventListener('click', function(e){ if(e.target===appv) closeApp(); });
 
   var NOTE = { shadowwatch:'Frozen public record \u00b7 no legal determinations', groundtruth:'Runs air-gapped \u00b7 BACI, GLEIF, Find Case Law, Retraction Watch', sanctions:'Runs air-gapped · OpenSanctions snapshot, CC BY-NC 4.0', fris:'Runs offline · synthetic data', meridian:'Runs offline · frozen real dataset (31 July 2026 export)', vantage:'Runs offline · synthetic data', helm:'Runs offline · synthetic data', frontier:'Runs offline · decision-support, not legal advice', sentinel:'Runs offline · decision-support, not legal advice', morris:'Client build · design & estimator preview with demo data' };
-  var TECH = { shadowwatch:{title:"Shadow Watch \u2014 how it's built",icon:"assets/img/shadow-watch-crest.svg",html:"<span class=\"mine\">Built by me \u00b7 vanilla JS on CesiumJS \u00b7 frozen real data</span><p>A satellite image shows that a vessel was at a place at a time. A transponder says who claims to be there. Shadow Watch sets the two side by side and draws the vessels that were seen but not matched.</p><ul><li><b>Real observations only</b> \u2014 public radar and optical vessel detections, loitering and meeting events and vessel identities, pulled once and frozen: every sea from December 2025 to July 2026, and four detailed historical windows. Nothing is simulated or filled in.</li><li><b>Any stretch of sea</b> \u2014 the world view loads only the area you click round, and steps from a day at a time down to six minutes.</li><li><b>Watch areas</b> \u2014 draw a box and the returns inside it are clustered pass by pass, counted as a range of hulls and linked across passes within a plausible drift.</li><li><b>Alerts with rivals</b> \u2014 a sharp change between two passes of the same sensor is shown beside every ordinary explanation that fits it.</li><li><b>Inference drawn differently</b> \u2014 observations are solid; inferred links are dashed and labelled.</li><li><b>No legal determinations</b> \u2014 a sanctions-list match is shown with its source and snapshot date, and nothing is concluded from it.</li></ul><p>It is the maritime strand of Walsingham, a private research platform. Every data stream and licence is listed inside the tool under Sources.</p>"},
+  var TECH = { shadowwatch:{title:"Shadow Watch \u2014 how it's built",icon:"assets/img/shadow-watch-crest.svg",html:"<span class=\"mine\">Built by me \u00b7 vanilla JS on CesiumJS \u00b7 frozen real data</span><p>A satellite image shows that a vessel was at a place at a time. A transponder says who claims to be there. Shadow Watch sets the two side by side and draws the vessels that were seen but not matched.</p><ul><li><b>Real observations only</b> \u2014 public radar and optical vessel detections, loitering and meeting events and vessel identities, pulled once and frozen: every sea from December 2025 to July 2026, and four detailed historical windows. Nothing is simulated or filled in.</li><li><b>Any stretch of sea</b> \u2014 the world view loads only the area you click round, and steps from a day at a time down to six minutes.</li><li><b>Watch areas</b> \u2014 draw a box and the returns inside it are clustered pass by pass, counted as a range of hulls and linked across passes within a plausible drift.</li><li><b>Alerts with rivals</b> \u2014 a sharp change between two passes of the same sensor is shown beside every ordinary explanation that fits it.</li><li><b>Inference drawn differently</b> \u2014 observations are solid; inferred links are dashed and labelled.</li><li><b>No legal determinations</b> \u2014 a sanctions-list match is shown with its source and snapshot date, and nothing is concluded from it.</li></ul><p>Every data stream and licence is listed inside the tool under Sources.</p>"},
     groundtruth:{title:"Ground Truth \u2014 how it's built",icon:"assets/img/groundtruth-crest.svg",html:"<p>Three instruments over one idea: check the claim against the register, with the network off. A Python pipeline reduces four open corpora into deterministic packs \u2014 BACI 2024 bilateral trade at HS 6-digit (11,250,411 flows), the GLEIF Level 1 and Level 2 golden copy, the Find Case Law citation index, and the Retraction Watch corpus \u2014 and three single-file browser tools read those packs and never touch the network again.</p><p><b>Chokepoint</b> scores exposure as concentration multiplied by difficulty of substitution, where difficulty takes the worst of global supply grip, insufficient residual capacity, and concentration of the alternatives. It is deliberately not a weighted average: a weighted average lets a comfortable reading on one measure buy off a dangerous one. <b>Veritas</b> canonicalises neutral citations so the same judgment written five ways gives one key, and distinguishes \u2018absent from the corpus\u2019 from \u2018does not exist\u2019 \u2014 a verifier that calls <i>Donoghue v Stevenson</i> false teaches its user to ignore it. <b>Lineage</b> walks filed consolidation relationships, guarding against the cycles that real registry data contains.</p><p><b>Stack:</b> Python 3 with numpy and pandas at build time \u00b7 vanilla JavaScript at run time \u00b7 no framework, no CDN, no runtime dependency. 71 self-tests run inside the pages themselves.</p>"}, sanctions:{title:"Sanctions Suite — how it's built",icon:"assets/img/sanctions-crest.svg",html:"<p>A Python builder streams two dated OpenSanctions collections — sanctions (292,861 entities) and crime (522,965) — into deterministic data packs holding 308,597 distinct targets drawn from 147 source datasets; four single-file browser tools read those packs and never touch the network again. The build stamp comes from the data rather than the clock, so the same snapshot reproduces byte-identical packs, and the builder aborts rather than emit a short pack if a row count disagrees with the snapshot's own index.</p><p>Matching is deterministic token-set overlap after Unicode normalisation, with one rule shared by the builder and all four tools so the suite cannot give two answers for the same pair of names. A lone token may only carry a match if it is rare in the corpus — that is what separates a designated <i>Rosneft</i> subsidiary from a coincidental surname.</p><p><b>Stack:</b> Python 3 (standard library only) · vanilla JavaScript · no framework, no CDN, no runtime dependency. 104 self-tests run inside the pages themselves.</p>"},
     fris:{ title:"FRIS — how it’s built", icon:'assets/img/fris-crest.png', html:
       '<span class="mine">Built by me · vanilla JS · runs offline</span>'+
@@ -1566,13 +1749,13 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
       body:'<p>As Director and Head of Legal, Compliance &amp; Operations at Red Spark — an eight-site adult-education social enterprise — I led the organisation through a compliant restructuring and through an external inspection that it passed in full, with no adverse findings raised by the board, funders or regulators.</p><p>Reaching that outcome meant rebuilding the control framework end to end: clear audit trails, documented approvals, and evidence that could be produced on demand rather than reconstructed after the fact. The governing principle was that controls should be strong enough to withstand external scrutiny yet light enough not to slow the delivery they exist to protect.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
     org:{title:'Eight-site organisation, owned end-to-end', kicker:'Red Spark Learning C.I.C. · board-level ownership',
-      body:'<p>Throughout my tenure I held board-level ownership of legal, compliance and operations across eight sites — the largest independent adult-learning provider across the three counties it served, outside the colleges and universities.</p><p>In practice that meant running contract lifecycle management from intake through signature to renewal, delivering the full GDPR programme (data-protection impact assessments, subject-access requests, records and retention), and building Python regulatory-monitoring pipelines that fed risk registers, dashboards and board reporting. It was a single accountable seat for both the legal outcome and the systems that produced it.</p>',
+      body:'<p>Throughout my tenure I held board-level ownership of legal, compliance and operations across eight sites in Herefordshire — the largest provider in the county, and the largest of its kind across three counties, outside the state colleges.</p><p>In practice that meant running contract lifecycle management from intake through signature to renewal, delivering the full GDPR programme (data-protection impact assessments, subject-access requests, records and retention), and building Python regulatory-monitoring pipelines that fed risk registers, dashboards and board reporting. It was a single accountable seat for both the legal outcome and the systems that produced it.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
     funding:{title:'£700k+ secured', kicker:'Red Spark Learning C.I.C. · competitive bids and a National Lottery partnership',
       body:'<p>More than £700,000 in funding secured for Red Spark Learning, in two parts:</p><ul><li><b>£500,000+ in competitive bids</b> for public contracts and grants, including European Social Fund and government-funded programmes, written and won during my years in business development.</li><li><b>A £200,000 National Lottery partnership</b>, secured as Head of Legal and Compliance, which funded six years of project work.</li></ul><p>Because grant compliance, eligibility evidence and reporting were designed into the process from the outset rather than bolted on afterwards, no funding was clawed back and no contract standard was missed — which is what keeps a funder confident enough to renew.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
     platforms:{title:'15 builds, ten viewable here', kicker:'Designed &amp; built by me',
-      body:'<p>I have designed and built more than fifteen platforms. Ten can be seen here: the live tools on this site, plus production client builds (Morris Anderson Construction and Brick &amp; Branch). The rest are client and private work that is not mine to publish. The live tools are working systems I designed and built myself — FRIS, the Sanctions Suite, Ground Truth, Meridian, Vantage, Helm, Frontier, Sentinel and Shadow Watch: <b>FRIS</b>, a 23-engine forensic-intelligence suite for beneficial-ownership tracing and financial-crime screening; the <b>Sanctions Suite</b>, four offline screening tools on one dated, checksummed OpenSanctions snapshot that screen a name or a manifest and produce a dated attestation; <b>Ground Truth</b>, three offline instruments — Chokepoint, Veritas, Lineage — that check a claim against the authoritative record without a network call; <b>Meridian</b>, a provenance-first regulatory and market-intelligence platform; <b>Vantage</b>, a dependency-free forecasting engine tested across five industries; <b>Helm</b>, a scheduler that turns a written brief into a costed, sequenced project plan; <b>Frontier</b>, a cross-border data-transfer assessor that resolves the lawful basis under EU GDPR, the Swiss FADP and UK GDPR, runs a Schrems II transfer-impact assessment and exports an audit-ready control record; <b>Sentinel</b>, an AI-governance and export-control readiness assessor that classifies a deployment under the EU AI Act, screens it for dual-use export exposure (EU Reg. 2021/821, Wassenaar, with a US ITAR/EAR flag), and writes the same kind of exportable record; and <b>Shadow Watch</b>, a globe that sets real satellite vessel detections against transponder records and draws every inference differently from an observation.</p><p>Each one runs inside this portfolio, so the claim can be tested rather than taken on trust.</p><p>Alongside these, a commercial client build — website, cost estimator and client portal for a UK construction firm — is live in production.</p>',
+      body:'<p>I have designed and built more than fifteen platforms. Ten can be seen here: the live tools on this site, plus production client builds (Morris Anderson Construction and Brick &amp; Branch). Two more, DipRadar and AidNow, can be seen on Keystone Analytics’ own website. The rest are client and private work that is not mine to publish. The live tools are working systems I designed and built myself — FRIS, the Sanctions Suite, Ground Truth, Meridian, Vantage, Helm, Frontier, Sentinel and Shadow Watch: <b>FRIS</b>, a 23-engine forensic-intelligence suite for beneficial-ownership tracing and financial-crime screening; the <b>Sanctions Suite</b>, four offline screening tools on one dated, checksummed OpenSanctions snapshot that screen a name or a manifest and produce a dated attestation; <b>Ground Truth</b>, three offline instruments — Chokepoint, Veritas, Lineage — that check a claim against the authoritative record without a network call; <b>Meridian</b>, a provenance-first regulatory and market-intelligence platform; <b>Vantage</b>, a dependency-free forecasting engine tested across five industries; <b>Helm</b>, a scheduler that turns a written brief into a costed, sequenced project plan; <b>Frontier</b>, a cross-border data-transfer assessor that resolves the lawful basis under EU GDPR, the Swiss FADP and UK GDPR, runs a Schrems II transfer-impact assessment and exports an audit-ready control record; <b>Sentinel</b>, an AI-governance and export-control readiness assessor that classifies a deployment under the EU AI Act, screens it for dual-use export exposure (EU Reg. 2021/821, Wassenaar, with a US ITAR/EAR flag), and writes the same kind of exportable record; and <b>Shadow Watch</b>, a globe that sets real satellite vessel detections against transponder records and draws every inference differently from an observation.</p><p>Each one runs inside this portfolio, so the claim can be tested rather than taken on trust.</p><p>Alongside these, a commercial client build — website, cost estimator and client portal for a UK construction firm — is live in production.</p>',
       actions:[{label:'Explore the platforms — Projects', view:'projects'}]},
     cost:{title:'&minus;30% operating cost', kicker:'Red Spark Learning C.I.C. · paper-to-cloud',
       body:'<p>When COVID-19 forced the closure of physical sites, I moved eight paper-based sites onto a compliance-led digital model in under three months, with every learner kept active.</p><p>Removing the paper, duplication and manual handovers cut operating costs by roughly thirty per cent while tightening the audit trail rather than loosening it — the savings came from better process, not from cutting corners.</p>',
@@ -1580,11 +1763,11 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
     tribunal:{title:'£70k+ tribunal exposure mitigated', kicker:'HVOSS · redundancy &amp; employment matters',
       body:'<p>As a trustee at HVOSS through a period of funding volatility, I helped steer a series of redundancy and employment matters to early, evidence-led settlement — each resolved before it reached an employment tribunal or formal proceedings.</p><p>Handling the matters early and on the evidence mitigated more than £70,000 of potential exposure and preserved the working relationships that mattered. The emphasis throughout was on pragmatic, well-documented settlement rather than litigation for its own sake.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
-    retrieval:{title:'&lt;15 min audit retrieval · no funding clawed back', kicker:'Red Spark Learning C.I.C. · automated legal pipeline',
+    retrieval:{title:'&lt;15 min audit retrieval · no known reportable data breaches', kicker:'Red Spark Learning C.I.C. · automated legal pipeline',
       body:'<p>The automated legal and records pipeline I built made any record retrievable for audit in under fifteen minutes, supported a record of no funding clawed back, and produced no known reportable data breaches over the period.</p><p>Those figures came from designing retrieval, versioning and evidence directly into the workflow, so that responding to an auditor or funder became a simple lookup rather than a scramble.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]},
-    solar:{title:'$2M+ solar joint venture', kicker:'Keystone · public–private JV',
-      body:'<p>I supported a solar initiative worth more than $2 million — a public–private joint venture — by authoring its white paper and investor deck and restructuring the financing to open non-dilutive funding routes.</p><p>The work brought together three things at once: the commercial case, the cross-border regulatory framing (foreign-investment restrictions and anti-corruption controls), and a capital structure that investors could realistically underwrite.</p>',
+    solar:{title:'$2M solar joint venture', kicker:'Keystone · public–private JV',
+      body:'<p>I supported a public–private solar joint venture seeking $2 million. I co-authored its white paper and investor deck, successfully sourced funding offers for the full amount, and then wrote, on my own, the alternative plan: a financing structure that opened non-dilutive routes and let the owners keep control.</p><p>The work brought together three things at once: the commercial case, the cross-border regulatory framing (foreign-investment restrictions and anti-corruption controls), and a capital structure that investors could realistically underwrite.</p>',
       actions:[{label:'See the role — Experience', view:'experience'}]}
   };
   var metricsheet=document.getElementById('metricsheet'), metrictitle=document.getElementById('metrictitle'), metricbody=document.getElementById('metricbody');
@@ -1623,5 +1806,8 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
 })();
 </script>
 
+<script>(function(){document.querySelectorAll('.langdd').forEach(function(d){var b=d.querySelector('.langbtn'),m=d.querySelector('.langmenu');b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');});});document.addEventListener('click',function(){document.querySelectorAll('.langmenu').forEach(function(m){m.hidden=true;});document.querySelectorAll('.langbtn').forEach(function(b){b.setAttribute('aria-expanded','false');});});})();</script><script>document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-open]');if(l&&!(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)){e.preventDefault();}var a=e.target.closest&&e.target.closest('a[data-doc]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(typeof openDoc!=='function')return;e.preventDefault();e.stopPropagation();openDoc(a.getAttribute('href'),a.getAttribute('data-doc'));},true);</script><script>(function(){var dlg=null;function open(b){var lane=b.closest('.lane'),d=document.getElementById(b.getAttribute('aria-controls'));if(!lane||!d)return;if(!dlg){dlg=document.createElement('dialog');dlg.className='lanedlg';dlg.innerHTML='<div class="ld-top"><div><h3></h3><p></p></div><button class="ld-x" type="button">Close</button></div><div class="ld-body"></div>';document.body.appendChild(dlg);dlg.querySelector('.ld-x').addEventListener('click',function(){dlg.close();});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});}
+dlg.querySelector('h3').textContent=lane.querySelector('h3').textContent;dlg.querySelector('.ld-top p').textContent=lane.querySelector('.lane-t p').textContent;var body=dlg.querySelector('.ld-body');body.innerHTML='';var c=d.cloneNode(true);c.hidden=false;c.removeAttribute('id');body.appendChild(c);body.scrollTop=0;dlg.showModal();}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lane-more');if(b){e.preventDefault();e.stopImmediatePropagation();open(b);return;}var a=e.target.closest&&e.target.closest('.lanedlg a');if(a&&dlg&&dlg.open){dlg.close();}},true);})();</script>
 </body>
 </html>

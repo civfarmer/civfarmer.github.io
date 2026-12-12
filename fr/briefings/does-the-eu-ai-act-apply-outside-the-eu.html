@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='700' fill='%23d4b24c' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+<title>Le règlement européen sur l’IA (AI Act) s’applique-t-il aux entreprises établies hors de l’UE ? | Christopher Farmer</title>
+<style>
+  :root{
+    --bg:#0b0f17; --bg2:#0e1420; --surface:#131b2a; --surface2:#182133;
+    --ink:#e9eef7; --ink2:#aab7cc; --muted:#7d8ba3; --line:#233145; --line2:#2c3d54;
+    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f; --plat:#c9ced4;
+    --good:#43c59e; --warn:#e0a13a; --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+    --radius:14px; --measure:34em;
+    --font-display:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f1ec; --bg2:#ebe6dd; --surface:#ffffff; --surface2:#faf7f2;
+    --ink:#221e18; --ink2:#4c473e; --muted:#675f54; --line:#e7e1d6; --line2:#d9d2c5;
+    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --plat:#9aa2ac; --good:#0e7a52;
+    --shadow:0 18px 44px -24px rgba(15,30,60,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 700px at 82% -8%,rgba(67,179,166,.10),transparent 60%),var(--bg);
+    color:var(--ink);font-family:var(--font-body);line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent-ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  ::selection{background:color-mix(in oklab,var(--accent) 32%,transparent)}
+
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:11px clamp(16px,4vw,34px);background:color-mix(in oklab,var(--bg),transparent 8%);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink);min-width:0}
+  .crest{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(145deg,#0e7b6f,#0b655b);color:#fff;font-family:var(--font-display);font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+  .brand .nm{font-family:var(--font-display);font-weight:700;font-size:14.5px;line-height:1.05}
+  .brand .rl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .topacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 13px;border-radius:10px;font-weight:600;font-size:13px;
+    border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s;white-space:nowrap;font-family:var(--font-body)}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px);text-decoration:none}
+  .btn svg{width:16px;height:16px}
+  .btn.icon{padding:8px;width:36px}
+
+  /* Article */
+  main.wrap{max-width:calc(var(--measure) + 8rem);margin:0 auto;padding:clamp(26px,5vw,52px) clamp(18px,5vw,40px) 40px}
+  article.paper{max-width:var(--measure);margin:0 auto;font-size:18px;line-height:1.62;
+    font-family:var(--font-display)}
+  article.paper > *{max-width:var(--measure)}
+  .paper h1,.paper h2,.paper h3,.paper h4,.paper h5{font-family:var(--font-display);font-weight:600;line-height:1.18;color:var(--ink);letter-spacing:-.005em}
+  .paper h1{font-size:clamp(27px,4.4vw,40px);line-height:1.1;margin:0 0 .5rem;letter-spacing:-.015em}
+  .paper h2{font-size:clamp(20px,2.9vw,27px);margin:2.4rem 0 .9rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .paper h3{font-size:clamp(17px,2.2vw,21px);margin:1.9rem 0 .7rem}
+  .paper h4{font-size:16px;margin:1.5rem 0 .5rem;color:var(--ink2)}
+  .paper p{margin:0 0 1.05rem;overflow-wrap:anywhere;word-break:break-word}
+  .paper strong{color:var(--ink);font-weight:700}
+  .paper em{color:inherit}
+  /* Byline: first bold paragraph right after the title */
+  .paper h1 + p{font-size:1.06rem;color:var(--ink);margin-bottom:.4rem}
+  .paper h1 + p + p em{color:var(--muted);font-size:.92rem}
+  .paper ul,.paper ol{margin:0 0 1.1rem;padding-left:1.5rem}
+  .paper li{margin:.3rem 0}
+  .paper li::marker{color:var(--accent)}
+  .paper a{color:var(--accent-ink);border-bottom:1px solid color-mix(in oklab,var(--accent) 35%,transparent)}
+  .paper a:hover{border-bottom-color:var(--accent);text-decoration:none}
+  .paper hr{border:none;border-top:1px solid var(--line);margin:2rem 0}
+
+  /* Blockquote (scope notes) */
+  .paper blockquote{margin:1.4rem 0;padding:1rem 1.2rem;border:1px solid var(--line2);border-left:3px solid var(--plat);
+    border-radius:12px;background:color-mix(in oklab,var(--gold) 7%,var(--surface));color:var(--ink2)}
+  .paper blockquote p{margin:0 0 .6rem}
+  .paper blockquote p:last-child{margin-bottom:0}
+  .paper blockquote strong{color:var(--ink)}
+
+  /* Tables */
+  .paper .tablewrap{overflow-x:auto;margin:1.3rem 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .paper table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5}
+  .paper th,.paper td{text-align:left;padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .paper thead th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent-ink);background:color-mix(in oklab,var(--accent) 8%,var(--surface2));border-bottom:1px solid var(--line2)}
+  .paper tbody tr:last-child td{border-bottom:none}
+  .paper tbody tr:nth-child(even){background:color-mix(in oklab,var(--ink) 3%,transparent)}
+
+  /* Code */
+  .paper code{font-family:var(--font-mono);font-size:.88em;background:color-mix(in oklab,var(--accent) 10%,var(--surface));
+    border:1px solid var(--line);border-radius:5px;padding:.08em .38em;color:var(--accent-ink)}
+  .paper pre{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:1rem 1.15rem;overflow-x:auto;
+    margin:1.3rem 0;line-height:1.55}
+  .paper pre code{background:none;border:none;padding:0;color:var(--ink2);font-size:.86rem}
+
+  /* Mermaid figures */
+  .diagram-figure{margin:1.6rem 0;background:#f2efe9;border:1px solid var(--line2);border-radius:14px;padding:1.1rem 1rem .6rem;
+    box-shadow:var(--shadow);overflow-x:auto}
+  html[data-theme="light"] .diagram-figure{background:#fbfaf7}
+  .diagram-figure pre.mermaid{background:none;border:none;box-shadow:none;padding:0;margin:0;text-align:center;
+    color:#1c2530;font-family:var(--font-mono);font-size:.82rem;line-height:1.5;white-space:pre-wrap}
+  .diagram-figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .diagram-figure figcaption{margin-top:.7rem;text-align:center;font-family:var(--font-mono);font-size:.7rem;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+  /* Footnotes */
+  .paper .footnote{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink2)}
+  .paper .footnote hr{display:none}
+  .paper .footnote ol{padding-left:1.3rem}
+  .paper .footnote li{margin:.45rem 0}
+  .paper .footnote-backref{border-bottom:none;margin-left:.3rem}
+  .paper sup a.footnote-ref{border-bottom:none;color:var(--accent-ink);font-weight:600;padding:0 .05em}
+
+  /* TOC (if [TOC] used) */
+  .paper .toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.2rem;margin:1.4rem 0;font-size:.95rem}
+  .paper .toc > ul{margin:0}
+
+  footer.paperfoot{max-width:var(--measure);margin:3rem auto 0;padding-top:1.3rem;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+  footer.paperfoot a{color:var(--ink2)}
+  footer.paperfoot .mono{font-family:var(--font-mono)}
+
+  .pubnav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:9px clamp(18px,4vw,40px);
+    background:color-mix(in oklab,var(--bg2),transparent 20%);border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  .pubnav a{color:var(--ink2);padding:4px 0;border-bottom:2px solid transparent;text-decoration:none}
+  .pubnav a:hover{color:var(--ink)}
+  .pubnav a[aria-current="page"]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+
+  .cfside{display:none}
+  @media(min-width:1080px){
+    body{padding-left:264px}
+    .pubnav{display:none}
+    .cfside{position:fixed;left:0;top:0;bottom:0;width:264px;z-index:30;display:flex;flex-direction:column;gap:18px;
+      padding:24px 20px;background:linear-gradient(180deg,color-mix(in oklab,var(--bg2) 86%,transparent),color-mix(in oklab,var(--bg) 86%,transparent));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+    .top{display:none}   /* the sidebar carries the brand, the way home and the theme switch, exactly as on the home page */
+    .cfside::-webkit-scrollbar{display:none}   /* it can still scroll on a short window, without a bar down the middle of the page */
+  }
+  .cfside .cfbrand{display:flex;align-items:center;gap:12px}
+  .cfside .cfbrand img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
+  .cfside .cfbrand .nm{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--ink);line-height:1.05}
+  .cfside .cfbrand .rl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;line-height:1.6}
+  .cfside nav{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+  .cfside nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--ink2);font-size:14px;font-weight:500;border:1px solid transparent;text-decoration:none}
+  .cfside nav a svg{width:18px;height:18px;flex:0 0 auto}
+  .cfside nav a:hover{background:var(--surface);color:var(--ink)}
+  .cfside nav a.on{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .cfside .cffoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .cfside .cfavail{font-size:12px;color:var(--ink2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+  .cfside .cfdot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);flex:0 0 auto;margin-top:4px}
+  .cfside .cfbtns{display:flex;gap:8px}
+  .cfside .cfcv{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;
+    background:linear-gradient(145deg,var(--accent),var(--accent-ink));border:1px solid transparent;color:#fff;text-decoration:none}
+  html[data-theme="dark"] .cfside .cfcv{background:linear-gradient(145deg,#0e7b6f,#0b655b)}
+  .cfside .cfcv:hover{filter:brightness(1.08)}
+  .cfside .cftheme{width:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer}
+  .cfside .cftheme svg{width:16px;height:16px}
+
+  /* Print — force black-on-white. The site defaults to the dark theme and browsers
+     drop background colours when printing, so without this the page prints pale
+     grey text on white. These pages are printed to be taken into meetings. */
+  @media print{
+    :root,html[data-theme="dark"],html[data-theme="light"]{--bg:#fff;--bg2:#fff;--surface:#fff;--surface2:#fff;--card:#fff;--line:#bbb;--line2:#bbb;--ink:#000;--ink2:#1e1e1e;--mut:#3a3a3a;--muted:#3a3a3a;--accent:#0b5a52;--gold:#6f5714}
+    body{background:#fff!important;color:#000!important}
+    .side,.topbar,.scrim,.skip,.skyline-canvas,.cf-field,.viewer,.sheet,.cfmodal,.cftop,.cfscrim,.cfside,.menutgl,nav.main{display:none!important}
+    a{color:#000;text-decoration:underline}
+    .card,.paper,figure{border-color:#bbb!important;background:#fff!important;break-inside:avoid}
+    h1,h2,h3{color:#000!important;break-after:avoid}
+    .chip,.venue{border-color:#999!important;color:#222!important}
+    svg text{fill:#000!important} svg rect{fill:#fff!important;stroke:#666!important}
+    .edge{stroke:#666!important}
+  }
+  /* sidebar: the menu scrolls inside itself so the CV and theme buttons are always reachable */
+  .cfside nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-10px;padding-right:10px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);transition:scrollbar-color .3s}
+  .cfside nav:hover,.cfside nav:focus-within{scrollbar-color:var(--accent) transparent}
+  .cfside nav::-webkit-scrollbar{width:4px} .cfside nav::-webkit-scrollbar-track{background:transparent}
+  .cfside nav::-webkit-scrollbar-thumb{background:transparent;border-radius:4px} .cfside nav:hover::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--plat))}
+  .cfside .cffoot{flex:0 0 auto;margin-top:0}
+
+  .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+</style>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../assets/chrome.css">
+  <link rel="stylesheet" href="../../briefings/briefings.css">
+  <script defer src="../../briefings/briefings.js"></script>
+  <script defer src="../../assets/consent.js"></script>
+<script>/* Respect the operating system's choice before first paint. Without this a deep
+   link from a submission email always lands on dark navy whatever the reader prefers,
+   and a returning visitor sees a dark-to-light flash. */
+(function(){try{var s=localStorage.getItem('cf-theme');
+if(!s)s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+<meta name="description" content="Oui, dans des cas définis. Comment le règlement européen sur l’IA (AI Act) atteint les entreprises britanniques, américaines et suisses, quel est votre rôle, et les dates après le report décidé en 2026 par l’omnibus numérique (Digital Omnibus).">
+<link rel="canonical" href="https://civfarmer.github.io/fr/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">
+<link rel="alternate" hreflang="en" href="https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">
+<link rel="alternate" hreflang="fr" href="https://civfarmer.github.io/fr/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">
+<link rel="alternate" hreflang="de" href="https://civfarmer.github.io/de/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">
+<link rel="alternate" hreflang="x-default" href="https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">
+<meta property="og:title" content="Le règlement européen sur l’IA (AI Act) s’applique-t-il aux entreprises établies hors de l’UE ? | Christopher Farmer">
+<meta property="og:description" content="Oui, dans des cas définis. Comment le règlement européen sur l’IA (AI Act) atteint les entreprises britanniques, américaines et suisses, quel est votre rôle, et les dates après le report décidé en 2026 par l’omnibus numérique (Digital Omnibus).">
+<meta property="og:url" content="https://civfarmer.github.io/fr/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/assets/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Notes de Christopher Farmer" href="https://civfarmer.github.io/briefings/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html#article","headline":"Le règlement européen sur l’IA (AI Act) s’applique-t-il aux entreprises établies hors de l’UE ?","description":"Oui, dans des cas définis. Comment le règlement européen sur l’IA (AI Act) atteint les entreprises britanniques, américaines et suisses, quel est votre rôle, et les dates après le report décidé en 2026 par l’omnibus numérique (Digital Omnibus).","author":{"@id":"https://civfarmer.github.io/#person"},"publisher":{"@id":"https://civfarmer.github.io/#person"},"datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"fr","articleSection":"Briefing","about":["Règlement européen sur l’IA (AI Act)","Extraterritorial scope","AI governance"],"wordCount":1984,"url":"https://civfarmer.github.io/fr/briefings/does-the-eu-ai-act-apply-outside-the-eu.html","mainEntityOfPage":"https://civfarmer.github.io/fr/briefings/does-the-eu-ai-act-apply-outside-the-eu.html","image":"https://civfarmer.github.io/assets/img/link-preview.jpg","isPartOf":{"@id":"https://civfarmer.github.io/briefings/#collection"}},{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher Farmer","url":"https://civfarmer.github.io/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Briefings","item":"https://civfarmer.github.io/briefings/"},{"@type":"ListItem","position":3,"name":"Le règlement européen sur l’IA (AI Act) s’applique-t-il aux entreprises établies hors de l’UE ?","item":"https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html"}]}]}</script>
+</head>
+<body class="bf">
+<div class="langdd sub"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Langue : fran&ccedil;ais"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>FR</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-sub" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../../briefings/does-the-eu-ai-act-apply-outside-the-eu.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="true" data-lang="fr"><a href="#" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="false" data-lang="de"><a href="../../de/briefings/does-the-eu-ai-act-apply-outside-the-eu.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
+  <aside class="cfside" aria-label="Navigation du site">
+    <div class="cfbrand">
+      <img src="../../assets/img/profile-still-160.webp" alt="Christopher Farmer">
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Conseiller en gouvernance de l’IA et concepteur de systèmes, juriste de formation</div></div>
+    </div>
+    <nav>
+      <a href="../index.html#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Aperçu</span></a>
+      <a href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projets</span></a>
+      <a href="../case-studies/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Études de cas</span></a>
+      <a href="../index.html#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Expérience</span></a>
+      <a href="../index.html#warroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Gestion de crise</span></a>
+      <a href="../index.html#expertise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 3.3 1-6.1L3 8.9 9 8z"/></svg><span>Expertise</span></a>
+      <a href="../index.html#credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span>Formation et titres</span></a>
+      <a href="index.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg><span>Notes</span></a>
+      <a href="../publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg><span>Publications</span></a>
+      <a href="../publications/research-lab.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v7L5 20h14l-5-10V3"/><path d="M8 15h8"/></svg><span>Laboratoire</span></a>
+      <a href="../index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span></a>
+    </nav>
+    <div class="cffoot">
+      <div class="cfbtns">
+        <a class="cfcv" href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</a>
+        <button class="cftheme" onclick="document.getElementById('theme')?document.getElementById('theme').click():(function(){var h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('cf-theme',n)}catch(e){}})()" title="Changer de thème" aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="top">
+    <a class="brand" href="index.html" aria-label="Notes">
+      <div class="crest">CF</div>
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Notes</div></div>
+    </a>
+    <div class="topacts">
+      <a class="btn" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 18l-6-6 6-6"/></svg>
+        <span class="lg">Toutes les notes</span><span class="sm">Toutes</span>
+      </a>
+      <button class="btn icon" id="theme" title="Changer de thème (clair / sombre)" aria-label="Basculer entre le thème clair et le thème sombre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="btn icon bf-menu" id="bfmenu" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+<nav class="pubnav" aria-label="Site">
+  <a href="../index.html#overview">Aperçu</a>
+  <a href="../index.html#projects">Projets</a>
+  <a href="../case-studies/index.html">Études de cas</a>
+  <a href="../index.html#experience">Expérience</a>
+  <a href="../index.html#warroom">Gestion de crise</a>
+  <a href="../index.html#expertise">Expertise</a>
+  <a href="../index.html#credentials">Formation et titres</a>
+  <a href="index.html" aria-current="page">Notes</a>
+  <a href="../publications/index.html">Publications</a>
+  <a href="../publications/research-lab.html">Laboratoire</a>
+  <a href="../index.html#contact">Contact</a>
+</nav>
+
+  <main class="wrap">
+    <article class="paper">
+<p class="kick"><span class="k k-briefing">Note</span><span class="kd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>5 décembre 2026</span><span class="kl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>État du droit au 5 décembre 2026</span><span class="kr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9 min de lecture</span></p>
+<h1>Le règlement européen sur l’IA (AI Act) s’applique-t-il aux entreprises établies hors de l’UE ?</h1>
+<p class="stand">Oui, dans des cas définis. Le règlement européen sur l’IA (AI Act) s’applique à une entreprise établie hors de l’UE qui met sur le marché de l’UE un système d’IA ou un modèle d’IA à usage général, ou dont le système produit des résultats utilisés dans l’UE.</p>
+<div class="short"><p class="lab">En bref</p>
+<ul>
+<li>Pour une entreprise établie hors de l’UE, ce qui compte, c’est le lieu où son système d’IA est vendu ou utilisé et la destination de ses résultats.</li>
+<li>Entrer dans le champ d’application n’est que la première question. Les obligations dépendent de votre rôle et du niveau de risque du système, et, pour la plupart des systèmes, elles sont peu nombreuses.</li>
+<li>Les interdictions, les obligations de transparence et les règles applicables aux modèles à usage général s’appliquent déjà.</li>
+<li>La modification de 2026 a reporté les principales obligations relatives aux systèmes à haut risque. Elles s’appliquent désormais à partir du 2 décembre 2027 pour les usages énumérés, tels que le recrutement et l’évaluation de la solvabilité, et à partir du 2 août 2028 pour l’IA intégrée à des produits réglementés, tels que les dispositifs médicaux.</li>
+</ul></div>
+
+<h2>Comment une entreprise établie hors de l’UE entre-t-elle dans le champ du règlement ?</h2>
+<p>L’article 2 définit le champ d’application. Trois de ses volets importent pour une entreprise sans bureau dans l’UE.</p>
+<p><strong>Vendre dans l’UE.</strong> Le règlement s’applique aux fournisseurs qui mettent sur le marché de l’UE un système d’IA ou un modèle d’IA à usage général, ou qui y mettent un système en service, quel que soit le lieu d’établissement du fournisseur (article 2, paragraphe 1, point a)). Un modèle à usage général est un grand modèle sur lequel d’autres produits sont construits. Est fournisseur quiconque développe un système, ou le fait développer, et le met sur le marché ou le met en service sous son propre nom ou sa propre marque (article 3, point 3)). Une entreprise britannique ou suisse qui construit un produit à partir d’un modèle américain et le vend à des clients de l’UE sous sa propre marque est le fournisseur de ce produit.</p>
+<p><strong>Des résultats (« sorties ») utilisés dans l’UE.</strong> Le règlement s’applique aussi aux fournisseurs et aux déployeurs établis hors de l’UE « lorsque les sorties produites par le système d’IA sont utilisées dans l’Union » (article 2, paragraphe 1, point c)). Un déployeur est une organisation qui utilise un système dans le cadre de son activité. C’est la voie la plus large. Le système peut tourner entièrement sur des serveurs à l’étranger et n’être jamais vendu en Europe. Si ce qu’il produit — une note, un classement, une décision ou un contenu généré — est utilisé dans l’UE, le règlement peut s’appliquer.</p>
+<p><strong>La chaîne d’approvisionnement.</strong> Les importateurs, les distributeurs, les fabricants de produits et les mandataires des fournisseurs établis hors de l’UE ont leurs propres obligations (article 2, paragraphe 1, points d) à f)). Un client ou un revendeur de l’UE a donc ses propres raisons de demander des justificatifs à un fournisseur établi hors de l’UE.</p>
+<p>Ensemble, ces dispositions donnent au règlement sa portée extraterritoriale : il s’applique au-delà des frontières de l’UE.</p>
+<div class="viz" data-viz="routes"></div>
+
+<h2>Jusqu’où va la notion de « sorties utilisées dans l’Union » ?</h2>
+<p>Le point n’est pas tranché. L’article ne pose aucune exigence d’intention. Le considérant 22, qui l’explique, vise des sorties destinées à être utilisées dans l’Union, et donne l’exemple d’une entreprise de l’UE qui confie des travaux par contrat à un opérateur à l’étranger.</p>
+<p>Si l’on suit le considérant, une entreprise américaine dont le rapport se trouve être lu à Paris échappe au règlement. À s’en tenir à la lettre de l’article, ce n’est pas certain. Aucun tribunal ne s’est prononcé.</p>
+<p>Tant qu’aucun ne l’a fait, une entreprise qui sait que ses résultats sont destinés à des utilisateurs dans l’UE devrait partir du principe qu’elle entre dans le champ d’application. Lorsque l’utilisation dans l’UE n’est qu’une possibilité, il est raisonnable de consigner le raisonnement, de préciser dans les conditions d’utilisation que le produit n’est pas proposé pour un usage dans l’UE, et de réexaminer la question si la situation change.</p>
+
+<h2>Quel est votre rôle ?</h2>
+<p>Les obligations suivent le rôle. Les fournisseurs en supportent l’essentiel. Pour un système à haut risque, cela signifie gestion des risques, documentation technique, évaluation de la conformité (une vérification du respect des exigences avant la vente) et enregistrement. Les déployeurs en ont moins : utiliser le système conformément aux instructions, confier le contrôle humain à des personnes désignées, conserver les journaux et informer les personnes concernées (article 26).</p>
+<p>Les rôles peuvent changer. En vertu de l’article 25, une entreprise est considérée comme fournisseur si elle appose son propre nom sur un système à haut risque, en modifie un de manière substantielle, ou modifie la destination d’un système de sorte qu’il devient à haut risque.</p>
+<p>Un fournisseur établi hors de l’UE doit désigner, par mandat écrit, un mandataire dans l’UE avant d’y mettre à disposition un système à haut risque (article 22). Les fournisseurs de modèles à usage général ont la même obligation en vertu de l’article 54, sauf si le modèle est open source et ne présente pas de risque systémique.</p>
+
+<h2>Qu’est-ce qui est considéré comme à haut risque au sens du règlement européen sur l’IA ?</h2>
+<p>Deux catégories (article 6). La première est l’IA utilisée à l’une des fins énumérées à l’annexe III. La liste comprend le recrutement et la gestion des travailleurs, l’accès à l’éducation, l’évaluation de la solvabilité et certains usages dans les domaines de la répression, de la migration et de la justice. Un système relevant d’un domaine énuméré peut y échapper s’il n’a pas d’incidence significative sur les décisions, par exemple parce qu’il se borne à accomplir une tâche procédurale étroite (article 6, paragraphe 3). Un système qui procède au profilage de personnes physiques reste toujours dans la catégorie.</p>
+<p>La seconde est l’IA qui constitue un composant de sécurité d’un produit déjà réglementé par les législations visées à l’annexe I, comme les dispositifs médicaux, les jouets et les ascenseurs.</p>
+<p>La plupart des systèmes d’IA ne relèvent d’aucune des deux.</p>
+
+<h2>Qu’est-ce qui s’applique déjà ?</h2>
+<p>Deux séries d’obligations s’appliquent dès à présent, quel que soit le niveau de risque. Les interdictions de l’article 5 visent des pratiques telles que la notation sociale et la manipulation préjudiciable. Les obligations de transparence de l’article 50 s’appliquent depuis le 2 août 2026. Une entreprise établie hors de l’UE dont le chatbot sert des utilisateurs dans l’UE doit déjà veiller à ce qu’ils sachent qu’ils ont affaire à une machine, sauf si cela est évident.</p>
+<p>Les fournisseurs de modèles à usage général ont leurs propres obligations depuis le 2 août 2025.</p>
+
+<h2>Qu’est-ce qui échappe au règlement ?</h2>
+<ul>
+<li>Les systèmes utilisés exclusivement à des fins militaires, de défense ou de sécurité nationale (article 2, paragraphe 3).</li>
+<li>Les systèmes et modèles développés et utilisés aux seules fins de la recherche scientifique (article 2, paragraphe 6).</li>
+<li>Les activités de recherche, d’essai et de développement menées avant la mise sur le marché d’un système, à l’exception des essais en conditions réelles (article 2, paragraphe 8).</li>
+<li>Les personnes physiques qui utilisent l’IA à des fins strictement personnelles et non professionnelles. Elles ne sont pas considérées comme des déployeurs, mais le fournisseur du système reste visé (article 2, paragraphe 10).</li>
+<li>Les systèmes libres et open source, sauf s’ils sont à haut risque, interdits ou soumis aux obligations de transparence (article 2, paragraphe 12).</li>
+</ul>
+
+<h2>Quand le règlement européen sur l’IA s’applique-t-il, et a-t-il été reporté ?</h2>
+<p>Certaines de ses parties ont été reportées. Les dates ci-dessous tiennent compte du règlement (UE) 2026/1744, l’omnibus numérique sur l’IA (Digital Omnibus on AI). Il a été signé le 8 juillet 2026, publié le 24 juillet et est en vigueur depuis le 27 juillet 2026.</p>
+<div class="viz" data-viz="timeline" data-items='[{"d":"2025-02-02","t":"2 Feb 2025","l":"Bans and AI literacy"},{"d":"2025-08-02","t":"2 Aug 2025","l":"General-purpose model duties"},{"d":"2026-08-02","t":"2 Aug 2026","l":"Trans&shy;parency duties"},{"d":"2026-12-02","t":"2 Dec 2026","l":"Two new bans"},{"d":"2027-08-02","t":"2 Aug 2027","l":"Older general-purpose models"},{"d":"2027-12-02","t":"2 Dec 2027","l":"High-risk: listed uses"},{"d":"2028-08-02","t":"2 Aug 2028","l":"High-risk: regulated products"}]'></div>
+<div class="tw"><table class="tt">
+<thead><tr><th>Date</th><th>Ce qui s’applique</th></tr></thead>
+<tbody>
+<tr data-d="2025-02-02"><th>2 février 2025</th><td>Pratiques interdites (article 5). Maîtrise de l’IA (article 4). La modification de 2026 a ramené cette exigence à une obligation de prendre des mesures de soutien, sans garantie d’un niveau déterminé.</td></tr>
+<tr data-d="2025-08-02"><th>2 août 2025</th><td>Obligations des fournisseurs de modèles d’IA à usage général.</td></tr>
+<tr data-d="2026-08-02"><th>2 août 2026</th><td>Obligations de transparence (article 50). La Commission peut infliger des amendes aux fournisseurs de modèles à usage général.</td></tr>
+<tr data-d="2026-12-02"><th>2 décembre 2026</th><td>Deux nouvelles interdictions sont entrées en application ; elles visent l’IA qui génère des images intimes non consenties ou du matériel relatif à des abus sexuels sur enfants. Les systèmes génératifs déjà sur le marché avant le 2 août 2026 avaient jusqu’à cette date pour marquer les contenus générés par IA.</td></tr>
+<tr data-d="2027-08-02"><th>2 août 2027</th><td>Les modèles à usage général mis sur le marché avant le 2 août 2025 doivent satisfaire à leurs obligations.</td></tr>
+<tr data-d="2027-12-02"><th>2 décembre 2027</th><td>Exigences applicables aux systèmes à haut risque pour les usages énumérés à l’annexe III, tels que le recrutement, l’évaluation de la solvabilité et l’éducation. La date était auparavant le 2 août 2026.</td></tr>
+<tr data-d="2028-08-02"><th>2 août 2028</th><td>Exigences applicables aux systèmes à haut risque pour l’IA intégrée à des produits réglementés relevant de l’annexe I, tels que les dispositifs médicaux, les jouets et les ascenseurs. La date était auparavant le 2 août 2027.</td></tr>
+</tbody></table></div>
+<p>Les dates relatives au haut risque valent pour les systèmes mis sur le marché à compter de ces dates. Un système déjà sur le marché auparavant n’est visé que si sa conception subit ensuite une modification importante (article 111, paragraphe 2). Les systèmes utilisés par des autorités publiques ont jusqu’au 2 août 2030.</p>
+
+<h2>Le règlement européen sur l’IA s’applique-t-il aux entreprises britanniques ?</h2>
+<p>Oui, lorsque l’une des voies décrites ci-dessus est ouverte. Le Royaume-Uni n’a pas de loi sur l’IA et, au moment de la rédaction de cette note, aucun projet de loi du gouvernement visant à en créer une. L’IA y est encadrée par les régulateurs existants et le droit existant, au premier chef le droit de la protection des données. Au regard du règlement européen, une entreprise britannique est une entreprise de pays tiers, c’est-à-dire établie hors de l’UE.</p>
+<p>Prenons une entreprise londonienne qui vend un outil de tri de CV à un employeur de Dublin. Elle est un fournisseur qui met un système sur le marché de l’UE, et le recrutement figure parmi les usages à haut risque énumérés. Dans ces circonstances, elle aurait normalement besoin d’un mandataire. Un outil mis pour la première fois sur le marché de l’UE à compter du 2 décembre 2027 doit satisfaire aux exigences applicables aux systèmes à haut risque dès le premier jour. Un outil déjà sur le marché auparavant n’est visé que si sa conception subit ensuite une modification importante.</p>
+<p>L’Irlande du Nord soulève des questions distinctes au titre du cadre de Windsor, que cette note laisse de côté.</p>
+
+<h2>Le règlement européen sur l’IA s’applique-t-il aux entreprises américaines ?</h2>
+<p>Oui, de la même manière. Les entreprises américaines entrent dans le champ du règlement par deux voies principales.</p>
+<p>La première est celle des fournisseurs de modèles à usage général. Ces obligations s’appliquent depuis le 2 août 2025. Les modèles déjà sur le marché avant cette date ont jusqu’au 2 août 2027, et la Commission peut infliger des amendes aux fournisseurs depuis le 2 août 2026. Le code de bonnes pratiques de la Commission, publié en juillet 2025, est le moyen habituel de démontrer le respect de ces obligations. Les modèles les plus performants, classés comme présentant un risque systémique, sont soumis à des obligations supplémentaires.</p>
+<p>La seconde est celle des résultats. Une entreprise américaine qui note, sur ses propres serveurs, des candidats à un emploi pour un client allemand relève de l’article 2, paragraphe 1, point c), parce que ces notes sont utilisées en Allemagne.</p>
+
+<h2>Le règlement européen sur l’IA s’applique-t-il aux entreprises suisses ?</h2>
+<p>Oui, dans les mêmes conditions. La Suisse ne fait partie ni de l’UE ni de l’Espace économique européen ; les entreprises suisses sont donc, elles aussi, des entreprises de pays tiers. Il n’existe pas de loi suisse sur l’IA. Le 12 février 2025, le Conseil fédéral a décidé de ratifier la convention du Conseil de l’Europe sur l’IA et de modifier les lois existantes, secteur par secteur. Le projet destiné à la consultation, d’abord attendu pour la fin de 2026, doit désormais être mis en consultation au printemps 2027. D’ici là, le droit suisse appréhende l’IA principalement par la loi fédérale sur la protection des données (LPD) et par les règles sectorielles.</p>
+<p>Une entreprise suisse qui n’utilise l’IA que pour son personnel et ses clients suisses devrait rester hors du champ du règlement européen. Celle qui exporte vers l’UE des produits intégrant de l’IA, ou dont les résultats sont utilisés par des clients de l’UE, y entre.</p>
+<p>L’extension du règlement à l’Islande, au Liechtenstein et à la Norvège par l’accord sur l’EEE est une procédure distincte, que cette note ne traite pas.</p>
+
+<h2>Quelles sont les sanctions ?</h2>
+<div class="tw"><table class="tt">
+<thead><tr><th>Manquement</th><th>Plafond</th></tr></thead>
+<tbody>
+<tr><th>Pratique interdite</th><td>35 millions d’euros ou 7 % du chiffre d’affaires annuel mondial</td></tr>
+<tr><th>La plupart des autres obligations</th><td>15 millions d’euros ou 3 %</td></tr>
+<tr><th>Informations inexactes fournies aux autorités</th><td>7,5 millions d’euros ou 1 %</td></tr>
+</tbody></table></div>
+<p>Le plus élevé des deux montants s’applique, sauf pour les entreprises de plus petite taille, auxquelles s’applique le plus faible. Les fournisseurs de modèles à usage général sont soumis à un plafond distinct de 15 millions d’euros ou 3 %, sans réduction liée à la taille (article 101).</p>
+<p>Les autorités nationales de surveillance du marché veillent au respect des règles pour la plupart des systèmes d’IA. Pour les modèles à usage général, cette tâche revient au Bureau de l’IA de la Commission.</p>
+<p>Une autorité peut difficilement recouvrer une amende auprès d’une entreprise qui n’a rien dans l’UE. En pratique, la pression retombe sur ceux qui s’y trouvent : le mandataire, l’importateur et le client européen, qui la répercuteront par voie contractuelle.</p>
+
+<h2>Que doit faire dès maintenant une entreprise établie hors de l’UE ?</h2>
+<ol>
+<li><strong>Cartographiez la destination des résultats, pas l’emplacement des serveurs.</strong> Dressez la liste de vos systèmes d’IA et, pour chacun, de ceux qui utilisent ce qu’il produit.</li>
+<li><strong>Déterminez votre rôle pour chaque système.</strong> Fournisseur, déployeur, importateur ou distributeur. Vérifiez si l’apposition de votre marque ou vos modifications font de vous le fournisseur.</li>
+<li><strong>Classez chaque système.</strong> Interdit, à haut risque, soumis à des obligations de transparence, modèle à usage général, ou aucune de ces catégories.</li>
+<li><strong>Traitez d’abord ce qui s’applique déjà.</strong> Les interdictions, les obligations de transparence et, pour les fournisseurs de modèles, les obligations propres aux modèles à usage général.</li>
+<li><strong>Désignez un mandataire et réglez les contrats.</strong> Le fournisseur d’un modèle à usage général a besoin d’un mandataire dès maintenant. Le fournisseur d’un système à haut risque doit en avoir un avant sa première livraison dans l’UE. Les clients européens répercuteront leurs obligations par le biais de leurs achats bien avant décembre 2027.</li>
+</ol>
+<p class="work"><strong>Le lien avec mon travail.</strong> <a href="../case-studies/sentinel.html">Sentinel</a>, un outil d’évaluation de l’état de préparation que j’ai conçu, détermine le niveau de risque probable d’un système au regard du règlement, en appliquant les dates modifiées, et énumère les mesures de contrôle que ce niveau exige. C’est une aide à la décision, pas un conseil juridique. Sa <a href="../../publications/sentinel-positioning-note.html">note méthodologique</a> explique son fonctionnement et ce qu’il ne fait pas.</p>
+<h2 class="nonum">Sources</h2>
+<ul class="src">
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf" rel="noopener">Règlement (UE) 2024/1689 (règlement sur l’IA, AI Act), texte consolidé du 27 juillet 2026 : articles 2, 3, 5, 6, 22, 25, 26, 50, 54, 99, 101, 111 et 113 ; considérant 22.</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" rel="noopener">Règlement (UE) 2026/1744 (omnibus numérique sur l’IA, Digital Omnibus on AI), Journal officiel, 24 juillet 2026.</a></li>
+<li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2" rel="noopener">Commission européenne, AI Act Service Desk, article 2 : champ d’application.</a></li>
+<li>Conseil fédéral suisse, décision du 12 février 2025 sur la réglementation de l’intelligence artificielle.</li>
+<li><a href="https://www.admin.ch/en/newnsb/s2TQiUUjrA5D" rel="noopener">Conseil fédéral suisse, communiqué de presse du 28 octobre 2026 sur le calendrier du projet destiné à la consultation.</a></li>
+<li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4" rel="noopener">Commission européenne, AI Act Service Desk, article 4 : maîtrise de l’IA.</a></li>
+</ul>
+<p class="fine">Informations générales, à jour à la date indiquée ; il ne s’agit pas d’un conseil juridique. Le droit évolue : vérifiez les sources primaires avant de vous y fier. Christopher Farmer est juriste de formation (LL.M.).</p>
+<p class="next"><strong>Autres notes :</strong> <a href="what-is-the-shadow-fleet.html">Qu’est-ce que la flotte fantôme, et comment fonctionne-t-elle ?</a> &middot; <a href="what-is-human-in-the-loop-ai.html">Qu’est-ce que l’humain dans la boucle (human in the loop) en IA, et la loi l’exige-t-elle ?</a> &middot; <a href="when-do-you-need-a-transfer-impact-assessment.html">Quand faut-il une analyse d’impact du transfert (TIA) ?</a></p>
+    </article>
+    <footer class="paperfoot">
+      <span>&copy; <span id="yr">2026</span> Christopher I. V. Farmer</span>
+      <span>&middot;</span>
+      <a href="index.html">Toutes les notes</a>
+      <span>&middot;</span>
+      <a href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener">CV</a>
+      <span>&middot;</span>
+      <a href="../privacy.html">Protection des données</a>
+      <span>&middot;</span>
+      <span class="mono">Informations générales &middot; pas un conseil juridique</span>
+    </footer>
+  </main>
+
+<script>
+  (function(){
+    var root=document.documentElement, KEY='cf-theme';
+    try{ var s=localStorage.getItem(KEY); if(s){ root.setAttribute('data-theme', s); } }catch(e){}
+    var btn=document.getElementById('theme');
+    if(btn){ btn.addEventListener('click', function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem(KEY, next); }catch(e){}
+    }); }
+    var yr=document.getElementById('yr'); if(yr){ yr.textContent=String(new Date().getFullYear()); }
+  })();
+</script>
+
+<script>(function(){document.querySelectorAll(".langdd").forEach(function(d){var b=d.querySelector(".langbtn"),m=d.querySelector(".langmenu");if(!b||b.dataset.w)return;b.dataset.w=1;b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");});});document.addEventListener("click",function(){document.querySelectorAll(".langmenu").forEach(function(m){m.hidden=true;});});})();</script>
+</body>
+</html>
