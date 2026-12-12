@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='700' fill='%23d4b24c' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+<title>Frontier – Fallstudie · Christopher I. V. Farmer</title>
+<meta name="description" content="Fallstudie: Frontier, ein Prüfwerkzeug für grenzüberschreitende Datenübermittlungen und Transfer-Folgenabschätzungen (TIA) – DSGVO Kapitel V, Schweizer DSG und UK GDPR in einer einzigen Regel-Engine, mit einem revisionstauglichen, exportierbaren Nachweis. Entscheidungshilfe, keine Rechtsberatung.">
+<meta property="og:title" content="Frontier – Fallstudie · Christopher I. V. Farmer">
+<meta property="og:description" content="Fallstudie: Frontier, ein Prüfwerkzeug für grenzüberschreitende Datenübermittlungen und Transfer-Folgenabschätzungen (TIA) – DSGVO Kapitel V, Schweizer DSG und UK GDPR in einer einzigen Regel-Engine, mit einem revisionstauglichen, exportierbaren Nachweis. Entscheidungshilfe, keine Rechtsberatung.">
+<meta property="og:url" content="https://civfarmer.github.io/de/case-studies/frontier.html">
+<meta property="og:type" content="article">
+<style>
+  /* Offline-first: font families fall back to system fonts. No CDN; analytics load only with consent. */
+  :root{
+    --bg:#0b0f17; --bg2:#0e1420; --surface:#131b2a; --surface2:#182133;
+    --ink:#e9eef7; --ink2:#aab7cc; --muted:#7d8ba3; --line:#233145; --line2:#2c3d54;
+    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f; --plat:#c9ced4;
+    --good:#43c59e; --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+    --radius:16px; --maxw:880px;
+    --font-display:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f1ec; --bg2:#ebe6dd; --surface:#ffffff; --surface2:#faf7f2;
+    --ink:#221e18; --ink2:#4c473e; --muted:#675f54; --line:#e7e1d6; --line2:#d9d2c5;
+    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --plat:#9aa2ac; --good:#0e7a52;
+    --shadow:0 18px 44px -24px rgba(15,30,60,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 700px at 78% -8%,rgba(67,179,166,.10),transparent 60%),var(--bg);
+    color:var(--ink);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent-ink);text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  ::selection{background:color-mix(in oklab,var(--accent) 32%,transparent)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;margin:0}
+  .mono{font-family:var(--font-mono)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px clamp(18px,4vw,40px);background:color-mix(in oklab,var(--bg),transparent 8%);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink)}
+  .crest{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(145deg,#0e7b6f,#0b655b);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+  .brand .nm{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.05}
+  .brand .rl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .topacts{display:flex;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px;
+    border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s;white-space:nowrap;font-family:var(--font-body)}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .btn svg{width:16px;height:16px}
+  .btn.icon{padding:9px;width:38px}
+  @media(max-width:640px){ .top .btn span.lbl{display:none} }
+
+  .case{padding:clamp(30px,5vw,56px) 0 10px}
+  .case h1{font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.1;margin-top:10px}
+  .pos{font-family:var(--font-display);font-weight:600;font-size:clamp(15.5px,1.8vw,18.5px);color:var(--gold);margin:12px 0 0;max-width:38em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .chip{font-family:var(--font-mono);font-size:10.5px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .plink{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:#20180a;
+    background:linear-gradient(145deg,var(--gold),var(--gold-soft));border:1px solid transparent;border-radius:10px;padding:10px 15px;transition:.16s}
+  html[data-theme="light"] .plink{color:#fff}
+  html[data-theme="light"] .plink.ghost{color:var(--accent-ink)}
+  .plink:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .plink svg{width:15px;height:15px}
+  .plink.ghost{color:var(--accent-ink);background:transparent;border-color:color-mix(in oklab,var(--accent) 40%,transparent)}
+  .plink.ghost:hover{background:color-mix(in oklab,var(--accent) 12%,transparent);border-color:var(--accent);box-shadow:none}
+
+  /* Screenshot figure */
+  figure.shot{margin:clamp(24px,4vw,36px) 0 0;padding:0}
+  figure.shot .ph{aspect-ratio:16/9;display:grid;place-items:center;gap:4px;text-align:center;padding:18px;
+    border:2px dashed var(--line2);border-radius:var(--radius);background:radial-gradient(120% 120% at 80% 0,rgba(67,179,166,.10),transparent 55%),var(--bg2);color:var(--muted)}
+  figure.shot .ph .tag{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent-ink)}
+  figure.shot .ph .hint{font-size:12.5px;max-width:46ch;align-self:start}
+  figure.shot figcaption{font-size:12px;color:var(--muted);margin-top:9px;font-style:italic}
+
+  section.sec{margin-top:clamp(28px,4.5vw,40px)}
+  section.sec h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:-.005em;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  section.sec h2 .secno{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:500}
+  .sec .seck{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sec h2{display:block}
+  section.sec p{color:var(--ink2);font-size:14.8px;line-height:1.68;margin:14px 0 0;max-width:74ch}
+  section.sec p b{color:var(--ink)}
+  section.sec ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px;line-height:1.62;max-width:72ch}
+  section.sec li{margin:7px 0}
+  section.sec li b{color:var(--ink)}
+
+  .status{display:flex;gap:12px;align-items:flex-start;margin-top:clamp(28px,4.5vw,40px);padding:16px 18px;border:1px solid var(--line2);border-left:3px solid var(--plat);
+    border-radius:12px;background:color-mix(in oklab,var(--gold) 7%,var(--surface));font-size:13.5px;color:var(--ink2)}
+  .status svg{width:19px;height:19px;color:var(--gold);flex:0 0 auto;margin-top:1px}
+  .status b{color:var(--ink)}
+  .status .k{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(30px,5vw,46px);flex-wrap:wrap}
+  .pager a{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--line2);border-radius:11px;color:var(--ink);font-weight:600;font-size:13.5px;background:var(--surface);transition:.16s}
+  .pager a:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .pager a svg{width:15px;height:15px}
+  .pager a small{display:block;font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  footer{margin:clamp(36px,6vw,60px) 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink2)} footer a:hover{color:var(--accent-ink)}
+  footer .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+
+  .cfside{display:none}
+  @media(min-width:1080px){
+    body{padding-left:264px}
+    .pubnav{display:none}
+    .cfside{position:fixed;left:0;top:0;bottom:0;width:264px;z-index:30;display:flex;flex-direction:column;gap:18px;
+      padding:24px 20px;background:linear-gradient(180deg,color-mix(in oklab,var(--bg2) 86%,transparent),color-mix(in oklab,var(--bg) 86%,transparent));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+    .top{display:none}   /* the sidebar carries the brand, the way home and the theme switch, exactly as on the home page */
+    .cfside::-webkit-scrollbar{display:none}   /* it can still scroll on a short window, without a bar down the middle of the page */
+  }
+  .cfside .cfbrand{display:flex;align-items:center;gap:12px}
+  .cfside .cfbrand img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
+  .cfside .cfbrand .nm{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--ink);line-height:1.05}
+  .cfside .cfbrand .rl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;line-height:1.6}
+  .cfside nav{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+  .cfside nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--ink2);font-size:14px;font-weight:500;border:1px solid transparent;text-decoration:none}
+  .cfside nav a svg{width:18px;height:18px;flex:0 0 auto}
+  .cfside nav a:hover{background:var(--surface);color:var(--ink)}
+  .cfside nav a.on{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .cfside .cffoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .cfside .cfavail{font-size:12px;color:var(--ink2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+  .cfside .cfdot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);flex:0 0 auto;margin-top:4px}
+  .cfside .cfbtns{display:flex;gap:8px}
+  .cfside .cfcv{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;
+    background:linear-gradient(145deg,var(--accent),var(--accent-ink));border:1px solid transparent;color:#fff;text-decoration:none}
+  html[data-theme="dark"] .cfside .cfcv{background:linear-gradient(145deg,#0e7b6f,#0b655b)}
+  .cfside .cfcv:hover{filter:brightness(1.08)}
+  .cfside .cftheme{width:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer}
+  .cfside .cftheme svg{width:16px;height:16px}
+
+  /* ---- MOBILE MENU (matches the home page's drawer) -------------------------------------
+     Below 1080px the .cfside sidebar was simply hidden. Publications compensated with a
+     cramped uppercase .pubnav strip; the case-study pages had NO menu at all, so a phone
+     visitor was stranded with no way back. The sidebar now slides in as a drawer behind a
+     hamburger, exactly like index.html, so every page behaves the same way on a phone. */
+  .cftop{display:none;position:sticky;top:0;z-index:50;align-items:center;justify-content:space-between;
+    gap:12px;padding:10px clamp(14px,4vw,20px);background:color-mix(in oklab,var(--bg2),transparent 6%);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .cftop .cfb{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+  .cftop .cfb img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
+  .cftop .cfb .nm{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cfburger{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink2);cursor:pointer}
+  .cfburger svg{width:20px;height:20px}
+  .cfburger:hover{color:var(--ink)}
+  .cfscrim{display:none;position:fixed;inset:0;z-index:49;background:rgba(6,8,12,.55);backdrop-filter:blur(2px)}
+  .cfscrim.on{display:block}
+  @media(max-width:1079.98px){
+    .cftop{display:flex}
+    .pubnav{display:none}                     /* replaced by the drawer */
+    .cfside{display:flex;position:fixed;left:0;top:0;bottom:0;width:284px;max-width:86vw;z-index:51;
+      flex-direction:column;gap:18px;padding:22px 18px;background:var(--bg2);
+      border-right:1px solid var(--line);overflow-y:auto;
+      transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+    .cfside.open{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+  }
+  @media print{.cftop,.cfscrim,.cfside{display:none!important}}
+
+  /* Print — force black-on-white. The site defaults to the dark theme and browsers
+     drop background colours when printing, so without this the page prints pale
+     grey text on white. These pages are printed to be taken into meetings. */
+  @media print{
+    :root,html[data-theme="dark"],html[data-theme="light"]{--bg:#fff;--bg2:#fff;--surface:#fff;--surface2:#fff;--card:#fff;--line:#bbb;--line2:#bbb;--ink:#000;--ink2:#1e1e1e;--mut:#3a3a3a;--muted:#3a3a3a;--accent:#0b5a52;--gold:#6f5714}
+    body{background:#fff!important;color:#000!important}
+    .side,.topbar,.scrim,.skip,.skyline-canvas,.cf-field,.viewer,.sheet,.cfmodal,.cftop,.cfscrim,.cfside,.menutgl,nav.main{display:none!important}
+    a{color:#000;text-decoration:underline}
+    .card,.paper,figure{border-color:#bbb!important;background:#fff!important;break-inside:avoid}
+    h1,h2,h3{color:#000!important;break-after:avoid}
+    .chip,.venue{border-color:#999!important;color:#222!important}
+    svg text{fill:#000!important} svg rect{fill:#fff!important;stroke:#666!important}
+    .edge{stroke:#666!important}
+  }
+  /* sidebar: the menu scrolls inside itself so the CV and theme buttons are always reachable */
+  .cfside nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-10px;padding-right:10px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);transition:scrollbar-color .3s}
+  .cfside nav:hover,.cfside nav:focus-within{scrollbar-color:var(--accent) transparent}
+  .cfside nav::-webkit-scrollbar{width:4px} .cfside nav::-webkit-scrollbar-track{background:transparent}
+  .cfside nav::-webkit-scrollbar-thumb{background:transparent;border-radius:4px} .cfside nav:hover::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--plat))}
+  .cfside .cffoot{flex:0 0 auto;margin-top:0}
+
+  .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+</style>
+<script>(function(){try{var t=localStorage.getItem('cf-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../assets/chrome.css">
+  <script defer src="../../assets/chrome.js"></script>
+  <script defer src="../../assets/consent.js"></script>
+<link rel="canonical" href="https://civfarmer.github.io/de/case-studies/frontier.html">
+<link rel="alternate" hreflang="en" href="https://civfarmer.github.io/case-studies/frontier.html">
+<link rel="alternate" hreflang="fr" href="https://civfarmer.github.io/fr/case-studies/frontier.html">
+<link rel="alternate" hreflang="de" href="https://civfarmer.github.io/de/case-studies/frontier.html">
+<link rel="alternate" hreflang="x-default" href="https://civfarmer.github.io/case-studies/frontier.html">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/case-studies/img/frontier.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://civfarmer.github.io/case-studies/frontier.html#article","headline":"Frontier – Prüfwerkzeug für grenzüberschreitende Datenübermittlung und TIA","description":"Fallstudie: Frontier, ein Prüfwerkzeug für grenzüberschreitende Datenübermittlungen und Transfer-Folgenabschätzungen (TIA) – DSGVO Kapitel V, Schweizer DSG und UK GDPR in einer einzigen Regel-Engine, mit einem revisionstauglichen, exportierbaren Nachweis. Entscheidungshilfe, keine Rechtsberatung.","url":"https://civfarmer.github.io/de/case-studies/frontier.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/case-studies/frontier.html"},"image":"https://civfarmer.github.io/case-studies/img/frontier.png","datePublished":"2026-07-28","dateModified":"2026-12-04","inLanguage":"de","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"about":{"@type":"SoftwareApplication","name":"Frontier – Prüfwerkzeug für grenzüberschreitende Datenübermittlung und TIA","url":"https://civfarmer.github.io/projects/frontier/index.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://civfarmer.github.io/case-studies/index.html"},{"@type":"ListItem","position":3,"name":"Frontier","item":"https://civfarmer.github.io/case-studies/frontier.html"}]}]}</script>
+</head>
+<body>
+<div class="langdd sub"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache: Deutsch"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>DE</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-sub" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../../case-studies/frontier.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="../../fr/case-studies/frontier.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="true" data-lang="de"><a href="#" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
+<div class="cftop">
+  <a class="cfb" href="../index.html"><img src="../../assets/img/profile-still-160.webp" alt=""><span class="nm">Christopher Farmer</span></a>
+  <button class="cfburger" id="cfburger" aria-label="Menü" aria-expanded="false" aria-controls="cfsidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+<div class="cfscrim" id="cfscrim" hidden></div>
+  <aside class="cfside" aria-label="Website-Navigation">
+    <div class="cfbrand">
+      <img src="../../assets/img/profile-still-160.webp" alt="Christopher Farmer">
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Berater für KI-Governance und Systementwickler, juristisch ausgebildet</div></div>
+    </div>
+    <nav>
+      <a href="../index.html#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Übersicht</span></a>
+      <a href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projekte</span></a>
+      <a href="index.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Fallstudien</span></a>
+      <a href="../index.html#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Erfahrung</span></a>
+      <a href="../index.html#warroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Krisenhandbuch</span></a>
+      <a href="../index.html#expertise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 3.3 1-6.1L3 8.9 9 8z"/></svg><span>Expertise</span></a>
+      <a href="../index.html#credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span>Qualifikationen</span></a>
+      <a href="../briefings/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg><span>Briefings</span></a>
+      <a href="../publications/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg><span>Publikationen</span></a>
+      <a href="../publications/research-lab.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v7L5 20h14l-5-10V3"/><path d="M8 15h8"/></svg><span>Forschungslabor</span></a>
+      <a href="../index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Kontakt</span></a>
+    </nav>
+    <div class="cffoot">
+      <div class="cfbtns">
+        <a class="cfcv" href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</a>
+        <button class="cftheme" onclick="document.getElementById('theme')?document.getElementById('theme').click():(function(){var h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('cf-theme',n)}catch(e){}})()" title="Farbschema wechseln" aria-label="Farbschema wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="top">
+    <a class="brand" href="../index.html" aria-label="Zurück zum Portfolio von Christopher Farmer">
+      <div class="crest">CF</div>
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Fallstudien</div></div>
+    </a>
+    <div class="topacts">
+      <a class="btn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">Alle Fallstudien</span></a>
+      <a class="btn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">&#8592; Zurück zum Portfolio</span></a>
+      <button class="btn icon" id="theme" title="Hell / Dunkel umschalten" aria-label="Zwischen hellem und dunklem Farbschema wechseln">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <article class="case">
+      <div class="eyebrow">Fallstudie 06 · Grenzüberschreitende Datenübermittlung</div>
+      <h1>Frontier – Prüfwerkzeug für grenzüberschreitende Datenübermittlung und TIA</h1>
+      <p class="pos">Ist diese grenzüberschreitende Übermittlung von Personendaten rechtmässig – und können Sie es belegen? Drei Regelwerke in einer Regel-Engine, eine Folgenabschätzung nach dem Muster von Schrems II und ein Nachweis, der auf die Prüfung ausgelegt ist.</p>
+      <div class="chips"><span class="chip">DSGVO Kapitel V</span><span class="chip">Schweizer DSG</span><span class="chip">UK GDPR</span><span class="chip">Schrems-II-TIA</span><span class="chip">Angemessenheit · SCC · Ausnahmen</span><span class="chip">Offline</span></div>
+      <div class="cta">
+        <a class="plink" href="../../projects/frontier/index.html" target="_blank" rel="noopener">Frontier starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+        <a class="plink ghost" href="index.html">Alle Fallstudien</a>
+      </div>
+
+      <figure class="shot" data-shot="frontier">
+        <img src="../../case-studies/img/frontier.png" alt="Frontier-Arbeitsumgebung – Übermittlungsformular mit durchgearbeiteten Beispielen und datiertem Banner zur Rechtsgrundlage" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)">
+        <figcaption>Frontier – Arbeitsumgebung des Live-Builds für die Beurteilung: Sie beschreiben eine Übermittlung und erhalten die Rechtsgrundlage, eine TIA nach dem Muster von Schrems II und einen exportierbaren Kontrollnachweis; die hinterlegte Rechtslage ist datiert und zur erneuten Überprüfung gekennzeichnet. Aufnahme aus der laufenden Anwendung.</figcaption>
+      </figure>
+
+      <section class="sec">
+        <p class="seck"><span class="secno">01</span>Das Problem</p>
+        <h2>Was braucht eine grenzüberschreitende Datenübermittlung seit Schrems II?</h2>
+        <p>Seit <i>Schrems II</i> genügt für eine internationale Übermittlung von Personendaten ein unterzeichnetes Instrument nicht mehr – es braucht eine dokumentierte <b>Transfer-Folgenabschätzung (Transfer Impact Assessment, TIA)</b> für das Zielland und den Beleg dafür, welche zusätzlichen Garantien vorgesehen wurden. Eine Organisation mit Sitz in Genf trifft das gleich dreifach, denn sie untersteht in der Regel gleichzeitig <b>Kapitel V der DSGVO, dem Schweizer DSG und der UK GDPR</b>, und die drei Regelwerke weichen im Detail voneinander ab: Angemessenheitslisten, der „Swiss Finish“, das britische IDTA und die Data Bridge. In der Praxis herrschen zwei Fehlerbilder vor. Teams halten die Frage der Übermittlung für erledigt, sobald die SCC unterzeichnet sind, und haben dann keine Abschätzung, die sie einer Aufsichtsbehörde vorlegen könnten; und sie übersehen, dass auch <b>das physische Mitführen eine Übermittlung ist</b> – Personaldossiers auf Papier, Originalpässe, ein Laptop im Handgepäck. Der Verstoss entsteht selten aus Unkenntnis des Rechts; es fehlt der belastbare Nachweis.</p>
+      </section>
+
+      <section class="sec">
+        <p class="seck"><span class="secno">02</span>Was ich gebaut habe</p>
+        <h2>Wie beurteilt Frontier eine Übermittlung nach dem Recht der EU, der Schweiz und des Vereinigten Königreichs?</h2>
+        <p>Frontier nimmt die Beschreibung einer Übermittlung anhand von sieben Angaben entgegen – Regelwerk des Exporteurs, Zielland, Datenkategorien und Sensitivität, Zweck, Instrument, Kontext und Art der Übermittlung, elektronisch oder physisch – und gibt eine begründete Beurteilung zurück.</p>
+        <ul>
+          <li><b>Drei Regelwerke in einer Engine:</b> Sie klärt die Angemessenheit (Art. 45), die Instrumente nach Art. 46 – SCC 2021/914, BCR, das britische IDTA – und die Ausnahmen nach Art. 49, daneben das revidierte Schweizer DSG (revDSG, Art. 16&ndash;18) mit seinen schweizerischen Besonderheiten und das Zusammenspiel mit der UK-US Data Bridge.</li>
+          <li>Eine <b>TIA nach dem Muster von Schrems II</b> bewertet Behördenzugriff, Rechtsstaatlichkeit, Rechtsbehelfe und das Risiko der Weiterübermittlung, gewichtet je nach Sensitivität der Daten höher und ordnet das Ganze einem Ergebnis zu: <i>rechtmässig</i>, <i>rechtmässig mit Garantien</i> oder <i>in dieser Konfiguration unrechtmässig</i> – samt einer Liste der erforderlichen technischen, vertraglichen und organisatorischen Massnahmen.</li>
+          <li>Frontier erzeugt einen <b>revisionstauglichen Kontrollnachweis</b>, exportierbar als eigenständiges HTML, als JSON oder als Druck/PDF.</li>
+          <li>Reines HTML/CSS/JS, <b>ohne Framework</b>, und die Engine setzt <b>keine Netzwerkaufrufe</b> ab – sie läuft von <span class="mono">file://</span>, sodass keine Angaben zu einer Übermittlung je das Gerät verlassen, auf dem sie eingetippt werden.</li>
+        </ul>
+      </section>
+
+      <section class="sec">
+        <p class="seck"><span class="secno">03</span>Wo das Recht endet und die Einschätzung beginnt</p>
+        <h2>Wo endet bei einer Transfer-Folgenabschätzung das Recht, und wo beginnt die Einschätzung?</h2>
+        <p>Die Engine ist ein juristischer Entscheidungsbaum, ausführbar gemacht, und ihre wichtigste Eigenschaft ist <b>die ehrliche Auskunft darüber, wo die Grenze zwischen Recht und Einschätzung verläuft</b>. Jede Zeile einer Beurteilung ist als <b>Rechtslage</b> oder als <b>begründete Einschätzung</b> gekennzeichnet; Länderrisikobewertungen gehören ausdrücklich zur zweiten Kategorie. Die hinterlegten Angemessenheitslisten und Positionen der Rechtsprechung sind datiert (Juli 2026) und tragen den ständigen Hinweis, sie vor der Verwendung <b>anhand der aktuellen Quellen der Europäischen Kommission, des EDÖB und des ICO zu überprüfen</b> – denn das Recht der Datenübermittlung ist ständig in Bewegung. Wo die Rechtslage wirklich instabil ist, sagt Frontier das: Das Data Privacy Framework zwischen der EU, der Schweiz bzw. dem Vereinigten Königreich und den USA wird als <b>fragil, nicht als sicher</b> behandelt, und das Rechtsmittelverfahren Latombe sowie <i>Trump v Slaughter</i> werden offen ausgewiesen statt überspielt. Auch der Geltungsbereich ist genau abgesteckt: nur Personendaten – nicht Geld, Waren oder Vermögenswerte –, aber Personendaten <b>in jeder Form</b>, einschliesslich der Papiere und Geräte, die Menschen über Grenzen tragen.</p>
+      </section>
+
+      <section class="sec">
+        <p class="seck"><span class="secno">04</span>Was es einer Datenschutzabteilung zeigt</p>
+        <h2>Wo kommen Übermittlungsprüfungen in der täglichen Datenschutzarbeit vor?</h2>
+        <p>Übermittlungsprüfungen gehören zum wiederkehrenden Massengeschäft eines Rechtsdienstes: Aufnahme neuer Lieferanten, konzerninterne Vereinbarungen, Support-Zugriffe bei SaaS, Personaldaten, die zwischen Gesellschaften fliessen. Frontier zeigt, dass ich Kapitel V von der Beratung in den <b>Betrieb</b> bringen kann – als Kontrolle, die eine Datenschutzabteilung tatsächlich durchführen kann und die den Nachweis liefert, den eine Aufsichtsbehörde verlangen wird – und dass ich in allen drei Regelwerken (EU, Schweiz, Vereinigtes Königreich) so sicher bin, wie es ein Arbeitgeber in Genf täglich braucht. Darüber hinaus zeigt es die Gewohnheit, auf die es in der Beratung im regulierten Umfeld am meisten ankommt: zu trennen, was das Recht sagt und was ich einschätze, beides zu datieren und nie zuzulassen, dass ein Werkzeug sicherer auftritt, als es seine Quellen erlauben.</p>
+      </section>
+
+      <div class="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <div><span class="k">Status &amp; Daten</span><b>Live in diesem Portfolio; die Engine läuft in Ihrem Browser und setzt keine Netzwerkaufrufe ab (die Website lädt Analysedienste nur mit Ihrer Einwilligung) – nichts, was Sie eingeben, verlässt die Seite.</b> Die durchgearbeiteten Beispiele sind synthetisch. Die hinterlegten Rechtspositionen sind auf Juli 2026 datiert, als Rechtslage oder als begründete Einschätzung gekennzeichnet und müssen vor der Verwendung anhand aktueller Quellen erneut überprüft werden. Frontier ist <b>eine Entscheidungshilfe, keine Rechtsberatung</b>.</div>
+      </div>
+
+      <nav class="pager" aria-label="Navigation der Fallstudien">
+        <a href="sanctions-suite.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><span><small>Zurück · 05</small>Sanctions Suite</span></a>
+        <a href="meridian.html"><span style="text-align:right"><small>Weiter · 07</small>Meridian</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+      </nav>
+    </article>
+
+    <footer>
+      <div class="row">
+        <span>© <span id="yr">2026</span> Christopher I. V. Farmer</span>
+        <span>·</span>
+        <a href="../index.html">Portfolio</a>
+        <span>·</span>
+        <a href="index.html">Fallstudien</a>
+        <span>·</span>
+        <a href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener">CV</a>
+        <span>·</span>
+        <a href="../privacy.html">Datenschutz</a>
+        <span>·</span>
+        <span class="mono" style="color:var(--muted)">Läuft offline · Entscheidungshilfe, keine Rechtsberatung</span>
+      </div>
+    </footer>
+  </main>
+
+<script>
+  (function(){
+    var root=document.documentElement, KEY='cf-theme';
+    try{ var s=localStorage.getItem(KEY); if(s){ root.setAttribute('data-theme', s); } }catch(e){}
+    var btn=document.getElementById('theme');
+    if(btn){ btn.addEventListener('click', function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem(KEY, next); }catch(e){}
+    }); }
+    var yr=document.getElementById('yr'); if(yr){ yr.textContent=String(new Date().getFullYear()); }
+  })();
+</script>
+<script>
+/* mobile drawer — same behaviour as the home page: hamburger opens, scrim or Esc closes,
+   any nav link closes it, and it is force-closed if the viewport grows past the breakpoint */
+(function(){
+  var side=document.querySelector('.cfside'), b=document.getElementById('cfburger'), sc=document.getElementById('cfscrim');
+  if(!side||!b||!sc)return;
+  side.id=side.id||'cfsidebar';
+  function set(o){side.classList.toggle('open',o);sc.classList.toggle('on',o);sc.hidden=!o;
+    b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';}
+  b.addEventListener('click',function(){set(!side.classList.contains('open'));});
+  sc.addEventListener('click',function(){set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  side.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  addEventListener('resize',function(){if(innerWidth>=1080)set(false);});
+})();
+</script>
+<script>(function(){document.querySelectorAll(".langdd").forEach(function(d){var b=d.querySelector(".langbtn"),m=d.querySelector(".langmenu");if(!b||b.dataset.w)return;b.dataset.w=1;b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");});});document.addEventListener("click",function(){document.querySelectorAll(".langmenu").forEach(function(m){m.hidden=true;});});})();</script>
+</body>
+</html>

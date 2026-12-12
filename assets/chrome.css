@@ -35,3 +35,53 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
 .cf-toggle svg{width:18px;height:18px}
 
 @media print{.skyline-canvas.cf-fixed,.cf-toggle{display:none !important}}
+
+/* ---- Sub-pages: the menu rests as an icon rail and opens over the page on hover or keyboard focus,
+        the same behaviour as the home page. The page text gains the width. ---- */
+@media(min-width:1080px){
+  body{padding-left:76px}
+  .herobg{left:76px}
+  .cfside{width:76px;padding:24px 16px;overflow:hidden;z-index:60;transition:width .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,background-color .3s ease}
+  .cfside>*{width:224px;flex-shrink:0}
+  .cfside nav{flex-shrink:1}
+  .cfside .cfbrand>div,.cfside nav a>span,.cfside .cfavail,.cfside .cfcv{opacity:0;transition:opacity .18s ease}
+  .cfside .cfbtns{flex-direction:row-reverse;justify-content:flex-end}
+  .cfside:hover,.cfside:focus-within{width:264px;padding:24px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28);background:var(--bg2)}
+  .cfside:hover .cfbrand>div,.cfside:focus-within .cfbrand>div,.cfside:hover nav a>span,.cfside:focus-within nav a>span,.cfside:hover .cfavail,.cfside:focus-within .cfavail,.cfside:hover .cfcv,.cfside:focus-within .cfcv{opacity:1;transition:opacity .25s ease .08s}
+}
+/* With the rail closed there is more room: intro and descriptive text on index pages runs wider instead of leaving the right third empty.
+   Article pages (briefings, papers, the book) keep their centred reading column. */
+@media(min-width:1080px){
+  .hero .lead,.feature p,.lede .note,.seclede,.rdesc,details.rab p,.movednote,p.ab,.jumpbanner .jb-s,section.sec p,section.sec ul,section.sec ol{max-width:100ch !important}
+}
+/* Sub-pages: small label under each icon while the menu is at rest */
+@media(min-width:1080px){
+  body{padding-left:92px}
+  .herobg{left:92px}
+  .cfside{width:92px;padding:24px 10px}
+  .cfside:not(:hover):not(:focus-within) nav a{flex-direction:column;gap:3px;padding:7px 2px;width:72px;text-align:center}
+  .cfside:not(:hover):not(:focus-within) nav a>span{opacity:1;font-size:9.5px;line-height:1.15;white-space:normal;max-width:72px}
+  .cfside:not(:hover):not(:focus-within) .cfbrand{justify-content:center;width:72px}
+  .cfside:not(:hover):not(:focus-within) .cfbtns{width:72px;justify-content:center}
+}
+@media(min-width:1080px){
+  .cfside:not(:hover):not(:focus-within){gap:10px}
+  .cfside:not(:hover):not(:focus-within) nav{gap:0;margin-top:0}
+  .cfside:not(:hover):not(:focus-within) nav a{padding:5px 2px 6px;gap:2px}
+  .cfside:not(:hover):not(:focus-within) .cfcv,.cfside:not(:hover):not(:focus-within) .cfavail{display:none}
+}
+@media(min-width:1080px){ .cfside:not(:hover):not(:focus-within) .cfbrand>div{display:none} }
+
+/* Language menu on sub-pages */
+.langdd{position:relative;display:inline-block}
+.langdd.sub{position:fixed;top:14px;right:18px;z-index:70}
+.langbtn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 10px;border:1px solid var(--line2,rgba(0,0,0,.18));border-radius:10px;background:var(--surface,#fff);color:var(--ink,#1c1a17);font-family:var(--font-mono,ui-monospace,monospace);font-size:12px;letter-spacing:.06em;cursor:pointer}
+.langdd .flag{width:20px;height:14px;border-radius:2px;flex:0 0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.langbtn .car{width:13px;height:13px;opacity:.7}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:168px;margin:0;padding:6px;list-style:none;border:1px solid var(--line2,rgba(0,0,0,.18));border-radius:12px;background:var(--bg2,var(--surface,#fff));box-shadow:var(--shadow,0 12px 30px rgba(0,0,0,.18));z-index:80}
+.langmenu[hidden]{display:none}
+.langmenu li{border-radius:8px;font-size:14px;color:var(--ink2,#444)}
+.langmenu li[aria-selected="true"]{background:var(--surface2,rgba(0,0,0,.06));color:var(--ink,#111)}
+.langmenu li a{display:flex;align-items:center;gap:10px;padding:9px 10px;color:inherit;text-decoration:none;border-radius:8px}
+.langmenu li a:hover,.langmenu li a:focus-visible{background:var(--surface2,rgba(0,0,0,.06));color:var(--ink,#111)}
+@media(max-width:1079px){.langdd.sub{position:fixed;top:auto;bottom:14px;left:12px;right:auto}.langdd.sub .langbtn{height:36px;padding:0 9px;gap:5px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.langdd.sub .langmenu{top:auto;bottom:calc(100% + 6px);left:0;right:auto}}

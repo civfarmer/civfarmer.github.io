@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='700' fill='%23d4b24c' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+<title>Forschungslabor – Christopher Farmer</title>
+<meta name="description" content="Forschungslabor – unabhängige Forschung von Christopher I. V. Farmer zu Raumfahrtsystemen, Robotik und Weltraumrecht: orbitale Solarstromerzeugung und Energiespeicherung, geomagnetische Lageregelung sehr grosser flexibler Strukturen, eine softwarezentrierte Schicht für räumliche Intelligenz bei kontaktfähigen Robotern, orbitale Sperrung (orbital denial) und die Grenzen des Weltraumvertrags, sechs Arbeitsentwürfe und acht interaktive Werkzeuge, die den Screening-Code der Arbeiten selbst im Browser ausführen. Preprints und Arbeitsentwürfe, noch ohne Peer-Review.">
+<style>
+  /* Offline-first: font families name Zilla Slab / Inter / IBM Plex Mono but fall back to
+     system fonts. No CDN; analytics load only with consent. */
+  :root{
+    --bg:#0b0f17; --bg2:#0e1420; --surface:#131b2a; --surface2:#182133;
+    --ink:#e9eef7; --ink2:#aab7cc; --muted:#7d8ba3; --line:#233145; --line2:#2c3d54;
+    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f; --plat:#c9ced4;
+    --good:#43c59e; --warn:#e0a13a; --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+    --radius:16px; --maxw:1080px;
+    --font-display:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f1ec; --bg2:#ebe6dd; --surface:#ffffff; --surface2:#faf7f2;
+    --ink:#221e18; --ink2:#4c473e; --muted:#675f54; --line:#e7e1d6; --line2:#d9d2c5;
+    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --plat:#9aa2ac; --good:#0e7a52;
+    --shadow:0 18px 44px -24px rgba(15,30,60,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 700px at 78% -8%,rgba(67,179,166,.10),transparent 60%),var(--bg);
+    color:var(--ink);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent-ink);text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  ::selection{background:color-mix(in oklab,var(--accent) 32%,transparent)}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.15;margin:0}
+  .mono{font-family:var(--font-mono)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px clamp(18px,4vw,40px);background:color-mix(in oklab,var(--bg),transparent 8%);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink)}
+  .crest{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(145deg,#0e7b6f,#0b655b);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+  .brand .nm{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.05}
+  .brand .rl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .topacts{display:flex;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px;
+    border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s;white-space:nowrap;font-family:var(--font-body)}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .btn svg{width:16px;height:16px}
+  .btn.icon{padding:9px;width:38px}
+
+  /* Hero */
+  .hero{padding:clamp(34px,6vw,64px) 0 8px}
+  .hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.015em;line-height:1.08;margin-top:12px}
+  .hero .lead{color:var(--ink2);font-size:clamp(15px,1.6vw,17.5px);max-width:70ch;margin:16px 0 0}
+  .note{display:flex;gap:12px;align-items:flex-start;margin:24px 0 8px;padding:14px 16px;border:1px solid var(--line2);border-left:3px solid var(--plat);
+    border-radius:12px;background:color-mix(in oklab,var(--gold) 7%,var(--surface));font-size:13.5px;color:var(--ink2)}
+  .note svg{width:19px;height:19px;color:var(--gold);flex:0 0 auto;margin-top:1px}
+  .note b{color:var(--ink)}
+
+  /* Featured simulator */
+  .feature{margin:30px 0 10px;position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:var(--radius);
+    background:linear-gradient(135deg,color-mix(in oklab,var(--accent) 14%,var(--surface)),var(--surface2));box-shadow:var(--shadow)}
+  .feature::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 240px at 92% -20%,rgba(212,178,76,.16),transparent 60%);pointer-events:none}
+  .feature .fin{position:relative;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;padding:clamp(20px,3.4vw,30px)}
+  .feature .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);border:1px solid color-mix(in oklab,var(--gold) 40%,transparent);border-radius:999px;padding:4px 10px}
+  .feature h2{font-size:clamp(21px,2.8vw,28px);margin:14px 0 0;letter-spacing:-.01em}
+  .feature p{color:var(--ink2);font-size:14.5px;max-width:60ch;margin:10px 0 0}
+  .feature .facts{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+  .feature .facts span{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:7px}
+  .feature .facts b{color:var(--ink);font-family:var(--font-display)}
+  .feature .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .feature .cta{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:200px}
+  .plink{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:11px;font-weight:700;font-size:14px;
+    border:1px solid transparent;background:linear-gradient(145deg,#0e7b6f,#0b655b);color:#fff;cursor:pointer;transition:.16s;white-space:nowrap}
+  .plink:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .plink svg{width:17px;height:17px}
+  .plink.gold{background:linear-gradient(145deg,var(--gold),var(--gold-soft));color:#20180a}
+  .plink.ghost{background:var(--surface);border-color:var(--line2);color:var(--ink)}
+  .plink.ghost:hover{border-color:var(--accent)}
+  @media(max-width:760px){ .feature .fin{grid-template-columns:1fr} .feature .cta{min-width:0} }
+
+  /* Sections + paper cards */
+  section.papers{margin-top:clamp(30px,5vw,52px)}
+  .sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+  .sechead h2{font-size:clamp(20px,2.6vw,26px)}
+  .sechead .ph{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .sechead .cnt{margin-left:auto;font-size:12.5px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){ .grid{grid-template-columns:1fr} }
+  .card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--surface),var(--surface2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;transition:.2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:var(--shadow)}
+  .card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .chip{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);
+    border:1px solid var(--line2);border-radius:999px;padding:4px 9px;background:color-mix(in oklab,var(--accent) 6%,transparent)}
+  .chip.venue{color:var(--accent-ink);border-color:color-mix(in oklab,var(--accent) 34%,transparent)}
+  .card h3{font-size:19px;letter-spacing:-.005em;line-height:1.2}
+  .card .code{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:6px}
+  .card .ab{color:var(--ink2);font-size:13.7px;line-height:1.62;margin:12px 0 0}
+  .card .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:18px}
+  .read{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:var(--accent-ink);
+    border:1px solid color-mix(in oklab,var(--accent) 40%,transparent);border-radius:10px;padding:9px 14px;transition:.16s}
+  .read:hover{background:color-mix(in oklab,var(--accent) 12%,transparent);border-color:var(--accent);transform:translateY(-1px)}
+  .read svg{width:15px;height:15px}
+  .read.alt{color:var(--gold-soft);border-color:color-mix(in oklab,var(--gold) 42%,transparent)}
+  .read.alt:hover{background:color-mix(in oklab,var(--gold) 12%,transparent)}
+  .fmt{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-left:auto}
+
+  footer{margin:clamp(40px,6vw,72px) 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink2)} footer a:hover{color:var(--accent-ink)}
+  footer .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+
+  .pubnav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:9px clamp(18px,4vw,40px);
+    background:color-mix(in oklab,var(--bg2),transparent 20%);border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  .pubnav a{color:var(--ink2);padding:4px 0;border-bottom:2px solid transparent;text-decoration:none}
+  .pubnav a:hover{color:var(--ink)}
+  .pubnav a[aria-current="page"]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+
+  .cfside{display:none}
+  @media(min-width:1080px){
+    body{padding-left:264px}
+    .pubnav{display:none}
+    .cfside{position:fixed;left:0;top:0;bottom:0;width:264px;z-index:30;display:flex;flex-direction:column;gap:18px;
+      padding:24px 20px;background:linear-gradient(180deg,color-mix(in oklab,var(--bg2) 86%,transparent),color-mix(in oklab,var(--bg) 86%,transparent));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+    .top{display:none}   /* the sidebar carries the brand, the way home and the theme switch, exactly as on the home page */
+    .cfside::-webkit-scrollbar{display:none}   /* it can still scroll on a short window, without a bar down the middle of the page */
+  }
+  .cfside .cfbrand{display:flex;align-items:center;gap:12px}
+  .cfside .cfbrand img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
+  .cfside .cfbrand .nm{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--ink);line-height:1.05}
+  .cfside .cfbrand .rl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;line-height:1.6}
+  .cfside nav{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+  .cfside nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--ink2);font-size:14px;font-weight:500;border:1px solid transparent;text-decoration:none}
+  .cfside nav a svg{width:18px;height:18px;flex:0 0 auto}
+  .cfside nav a:hover{background:var(--surface);color:var(--ink)}
+  .cfside nav a.on{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .cfside .cffoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .cfside .cfavail{font-size:12px;color:var(--ink2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+  .cfside .cfdot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);flex:0 0 auto;margin-top:4px}
+  .cfside .cfbtns{display:flex;gap:8px}
+  .cfside .cfcv{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;
+    background:linear-gradient(145deg,var(--accent),var(--accent-ink));border:1px solid transparent;color:#fff;text-decoration:none}
+  html[data-theme="dark"] .cfside .cfcv{background:linear-gradient(145deg,#0e7b6f,#0b655b)}
+  .cfside .cfcv:hover{filter:brightness(1.08)}
+  .cfside .cftheme{width:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer}
+  .cfside .cftheme svg{width:16px;height:16px}
+
+  /* ===== Interactive demonstrations — discoverability (scoped) ===== */
+  .demos-section .sechead .ph{color:var(--accent)}
+  .demos-cue{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-family:var(--font-mono);font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in oklab,var(--gold) 40%,transparent);
+    border-radius:999px;padding:4px 11px}
+  .demos-cue .tri{color:var(--accent);font-size:9px;line-height:1}
+  .demos-section .card{border-color:color-mix(in oklab,var(--accent) 30%,var(--line))}
+  .demos-section .card:hover{border-color:color-mix(in oklab,var(--accent) 52%,var(--line))}
+  .chip.play{color:var(--accent-ink);border-color:color-mix(in oklab,var(--accent) 42%,transparent);
+    background:color-mix(in oklab,var(--accent) 14%,transparent)}
+  .chip.play .tri{font-size:9px;line-height:1}
+  /* Small "open in new tab" secondary affordance on interactive cards */
+  .cf-newtab{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);
+    border:1px solid var(--line);border-radius:9px;padding:8px 11px;transition:.16s}
+  .cf-newtab:hover{color:var(--ink);border-color:var(--line2);transform:translateY(-1px)}
+  .cf-newtab svg{width:13px;height:13px}
+  /* Demo preview stills on interactive cards (like the case studies — see the thing before you click) */
+  .demo-shot{display:block;width:100%;aspect-ratio:16/9.6;object-fit:cover;border-radius:10px;border:1px solid var(--line);
+    margin:2px 0 12px;background:#04060c}
+  .card:hover .demo-shot{border-color:var(--line2)}
+  /* Rich visual banner to the interactive/3D section */
+  .jumpbanner{display:flex;align-items:center;gap:18px;margin:18px 0 4px;padding:12px;border:1px solid var(--line);
+    border-left:3px solid var(--accent);border-radius:14px;background:linear-gradient(180deg,var(--surface),var(--surface2));
+    text-decoration:none;transition:.15s}
+  .jumpbanner:hover{border-color:var(--accent)}
+  .jumpbanner img{width:250px;aspect-ratio:16/9.6;object-fit:cover;border-radius:9px;border:1px solid var(--line2);flex:0 0 auto}
+  .jumpbanner .jb-txt{display:block;min-width:0}
+  .jumpbanner .jb-t{display:block;color:var(--ink);font-family:var(--font-display);font-weight:600;font-size:18px;margin-bottom:5px}
+  .jumpbanner .jb-s{display:block;color:var(--ink2);font-size:13px;line-height:1.5;max-width:60ch}
+  .jumpbanner .jb-go{margin-left:auto;flex:0 0 auto;color:var(--accent-ink);font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+  /* stack early: below ~860px the three-column row squeezed the copy into a narrow ribbon */
+  @media(max-width:860px){.jumpbanner{flex-wrap:wrap}.jumpbanner img{width:100%;aspect-ratio:16/6}.jumpbanner .jb-txt{flex:1 1 100%}.jumpbanner .jb-go{margin-left:0}}
+  /* Featured dissertation band */
+  .feature.dissert{border-left:3px solid var(--plat)}
+  .feature.dissert .tag .dot{background:var(--gold)}
+  /* Publication-class quick-nav. Sticks BELOW the sticky .top bar (66px, 75px when the
+     brand wraps on narrow screens) — at top:0 it was parked behind the header and never seen. */
+  .pubclasses{position:sticky;top:0;z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:20px 0 4px;
+    padding:11px 4px;background:color-mix(in oklab,var(--bg),transparent 6%);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .pubclasses .pcl-lab{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .pubclasses a{font-size:13px;font-weight:600;color:var(--ink2);padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);text-decoration:none;transition:.15s;white-space:nowrap}
+  .pubclasses a:hover{color:var(--ink);border-color:var(--accent);transform:translateY(-1px)}
+  .pubclasses a .pcl-tri{color:var(--accent);font-size:9px}
+  @media(max-width:640px){.pubclasses{overflow-x:auto;flex-wrap:wrap;-webkit-overflow-scrolling:touch}}
+  /* below 1080px the .cftop bar is the header: the second brand bar is dropped, and the
+     category strip sticks under the 61px .cftop instead of the 66px .top */
+  @media(max-width:1079.98px){.top{display:none}.pubclasses{top:61px}}
+  /* every jump target clears the pinned .top bar — previously only the demos section did */
+  section.papers,section.papers h2{scroll-margin-top:84px}
+  /* Top-of-page jump pointer to the interactive section */
+  .jumpto{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;padding:9px 15px;border-radius:999px;
+    font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line2);
+    background:color-mix(in oklab,var(--accent) 8%,var(--surface));transition:.16s}
+  .jumpto:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow)}
+  .jumpto .tri{color:var(--accent);font-size:11px;line-height:1}
+  .jumpto .arw{color:var(--muted);transition:.16s}
+  .jumpto:hover .arw{color:var(--accent);transform:translateY(2px)}
+
+  /* ===== Interactive-tool modal (iframe lightbox) — offline-first, works on file:// ===== */
+  .cfmodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,26px)}
+  .cfmodal[hidden]{display:none}
+  .cfmodal__scrim{position:absolute;inset:0;background:rgba(4,7,12,.74);backdrop-filter:blur(4px);animation:cf-fade .18s ease}
+  html[data-theme="light"] .cfmodal__scrim{background:rgba(24,32,48,.5)}
+  .cfmodal__dialog{position:relative;display:flex;flex-direction:column;width:92vw;height:92vh;max-width:1400px;
+    background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;animation:cf-pop .2s cubic-bezier(.2,.8,.2,1)}
+  .cfmodal__bar{display:flex;align-items:center;gap:11px;flex:0 0 auto;padding:9px 11px 9px 16px;
+    border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--surface2),var(--surface))}
+  .cfmodal__eyebrow{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);flex:0 0 auto}
+  .cfmodal__eyebrow .tri{font-size:9px;line-height:1}
+  .cfmodal__title{font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .cfmodal__spacer{flex:1 1 auto}
+  .cfmodal__newtab{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink2);
+    border:1px solid var(--line2);border-radius:9px;padding:7px 11px;transition:.16s;flex:0 0 auto;white-space:nowrap}
+  .cfmodal__newtab:hover{color:var(--ink);border-color:var(--accent)}
+  .cfmodal__newtab svg{width:14px;height:14px}
+  .cfmodal__x{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 auto;
+    border:1px solid var(--line2);border-radius:9px;background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s}
+  .cfmodal__x:hover{border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
+  .cfmodal__x svg{width:18px;height:18px}
+  .cfmodal__body{position:relative;flex:1 1 auto;background:var(--bg);min-height:0}
+  .cfmodal__frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+  html.cf-lock{overflow:hidden}
+  @keyframes cf-fade{from{opacity:0}to{opacity:1}}
+  @keyframes cf-pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  @media(max-width:640px){ .cfmodal__dialog{width:96vw;height:94vh} .cfmodal__eyebrow{display:none} .cfmodal__newtab span{display:none} }
+  @media(prefers-reduced-motion:reduce){ .cfmodal__scrim,.cfmodal__dialog{animation:none} }
+
+  /* ---- MOBILE MENU (matches the home page's drawer) -------------------------------------
+     Below 1080px the .cfside sidebar was simply hidden. Publications compensated with a
+     cramped uppercase .pubnav strip; the case-study pages had NO menu at all, so a phone
+     visitor was stranded with no way back. The sidebar now slides in as a drawer behind a
+     hamburger, exactly like index.html, so every page behaves the same way on a phone. */
+  .cftop{display:none;position:sticky;top:0;z-index:50;align-items:center;justify-content:space-between;
+    gap:12px;padding:10px clamp(14px,4vw,20px);background:color-mix(in oklab,var(--bg2),transparent 6%);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .cftop .cfb{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+  .cftop .cfb img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
+  .cftop .cfb .nm{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cfburger{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink2);cursor:pointer}
+  .cfburger svg{width:20px;height:20px}
+  .cfburger:hover{color:var(--ink)}
+  .cfscrim{display:none;position:fixed;inset:0;z-index:49;background:rgba(6,8,12,.55);backdrop-filter:blur(2px)}
+  .cfscrim.on{display:block}
+  @media(max-width:1079.98px){
+    .cftop{display:flex}
+    .pubnav{display:none}                     /* replaced by the drawer */
+    .cfside{display:flex;position:fixed;left:0;top:0;bottom:0;width:284px;max-width:86vw;z-index:51;
+      flex-direction:column;gap:18px;padding:22px 18px;background:var(--bg2);
+      border-right:1px solid var(--line);overflow-y:auto;
+      transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+    .cfside.open{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+  }
+  @media print{.cftop,.cfscrim,.cfside{display:none!important}}
+
+  /* Print — force black-on-white. The site defaults to the dark theme and browsers
+     drop background colours when printing, so without this the page prints pale
+     grey text on white. These pages are printed to be taken into meetings. */
+  @media print{
+    :root,html[data-theme="dark"],html[data-theme="light"]{--bg:#fff;--bg2:#fff;--surface:#fff;--surface2:#fff;--card:#fff;--line:#bbb;--line2:#bbb;--ink:#000;--ink2:#1e1e1e;--mut:#3a3a3a;--muted:#3a3a3a;--accent:#0b5a52;--gold:#6f5714}
+    body{background:#fff!important;color:#000!important}
+    .side,.topbar,.scrim,.skip,.skyline-canvas,.cf-field,.viewer,.sheet,.cfmodal,.cftop,.cfscrim,.cfside,.menutgl,nav.main{display:none!important}
+    a{color:#000;text-decoration:underline}
+    .card,.paper,figure{border-color:#bbb!important;background:#fff!important;break-inside:avoid}
+    h1,h2,h3{color:#000!important;break-after:avoid}
+    .chip,.venue{border-color:#999!important;color:#222!important}
+    svg text{fill:#000!important} svg rect{fill:#fff!important;stroke:#666!important}
+    .edge{stroke:#666!important}
+  }
+
+  /* Loading state for the demo modals. These pull 600KB-1.5MB payloads and were
+     showing a blank panel for seconds. The mark is the Jet d'Eau reduced to a
+     rising column, so it belongs to the same hand as the skyline on the home page. */
+  .cfload{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:var(--bg);z-index:3}
+  .cfload.on{display:flex}
+  .cfload svg{width:96px;height:64px;overflow:visible}
+  /* The Jet d'Eau, drawn rather than implied: the arc of the Rade with the old town
+     and St-Pierre behind it, and a fountain that is actually water-coloured. The jet
+     climbs, the plume feathers open behind it, and the spray falls. */
+  .cfload .city rect,.cfload .city path{fill:var(--ink2,#9fb0c9);fill-opacity:.26}
+  .cfload .quay{stroke:var(--ink2,#9fb0c9);stroke-opacity:.32;stroke-width:1;fill:none}
+  .cfload .jet{stroke:#5aa9d6;stroke-opacity:.95;stroke-width:2.3;stroke-linecap:round;fill:none;
+    stroke-dasharray:38;stroke-dashoffset:38;animation:cfjet 2s cubic-bezier(.3,0,.4,1) infinite}
+  .cfload .plume{stroke:#8fcdea;stroke-opacity:0;stroke-width:1.1;stroke-linecap:round;fill:none;
+    animation:cfplume 2s cubic-bezier(.3,0,.4,1) infinite}
+  .cfload .drop{fill:#bfe3f5;fill-opacity:0;animation:cfdrop 2s cubic-bezier(.4,0,.6,1) infinite}
+  .cfload .d2{animation-delay:.1s}
+  .cfload .d3{animation-delay:.2s}
+  .cfload .d4{animation-delay:.3s}
+  @keyframes cfjet{0%{stroke-dashoffset:38}44%{stroke-dashoffset:0}
+    84%{stroke-dashoffset:0;stroke-opacity:.95}100%{stroke-dashoffset:0;stroke-opacity:0}}
+  @keyframes cfplume{0%,32%{stroke-opacity:0;transform:scaleY(.45);transform-origin:48px 10px}
+    58%{stroke-opacity:.7;transform:scaleY(1);transform-origin:48px 10px}
+    86%{stroke-opacity:.42}100%{stroke-opacity:0}}
+  @keyframes cfdrop{0%,40%{fill-opacity:0;transform:translateY(0)}
+    54%{fill-opacity:.8}100%{fill-opacity:0;transform:translateY(17px)}}  .cfload .drop{fill:var(--gold);fill-opacity:.9;animation:cfdrop 1.6s cubic-bezier(.4,0,.5,1) infinite}
+  @keyframes cfdrop{0%{transform:translateY(0);opacity:0}45%{transform:translateY(-26px);opacity:.9}100%{transform:translateY(-32px);opacity:0}}
+  .cfload p{margin:0;color:var(--mut,#8b97ab);font-size:13px}
+  @media (prefers-reduced-motion: reduce){ .cfload .jet{animation:none;stroke-dashoffset:0;stroke-opacity:.92}
+    .cfload .plume{animation:none;stroke-opacity:.7} .cfload .drop{animation:none;fill-opacity:.8} }
+
+  .movednote{font-size:13.5px;color:var(--muted,#7d8ba3);max-width:66ch;margin:6px 0 18px;line-height:1.6}
+  .movednote a{color:var(--gold,#d4b24c)}
+
+  /* ---- expandable descriptions ------------------------------------------
+     Most of the seventeen descriptions on this page run past 320 characters and
+     one reaches 1,321, which is a wall of text under every image. The clamp is
+     applied by script rather than in the stylesheet, so a reader without
+     JavaScript keeps the whole thing and loses nothing. */
+  .ab.clamped{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;
+    overflow:hidden;position:relative}
+  .abmore{display:none;margin:6px 0 0;padding:0;background:none;border:0;cursor:pointer;
+    font:inherit;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--muted,#7d8ba3);border-bottom:1px dotted var(--line,#233145)}
+  .abmore:hover,.abmore:focus-visible{color:var(--gold,#d4b24c)}
+  .js .abmore{display:inline-block}
+  @media print{.ab.clamped{display:block;-webkit-line-clamp:none;overflow:visible}
+    .abmore{display:none!important}}
+
+  /* ---- phone: tighten the Lab card ---------------------------------------
+     Seventeen cards at a median 494px is fourteen phone screens. Nothing is
+     removed - the previews earn their place on a page of demonstrations - but
+     the chrome around them does not need desktop proportions on a phone. */
+  @media (max-width:640px){
+    article.card{padding:12px 13px;border-radius:10px}
+    article.card h3{font-size:16px;line-height:1.3;margin:2px 0 3px}
+    article.card .chip{font-size:10px;padding:1px 6px}
+    article.card img{max-height:132px;object-fit:cover;border-radius:7px}
+    article.card p.ab{font-size:13.5px;line-height:1.55;margin-top:6px}
+    article.card .ab.clamped{-webkit-line-clamp:3}
+    .grid,.cards{gap:12px}
+  }
+  /* video backdrop — Geneva from the air as a washed watermark across the hero (Pexels, free licence; assets/video/CREDITS.txt) (assets/herobg.js attaches the loop on
+     desktops; phones, reduced motion and data saver keep the poster). Washed towards the page colour on the text
+     side, but legible: you can make out the desert, the mountains and the figure. */
+  .herobg{position:absolute;left:0;right:0;top:0;height:clamp(380px,58vh,640px);z-index:0;overflow:hidden;pointer-events:none}
+  @media(min-width:1080px){.herobg{left:264px}}
+  .herobg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:.72}
+  html[data-theme="light"] .herobg video{opacity:.6}
+  .herobg-wash{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in oklab,var(--bg) 92%,transparent) 0%,color-mix(in oklab,var(--bg) 55%,transparent) 34%,color-mix(in oklab,var(--bg) 14%,transparent) 66%,transparent 100%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 58%,transparent) 0%,transparent 26%,transparent 60%,var(--bg) 100%)}
+  main.wrap{position:relative;z-index:1}
+  /* sidebar: the menu scrolls inside itself so the CV and theme buttons are always reachable */
+  .cfside nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-10px;padding-right:10px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);transition:scrollbar-color .3s}
+  .cfside nav:hover,.cfside nav:focus-within{scrollbar-color:var(--accent) transparent}
+  .cfside nav::-webkit-scrollbar{width:4px} .cfside nav::-webkit-scrollbar-track{background:transparent}
+  .cfside nav::-webkit-scrollbar-thumb{background:transparent;border-radius:4px} .cfside nav:hover::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--plat))}
+  .cfside .cffoot{flex:0 0 auto;margin-top:0}
+
+  .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+</style>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../assets/chrome.css">
+  <script defer src="../../assets/chrome.js" data-sky="live"></script>
+  <script defer src="../../assets/consent.js"></script>
+<script>/* Respect the operating system's choice before first paint. Without this a deep
+   link from a submission email always lands on dark navy whatever the reader prefers,
+   and a returning visitor sees a dark-to-light flash. */
+(function(){try{var s=localStorage.getItem('cf-theme');
+if(!s)s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+<link rel="canonical" href="https://civfarmer.github.io/de/publications/research-lab.html">
+<link rel="alternate" hreflang="en" href="https://civfarmer.github.io/publications/research-lab.html">
+<link rel="alternate" hreflang="fr" href="https://civfarmer.github.io/fr/publications/research-lab.html">
+<link rel="alternate" hreflang="de" href="https://civfarmer.github.io/de/publications/research-lab.html">
+<link rel="alternate" hreflang="x-default" href="https://civfarmer.github.io/publications/research-lab.html">
+<meta property="og:title" content="Forschungslabor – Christopher Farmer">
+<meta property="og:description" content="Forschungslabor – unabhängige Forschung von Christopher I. V. Farmer zu Raumfahrtsystemen, Robotik und Weltraumrecht: orbitale Solarstromerzeugung und Energiespeicherung, geomagnetische Lageregelung sehr grosser flexibler Strukturen, eine softwarezentrierte Schicht für räumliche Intelligenz bei kontaktfähigen Robotern, orbitale Sperrung (orbital denial) und die Grenzen des Weltraumvertrags, sechs Arbeitsentwürfe und acht interaktive Werkzeuge, die den Screening-Code der Arbeiten selbst im Browser ausführen. Preprints und Arbeitsentwürfe, noch ohne Peer-Review.">
+<meta property="og:url" content="https://civfarmer.github.io/de/publications/research-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.github.io/publications/assets/previews/shadow-watch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://civfarmer.github.io/publications/research-lab.html","url":"https://civfarmer.github.io/de/publications/research-lab.html","name":"Forschungslabor – Christopher Farmer","inLanguage":"de","isPartOf":{"@id":"https://civfarmer.github.io/#website"},"author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"mainEntity":{"@type":"ItemList","name":"Interactive demonstrations","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Shadow Watch – das Schattenmodell für Schiffe, die gesehen werden, aber nicht senden","url":"https://civfarmer.github.io/projects/shadow-watch/index.html"},{"@type":"ListItem","position":2,"name":"Dazwischentreten, auffangen, wieder aufstehen – schützende räumliche Intelligenz in 3D","url":"https://civfarmer.github.io/projects/spatial-demo/index.html"},{"@type":"ListItem","position":3,"name":"ARGUS-PD – Tradespace-Explorer","url":"https://civfarmer.github.io/projects/argus-explorer/index.html"},{"@type":"ListItem","position":4,"name":"Geomagnetisches Orbit-Screening – 3D","url":"https://civfarmer.github.io/projects/geomag-orbit/index.html"},{"@type":"ListItem","position":5,"name":"Startarchitektur & Projektil – 3D","url":"https://civfarmer.github.io/projects/argus-3d/index.html"},{"@type":"ListItem","position":6,"name":"Zielkonflikt Schwenkzeit / Dipol","url":"https://civfarmer.github.io/projects/slew-tradeoff/index.html"},{"@type":"ListItem","position":7,"name":"Abfolge der Nachweis-Gates","url":"https://civfarmer.github.io/projects/evidence-gates/index.html"},{"@type":"ListItem","position":8,"name":"The Magnitsky Model for AI – Policy-Simulator","url":"https://civfarmer.github.io/publications/magnitsky-simulator/index.html"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Publications","item":"https://civfarmer.github.io/publications/index.html"},{"@type":"ListItem","position":3,"name":"Research Lab","item":"https://civfarmer.github.io/publications/research-lab.html"}]}]}</script>
+</head>
+<body>
+<div class="langdd sub"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache: Deutsch"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>DE</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-sub" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../../publications/research-lab.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="../../fr/publications/research-lab.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="true" data-lang="de"><a href="#" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
+<div class="herobg" aria-hidden="true"><video class="herobg-v" muted loop playsinline preload="none" poster="../../assets/video/hero-backdrop-lab-poster.jpg" data-mp4="../../assets/video/hero-backdrop-lab.mp4" data-webm="../../assets/video/hero-backdrop-lab.webm" tabindex="-1"></video><div class="herobg-wash"></div></div>
+<div class="cftop">
+  <a class="cfb" href="../index.html"><img src="../../assets/img/profile-still-160.webp" alt=""><span class="nm">Christopher Farmer</span></a>
+  <button class="cfburger" id="cfburger" aria-label="Menü" aria-expanded="false" aria-controls="cfsidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+<div class="cfscrim" id="cfscrim" hidden></div>
+  <aside class="cfside" aria-label="Website-Navigation">
+    <div class="cfbrand">
+      <img src="../../assets/img/profile-still-160.webp" alt="Christopher Farmer">
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Berater für KI-Governance und Systementwickler, juristisch ausgebildet</div></div>
+    </div>
+    <nav>
+      <a href="../index.html#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Übersicht</span></a>
+      <a href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projekte</span></a>
+      <a href="../case-studies/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Fallstudien</span></a>
+      <a href="../index.html#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Erfahrung</span></a>
+      <a href="../index.html#warroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Krisenhandbuch</span></a>
+      <a href="../index.html#expertise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 3.3 1-6.1L3 8.9 9 8z"/></svg><span>Expertise</span></a>
+      <a href="../index.html#credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span>Qualifikationen</span></a>
+      <a href="../briefings/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg><span>Briefings</span></a>
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg><span>Publikationen</span></a>
+      <a href="research-lab.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v7L5 20h14l-5-10V3"/><path d="M8 15h8"/></svg><span>Forschungslabor</span></a>
+      <a href="../index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Kontakt</span></a>
+    </nav>
+    <div class="cffoot">
+      <div class="cfbtns">
+        <a class="cfcv" href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</a>
+        <button class="cftheme" onclick="document.getElementById('theme')?document.getElementById('theme').click():(function(){var h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('cf-theme',n)}catch(e){}})()" title="Farbschema wechseln" aria-label="Farbschema wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="top">
+    <a class="brand" href="../index.html" aria-label="Zurück zum Portfolio von Christopher Farmer">
+      <div class="crest">CF</div>
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Forschungslabor</div></div>
+    </a>
+    <div class="topacts">
+      <a class="btn" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 18l-6-6 6-6"/></svg>
+        Publikationen
+      </a>
+      <button class="btn icon" id="theme" title="Hell / Dunkel umschalten" aria-label="Zwischen hellem und dunklem Farbschema wechseln">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+<nav class="pubnav" aria-label="Website">
+  <a href="../index.html#overview">Übersicht</a>
+  <a href="../index.html#projects">Projekte</a>
+  <a href="../case-studies/index.html">Fallstudien</a>
+  <a href="../index.html#experience">Erfahrung</a>
+  <a href="../index.html#warroom">Krisenhandbuch</a>
+  <a href="../index.html#expertise">Expertise</a>
+  <a href="../index.html#credentials">Qualifikationen</a>
+  <a href="../briefings/index.html">Briefings</a>
+  <a href="index.html">Publikationen</a>
+  <a href="research-lab.html" aria-current="page">Forschungslabor</a>
+  <a href="../index.html#contact">Kontakt</a>
+</nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Unabhängige Forschung &middot; Raumfahrtsysteme, Robotik &amp; Weltraumrecht</div>
+      <h1>Forschungslabor</h1>
+<p class="movednote">Die völkerrechtlichen Arbeiten zum Verhalten in der Umlaufbahn und zur planetaren Verteidigung stehen jetzt unter <a href="index.html#space-law">Weltraumrecht und Verhalten in der Umlaufbahn</a> im Publikationsverzeichnis. Hier folgen die Modelle, die Arbeitsentwürfe und die Demonstrationen, in denen diese Modelle laufen.</p>
+      <p class="lead">Unabhängige Forschung, bewusst getrennt gehalten von der angewandten Arbeit zu Regulierung und Compliance. Hier ist der Strang Technik, Robotik und Weltraumrecht zu Hause &ndash; orbitale Energieversorgung und Lageregelung, eine softwarezentrierte Schicht für räumliche Intelligenz bei kontaktfähigen Robotern und der rechtliche Status von Verhalten in der Umlaufbahn. Die acht interaktiven Werkzeuge sind keine Illustrationen zu den Arbeiten: Sie führen den Screening-Code der Arbeiten selbst in Ihrem Browser aus.</p>
+
+      <div class="note" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <div><b>Dies sind Preprints und Arbeitsentwürfe.</b> Keiner davon hat bisher ein <b>Peer-Review</b> durchlaufen; sie werden hier für die wissenschaftliche und fachliche Diskussion zugänglich gemacht. Empirische Zahlen in den angewandten Arbeiten sind anhand synthetischer oder klar gekennzeichneter illustrativer Daten berechnet; nichts auf dieser Seite ist daher als Messergebnis, Prognose oder Rechtsberatung zu verstehen.</div>
+      </div>
+
+      <a class="jumpto" href="index.html">← Angewandte Forschung &amp; Publikationen</a>
+
+      <nav class="pubclasses" aria-label="Publikationskategorien">
+        <span class="pcl-lab">Springen zu</span>
+        <a href="#interactive"><span class="pcl-tri">&#9654;</span> Interaktiv</a>
+        <a href="#p1">Preprints</a>
+        <a href="#p2">Theorie</a>
+        <a href="#drafts-h">Arbeitsentwürfe</a>
+      </nav>
+    </section>
+
+    <!-- INTERACTIVE DEMONSTRATIONS -->
+    <section class="papers demos-section" id="interactive" aria-labelledby="demos-h">
+      <div class="sechead">
+        <span class="ph">Interaktiv</span>
+        <h2 id="demos-h">Interaktive Demonstrationen</h2>
+        <span class="demos-cue"><span class="tri">&#9654;</span> 8 Live-Werkzeuge &middot; laufen im Browser</span>
+      </div>
+      <p class="ab" style="max-width:72ch">Die acht unterscheiden sich darin, worauf sie beruhen. Shadow Watch lässt sein Modell über einen eingefrorenen öffentlichen Datenbestand echter Satellitenerfassungen laufen. Von den übrigen sieben führen vier die hinterlegten, mit Unit-Tests geprüften Modelle v1.2.0 direkt aus, und das geomagnetische Orbit-Screening prüft sich beim Laden selbst gegen das hinterlegte Screening; der Schwenk-Zielkonflikt reproduziert den Referenzfall der Begleitarbeit aus dem hinterlegten, über die Umlaufbahn gemittelten Feld; die Arena-Demo veranschaulicht die Architektur der Robotik-Arbeit und hat keinen hinterlegten Datensatz; der Magnitsky-Simulator bewertet das Kaskadenargument der rechtlichen Arbeit mit illustrativen Gewichten und ist eine Denkhilfe, keine Prognose.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktives 3D · echte eingefrorene Daten</span><span class="chip venue">Methode shadows/1</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>Shadow Watch &ndash; das Schattenmodell für Schiffe, die gesehen werden, aber nicht senden</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/shadow-watch.jpg" alt="Shadow Watch: die Strasse von Hormus mit Satellitensichtungen in Rot, wo kein Transponder zugeordnet werden konnte, innerhalb eines messingfarbenen Beobachtungsrahmens" loading="lazy">
+          <div class="code">Sentinel-1-Radar &middot; Sentinel-2-Optik &middot; Transponder-Abgleich &middot; 7,8 Millionen Sichtungen &middot; Dezember 2025 bis Juli 2026</div>
+          <p class="ab">Die Frage nach der Schattenflotte, ehrlich gestellt: Was haben Satelliten <b>gesehen</b>, und was haben Schiffe <b>gesendet</b>? Jeder Punkt ist eine datierte öffentliche Erfassung; nichts ist simuliert. Das Modell tut dann vier Dinge, jedes sichtbar getrennt von den Beobachtungen. <b>Cluster:</b> Radarechos, die auf demselben Überflug höchstens 2,5 km auseinanderliegen, werden als ein Schatten gelesen. <b>Spuren:</b> Ein Schatten, der auf einem späteren Überflug wiedergefunden wird, wird nur verknüpft, wenn er mit höchstens 20 Knoten dorthin gelangt sein kann, und die Verknüpfung wird als Schlussfolgerung gestrichelt gezeichnet. <b>Rümpfe als Bandbreite:</b> Ein Fussabdruck, der mehr als 1,6-mal so lang ist wie die registrierten Schiffe im selben Bild, wird als möglicherweise mehr als ein Rumpf gelesen; die Zahl ist deshalb eine Bandbreite, nie ein einzelner Wert. <b>Konkurrierende Erklärungen:</b> Neben jeder Warnmeldung stehen die gewöhnlichen Gründe, weshalb sich ein Schiff nicht zuordnen lässt, von kleinen Booten bis zu gestörten Signalen. Zeichnen Sie in der Weltansicht einen beliebigen Meeresabschnitt ein und gehen Sie ihn in Schritten von sechs Minuten durch.</p>
+          <div class="foot">
+            <a class="read" href="../../projects/shadow-watch/index.html" data-modal data-modal-title="Shadow Watch – Schiffe, die der Satellit sieht, die aber nicht senden" target="_blank" rel="noopener" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> Globus öffnen</a>
+            <a class="cf-newtab" href="../../projects/shadow-watch/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> <span>Neuer Tab</span></a>
+            <a class="cf-newtab" href="../case-studies/shadow-watch.html"><span>Fallstudie</span></a>
+            <span class="fmt">Live · WebGL</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktives 3D · illustrativ</span><span class="chip venue">Arbeit zur räumlichen Intelligenz</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>Dazwischentreten, auffangen, wieder aufstehen &ndash; schützende räumliche Intelligenz in 3D</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/spatial-demo.jpg" alt="Arena-Demo: Eine per Infrarot markierte Bedrohungseinheit nähert sich dem geschützten Ausrüstungsbehälter; eingezeichnet sind die LiDAR-Spur des Wächters und sein vorhergesagter Abfangpunkt" loading="lazy">
+          <div class="code">Vier Szenarien &middot; die IR-Markierung ist die einzige menschliche Eingabe &middot; Vorhersage zwischen den Frames &middot; nicht-kinetisches Dazwischentreten &middot; Erholung nach dem Stoss</div>
+          <p class="ab">Die Robotik-Arbeit aus Phase II, lauffähig gemacht, in vier Szenarien. Wer einer Roboter-Kampfliga zusieht, erkennt denselben Mangel: Eine Einheit legt sich auf einen Schlag gegen einen Gegner fest, der sich <b>bereits bewegt hat</b>, weil ihre Erkennungsschleife Dutzende Millisekunden im Rückstand ist. <b>Arena</b> zeigt diesen Fehler und seine Behebung &ndash; LiDAR mit Vorhersage zwischen den Frames legt sich auf den <b>Abfangpunkt</b> fest, also dorthin, wo das Ziel sein <i>wird</i>. <b>Zerbrechliche Fracht</b> (ein Lagerraum mit funktionierenden, nicht feindlichen Maschinen), <b>Personenschutz</b> und <b>Absperrung</b> wenden dieselbe Fähigkeit ins Schützende: Ein humanoider Wächter hält einen Sicherheitsabstand um eine bezeichnete Person oder hindert eine bezeichnete Zielperson daran, eine Reihe von Einsatzkräften und Publikum zu erreichen. Durchwegs ist die <b>Infrarotmarkierung die einzige menschliche Eingabe</b> &ndash; sie bezeichnet, wer geschützt wird und wer nicht &ndash;, und die Reaktion ist <b>begrenzt, von Menschen autorisiert und nicht-kinetisch</b>: Die Maschine tritt dazwischen, blockiert und <i>fängt auf</i>. Sie ist unbewaffnet, schlägt nie einen Menschen und wendet keine schädigende Kraft an; ihr Vorteil liegt darin, dass sie einen Aufprall hinnehmen kann, damit es kein Mensch tun muss, und danach die Abfolge Vorspannen &rarr; Erkennen &rarr; Auffangen &rarr; Wiedererfassen durchläuft und wieder aufsteht. Kollisionen werden mit echter Trennung und echtem Impulsaustausch aufgelöst. Die Taktraten sind technische Zielwerte, keine Messungen (&sect;3.3); das Guardian-Muster ist der Regulierung nachgeordnet, nicht vorgelagert (&sect;6.3).</p>
+          <div class="foot">
+            <a class="read" href="../../projects/spatial-demo/index.html" data-modal data-modal-title="Treffen, wo das Ziel ist, nicht wo es war – räumliche Intelligenz" target="_blank" rel="noopener" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg> Demo öffnen</a>
+            <a class="cf-newtab" href="../../projects/spatial-demo/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> <span>Neuer Tab</span></a>
+            <span class="fmt">Live · WebGL</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktiv · illustrativ</span><span class="chip venue">Hinterlegtes Modell v1.2.0</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>ARGUS-PD – Tradespace-Explorer</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/argus-explorer.jpg" alt="Der Tradespace-Explorer: eine Punktwolke von Kandidatenkonfigurationen, über deren oberen Rand die nicht dominierte Front gezogen ist" loading="lazy">
+          <div class="code">Erhaltungssatz-Screening · Live-Front · Nachweis-Gates</div>
+          <p class="ab">Bewegen Sie die Regler für bewegte Masse und Abgangsgeschwindigkeit und sehen Sie zu, wie Energie, Impuls, installierte Nennleistung, ideales Feld, Flugzeit und das Kovarianz-Screening der Zielabweichung neu berechnet werden – gemessen an der hinterlegten nicht dominierten Front mit 28 Punkten und an den Nachweis-Gates der Arbeit. Reproduziert die hinterlegte Referenzfamilie exakt.</p>
+          <div class="foot">
+            <a class="read" href="../../projects/argus-explorer/index.html" data-modal data-modal-title="ARGUS-PD – Tradespace-Explorer" target="_blank" rel="noopener" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              Explorer öffnen
+            </a>
+            <a class="cf-newtab" href="../../projects/argus-explorer/index.html" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              <span>Neuer Tab</span>
+            </a>
+            <span class="fmt">Live · offline</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktives 3D · illustrativ</span><span class="chip venue">Hinterlegtes Modell v1.2.0</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>Geomagnetisches Orbit-Screening – 3D</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/geomag-orbit.jpg" alt="Das geomagnetische Orbit-Screening: ein drehbarer 3D-Globus mit Bahnspur und der Anzeige der Stellautorität pro Umlauf" loading="lazy">
+          <div class="code">IGRF-14-Feld vom Grad 1 · Stellautorität pro Umlauf · drehbarer Globus</div>
+          <p class="ab">Drehen Sie die Erde; stellen Sie Höhe, Inklination und Drehmomentachse ein; das IGRF-14-Feld vom Grad 1 und die Stellautorität pro Umlauf werden laufend neu berechnet. Die Browser-Portierung reproduziert das hinterlegte Python-Screening auf 10⁻¹³ genau in allen 27 Referenzfällen – neun Umlaufbahnen &times; drei Drehmomentachsen –, beim Laden überprüft.</p>
+          <div class="foot">
+            <a class="read" href="../../projects/geomag-orbit/index.html" data-modal data-modal-title="Geomagnetisches Orbit-Screening – 3D" target="_blank" rel="noopener" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+              3D-Screening öffnen
+            </a>
+            <a class="cf-newtab" href="../../projects/geomag-orbit/index.html" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              <span>Neuer Tab</span>
+            </a>
+            <span class="fmt">Live · WebGL</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktives 3D · illustrativ</span><span class="chip venue">Hinterlegtes Budget v1.2.0</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>Startarchitektur &amp; Projektil – 3D</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/argus-3d.jpg" alt="Die Startarchitektur in der Umlaufbahn über der Erde" loading="lazy">
+          <div class="code">Konzeptioneller Treiber + Projektil in Explosionsdarstellung · Auswahl von Familie &amp; Ziel · Kraft-Overlay · vom Start bis zum Einschlag</div>
+          <p class="ab">Eine drehbare 3D-Ansicht der Architektur ARGUS-PD/POD-7K: der sieben Kilometer lange Treiber – 1’000 Zellen von je 7 m und 150 MJ – und ein Projektil in Explosionsdarstellung, bei dem jede Komponente anklickbar und mit ihrem <b>hinterlegten</b> Massenanteil beschriftet ist (Kern 0,150 kg, Kopplungsmanschette 0,090 kg … insgesamt 0,300 kg). Wählen Sie ein Mitglied der Projektilfamilie und ein Demonstrationsziel, schalten Sie das Kraft-Overlay ein oder aus und starten Sie den Ablauf: Die Zellenwelle treibt das Projektil durch das Rohr, danach fliegt es antriebslos bis zum Einschlag – mit einer Δv-Anzeige nach Paper I §8: Die abgegebene Energie ist berechenbar, die nutzbare Ablenkung nicht. Schematisch und nicht massstabsgetreu; kein baubarer Entwurf.</p>
+          <div class="foot">
+            <a class="read" href="../../projects/argus-3d/index.html" data-modal data-modal-title="Startarchitektur &amp; Projektil – 3D" target="_blank" rel="noopener" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg> 3D-Modell öffnen</a>
+            <a class="cf-newtab" href="../../projects/argus-3d/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> <span>Neuer Tab</span></a>
+            <span class="fmt">Live · WebGL</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktiv · illustrativ</span><span class="chip venue">Beziehung aus der Arbeit</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>Zielkonflikt Schwenkzeit / Dipol</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/slew-tradeoff.jpg" alt="Der Schwenk-Zielkonflikt: ein doppelt logarithmisches Diagramm des erforderlichen magnetischen Dipols über der Schwenkzeit, mit markiertem Band der je geflogenen Magnetorquer" loading="lazy">
+          <div class="code">Weshalb magnetische Regelung stabilisiert, aber langsam ist – die Kernaussage der Geomagnetik-Arbeit</div>
+          <p class="ab">Ein doppelt logarithmisches Diagramm: der Dipol, den ein magnetischer Aktuator braucht, um eine grosse Plattform zu schwenken, aufgetragen über der dafür benötigten Zeit. Legen Sie die Plattform fest und sehen Sie, wie der für eine schnelle Drehung erforderliche Dipol alles je Geflogene weit übersteigt, während ein realistischer Dipol Schwenkzeiten von Stunden bis Tagen bedeutet. Reproduziert den Referenzfall der Arbeit: 1 km / 10⁵ kg, ~7 Minuten, ~10¹⁰ A·m².</p>
+          <div class="foot">
+            <a class="read" href="../../projects/slew-tradeoff/index.html" data-modal data-modal-title="Zielkonflikt Schwenkzeit / Dipol" target="_blank" rel="noopener" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg> Zielkonflikt öffnen</a>
+            <a class="cf-newtab" href="../../projects/slew-tradeoff/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> <span>Neuer Tab</span></a>
+            <span class="fmt">Live · offline</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktiv · illustrativ</span><span class="chip venue">Hinterlegtes Modell v1.2.0</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>Abfolge der Nachweis-Gates</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/evidence-gates.jpg" alt="Die Abfolge der Nachweis-Gates: die beiden Erhaltungssatz-Screenings mit dem Ergebnis bestanden oder nicht bestanden, darunter die acht offenen Entwicklungs-Gates" loading="lazy">
+          <div class="code">Falsifikation eingebaut: Ein Schuss kommt bis zum ersten Gate, an dem er scheitert</div>
+          <p class="ab">Die Papers I–III trennen, was eine Konfiguration <i>heute</i> besteht, von dem, was noch zu prüfen bleibt. Wählen Sie einen Schuss und sehen Sie, wie die beiden hinterlegten Erhaltungssatz-Screenings (kinetische Energie ≤ 150 GJ, ideales Feld ≤ 16,5 T) zu bestanden oder nicht bestanden führen, mit den übrigen Grössen als Anzeigewerten – und danach die acht offenen Entwicklungs-Gates P1–P8 (abgestimmte Werkstoffe, Manschette, Zelle, Pulsspeicher, verkleinerte Baugruppe, Staub-/Gasexposition, Flugbahnumgebung, Einschlag), für die noch Nachweise nötig sind. Die Referenz von 1’000 km/s gilt, solange kein tieferes Gate zeigt, dass es keinen skalierbaren Weg gibt: Machbarkeit mit einer ehrlichen Pendenzenliste, kein falsches Ergebnis.</p>
+          <div class="foot">
+            <a class="read" href="../../projects/evidence-gates/index.html" data-modal data-modal-title="Abfolge der Nachweis-Gates" target="_blank" rel="noopener" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg> Gates öffnen</a>
+            <a class="cf-newtab" href="../../projects/evidence-gates/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> <span>Neuer Tab</span></a>
+            <span class="fmt">Live · offline</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Interaktiv · illustrativ</span><span class="chip venue">Magnitsky Model for AI</span><span class="chip play"><span class="tri">&#9654;</span> Interaktiv</span></div>
+          <h3>The Magnitsky Model for AI &ndash; Policy-Simulator</h3>
+          <img class="demo-shot" src="../../publications/assets/previews/magnitsky.jpg" alt="Der Magnitsky-Simulator: Auswahl von Szenario, Ziel und Rechtsordnung, darunter eine Kaskadenleiste, die Stufe für Stufe abläuft, und das Ergebnis" loading="lazy">
+          <div class="code">Doppelter Schleier &middot; gezielte Listungen &middot; Kaskade über Markt, Banken und Nachahmung &middot; begründetes Ergebnis</div>
+          <p class="ab">Ein Begleitwerkzeug zur rechtlichen Arbeit, zum Selberausprobieren. Wählen Sie, wie ein KI-System zur Umgehung des Völkerrechts eingesetzt wird und wer hinter dem Schleier der juristischen Person und dem algorithmischen Schleier steht, sehen Sie zu, wie die Zurechnung scheitert, setzen Sie dann in einer oder mehreren Rechtsordnungen Listungen nach Magnitsky-Vorbild in Kraft und justieren Sie die Hebel Markt, Banken, De-Risking und Nachahmung. Das Modell bewertet den Ausschluss innerhalb der erlassenden Koalition und die gesetzgeberische Nachahmung darüber hinaus und liefert ein Ergebnis &ndash; „eingedämmt“, „umgangen“ oder „Kaskade bis zur Befolgung“ &ndash; mit Begründung in einfachen Worten. Eine transparente Bewertung des Arguments der Arbeit mit illustrativen Gewichten: keine Prognose, keine Rechtsberatung.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/magnitsky-simulator/index.html" data-modal data-modal-title="The Magnitsky Model for AI &ndash; Policy-Simulator" target="_blank" rel="noopener" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> Simulator öffnen</a>
+            <a class="cf-newtab" href="../../publications/magnitsky-simulator/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> <span>Neuer Tab</span></a>
+            <span class="fmt">Live · offline</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PHASE 1 -->
+    <section class="papers" aria-labelledby="p1">
+      <div class="sechead">
+        <span class="ph">Phase I</span>
+        <h2 id="p1">Preprints – angewandte Systeme &amp; Technik</h2>
+        <span class="cnt">1 Arbeit · Preprint, noch ohne Peer-Review</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="meta"><span class="chip">Phase I · Preprint</span><span class="chip venue">Noch ohne Peer-Review</span></div>
+          <h3>Solar Generation and High-Density Energy Storage for Large Self-Powered Orbital Platforms</h3>
+          <div class="code">Orbitale Energietechnik – Erzeugung, Speicherung &amp; Wärmehaushalt</div>
+          <p class="ab">Eine physikalisch verankerte Studie erster Ordnung zu einer grossen orbitalen Plattform, die vollständig mit Sonnenlicht betrieben wird; Erzeugung, Speicherung, Lastausgleich und Wärmeabfuhr werden als ein gekoppeltes Massenbudget behandelt. Ausgehend von der AM0-Solarkonstante und den Wirkungsgraden heutiger flugqualifizierter Mehrfachsolarzellen leitet sie eine vertretbare flächenbezogene Leistungsdichte am Ende der Lebensdauer her (~250 W/m²), den Arbeitszyklus aus Eklipsenanteil und Beta-Winkel sowie einen strengen Speichervergleich zwischen Schwungrad, SMES und Superkondensator/Lithium-Ionen, der für eine hybride Architektur aus Grossspeicher und Puffer spricht. Jede physikalische Konstante ist mit einer Primärquelle belegt, und alle Zahlen auf Systemebene sind ausdrücklich als illustrative Berechnungen gekennzeichnet; die Analyse beschränkt sich auf die allgemeine Energietechnik grosser Plattformen und enthält nichts zu Waffen, Launchern oder Projektilen.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/phase1-preprints/solar-power-storage-orbital-platforms.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg>
+              Arbeit lesen
+            </a>
+            <span class="fmt">.html · Webseite</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="papers" aria-labelledby="p2">
+      <div class="sechead">
+        <span class="ph">Phase II</span>
+        <h2 id="p2">Theorie &amp; Methodik</h2>
+        <span class="cnt">2 Arbeiten · Preprints, noch ohne Peer-Review</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="meta"><span class="chip">Phase II · Systeme / Theorie</span><span class="chip venue">Noch ohne Peer-Review</span></div>
+          <h3>A Software-First Spatial-Intelligence Layer for Contact-Capable Robots</h3>
+          <div class="code">Wahrnehmung, dynamische Objektverfolgung, Erholung nach dem Aufprall, Governance by Design</div>
+          <p class="ab">Eine Architektur auf Systemebene für eine softwarezentrierte Schicht räumlicher Intelligenz, aufgebaut aus vier gekoppelten Komponenten: einer Sensorfusions-Laufzeitumgebung, die eine deterministische, hochfrequente Reflexspur von langsameren Spuren für Raumwahrnehmung und beratende Semantik trennt; einem Wahrnehmungs-Stack, der LiDAR-Inertial-Odometrie, ein dynamisches Weltmodell und Mehrobjektverfolgung verbindet; einem Grundbaustein für Kontaktvorhersage und Erholung nach dem Aufprall; und einer bereichsübergreifenden Plattformadapter-Architektur. Besonderes Gewicht liegt auf Governance by Design – wirksame menschliche Entscheidungshoheit, unveränderliche Prüfbarkeit, Konformität mit den Anforderungen der funktionalen Sicherheit sowie Export- und Dual-Use-Prüfung, eingebaut in die Steuerungsebene. Der Beitrag ist architektonisch und integrativ, nicht empirisch; es wird kein gemessener Benchmark behauptet, und die physische Reaktion wird durchgehend als von Menschen autorisiert und nicht-kinetisch behandelt.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/phase2-theory/spatial-intelligence-robotics.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg>
+              Arbeit lesen
+            </a>
+            <span class="fmt">.html · Webseite</span>
+          </div>
+        </article>
+
+        
+
+        <article class="card">
+          <div class="meta"><span class="chip">Phase II · Theorie</span><span class="chip venue">Noch ohne Peer-Review</span></div>
+          <h3>Geomagnetic Attitude Control and Slew Dynamics of Very Large Flexible Space Structures</h3>
+          <div class="code">Treibstofflose Regelung mit Magnetorquern im Kilometermassstab</div>
+          <p class="ab">Entwickelt die Physik der magnetischen Lageregelung für mehrere Kilometer grosse Raumstrukturen von Grund auf: das Drehmomentgesetz τ = m × B und die daraus folgende momentane Unteraktuierung vom Rang zwei, die geomagnetische Umgebung, das Schwenkproblem von Ruhe zu Ruhe bei begrenztem Drehmoment und die Kopplung an die niederfrequenten Biegemoden eines flexiblen Fachwerks. Eine klar gekennzeichnete illustrative Berechnung für eine Referenzplattform von 1 km und 10⁵ kg zeigt, dass ein Schwenk um 90° in ~7 Minuten einen magnetischen Dipol in der Grössenordnung von 10¹⁰ A·m² verlangen würde – sieben bis acht Grössenordnungen mehr als jeder je geflogene Magnetorquer –, während erreichbare Dipole Schwenkzeiten von Stunden bis Tagen ergeben. Die zentrale Schlussfolgerung: Eine rein magnetische Regelung stabilisiert die Lage, ist aber langsam, und ihre geringe Bandbreite ist für eine vom Gravitationsgradienten dominierte flexible Struktur sogar ein Vorzug. Alle Zahlenbeispiele sind als illustrativ gekennzeichnet; die Arbeit ist plattformunabhängig und enthält nichts zu Waffen, Launchern oder Zielerfassung.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/phase2-theory/geomagnetic-attitude-control-large-structures.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg>
+              Arbeit lesen
+            </a>
+            <span class="fmt">.html · Webseite</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- WORKING DRAFTS -->
+    <section class="papers" aria-labelledby="drafts-h">
+      <div class="sechead">
+        <span class="ph">Entwürfe</span>
+        <h2 id="drafts-h">Arbeitsentwürfe – Raumfahrtsysteme &amp; Weltraumrecht</h2>
+        <span class="cnt">6 Entwürfe + Anhang · Paket v1.2.0 · noch nicht eingereicht</span>
+      </div>
+      <p class="ab" style="max-width:72ch;margin-top:0">Sechs Entwürfe, zum Lesen veröffentlicht (Juli 2026), dazu der konsolidierte Reproduzierbarkeitsanhang. Die Papers&nbsp;I&ndash;III und der Geomagnetik-Artikel liegen nun als <b>Manuskript v1.1.0</b> vor – in ihren endgültigen überarbeiteten Ausgaben –, und die Studie zu den wissenschaftlichen Grundlagen des Launchers sowie das Abschlusspapier des Programms sind neu; der rechtliche Artikel (<a href="https://doi.org/10.5281/zenodo.24885864">doi:10.5281/zenodo.24885864</a>) und die Arbeit zur Genehmigung planetarer Verteidigung (<a href="https://doi.org/10.5281/zenodo.24885867">doi:10.5281/zenodo.24885867</a>) stehen unter <a href="index.html#space-law">Weltraumrecht und Verhalten in der Umlaufbahn</a> im Publikationsverzeichnis. Zwei überarbeiten Arbeiten, die bereits auf dieser Seite stehen: Die Geomagnetik-Arbeit korrigiert vier überzogene Aussagen der Phase-II-Webfassung, und Paper&nbsp;II ersetzt die früheren Analysen zu 49&nbsp;km. Alle stammen aus dem Publikationspaket v1.2.0, dessen Prüfsummenmanifest mit 228 Dateien fehlerfrei verifiziert wird; DOIs für die Arbeiten in diesem Abschnitt sind noch nicht vergeben.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="meta"><span class="chip">Ergänzende Materialien</span><span class="chip venue">Reproduzierbarkeitsanhang v1.0.0 · abgelöst durch Paket v1.2.0</span></div>
+          <h3>Supplementary Materials &amp; Reproducibility Annex (Papers I&ndash;III + geomagnetic)</h3>
+          <div class="code">Modell, Parametertabellen, hinterlegte Daten, Code-Listings, Tests, SHA-256-Manifest</div>
+          <p class="ab">Beantwortet die Leserfrage &bdquo;Woher kommt diese Zahl?&ldquo; an einem Ort: Studienkonstanten und Massenbudget, jede massgebliche Beziehung so, wie sie implementiert ist, die hinterlegten Datentabellen (Referenzfamilie, Front mit 28 Punkten, Orbit-Screening), die vollständigen Code-Listings, die bestandenen Unit-Tests und ein SHA-256-Manifest. <b>Hinweis:</b> Dieser Anhang ist die Ausgabe v1.0.0 und dokumentiert die ursprüngliche Suite mit sieben Tests; das aktuelle Paket umfasst <b>21 Unit-Tests</b> und ergänzt das Programmkostenmodell. Er bleibt als Referenz bestehen, bis der Anhang neu erstellt ist.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/drafts/ARGUS_PD_Supplementary_Materials_v1.0.0.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg>
+              Anhang lesen (PDF)
+            </a>
+            <span class="fmt">.pdf · 15 Seiten</span>
+          </div>
+        </article>
+
+        
+        
+        <article class="card">
+          <div class="meta"><span class="chip">Arbeitsentwurf · v1.1.0</span><span class="chip venue">Noch nicht eingereicht · Überarbeitung läuft</span></div>
+          <h3>Feasibility Bounds for Geomagnetic Attitude Control of Very Large Flexible Space Structures</h3>
+          <div class="code">Ein Orbit-Screening mit IGRF-14, untere Schranken für die Schwenkzeit und Vorbehalte zur Wechselwirkung von Regelung und Struktur – überarbeitete Ausgabe</div>
+          <p class="ab">Leitet Machbarkeitsgrenzen für die magnetische Lageaktuierung einer sehr grossen flexiblen Struktur in der erdnahen Umlaufbahn her. Diese Ausgabe korrigiert vier überzogene Aussagen der früheren, auf dieser Website veröffentlichten Fassung – angefangen bei der Einsicht, dass Magnetorquer nicht die einzige treibstofflose Quelle eines äusseren Drehmoments sind. Ersetzt die Phase-II-Webfassung weiter oben.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/drafts/Geomagnetic_Attitude_Control_v1.1.0.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Entwurf lesen (PDF)</a>
+            <span class="fmt">.pdf · 14 Seiten</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Arbeitsentwurf · v1.1.0</span><span class="chip venue">Noch nicht eingereicht · Überarbeitung läuft</span></div>
+          <h3>ARGUS-PD/POD-7K Paper I — Parametric Design-Space Analysis of a Modular Projectile Family and Electromagnetic Launch Interface</h3>
+          <div class="code">Methodisch, nicht demonstrativ – der projektilseitige Entwurfsraum</div>
+          <p class="ab">Untersucht den projektilseitigen Entwurfsraum eines hypothetischen, sieben Kilometer langen elektromagnetischen Forschungssystems zur planetaren Verteidigung und koppelt bewegte Masse, Abgangsgeschwindigkeit, kinetische Energie und Impuls über eine modulare Projektilfamilie und ihre Startschnittstelle hinweg. Referenzpunkt ist eine <i>vollständige bewegte Baugruppe</i> von 0,300&nbsp;kg bei 1’000&nbsp;km&nbsp;s⁻¹ – eine Definition, die einen Widerspruch früherer Entwürfe auflöst: Diese wiesen die 0,300&nbsp;kg allein dem Kern zu und behandelten Manschette und Ablösepaket als nicht mitgezählte Masse.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/drafts/ARGUS_PD_Paper_I_v1.1.0.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Entwurf lesen (PDF)</a>
+            <span class="fmt">.pdf · 25 Seiten</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Arbeitsentwurf · v1.1.0</span><span class="chip venue">Noch nicht eingereicht · Überarbeitung läuft</span></div>
+          <h3>ARGUS-PD/POD-7K Paper II — Integrated Architecture and Feasibility Bounds at a Fixed Seven-Kilometre Active Length</h3>
+          <div class="code">Launcher, Pulsenergie, Struktur, Wärmehaushalt, Regelung, Ausbringung und zivile Governance – integriert</div>
+          <p class="ab">Führt die Folgen für Launcher, Pulsenergie, Struktur, Wärmehaushalt, Regelung, Ausbringung und zivile Governance zusammen, die sich ergeben, wenn das hypothetische Forschungssystem auf genau 7’000 m aktive Länge festgelegt wird. Ersetzt die früheren Analysen zu 49 km.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/drafts/ARGUS_PD_Paper_II_v1.1.0.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Entwurf lesen (PDF)</a>
+            <span class="fmt">.pdf · 22 Seiten</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Arbeitsentwurf · v1.1.0</span><span class="chip venue">Noch nicht eingereicht · Überarbeitung läuft</span></div>
+          <h3>ARGUS-PD/POD-7K Paper III — Coupled Feasibility Boundaries, Uncertainty Propagation and Falsification Criteria</h3>
+          <div class="code">Schliesst den sequenziellen Kern ab: ein reproduzierbarer parametrischer Abschluss mit ausdrücklichen Falsifikationskriterien</div>
+          <p class="ab">Ersetzt die frühere erzählende Synthese der Reihe durch einen reproduzierbaren parametrischen Abschluss der Forschungsarchitektur ARGUS-PD/POD-7K – mit der Frage, bei welchen Kombinationen von Modellierungsfehlern ihre Machbarkeitsaussagen nicht mehr hielten, und mit den Kriterien, nach denen die Architektur zu verwerfen wäre.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/drafts/ARGUS_PD_Paper_III_v1.1.0.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Entwurf lesen (PDF)</a>
+            <span class="fmt">.pdf · 20 Seiten</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="chip">Arbeitsentwurf · v1.0.0</span><span class="chip venue">Neu – eigenständige Studie · noch nicht eingereicht</span></div>
+          <h3>ARGUS-PD/POD-7K Launcher Science and Application Envelope</h3>
+          <div class="code">Verteilte Pulsmodul-Architektur, Schliessung der Gegenimpuls-Bilanz, Physik der Projektilfamilie und Forschungsnutzen ausschliesslich im Weltraum</div>
+          <p class="ab">Fragt, wofür eine sieben Kilometer lange Startanlage und ihre Projektilfamilie wissenschaftlich <i>nützlich</i> wären, wenn sich der Mechanismus zum Laufen bringen liesse – wobei die Asteroidenablenkung als eine durchgerechnete Anwendung erhalten bleibt, nicht als ordnender Zweck. Trennt zwei Steuerungsräume: die Iso-Energie-Familie mit 150 GJ (von 0,300&nbsp;kg bei 1’000&nbsp;km&nbsp;s⁻¹ bis 30&nbsp;kg bei 100&nbsp;km&nbsp;s⁻¹, wobei der direkte Impuls auf das Zehnfache steigt, während die Geschwindigkeit sinkt) und eine Sequenz mit variabler Energie für den 0,300&nbsp;kg schweren Körper, die von 0,15 bis 150&nbsp;GJ reicht. Behandelt den Vorschlag eines Heckventils ehrlich als <i>Impulsexport</i>: Ein Schuss mit 3&nbsp;MN&nbsp;s verleiht einer Plattform von 2’000&nbsp;t eine Geschwindigkeit von 1,5&nbsp;m&nbsp;s⁻¹, und um das aufzuheben, müssten 666,7&nbsp;kg mit 4,5&nbsp;km&nbsp;s⁻¹ ausgestossen werden, ohne dass damit die Reaktionskraft in der Struktur entfiele. Prüft ausserdem interplanetaren Staub als Impaktor im Bezugssystem des Projektils – bei 1’000&nbsp;km&nbsp;s⁻¹ trägt ein Korn von 1&nbsp;µg eine Energie von 500&nbsp;J. Kommt zum Schluss, dass die stärksten eigenständigen Anwendungsfälle in der Forschung zu Hochgeschwindigkeitseinschlägen und Stosswellen liegen, nicht im Eingreifen. Ein Einsatz gegen Weltraumschrott wird ausdrücklich verworfen, weil Fragmentierung die Gefahr verschärfen kann.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/drafts/ARGUS_PD_Launcher_Science_and_Application_Envelope_v1.0.0.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Entwurf lesen (PDF)</a>
+            <span class="fmt">.pdf · 31 Seiten</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="chip">Arbeitsentwurf · v1.0.0</span><span class="chip venue">Neu – Abschlusspapier des Programms · noch nicht eingereicht</span></div>
+          <h3>ARGUS-PD/POD-7K Programme Capstone — Operational Plausibility, Build Sequence, Cost Exposure, Governed Control and Strategic Space Advantage</h3>
+          <div class="code">Was ein Konsortium bauen müsste, in welcher Reihenfolge, zu welchen Kosten und unter welchem Kontrollregime</div>
+          <p class="ab">Die Papers I&ndash;III begründen ein kontrolliertes theoretisches Programm; sie belegen nicht, dass sich irgendetwas davon bauen, finanzieren, einsetzen oder genehmigen lässt. Dieses Abschlusspapier nimmt sich dieser Lücke an, ohne aus einem Forschungskonzept einen Einsatzplan zu machen. Vier Ergebnisse. <b style="color:var(--ink)">Acht Jahre sind ein Entscheidungshorizont, kein Datum der Einsatzbereitschaft</b> – eine erste überwachte zivile Fähigkeit liegt in einem bedingten Zeitfenster von 12&ndash;16 Jahren. <b style="color:var(--ink)">Batterien puffern, können aber keine Pulse liefern</b>: Die Nennkapazität von 514,286&nbsp;GJ entspricht nach gespeicherter Energie rund 36,5 Tesla Megapacks, doch deren Abgabeleistung von 35,7&nbsp;MW lässt gegenüber einem Prüfwert von 30,6&nbsp;TW zugeführter Leistung eine Leistungslücke um den Faktor ~8,6×10⁵; die Z-Anlage von Sandia ist nach gespeicherter Energie ~2,3×10⁴-mal kleiner. <b style="color:var(--ink)">Eine zeilenweise Nachprüfung der Kosten</b> ergibt als wahrscheinlichste direkte Summe USD&nbsp;18,1&nbsp;Mrd. und mit Risikozuschlag einen P50-Wert von USD&nbsp;24,3&nbsp;Mrd. sowie einen P80-Wert von USD&nbsp;27,1&nbsp;Mrd., in konstanten US-Dollar (Stand Juni 2026) – Annahmen für die Forschungsplanung, keine Offerten. Und ein strategischer <i>Vorteil</i> wird als glaubwürdig dargelegt, während eine einseitige Vorherrschaft ausdrücklich verworfen wird.</p>
+          <div class="foot">
+            <a class="read" href="../../publications/drafts/ARGUS_PD_Programme_Capstone_v1.0.0.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg> Entwurf lesen (PDF)</a>
+            <span class="fmt">.pdf · 32 Seiten</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="row">
+        <span>© <span id="yr">2026</span> Christopher I. V. Farmer</span>
+        <span>·</span>
+        <a href="../index.html">Portfolio</a>
+        <span>·</span>
+        <a href="index.html">Angewandte Forschung &amp; Publikationen</a>
+        <span>·</span>
+        <a href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener">CV</a>
+        <span>·</span>
+        <a href="../privacy.html">Datenschutz</a>
+        <span>·</span>
+        <span class="mono" style="color:var(--muted)">Preprints; noch ohne Peer-Review · keine Rechtsberatung</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===== Interactive-tool modal (iframe lightbox) — self-contained, offline-first, file://-safe ===== -->
+  <div class="cfmodal" id="cfmodal" hidden>
+    <div class="cfmodal__scrim" data-cfclose></div>
+    <div class="cfmodal__dialog" role="dialog" aria-modal="true" aria-labelledby="cfmodal-title">
+      <div class="cfmodal__bar">
+        <span class="cfmodal__eyebrow"><span class="tri">&#9654;</span> Interaktiv</span>
+        <span class="cfmodal__title" id="cfmodal-title">Interaktives Werkzeug</span>
+        <span class="cfmodal__spacer"></span>
+        <a class="cfmodal__newtab" id="cfmodal-newtab" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          <span>In neuem Tab öffnen</span>
+        </a>
+        <button class="cfmodal__x" type="button" data-cfclose aria-label="Interaktives Werkzeug schliessen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="cfmodal__body"><div class="cfload" id="cfload" role="status" aria-live="polite"><svg viewBox="0 0 96 64" aria-hidden="true"><g class="city"><rect x="6" y="29.1" width="5" height="8.0"/><rect x="12" y="27.5" width="4" height="12.0"/><rect x="17" y="34.6" width="6" height="7.0"/><rect x="24" y="29.3" width="4" height="14.0"/><rect x="29" y="35.3" width="3" height="9.0"/><rect x="34" y="33.5" width="9" height="12.0"/><rect x="34" y="27.5" width="3" height="7"/><rect x="40" y="27.5" width="3" height="7"/><path d="M36.3 27.5 L38.5 18.5 L40.7 27.5 Z"/><rect x="45" y="38.0" width="4" height="8.0"/><rect x="50" y="33.9" width="5" height="12.0"/><rect x="56" y="38.5" width="4" height="7.0"/><rect x="61" y="31.5" width="7" height="13.0"/><rect x="69" y="35.1" width="4" height="8.0"/><rect x="74" y="30.3" width="6" height="11.0"/><rect x="81" y="31.9" width="5" height="7.0"/><rect x="87" y="26.4" width="4" height="10.0"/></g><path class="quay" d="M4.0 34.8 L7.7 36.7 L11.3 38.4 L15.0 39.9 L18.7 41.2 L22.3 42.3 L26.0 43.3 L29.7 44.2 L33.3 44.8 L37.0 45.3 L40.7 45.7 L44.3 45.9 L48.0 46.0 L51.7 45.9 L55.3 45.7 L59.0 45.3 L62.7 44.8 L66.3 44.2 L70.0 43.3 L73.7 42.3 L77.3 41.2 L81.0 39.9 L84.7 38.4 L88.3 36.7 L92.0 34.8"/><g class="water"><path class="jet" d="M48 46.0 V8"/><path class="plume" d="M48 10 q-9 6 -12 17 M48 10 q9 6 12 17 M48 9 q-5 8 -6 19 M48 9 q5 8 6 19 M48 8 q-1.5 9 -1.5 20 M48 8 q1.5 9 1.5 20"/><circle class="drop d1" cx="37" cy="28" r="1.2"/><circle class="drop d2" cx="59" cy="28" r="1.2"/><circle class="drop d3" cx="43" cy="23" r="1"/><circle class="drop d4" cx="53" cy="23" r="1"/></g></svg><p>Wird geladen&hellip;</p></div>
+        <iframe class="cfmodal__frame" id="cfmodal-frame" title="Interaktives Werkzeug" src="about:blank" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Theme toggle — shares the portfolio's localStorage key so the choice carries across pages.
+  (function(){
+    var root=document.documentElement, KEY='cf-theme';
+    try{ var s=localStorage.getItem(KEY); if(s){ root.setAttribute('data-theme', s); } }catch(e){}
+    var btn=document.getElementById('theme');
+    if(btn){ btn.addEventListener('click', function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem(KEY, next); }catch(e){}
+    }); }
+    var yr=document.getElementById('yr'); if(yr){ yr.textContent=String(new Date().getFullYear()); }
+  })();
+</script>
+
+<script>
+  /* Interactive-tool modal (iframe lightbox). Opens local tool pages ON TOP of this page
+     so closing returns to the EXACT scroll position (the top window never navigates).
+     Uses an <iframe> document load — not fetch/XHR — so it works when the page is opened
+     directly as a local file (file://). */
+  (function(){
+    var modal = document.getElementById('cfmodal');
+    if(!modal) return;
+    var frame   = document.getElementById('cfmodal-frame');
+    var titleEl = document.getElementById('cfmodal-title');
+    var newtab  = document.getElementById('cfmodal-newtab');
+    var root    = document.documentElement;
+    var closers = modal.querySelectorAll('[data-cfclose]');
+    var lastFocus = null, savedY = 0, isOpen = false;
+
+    // The frame's load event is what actually clears the loader. A tool that never
+    // fires load - a WebGL page that stalls, a file:// quirk - would otherwise leave
+    // the spinner up for ever, which is exactly what happened. The timeout is the
+    // backstop: after 8 seconds the tool is shown regardless, because a visible tool
+    // that is still warming up is better than an animation that never ends.
+    var loadTimer = null;
+    function armLoadStop(){
+      clearTimeout(loadTimer);
+      var done = false;
+      function finish(){
+        if(done) return; done = true;
+        clearTimeout(loadTimer);
+        frame.removeEventListener('load', finish);
+        if(window.cfLoadStop) cfLoadStop();
+      }
+      frame.addEventListener('load', finish);
+      loadTimer = setTimeout(finish, 8000);
+    }
+
+    function openModal(src, label){
+      if(!src || src === '#') return;
+      if(window.cfLoadStart)cfLoadStart();
+      savedY = window.pageYOffset || root.scrollTop || 0;      // remember scroll position
+      lastFocus = document.activeElement;
+      titleEl.textContent = label || 'Interactive tool';
+      newtab.setAttribute('href', src);
+      var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+      var srcT = src + (src.indexOf('?')>=0 ? '&' : '?') + 'theme=' + theme + '&embed=1';   // match tool theme to page; embed=1 folds the tool's own header and intro so the frame opens on the tool
+      frame.setAttribute('src', srcT);                         // document load — file:// safe
+      armLoadStop();                                           // clear the loader when the frame is ready
+      modal.hidden = false;
+      root.classList.add('cf-lock');                           // freeze background scroll
+      document.body.classList.add('cfmodal-open');
+      isOpen = true;
+      var x = modal.querySelector('.cfmodal__x');
+      if(x){ try{ x.focus({preventScroll:true}); }catch(e){ x.focus(); } }
+    }
+
+    function closeModal(){ if(window.cfLoadStop)cfLoadStop();
+      if(!isOpen) return;
+      modal.hidden = true;
+      frame.setAttribute('src','about:blank');                 // unload tool (release WebGL/audio)
+      root.classList.remove('cf-lock');
+      document.body.classList.remove('cfmodal-open');
+      isOpen = false;
+      if((window.pageYOffset || root.scrollTop || 0) !== savedY){ window.scrollTo(0, savedY); } // exact restore
+      if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){ lastFocus.focus(); } }
+    }
+
+    // Open: delegate clicks from any [data-modal] trigger; let modified clicks fall through
+    // to the native link so Ctrl/Cmd/middle-click still opens the standalone page in a new tab.
+    // On a phone the link is followed instead of framed: the tools have a full-screen mode that
+    // wants the real viewport (and the back button), which a lightbox on a small screen cannot give.
+    function phone(){ try{ return matchMedia('(max-width:820px)').matches || (matchMedia('(pointer:coarse)').matches && matchMedia('(max-height:520px)').matches); }catch(_){ return false; } }
+    document.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('[data-modal]') : null;
+      if(!t) return;
+      if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if(phone()){ var h = t.getAttribute('href') || t.getAttribute('data-modal'); if(h && h !== '#'){ e.preventDefault(); location.assign(h); } return; }   // same tab, so Back returns here
+      var src = t.getAttribute('href') || t.getAttribute('data-modal');
+      if(!src || src === '#') return;
+      e.preventDefault();
+      openModal(src, t.getAttribute('data-modal-title') || (t.textContent || '').trim());
+    });
+
+    // Close: the ✕ button and the scrim (both carry data-cfclose), plus Esc.
+    for(var i=0;i<closers.length;i++){ closers[i].addEventListener('click', function(e){ e.preventDefault(); closeModal(); }); }
+    document.addEventListener('keydown', function(e){
+      if(isOpen && (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27)){ e.preventDefault(); closeModal(); }
+    });
+  })();
+</script>
+<script>
+/* mobile drawer — same behaviour as the home page: hamburger opens, scrim or Esc closes,
+   any nav link closes it, and it is force-closed if the viewport grows past the breakpoint */
+(function(){
+  var side=document.querySelector('.cfside'), b=document.getElementById('cfburger'), sc=document.getElementById('cfscrim');
+  if(!side||!b||!sc)return;
+  side.id=side.id||'cfsidebar';
+  function set(o){side.classList.toggle('open',o);sc.classList.toggle('on',o);sc.hidden=!o;
+    b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';}
+  b.addEventListener('click',function(){set(!side.classList.contains('open'));});
+  sc.addEventListener('click',function(){set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  side.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  addEventListener('resize',function(){if(innerWidth>=1080)set(false);});
+})();
+</script>
+<script>
+  /* 220ms before it shows, 400ms minimum once shown: it never flashes on a cached
+     load and never appears at all if the frame is instant. */
+  (function(){
+    var el=document.getElementById('cfload'); if(!el) return;
+    var showAt=0,timer=null;
+    window.cfLoadStart=function(){ clearTimeout(timer); timer=setTimeout(function(){ el.classList.add('on'); showAt=Date.now(); },220); };
+    window.cfLoadStop=function(){ clearTimeout(timer);
+      var held=Date.now()-showAt, wait=(showAt&&held<400)?400-held:0;
+      setTimeout(function(){ el.classList.remove('on'); showAt=0; },wait); };
+  })();
+</script>
+
+<script>
+/* Clamp the long descriptions to four lines with a control to open them.
+   Done in script so that without JavaScript the text is simply all there:
+   nothing is hidden behind an interaction that might never be available. */
+(function(){
+  document.documentElement.classList.add('js');
+  var LIMIT = 320;
+  document.querySelectorAll('p.ab').forEach(function(p, i){
+    if ((p.textContent || '').trim().length <= LIMIT) return;
+    p.classList.add('clamped');
+    var id = p.id || ('ab-' + i); p.id = id;
+    var btn = document.createElement('button');
+    btn.className = 'abmore';
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id);
+    btn.textContent = 'Read more';
+    btn.addEventListener('click', function(){
+      var open = p.classList.toggle('clamped') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show less' : 'Read more';
+    });
+    p.insertAdjacentElement('afterend', btn);
+  });
+})();
+</script>
+<script src="../../assets/herobg.js" defer></script>
+<script>(function(){document.querySelectorAll(".langdd").forEach(function(d){var b=d.querySelector(".langbtn"),m=d.querySelector(".langmenu");if(!b||b.dataset.w)return;b.dataset.w=1;b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");});});document.addEventListener("click",function(){document.querySelectorAll(".langmenu").forEach(function(m){m.hidden=true;});});})();</script>
+</body>
+</html>

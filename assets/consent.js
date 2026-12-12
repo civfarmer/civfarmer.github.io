@@ -79,9 +79,14 @@ window.CF_GA_ID = window.CF_GA_ID || 'G-48E4YLWR81';
     if(bar||!CONFIGURED) return; css();
     bar=document.createElement('div');
     bar.className='cf-consent'; bar.id='cf-consent';
-    bar.setAttribute('role','region'); bar.setAttribute('aria-label','Cookie choice'); bar.setAttribute('aria-live','polite');
-    bar.innerHTML='<p>This site counts visits with Google Analytics only if you allow it. <a href="'+ROOT+'privacy.html">Privacy</a></p>'+
-      '<div class="acts"><button type="button" class="allow">Allow</button><button type="button" class="decline">Decline</button></div>';
+    var LG=(document.documentElement.getAttribute('lang')||'en').slice(0,2).toLowerCase();
+    var TX={en:['Cookie choice','This site counts visits with Google Analytics only if you allow it.','Privacy','Allow','Decline',''],
+            fr:['Choix des cookies','Ce site ne compte les visites avec Google Analytics que si vous l\u2019autorisez.','Protection des donn\u00e9es','Autoriser','Refuser','fr/'],
+            de:['Cookie-Auswahl','Diese Website z\u00e4hlt Besuche nur dann mit Google Analytics, wenn Sie es zulassen.','Datenschutz','Zulassen','Ablehnen','de/']};
+    var T=TX[LG]||TX.en;
+    bar.setAttribute('role','region'); bar.setAttribute('aria-label',T[0]); bar.setAttribute('aria-live','polite');
+    bar.innerHTML='<p>'+T[1]+' <a href="'+ROOT+T[5]+'privacy.html">'+T[2]+'</a></p>'+
+      '<div class="acts"><button type="button" class="allow">'+T[3]+'</button><button type="button" class="decline">'+T[4]+'</button></div>';
     bar.querySelector('.allow').addEventListener('click',function(){ write('granted'); hide(); grant(); });
     bar.querySelector('.decline').addEventListener('click',function(){ write('denied'); hide(); clearGaCookies(); });
     document.body.appendChild(bar);

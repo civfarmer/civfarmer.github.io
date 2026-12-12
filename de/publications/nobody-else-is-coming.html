@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='700' fill='%23d4b24c' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+<title>Nobody Else Is Coming – An Operator’s Playbook</title>
+<meta name="description" content="Nobody Else Is Coming: ein Praxishandbuch für Krise, Compliance und Kapital in Organisationen, die zu klein sind, um dafür eine eigene Abteilung zu haben. Christopher I. V. Farmer, erste Auflage, Oktober 2026.">
+<style>
+  :root{
+    --bg:#0b0f17; --bg2:#0e1420; --surface:#131b2a; --surface2:#182133;
+    --ink:#e9eef7; --ink2:#aab7cc; --muted:#7d8ba3; --line:#233145; --line2:#2c3d54;
+    --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f; --plat:#c9ced4;
+    --good:#43c59e; --warn:#e0a13a; --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+    --radius:14px; --measure:34em;
+    --font-display:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f1ec; --bg2:#ebe6dd; --surface:#ffffff; --surface2:#faf7f2;
+    --ink:#221e18; --ink2:#4c473e; --muted:#675f54; --line:#e7e1d6; --line2:#d9d2c5;
+    --accent:#0d5f57; --accent-ink:#0a463f; --gold:#836819; --gold-soft:#6f5714; --plat:#9aa2ac; --good:#0e7a52;
+    --shadow:0 18px 44px -24px rgba(15,30,60,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 700px at 82% -8%,rgba(67,179,166,.10),transparent 60%),var(--bg);
+    color:var(--ink);font-family:var(--font-body);line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent-ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  ::selection{background:color-mix(in oklab,var(--accent) 32%,transparent)}
+
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:11px clamp(16px,4vw,34px);background:color-mix(in oklab,var(--bg),transparent 8%);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink);min-width:0}
+  .crest{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(145deg,#0e7b6f,#0b655b);color:#fff;font-family:var(--font-display);font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+  .brand .nm{font-family:var(--font-display);font-weight:700;font-size:14.5px;line-height:1.05}
+  .brand .rl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .topacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 13px;border-radius:10px;font-weight:600;font-size:13px;
+    border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;transition:.16s;white-space:nowrap;font-family:var(--font-body)}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px);text-decoration:none}
+  .btn svg{width:16px;height:16px}
+  .btn.icon{padding:8px;width:36px}
+
+  /* Article */
+  main.wrap{max-width:calc(var(--measure) + 8rem);margin:0 auto;padding:clamp(26px,5vw,52px) clamp(18px,5vw,40px) 40px}
+  article.paper{max-width:var(--measure);margin:0 auto;font-size:18px;line-height:1.62;
+    font-family:var(--font-display)}
+  article.paper > *{max-width:var(--measure)}
+  .paper h1,.paper h2,.paper h3,.paper h4,.paper h5{font-family:var(--font-display);font-weight:600;line-height:1.18;color:var(--ink);letter-spacing:-.005em}
+  .paper h1{font-size:clamp(27px,4.4vw,40px);line-height:1.1;margin:0 0 .5rem;letter-spacing:-.015em}
+  .paper h2{font-size:clamp(20px,2.9vw,27px);margin:2.4rem 0 .9rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  .paper h3{font-size:clamp(17px,2.2vw,21px);margin:1.9rem 0 .7rem}
+  .paper h4{font-size:16px;margin:1.5rem 0 .5rem;color:var(--ink2)}
+  .paper p{margin:0 0 1.05rem}
+  .paper strong{color:var(--ink);font-weight:700}
+  .paper em{color:inherit}
+  /* Byline: first bold paragraph right after the title */
+  .paper h1 + p{font-size:1.06rem;color:var(--ink);margin-bottom:.4rem}
+  .paper h1 + p + p em{color:var(--muted);font-size:.92rem}
+  .paper ul,.paper ol{margin:0 0 1.1rem;padding-left:1.5rem}
+  .paper li{margin:.3rem 0}
+  .paper li::marker{color:var(--accent)}
+  .paper a{color:var(--accent-ink);border-bottom:1px solid color-mix(in oklab,var(--accent) 35%,transparent)}
+  .paper a:hover{border-bottom-color:var(--accent);text-decoration:none}
+  .paper hr{border:none;border-top:1px solid var(--line);margin:2rem 0}
+
+  /* Blockquote (scope notes) */
+  .paper blockquote{margin:1.4rem 0;padding:1rem 1.2rem;border:1px solid var(--line2);border-left:3px solid var(--plat);
+    border-radius:12px;background:color-mix(in oklab,var(--gold) 7%,var(--surface));color:var(--ink2)}
+  .paper blockquote p{margin:0 0 .6rem}
+  .paper blockquote p:last-child{margin-bottom:0}
+  .paper blockquote strong{color:var(--ink)}
+
+  /* Tables */
+  .paper .tablewrap{overflow-x:auto;margin:1.3rem 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .paper table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5}
+  .paper th,.paper td{text-align:left;padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .paper thead th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent-ink);background:color-mix(in oklab,var(--accent) 8%,var(--surface2));border-bottom:1px solid var(--line2)}
+  .paper tbody tr:last-child td{border-bottom:none}
+  .paper tbody tr:nth-child(even){background:color-mix(in oklab,var(--ink) 3%,transparent)}
+
+  /* Code */
+  .paper code{font-family:var(--font-mono);font-size:.88em;background:color-mix(in oklab,var(--accent) 10%,var(--surface));
+    border:1px solid var(--line);border-radius:5px;padding:.08em .38em;color:var(--accent-ink)}
+  .paper pre{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:1rem 1.15rem;overflow-x:auto;
+    margin:1.3rem 0;line-height:1.55}
+  .paper pre code{background:none;border:none;padding:0;color:var(--ink2);font-size:.86rem}
+
+  /* Mermaid figures */
+  .diagram-figure{margin:1.6rem 0;background:#f2efe9;border:1px solid var(--line2);border-radius:14px;padding:1.1rem 1rem .6rem;
+    box-shadow:var(--shadow);overflow-x:auto}
+  html[data-theme="light"] .diagram-figure{background:#fbfaf7}
+  .diagram-figure pre.mermaid{background:none;border:none;box-shadow:none;padding:0;margin:0;text-align:center;
+    color:#1c2530;font-family:var(--font-mono);font-size:.82rem;line-height:1.5;white-space:pre-wrap}
+  .diagram-figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .diagram-figure figcaption{margin-top:.7rem;text-align:center;font-family:var(--font-mono);font-size:.7rem;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+  /* Footnotes */
+  .paper .footnote{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink2)}
+  .paper .footnote hr{display:none}
+  .paper .footnote ol{padding-left:1.3rem}
+  .paper .footnote li{margin:.45rem 0}
+  .paper .footnote-backref{border-bottom:none;margin-left:.3rem}
+  .paper sup a.footnote-ref{border-bottom:none;color:var(--accent-ink);font-weight:600;padding:0 .05em}
+
+  /* Example deliverables (section #examples): thumbnail, kind, title, text version, link */
+  .paper .exlist{display:grid;gap:1rem;margin:1.2rem 0 1.5rem}
+  .paper .excard{display:grid;grid-template-columns:132px minmax(0,1fr);gap:1.1rem;align-items:start;padding:1rem;
+    border:1px solid var(--line2);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface),var(--surface2));
+    font-family:var(--font-body);font-size:15px;line-height:1.6}
+  .paper .excard .exthumb{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;line-height:0}
+  .paper .excard .exthumb img{display:block;width:100%;height:auto}
+  .paper .excard .exkind{margin:0 0 .3rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+  .paper .excard h3{margin:0 0 .45rem;font-size:1.12rem;line-height:1.3}
+  .paper .excard p{margin:0 0 .6rem;color:var(--ink2)}
+  .paper .excard p:last-child{margin-bottom:0}
+  .paper .excard .exopen{font-weight:600}
+  @media(max-width:520px){.paper .excard{grid-template-columns:88px minmax(0,1fr);gap:.8rem;padding:.85rem;font-size:14.5px}}
+  /* below 1080px the sticky top bar (two rows on a phone) would cover a heading reached by its #anchor */
+  @media(max-width:1079.98px){.paper h2[id]{scroll-margin-top:124px}}
+
+  /* TOC (if [TOC] used) */
+  .paper .toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.2rem;margin:1.4rem 0;font-size:.95rem}
+  .paper .toc > ul{margin:0}
+
+  footer.paperfoot{max-width:var(--measure);margin:3rem auto 0;padding-top:1.3rem;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+  footer.paperfoot a{color:var(--ink2)}
+  footer.paperfoot .mono{font-family:var(--font-mono)}
+
+  .pubnav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:9px clamp(18px,4vw,40px);
+    background:color-mix(in oklab,var(--bg2),transparent 20%);border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  .pubnav a{color:var(--ink2);padding:4px 0;border-bottom:2px solid transparent;text-decoration:none}
+  .pubnav a:hover{color:var(--ink)}
+  .pubnav a[aria-current="page"]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+
+  .cfside{display:none}
+  @media(min-width:1080px){
+    body{padding-left:264px}
+    .pubnav{display:none}
+    .cfside{position:fixed;left:0;top:0;bottom:0;width:264px;z-index:30;display:flex;flex-direction:column;gap:18px;
+      padding:24px 20px;background:linear-gradient(180deg,color-mix(in oklab,var(--bg2) 86%,transparent),color-mix(in oklab,var(--bg) 86%,transparent));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+    .top{display:none}   /* the sidebar carries the brand, the way home and the theme switch, exactly as on the home page */
+    .cfside::-webkit-scrollbar{display:none}   /* it can still scroll on a short window, without a bar down the middle of the page */
+  }
+  .cfside .cfbrand{display:flex;align-items:center;gap:12px}
+  .cfside .cfbrand img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid var(--accent)}
+  .cfside .cfbrand .nm{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--ink);line-height:1.05}
+  .cfside .cfbrand .rl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;line-height:1.6}
+  .cfside nav{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+  .cfside nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--ink2);font-size:14px;font-weight:500;border:1px solid transparent;text-decoration:none}
+  .cfside nav a svg{width:18px;height:18px;flex:0 0 auto}
+  .cfside nav a:hover{background:var(--surface);color:var(--ink)}
+  .cfside nav a.on{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .cfside .cffoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .cfside .cfavail{font-size:12px;color:var(--ink2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+  .cfside .cfdot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);flex:0 0 auto;margin-top:4px}
+  .cfside .cfbtns{display:flex;gap:8px}
+  .cfside .cfcv{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;
+    background:linear-gradient(145deg,var(--accent),var(--accent-ink));border:1px solid transparent;color:#fff;text-decoration:none}
+  html[data-theme="dark"] .cfside .cfcv{background:linear-gradient(145deg,#0e7b6f,#0b655b)}
+  .cfside .cfcv:hover{filter:brightness(1.08)}
+  .cfside .cftheme{width:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer}
+  .cfside .cftheme svg{width:16px;height:16px}
+
+  /* Print — force black-on-white. The site defaults to the dark theme and browsers
+     drop background colours when printing, so without this the page prints pale
+     grey text on white. These pages are printed to be taken into meetings. */
+  @media print{
+    :root,html[data-theme="dark"],html[data-theme="light"]{--bg:#fff;--bg2:#fff;--surface:#fff;--surface2:#fff;--card:#fff;--line:#bbb;--line2:#bbb;--ink:#000;--ink2:#1e1e1e;--mut:#3a3a3a;--muted:#3a3a3a;--accent:#0b5a52;--gold:#6f5714}
+    body{background:#fff!important;color:#000!important}
+    .side,.topbar,.scrim,.skip,.skyline-canvas,.cf-field,.viewer,.sheet,.cfmodal,.cftop,.cfscrim,.cfside,.menutgl,nav.main{display:none!important}
+    a{color:#000;text-decoration:underline}
+    .card,.paper,figure{border-color:#bbb!important;background:#fff!important;break-inside:avoid}
+    h1,h2,h3{color:#000!important;break-after:avoid}
+    .chip,.venue{border-color:#999!important;color:#222!important}
+    svg text{fill:#000!important} svg rect{fill:#fff!important;stroke:#666!important}
+    .edge{stroke:#666!important}
+  }
+  /* sidebar: the menu scrolls inside itself so the CV and theme buttons are always reachable */
+  .cfside nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;margin-right:-10px;padding-right:10px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);transition:scrollbar-color .3s}
+  .cfside nav:hover,.cfside nav:focus-within{scrollbar-color:var(--accent) transparent}
+  .cfside nav::-webkit-scrollbar{width:4px} .cfside nav::-webkit-scrollbar-track{background:transparent}
+  .cfside nav::-webkit-scrollbar-thumb{background:transparent;border-radius:4px} .cfside nav:hover::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--plat))}
+  .cfside .cffoot{flex:0 0 auto;margin-top:0}
+
+  .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+</style>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <link rel="stylesheet" href="../../assets/chrome.css">
+  <script defer src="../../assets/chrome.js"></script>
+  <script defer src="../../assets/consent.js"></script>
+<script>/* Respect the operating system's choice before first paint. Without this a deep
+   link from a submission email always lands on dark navy whatever the reader prefers,
+   and a returning visitor sees a dark-to-light flash. */
+(function(){try{var s=localStorage.getItem('cf-theme');
+if(!s)s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Nobody Else Is Coming", "alternativeHeadline": "An Operator’s Playbook for Crisis, Compliance and Capital", "author": {"@type": "Person", "@id": "https://civfarmer.github.io/#person", "name": "Christopher I. V. Farmer", "url": "https://civfarmer.github.io/"}, "bookEdition": "First edition", "dateCreated": "2026-10-16", "dateModified": "2026-12-05", "inLanguage":"de", "numberOfPages": 75, "genre": "Practitioner handbook", "license": "https://creativecommons.org/licenses/by-nc/4.0/", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.24864664", "url": "https://doi.org/10.5281/zenodo.24864664"}, "sameAs": "https://doi.org/10.5281/zenodo.24864664", "url":"https://civfarmer.github.io/de/publications/nobody-else-is-coming.html", "encoding": {"@type": "MediaObject", "contentUrl": "https://civfarmer.github.io/publications/manuscripts/nobody-else-is-coming-first-edition.pdf", "encodingFormat": "application/pdf"}, "keywords": ["crisis governance", "charity insolvency", "creditor duty", "thirteen-week cash flow", "compliance management", "funding assurance", "data protection", "project finance", "solar", "Philippines"]}</script>
+<link rel="canonical" href="https://civfarmer.github.io/de/publications/nobody-else-is-coming.html">
+<link rel="alternate" hreflang="en" href="https://civfarmer.github.io/publications/nobody-else-is-coming.html">
+<link rel="alternate" hreflang="fr" href="https://civfarmer.github.io/fr/publications/nobody-else-is-coming.html">
+<link rel="alternate" hreflang="de" href="https://civfarmer.github.io/de/publications/nobody-else-is-coming.html">
+<link rel="alternate" hreflang="x-default" href="https://civfarmer.github.io/publications/nobody-else-is-coming.html">
+<meta property="og:title" content="Nobody Else Is Coming – An Operator’s Playbook">
+<meta property="og:description" content="Nobody Else Is Coming: ein Praxishandbuch für Krise, Compliance und Kapital in Organisationen, die zu klein sind, um dafür eine eigene Abteilung zu haben. Christopher I. V. Farmer, erste Auflage, Oktober 2026.">
+<meta property="og:url" content="https://civfarmer.github.io/de/publications/nobody-else-is-coming.html">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Publications","item":"https://civfarmer.github.io/publications/index.html"},{"@type":"ListItem","position":3,"name":"Nobody Else Is Coming","item":"https://civfarmer.github.io/publications/nobody-else-is-coming.html"}]}</script>
+</head>
+<body>
+<div class="langdd sub"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprache: Deutsch"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>DE</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-sub" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../../publications/nobody-else-is-coming.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="false" data-lang="fr"><a href="../../fr/publications/nobody-else-is-coming.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="true" data-lang="de"><a href="#" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
+  <aside class="cfside" aria-label="Website-Navigation">
+    <div class="cfbrand">
+      <img src="../../assets/img/profile-still-160.webp" alt="Christopher Farmer">
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Berater für KI-Governance und Systementwickler, juristisch ausgebildet</div></div>
+    </div>
+    <nav>
+      <a href="../index.html#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Übersicht</span></a>
+      <a href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projekte</span></a>
+      <a href="../case-studies/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h7z"/></svg><span>Fallstudien</span></a>
+      <a href="../index.html#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Erfahrung</span></a>
+      <a href="../index.html#warroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Krisenhandbuch</span></a>
+      <a href="../index.html#expertise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 3.3 1-6.1L3 8.9 9 8z"/></svg><span>Expertise</span></a>
+      <a href="../index.html#credentials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span>Qualifikationen</span></a>
+      <a href="../briefings/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 17h3"/></svg><span>Briefings</span></a>
+      <a href="index.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l4 4v12H4z"/><path d="M14 4v4h4"/><path d="M8 13h6M8 17h6"/></svg><span>Publikationen</span></a>
+      <a href="research-lab.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v7L5 20h14l-5-10V3"/><path d="M8 15h8"/></svg><span>Forschungslabor</span></a>
+      <a href="../index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Kontakt</span></a>
+    </nav>
+    <div class="cffoot">
+      <div class="cfbtns">
+        <a class="cfcv" href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> CV</a>
+        <button class="cftheme" onclick="document.getElementById('theme')?document.getElementById('theme').click():(function(){var h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('cf-theme',n)}catch(e){}})()" title="Farbschema wechseln" aria-label="Farbschema wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="top">
+    <a class="brand" href="index.html" aria-label="Zurück zu den Publikationen">
+      <div class="crest">CF</div>
+      <div><div class="nm">Christopher Farmer</div><div class="rl">Publikationen</div></div>
+    </a>
+    <div class="topacts">
+      <a class="btn" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 18l-6-6 6-6"/></svg>
+        Zurück zu den Publikationen
+      </a>
+      <button class="btn icon" id="theme" title="Hell / Dunkel umschalten" aria-label="Zwischen hellem und dunklem Farbschema wechseln">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+<nav class="pubnav" aria-label="Website">
+  <a href="../index.html#overview">Übersicht</a>
+  <a href="../index.html#projects">Projekte</a>
+  <a href="../case-studies/index.html">Fallstudien</a>
+  <a href="../index.html#experience">Erfahrung</a>
+  <a href="../index.html#warroom">Krisenhandbuch</a>
+  <a href="../index.html#expertise">Expertise</a>
+  <a href="../index.html#credentials">Qualifikationen</a>
+  <a href="../briefings/index.html">Briefings</a>
+  <a href="index.html" aria-current="page">Publikationen</a>
+  <a href="research-lab.html">Forschungslabor</a>
+  <a href="../index.html#contact">Kontakt</a>
+</nav>
+
+  <main class="wrap">
+    <article class="paper">
+<h1 id="nobody-else-is-coming">Nobody Else Is Coming</h1>
+<p><strong>Ein Praxishandbuch für Krise, Compliance und Kapital in Organisationen, die zu klein sind, um dafür eine eigene Abteilung zu haben</strong></p>
+<p><em>Christopher I. V. Farmer &middot; Erste Auflage, Oktober 2026 &middot; Praxishandbuch, 75 Seiten &middot; <a href="https://doi.org/10.5281/zenodo.24864664">doi:10.5281/zenodo.24864664</a></em></p>
+<p><a href="../../publications/manuscripts/nobody-else-is-coming-first-edition.pdf" target="_blank" rel="noopener">Buch lesen (PDF, 75 Seiten)</a></p>
+<h2 id="what-it-is">Worum es geht</h2>
+<p>Ein Handbuch für die Person, die den Anruf bekommt. Nicht den Anruf, in dem es heisst: „Wir haben ein Governance-Problem.“ Das sagt niemand. Sondern den, in dem es heisst: „Könnten Sie sich etwas ansehen?“ Dieses Etwas entpuppt sich als gemeinnützige Organisation, die in sechs Wochen die Löhne nicht mehr zahlen kann, oder als Fördermittelprüfung, die finden wird, wonach niemand gesucht hat, oder als Gründer, der im Begriff ist, mehr als die Hälfte eines auf zwanzig Jahre angelegten Vermögenswerts zu verkaufen, um ein Problem zu lösen, das ein oder zwei Jahre dauert.</p>
+<p>In einer grossen Organisation sind das drei verschiedene Abteilungen. In den Organisationen, von denen dieses Buch handelt – gemeinnützige Organisationen, Community Interest Companies, Bildungsanbieter, inhabergeführte Unternehmen, Projekte mit einem einzigen Vermögenswert –, sind sie eine einzige Person, und eine Zeit lang sind Sie diese Person. Das Buch handelt davon, wie man ein Problem übernimmt, das niemandem gehört, es durch Recht, Geld, Menschen und Betrieb trägt, ohne eines davon fallen zu lassen, und etwas hinterlässt, das auch dann noch funktioniert, wenn man gegangen ist.</p>
+<p>Es ist vom Stuhl des operativ Verantwortlichen aus geschrieben, nicht von dem des Beraters. Ein Berater liefert eine Einschätzung; ein operativ Verantwortlicher liefert einen Entscheid, eine Kontrolle und eine Dokumentation und ist noch im Raum, wenn sich der Entscheid als falsch herausstellt.</p>
+<h2 id="contents">Was darin steht</h2>
+<h3>Teil I – Die Methode</h3>
+<ol>
+<li><strong>Der Anruf.</strong> Die fünf Fragen, das Mandatsschreiben, die eigene Stellung des operativ Verantwortlichen – Haftung, Versicherung, Bezahlung – und das Neinsagen.</li>
+<li><strong>Die ersten zweiundsiebzig Stunden.</strong> Liquidität, Recht, Menschen, Reputation, in dieser Reihenfolge; die Woche, in der die Kontrollen am schwächsten sind; der wöchentliche Zahlungsplan.</li>
+<li><strong>Diagnose.</strong> Um welche Art von Situation es sich handelt, wie man die ganze Organisation liest, der entscheidende Engpass, die drei Risiken und die frühen Erfolge.</li>
+<li><strong>Governance, die in der Praxis funktioniert.</strong> Sitzungsrhythmus, der verunsicherte Vorstand, delegierte Befugnisse mit Ablaufdatum, Interessenkonflikte sowie Gründer, Familien und ehrenamtliche Vorstände.</li>
+<li><strong>Kontrollen, die eine Prüfung überstehen.</strong> Was eine Kontrolle ist, die Gestaltungsregeln, Nachweisdossiers, Aufbewahrung und Kontinuität.</li>
+<li><strong>Menschen.</strong> Das Team, das man übernimmt, Hilfe innert achtundvierzig Stunden, Widerstand, die Politik des Aussenstehenden und ein Stellenabbau, der nicht nur rechtmässig, sondern auch menschlich ist.</li>
+<li><strong>Aufsichtsbehörden, Geldgeber und Geld.</strong> Keine Überraschungen – und was zu tun ist, wenn die Aufsichtsbehörde kein Partner ist.</li>
+<li><strong>Es kommt sonst niemand.</strong> Urteilsvermögen, Netzwerk und Grenzen des operativ Verantwortlichen.</li>
+<li><strong>Verankern und gehen.</strong></li>
+</ol>
+<h3>Teil II – Drei Themenfelder, jedes mit einem Fallbeispiel</h3>
+<ol start="10">
+<li><strong>Krise und Liquidität.</strong> Die Pflicht gegenüber den Gläubigern nach <em>Sequana</em>, Wrongful Trading, das Moratorium, zweckgebundene Mittel und schwerwiegende Vorfälle (serious incidents); die Dreizehn-Wochen-Liquiditätsplanung, das Schliessen der Lücke, der Entscheidungsbaum, die Gläubiger nach Klassen, Pensionsverpflichtungen und Ausstiege. <em>Fall: eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam.</em></li>
+<li><strong>Compliance-Architektur.</strong> Kultur, die regulatorische Landkarte, die Pflichten-Pipeline, KI, der Nachweis der Fördermittelverwendung, Datenschutz nach dem Data (Use and Access) Act 2025, der Schutz gefährdeter Personen (Safeguarding) und Meldewege (Speak-up). <em>Fall: ein Anbieter mit vier Wochen Zeit, um zu belegen, was er geleistet hat.</em></li>
+<li><strong>Kapital und Struktur.</strong> Venture oder Anlageobjekt, die drei Zahlen hinter einer technischen Behauptung, die Projektgesellschaft und der Pachtvertrag, die Risikotabelle, die Bemessung des Fremdkapitals, eine Auswahl an Finanzierungswegen für ein kleines Projekt und Integrität als Finanzierungsbedingung, mit den Philippinen als Beispielrechtsordnung. <em>Fall: ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen.</em></li>
+</ol>
+<h3>Anhänge</h3>
+<p>Checklisten, die dafür gemacht sind, im entscheidenden Moment laut vorgelesen zu werden; achtzehn Vorlagen; datierte regulatorische Landkarten für eine gemeinnützige Organisation in Schwierigkeiten, einen geförderten Bildungsanbieter und ein kleines Solarprojekt; eine Leseliste, die sagt, was jedes der Standardwerke besser abdeckt als dieses Buch; und ein Glossar.</p>
+<blockquote>
+<p><strong>Die Fallbeispiele sind Veranschaulichungen, keine Akten.</strong> Die Organisationen, Zahlen und Personen darin sind erfunden, und kein Fall ist das Porträt einer bestimmten Organisation, ob genannt oder ungenannt – auch nicht jener, für die der Autor gearbeitet hat, in deren Leitungsorganen er sass oder die er beraten hat. Jeder zeigt die Methode in der Anwendung, mit einer falschen Abzweigung, einem Dilemma, das die Methode nicht aufgelöst hat, und dem, was es gekostet hat. Das Recht, die Aufsichtsbehörden, die Leitlinien und die Berechnungen darin sind echt und mit Quellen belegt.</p>
+</blockquote>
+<h2 id="cases">Die drei Fallbeispiele als Fallstudien</h2>
+<p>Jedes Kapitel von Teil II endet mit einem Fallbeispiel. Die drei sind hier als sechsseitige Fallstudien aufbereitet: der Anruf, die Diagnose, die dreizehn Wochen oder die vier, die falsche Abzweigung, das Dilemma, das die Methode nicht aufgelöst hat, und die Konturen des Ergebnisses, die Zahlen als Diagramme dargestellt. Es sind Veranschaulichungen, keine Akten: Organisationen, Zahlen und Personen sind erfunden, und jede Fallstudie verlinkt auf das Kapitel, aus dem sie stammt.</p>
+<div class="exlist">
+<article class="excard">
+<a class="exthumb" href="cases/charity-that-lost-its-forecast.html" tabindex="-1" aria-hidden="true"><img src="../../publications/cases/charity-that-lost-its-forecast.webp" alt="" width="640" height="926" loading="lazy" decoding="async"></a>
+<div class="exbody">
+<p class="exkind">Fallbeispiel &middot; Kapitel 10, Krise und Liquidität &middot; 6 Seiten</p>
+<h3>Eine gemeinnützige Organisation, der die Liquiditätsplanung abhandenkam</h3>
+<p>Eine gemeinnützige Gesellschaft ohne Liquiditätsplanung, mit einer Finanzleiterin, die gekündigt hat, und Löhnen, die in sechzehn Tagen fällig sind: dreizehn Wochen bis zur unterzeichneten Fortführungsannahme.</p>
+<p class="exopen"><a href="cases/charity-that-lost-its-forecast.html">Fallstudie öffnen</a> &middot; <a href="../../publications/cases/charity-that-lost-its-forecast.pdf">PDF</a></p>
+</div>
+</article>
+<article class="excard">
+<a class="exthumb" href="cases/four-weeks-to-prove-what-it-delivered.html" tabindex="-1" aria-hidden="true"><img src="../../publications/cases/four-weeks-to-prove-what-it-delivered.webp" alt="" width="640" height="926" loading="lazy" decoding="async"></a>
+<div class="exbody">
+<p class="exkind">Fallbeispiel &middot; Kapitel 11, Compliance-Architektur &middot; 6 Seiten</p>
+<h3>Vier Wochen, um zu belegen, was geleistet wurde</h3>
+<p>Ein Bildungsanbieter, dem eine Prüfung der Fördermittelverwendung mit vier Wochen Vorlauf angekündigt wird, während ein Drittel seiner Lernenden von Subunternehmern unterrichtet wird und niemand für deren Nachweise zuständig ist.</p>
+<p class="exopen"><a href="cases/four-weeks-to-prove-what-it-delivered.html">Fallstudie öffnen</a> &middot; <a href="../../publications/cases/four-weeks-to-prove-what-it-delivered.pdf">PDF</a></p>
+</div>
+</article>
+<article class="excard">
+<a class="exthumb" href="cases/founder-who-nearly-sold-the-plant.html" tabindex="-1" aria-hidden="true"><img src="../../publications/cases/founder-who-nearly-sold-the-plant.webp" alt="" width="640" height="926" loading="lazy" decoding="async"></a>
+<div class="exbody">
+<p class="exkind">Fallbeispiel &middot; Kapitel 12, Kapital und Struktur &middot; 6 Seiten</p>
+<h3>Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen</h3>
+<p>Ein 3-MW-Solarprojekt in Mindanao, ein Venture-Fonds, der USD 3,4 Millionen für 55 Prozent bietet, und die Frage, die alles Weitere entscheidet: Venture oder Anlageobjekt?</p>
+<p class="exopen"><a href="cases/founder-who-nearly-sold-the-plant.html">Fallstudie öffnen</a> &middot; <a href="../../publications/cases/founder-who-nearly-sold-the-plant.pdf">PDF</a></p>
+</div>
+</article>
+</div>
+<h2 id="examples">Wie die Arbeitsergebnisse aussehen</h2>
+<p>Drei Beispiele für Arbeitsergebnisse, wie sie die Methode hervorbringt, begleitend zum Buch veröffentlicht. Es sind nicht die Fallbeispiele des Buchs: Das erste ist eine Simulation, das zweite gibt Kontrollen wieder, die der Autor betrieben hat, mit geschwärzten vertraulichen Angaben, und das dritte ist ein durchgearbeitetes Beispiel ohne Kunden- und Ortsnamen. Jedes PDF ist ein Abbild der gedruckten Seite ohne Textebene; die Beschreibung daneben dient deshalb als sein Text.</p>
+<div class="exlist">
+<article class="excard">
+<a class="exthumb" href="../../publications/examples/example-charity-crisis-intervention.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../../publications/examples/example-charity-crisis-intervention.webp" alt="" width="640" height="926" loading="lazy" decoding="async"></a>
+<div class="exbody">
+<p class="exkind">Simuliertes Fallbeispiel &middot; 7 Seiten</p>
+<h3>Insolvency Avoidance and Crisis Intervention</h3>
+<p>Ein simuliertes Fallbeispiel eines Plans zur Insolvenzvermeidung und Krisenintervention für eine gemeinnützige Organisation, die nach dem plötzlichen Abgang zweier Mitglieder der Geschäftsleitung vor einem strukturellen Defizit von &pound;450k steht. Die Organisation und sämtliche Zahlen darin sind erfunden. Auf sieben Seiten zeigt es die rechtlichen Pflichten der Trustees auf und legt die Notfall-Governance, die internen Kontrollen, einen Liquiditätsplan über dreizehn Wochen, die Optionenbewertung des Vorstands und die im Nachhinein gezogenen Lehren dar.</p>
+<p class="exopen"><a href="../../publications/examples/example-charity-crisis-intervention.pdf" target="_blank" rel="noopener">PDF öffnen (7 Seiten, 4,9 MB)</a></p>
+</div>
+</article>
+<article class="excard">
+<a class="exthumb" href="../../publications/examples/example-operating-model-red-spark.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../../publications/examples/example-operating-model-red-spark.webp" alt="" width="640" height="926" loading="lazy" decoding="async"></a>
+<div class="exbody">
+<p class="exkind">Echte Kontrollen, geschwärzt &middot; 4 Seiten</p>
+<h3>Red Spark Learning C.I.C. &mdash; Operational Scaling: Portfolio Brief</h3>
+<p>Eine Darstellung der Dokumentation der Compliance- und Betriebskontrollen, die der Autor als Direktor und Leiter Recht und Compliance bei Red Spark Learning C.I.C. in den Jahren 2018&ndash;2025 betrieben hat (eingetragener Direktor – statutory director – ab Juli 2021): Risikokontrollen für acht Standorte beim Wechsel zum Fernunterricht, Nachweis der Fördermittelverwendung, Schutz gefährdeter Personen (Safeguarding), Datenschutz sowie die Nachweise und Ergebnisse, die jede Kontrolle hervorgebracht hat. Es ist keine Simulation: Die Zahlen sind echt, vertrauliche Angaben sind geschwärzt.</p>
+<p class="exopen"><a href="../../publications/examples/example-operating-model-red-spark.pdf" target="_blank" rel="noopener">PDF öffnen (4 Seiten, 2,5 MB)</a></p>
+</div>
+</article>
+<article class="excard">
+<a class="exthumb" href="../../publications/examples/example-solar-project-finance.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../../publications/examples/example-solar-project-finance.webp" alt="" width="640" height="926" loading="lazy" decoding="async"></a>
+<div class="exbody">
+<p class="exkind">Fallbeispiel, Namen entfernt &middot; 5 Seiten</p>
+<h3>Project Finance and Structuring Advisory: a utility-scale solar project</h3>
+<p>Ein Fallbeispiel einer Beratung zu Projektfinanzierung und Strukturierung für ein Solarprojekt im Kraftwerksmassstab in einer philippinischen Inselprovinz, das für eine erste Phase USD&nbsp;2&nbsp;Millionen beschafft; Kunden- und Ortsnamen sind entfernt. Auf fünf Seiten bringt es die technischen Angaben auf eine vergleichbare Basis (Kapazitätsfaktor statt „Wirkungsgrad“) und legt die finanzielle Ausgangslage, die Regeln zu ausländischem Eigentum und zur Landpacht, die Projektgesellschaft und das Vertragsgefüge, Finanzierungswege jenseits von Risikokapital und die Integritätsprüfungen dar, die Kreditgeber erwarten werden.</p>
+<p class="exopen"><a href="../../publications/examples/example-solar-project-finance.pdf" target="_blank" rel="noopener">PDF öffnen (5 Seiten, 2,4 MB)</a></p>
+</div>
+</article>
+</div>
+<h2 id="status">Status</h2>
+<p>Unabhängiges Praxishandbuch; graue Literatur. Recht und Leitlinien sind mit Stand 16. Oktober 2026 wiedergegeben, samt den jeweiligen Erlassen und deren Datum, für England und Wales sowie, in Kapitel 12, für die Philippinen. Nichts darin ist Rechts-, Finanz- oder Anlageberatung. Lizenz: Creative Commons Namensnennung&ndash;Nicht-kommerziell 4.0 International (CC BY-NC 4.0): Sie dürfen es, einschliesslich der Vorlagen, für nicht kommerzielle Zwecke teilen und bearbeiten, mit Namensnennung.</p>
+<h2 id="cite">Zitiervorschlag</h2>
+<p>Farmer, C. I. V. (2026). <em>Nobody Else Is Coming: An Operator’s Playbook for Crisis, Compliance and Capital</em> (erste Auflage). Zenodo. <a href="https://doi.org/10.5281/zenodo.24864664">https://doi.org/10.5281/zenodo.24864664</a></p>
+<hr>
+<p>&mdash; <em>Christopher I. V. Farmer &middot; civfarmer@gmail.com</em></p>
+</article>
+    <footer class="paperfoot">
+      <span>&copy; <span id="yr">2026</span> Christopher I. V. Farmer</span>
+      <span>&middot;</span>
+      <a href="index.html">Zurück zu den Publikationen</a>
+      <span>&middot;</span>
+      <a href="../../docs/CV-Christopher-Farmer.pdf" target="_blank" rel="noopener">CV</a>
+      <span>&middot;</span>
+      <a href="../privacy.html">Datenschutz</a>
+      <span>&middot;</span>
+      <span class="mono">Praxishandbuch &ndash; erste Auflage &middot; keine Rechtsberatung</span>
+    </footer>
+  </main>
+
+<script>
+  (function(){
+    var root=document.documentElement, KEY='cf-theme';
+    try{ var s=localStorage.getItem(KEY); if(s){ root.setAttribute('data-theme', s); } }catch(e){}
+    var btn=document.getElementById('theme');
+    if(btn){ btn.addEventListener('click', function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem(KEY, next); }catch(e){}
+    }); }
+    var yr=document.getElementById('yr'); if(yr){ yr.textContent=String(new Date().getFullYear()); }
+  })();
+</script>
+
+<script>(function(){document.querySelectorAll(".langdd").forEach(function(d){var b=d.querySelector(".langbtn"),m=d.querySelector(".langmenu");if(!b||b.dataset.w)return;b.dataset.w=1;b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");});});document.addEventListener("click",function(){document.querySelectorAll(".langmenu").forEach(function(m){m.hidden=true;});});})();</script>
+</body>
+</html>

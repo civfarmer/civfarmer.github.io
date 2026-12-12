@@ -119,6 +119,13 @@ Independent research on space systems, robotics and space law, with interactive 
 - Interactive: slew-time / dipole tradeoff — https://civfarmer.github.io/projects/slew-tradeoff/index.html
 - Interactive: evidence-gate sequence — https://civfarmer.github.io/projects/evidence-gates/index.html
 
+## Languages
+
+- English (original): https://civfarmer.github.io/
+- Français: https://civfarmer.github.io/fr/
+- Deutsch: https://civfarmer.github.io/de/
+- The papers, PDFs and the tools' own screens are in English in all three.
+
 ## Contact
 
 - Email: civfarmer@gmail.com

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une organisation caritative qui a perdu sa prévision — cas pratique</title>
+<meta name="description" content="Cas pratique tiré de Nobody Else Is Coming, chapitre 10 : une organisation caritative constituée en société, sans prévision de trésorerie, dont la responsable financière démissionne et dont la paie tombe dans seize jours. Treize semaines entre l’appel et des comptes signés selon le principe de continuité d’exploitation. Une illustration : l’organisation, ses chiffres et ses protagonistes sont inventés.">
+<meta name="author" content="Christopher I. V. Farmer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='700' fill='%2343b3a6' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;src:url('../../../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;src:url('../../../assets/fonts/source-serif-4-latin-400-italic.woff2') format('woff2')}
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;src:url('../../../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2')}
+  @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;src:url('../../../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('../../../assets/fonts/inter-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('../../../assets/fonts/inter-latin-600-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('../../../assets/fonts/inter-latin-700-normal.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;src:url('../../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2')}
+  :root{--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+    --ink:#1c1a17;--ink2:#46423b;--muted:#6f685d;--line:#e3ddd2;--line2:#cfc7b9;--paper:#fff;--tint:#e7f1ee;
+    --acc:#0f6b5e;--acc2:#0b534a;--s1:#138c7c;--s2:#c47d10;--good:#0e7a52;--warn:#b7791f;--serious:#b23a3a}
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;font-family:var(--sans);color:var(--ink);font-size:10.1pt;line-height:1.48;-webkit-font-smoothing:antialiased}
+  p{margin:0 0 7pt}
+  a{color:var(--acc2)}
+  
+  body{background:#e9e5de;padding:0 0 48px}
+  .webbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:10px clamp(14px,3vw,28px);background:#1b1916;color:#f3efe7;font-size:13px}
+  .webbar a{color:#f3efe7;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #4a453d;border-radius:9px}
+  .webbar a:hover{border-color:#bdb3a2}
+  .webbar .wb-title{font-family:var(--serif);font-size:15px;font-weight:600}
+  .webbar .wb-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .webbar svg{width:15px;height:15px}
+  .page{width:min(100%,210mm);margin:18px auto 0;padding:clamp(18px,4vw,15mm) clamp(16px,4.5vw,17mm) clamp(16px,3vw,13mm);
+    background:#fff;box-shadow:0 10px 30px -18px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column;min-height:auto}
+  @media print{body{background:#fff;padding:0}.webbar{display:none}.page{box-shadow:none;margin:0;width:210mm;height:297mm;page-break-after:always;break-after:page}}
+
+  .page.cover{padding:0}
+  .run{display:flex;justify-content:space-between;align-items:baseline;gap:12px;white-space:nowrap;font-family:var(--mono);font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:6pt;margin-bottom:12pt}
+  .run b{color:var(--acc2);font-weight:400}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:7.2pt;letter-spacing:.04em;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:6pt}
+  .foot .pn{color:var(--ink2)}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;color:var(--ink);letter-spacing:-.005em}
+  h2{font-size:19pt;margin:0 0 8pt}
+  h3{font-size:12.5pt;margin:12pt 0 5pt;color:var(--acc2)}
+  h4{font-family:var(--sans);font-size:9.6pt;font-weight:700;margin:0 0 3pt;color:var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:7.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);margin-bottom:5pt}
+  .lede{font-family:var(--serif);font-size:12pt;line-height:1.42;color:var(--ink2);margin:0 0 10pt}
+  .sec{margin-bottom:11pt}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14pt}
+  .two.wide{grid-template-columns:1.35fr 1fr}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;margin:6pt 0 10pt}
+  .tiles.three{grid-template-columns:repeat(3,1fr)}
+  .tile{border:1px solid var(--line);border-radius:7pt;padding:8pt 9pt;background:#fff}
+  .tile .lab{font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3pt}
+  .tile .val{font-family:var(--sans);font-weight:600;font-size:17pt;line-height:1.1;color:var(--ink)}
+  .tile .val small{font-size:9.5pt;font-weight:600;color:var(--ink2);margin-left:2pt}
+  .tile .note{font-size:8.4pt;color:var(--ink2);margin-top:3pt;line-height:1.35}
+  .tile.acc{background:var(--tint);border-color:transparent}
+  .panel{background:var(--tint);border-radius:8pt;padding:10pt 12pt;margin:0 0 10pt}
+  .panel h4{color:var(--acc2)}
+  .callout{border-left:3pt solid var(--acc);padding:6pt 0 4pt 10pt;margin:0 0 10pt}
+  .callout.bad{border-left-color:var(--serious)}
+  .callout.gold{border-left-color:var(--warn)}
+  .callout.good{border-left-color:var(--good)}
+  .callout .tag{font-family:var(--mono);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5pt;margin-bottom:3pt;color:var(--muted)}
+  .callout.bad .tag{color:var(--serious)} .callout.gold .tag{color:var(--warn)} .callout.good .tag{color:var(--good)}
+  .callout .tag svg{width:10pt;height:10pt}
+  .callout p{margin:0 0 4pt;font-size:9.4pt}
+  .callout p:last-child{margin:0}
+  .quote{font-family:var(--serif);font-size:13pt;line-height:1.35;color:var(--ink);margin:0 0 8pt}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{position:relative;padding-left:14pt;margin:0 0 3.5pt;font-size:9.5pt}
+  ul.clean li::before{content:'';position:absolute;left:0;top:7pt;width:6pt;height:6pt;border-radius:50%;background:var(--acc)}
+  ul.check li::before{width:7pt;height:7pt;border-radius:2pt;background:var(--good)}
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+  ol.steps li{counter-increment:s;position:relative;padding-left:22pt;margin:0 0 5pt;font-size:9.5pt}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:1pt;width:15pt;height:15pt;border-radius:50%;background:var(--acc);color:#fff;font-family:var(--mono);font-size:8pt;display:grid;place-items:center}
+  table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:4pt 0 10pt}
+  th{text-align:left;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);background:var(--tint);padding:5pt 7pt;border-bottom:1px solid var(--line2)}
+  td{padding:5pt 7pt;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+  td.k{font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:1px solid var(--line2)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;padding:2pt 6pt;border-radius:4pt;background:var(--tint);color:var(--acc2)}
+  .pill.good{background:#e6f3ec;color:var(--good)} .pill.warn{background:#f7eede;color:#8a5a0a} .pill.bad{background:#f6e4e4;color:var(--serious)}
+  .fig{margin:4pt 0 10pt}
+  .fig .cap{font-family:var(--mono);font-size:7.2pt;letter-spacing:.04em;color:var(--muted);margin-top:3pt;line-height:1.4}
+  .fig svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:14pt;flex-wrap:wrap;font-size:8.4pt;color:var(--ink2);margin:2pt 0 4pt}
+  .legend span{display:inline-flex;align-items:center;gap:5pt}
+  .legend i{width:10pt;height:10pt;border-radius:3pt;display:inline-block}
+  .small{font-size:8.8pt;color:var(--ink2)}
+  .muted{color:var(--muted)}
+  .hero{font-family:var(--sans);font-weight:600;font-size:34pt;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3pt 10pt;font-size:9.3pt}
+  .kv b{font-family:var(--mono);font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;padding-top:2pt}
+  /* cover */
+  .cover .band{background:var(--acc);color:#fff;padding:15mm 17mm 12mm;position:relative;overflow:hidden}
+  .cover .band::after{content:'';position:absolute;right:-60mm;top:-60mm;width:150mm;height:150mm;border-radius:50%;background:rgba(255,255,255,.07)}
+  .cover .band .doc{font-family:var(--mono);font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:22mm}
+  .cover .band .doc b{font-weight:400;opacity:1}
+  .cover h1{color:#fff;font-size:34pt;font-weight:600;letter-spacing:-.01em;max-width:150mm;position:relative}
+  .cover .stand{font-family:var(--serif);font-size:13.5pt;line-height:1.4;color:rgba(255,255,255,.9);max-width:150mm;margin:7mm 0 0;position:relative}
+  .cover .body{padding:11mm 17mm 12mm;display:flex;flex-direction:column;flex:1}
+  .cover .illus{font-family:var(--serif);font-style:italic;font-size:10.5pt;color:var(--ink2);border-left:3pt solid var(--warn);padding-left:9pt;margin:0 0 9mm}
+  .cover .ctx{display:grid;grid-template-columns:1.2fr 1fr;gap:9mm;margin-bottom:8mm}
+  .cover .meta{margin-top:auto;border-top:1px solid var(--line);padding-top:6pt;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10pt;font-size:8.6pt;color:var(--ink2)}
+  .cover .meta b{display:block;font-family:var(--mono);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2pt;font-weight:400}
+  .cover .outc{background:var(--tint);border-radius:8pt;padding:10pt 12pt}
+  .cover .outc .lab{font-family:var(--mono);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);margin-bottom:5pt}
+  .cover .outc ul.clean li{font-size:9.6pt}
+  /* back page */
+  .back .cta{background:var(--acc);color:#fff;border-radius:10pt;padding:12pt 14pt;margin:6pt 0 10pt}
+  .back .cta h3{color:#fff;font-size:15pt;margin:0 0 4pt}
+  .back .cta p{color:rgba(255,255,255,.9);margin:0 0 6pt;font-size:9.4pt}
+  .back .cta a{color:#fff;font-weight:600}
+  .back .cta .btn{display:inline-block;margin-top:4pt;padding:6pt 10pt;border:1px solid rgba(255,255,255,.6);border-radius:7pt;text-decoration:none;font-size:9.4pt;margin-right:6pt}
+  .back .fine{font-size:8.2pt;color:var(--ink2);line-height:1.45}
+  .back .fine p{margin:0 0 5pt}
+  .copy{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
+  .copy .col{border-top:2pt solid var(--good);padding-top:6pt}
+  .copy .col.no{border-top-color:var(--serious)}
+  .copy h4{margin-bottom:4pt}
+  .chip{display:inline-flex;align-items:center;gap:6pt;font-size:8.8pt;font-weight:600;color:var(--acc2);background:var(--tint);padding:4pt 9pt;border-radius:20pt;margin:0 0 8pt}
+  .chip svg{width:11pt;height:11pt}
+  .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt;margin:4pt 0 10pt}
+  .steps-row .st{border-top:2pt solid var(--acc);padding-top:5pt;font-size:8.8pt;line-height:1.35}
+  .steps-row .st b{display:block;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);font-weight:400;margin-bottom:2pt}
+  .svgtxt{font-family:var(--sans)}
+
+  @media (max-width:640px){
+    body{font-size:14px;line-height:1.5}
+    .run{white-space:normal;font-size:9px}
+    .tiles,.tiles.three{grid-template-columns:1fr 1fr}
+    .tiles[style]{grid-template-columns:1fr 1fr !important}
+    .two,.two.wide,.copy,.cover .ctx{grid-template-columns:1fr}
+    .cover .meta{grid-template-columns:1fr}
+    .steps-row,.steps-row[style]{grid-template-columns:1fr 1fr !important}
+    .cover h1{font-size:30px}.cover .stand{font-size:17px}
+    h2{font-size:22px}.lede{font-size:16px}
+    .tile .val{font-size:22px}
+    .back .cta .btn{display:block;margin:6px 0 0}
+  }
+
+  .langmenu li{padding:0!important} .langmenu li a{display:flex;align-items:center;gap:8px;padding:7px 10px;color:inherit;text-decoration:none;border-radius:8px} .langmenu li a:hover,.langmenu li a:focus-visible{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+</style>
+<link rel="canonical" href="https://civfarmer.github.io/fr/publications/cases/charity-that-lost-its-forecast.html">
+<link rel="alternate" hreflang="en" href="https://civfarmer.github.io/publications/cases/charity-that-lost-its-forecast.html">
+<link rel="alternate" hreflang="fr" href="https://civfarmer.github.io/fr/publications/cases/charity-that-lost-its-forecast.html">
+<link rel="alternate" hreflang="de" href="https://civfarmer.github.io/de/publications/cases/charity-that-lost-its-forecast.html">
+<link rel="alternate" hreflang="x-default" href="https://civfarmer.github.io/publications/cases/charity-that-lost-its-forecast.html">
+<meta property="og:title" content="Une organisation caritative qui a perdu sa prévision — cas pratique">
+<meta property="og:description" content="Cas pratique tiré de Nobody Else Is Coming, chapitre 10 : une organisation caritative constituée en société, sans prévision de trésorerie, dont la responsable financière démissionne et dont la paie tombe dans seize jours. Treize semaines entre l’appel et des comptes signés selon le principe de continuité d’exploitation. Une illustration : l’organisation, ses chiffres et ses protagonistes sont inventés.">
+<meta property="og:url" content="https://civfarmer.github.io/fr/publications/cases/charity-that-lost-its-forecast.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://civfarmer.github.io/publications/cases/charity-that-lost-its-forecast.html#article","headline":"Une organisation caritative qui a perdu sa prévision","description":"Cas pratique tiré de Nobody Else Is Coming, chapitre 10 : une organisation caritative constituée en société, sans prévision de trésorerie, dont la responsable financière démissionne et dont la paie tombe dans seize jours. Treize semaines entre l’appel et des comptes signés selon le principe de continuité d’exploitation. Une illustration : l’organisation, ses chiffres et ses protagonistes sont inventés.","url":"https://civfarmer.github.io/fr/publications/cases/charity-that-lost-its-forecast.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://civfarmer.github.io/publications/cases/charity-that-lost-its-forecast.html"},"datePublished":"2026-10-19","inLanguage":"fr","author":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"publisher":{"@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.github.io/"},"isPartOf":{"@id":"https://civfarmer.github.io/#website"},"genre":"Cas pratique (illustration)"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://civfarmer.github.io/"},{"@type":"ListItem","position":2,"name":"Publications","item":"https://civfarmer.github.io/publications/index.html"},{"@type":"ListItem","position":3,"name":"Une organisation caritative qui a perdu sa prévision","item":"https://civfarmer.github.io/publications/cases/charity-that-lost-its-forecast.html"}]}]}</script>
+</head>
+<body class="web">
+<div class="langdd sub"><button type="button" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Langue : fran&ccedil;ais"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>FR</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langmenu" role="listbox" id="langmenu-sub" hidden><li role="option" aria-selected="false" data-lang="en"><a href="../../../publications/cases/charity-that-lost-its-forecast.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg><span>English</span></a></li><li role="option" aria-selected="true" data-lang="fr"><a href="#" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg><span>Fran&ccedil;ais</span></a></li><li role="option" aria-selected="false" data-lang="de"><a href="../../../de/publications/cases/charity-that-lost-its-forecast.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="14" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.6" width="60" height="13.4" fill="#FFCE00"/></svg><span>Deutsch</span></a></li></ul></div>
+<div class="webbar"><span class="wb-title">Une organisation caritative qui a perdu sa prévision</span><span class="wb-acts"><a href="../../../publications/cases/charity-that-lost-its-forecast.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>PDF</a><a href="../../../publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=33" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Le cas complet dans le manuel</a><a href="../../index.html#warroom" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Portfolio</a></span></div>
+
+<section class="page cover">
+  <div class="band">
+    <div class="doc">Note au conseil &nbsp;·&nbsp; crise et trésorerie &nbsp;·&nbsp; cas pratique <b>n° 1</b></div>
+    <h1>Une organisation caritative qui a perdu sa prévision</h1>
+    <p class="stand">Treize semaines entre un appel téléphonique un mardi et des comptes signés selon le principe de continuité d’exploitation : comment une organisation caritative constituée en société, sans prévision de trésorerie, a retrouvé sa trésorerie, ses créanciers et ses décisions, dans cet ordre.</p>
+  </div>
+  <div class="body">
+    <p class="illus">Une illustration. L’organisation, ses chiffres et ses protagonistes sont inventés, pour montrer la méthode à l’œuvre : une fausse route, un dilemme que la méthode n’a pas tranché, et ce qu’il en a coûté.</p>
+    <div class="ctx">
+      <div>
+        <div class="eyebrow">L’organisation</div>
+        <div class="kv">
+          <b>Forme</b><span>Une organisation caritative constituée en société (charitable company)</span>
+          <b>Revenus</b><span>Environ 2,4 millions de livres sterling, dont un tiers de fonds affectés</span>
+          <b>Financement</b><span>Contrats et subventions de collectivités locales</span>
+          <b>Services</b><span>Accueil de jour, un service de visites de convivialité (befriending) et un service de transport solidaire</span>
+          <b>Territoire</b><span>Deux comtés</span>
+          <b>Situation</b><span>Un redressement : le conseil sait que l’organisation est en difficulté, veut des décisions et acceptera pour un temps une reprise en main plus ferme</span>
+        </div>
+      </div>
+      <div class="outc">
+        <div class="lab">L’allure du résultat</div>
+        <ul class="clean">
+          <li>Déficit courant ramené d’environ <b>£280,000</b> à environ <b>£40,000</b> par an</li>
+          <li>La trésorerie non affectée <b>reste positive</b> jusqu’à la semaine treize, comme le prévoyait le scénario de base</li>
+          <li>Comptes signés selon le <b>principe de continuité d’exploitation</b>, avec mention d’une incertitude significative</li>
+          <li><b>Aucune procédure formelle d’insolvabilité</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="lab">Paie</div><div class="val">16<small>jours</small></div><div class="note">à compter de l’appel</div></div>
+      <div class="tile"><div class="lab">Contrat de transport</div><div class="val">7<small>semaines</small></div><div class="note">avant le renouvellement</div></div>
+      <div class="tile"><div class="lab">Déficit structurel</div><div class="val">£280k</div><div class="note">par an</div></div>
+      <div class="tile"><div class="lab">Trésorerie non affectée</div><div class="val">5<small>sem.</small></div><div class="note">avec les encaissements actuels ; 14 avec la subvention</div></div>
+    </div>
+    <div class="meta">
+      <div><b>Établi par</b>Christopher I. V. Farmer · Genève</div>
+      <div><b>Source</b><i>Nobody Else Is Coming</i>, première édition, chapitre 10, p. 32–33</div>
+      <div><b>Référence</b>doi:10.5281/zenodo.24864664</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Note au conseil</b> &nbsp;·&nbsp; Une organisation caritative qui a perdu sa prévision</span><span>Une illustration</span></div>
+  <div class="eyebrow">1 · L’appel</div>
+  <h2>Ce que l’on savait le mardi, et ce que « terminé » voudrait dire</h2>
+  <p class="lede">La présidence du conseil appelle en mars. La responsable financière a démissionné avec un mois de préavis ; la directrice générale, qui assurait elle-même une bonne partie du travail financier, prend sa retraite à la fin du trimestre. Aucun de ces départs n’est la faute de qui que ce soit.</p>
+  <div class="two wide">
+    <div>
+      <p>Les comptes de gestion font apparaître une perte pour chacun des quatre derniers mois, dans un format que le conseil a cessé de lire depuis un certain temps, et un administrateur bénévole (trustee) qui a parcouru les relevés bancaires pendant le week-end ne croit plus que l’exercice se terminera conformément au budget. Les cinq questions d’ouverture donnent un compte à rebours, un décideur, un accès aux pièces et, au bout d’une heure, une définition de ce que « terminé » veut dire.</p>
+      <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
+        <div class="tile"><div class="lab">Le compte à rebours</div><div class="val">16 jours</div><div class="note">avant la paie ; le contrat de transport à renouveler dans sept semaines</div></div>
+        <div class="tile"><div class="lab">Le décideur</div><div class="val">Le conseil</div><div class="note">et un comité des finances qui ne s’est pas réuni depuis l’automne</div></div>
+        <div class="tile"><div class="lab">Accès</div><div class="val">1 admin</div><div class="note">sur le système comptable, et sa titulaire s’en va</div></div>
+        <div class="tile"><div class="lab">Type de situation</div><div class="val">Redressement</div><div class="note">des décisions sont attendues ; une reprise en main plus ferme est acceptée pour un temps</div></div>
+      </div>
+      <h3>Les premiers jours</h3>
+      <ul class="clean">
+        <li>Trois comptes bancaires. Les <b>soldes des fonds affectés concordent avec les relevés bancaires</b> : la meilleure nouvelle de la mission, et la première question que poseront les bailleurs de fonds. La trésorerie non affectée couvre cette paie et l’essentiel de la suivante.</li>
+        <li>Le droit applicable est celui d’une organisation caritative constituée en société : les devoirs que le Companies Act impose aux administrateurs, le devoir envers les créanciers qui se profile si la prévision confirme ce que suggèrent les relevés bancaires, et les lignes directrices sur les incidents graves, à lire <i>avec</i> la prévision, non avant elle.</li>
+        <li>La responsable financière, qui effectue encore son préavis, est la personne la plus utile de la maison. On lui demande de rester deux semaines de plus, moyennant un supplément de rémunération ; elle accepte.</li>
+        <li>Un second compte administrateur est créé dans le système comptable dès le premier jour. Une modification de coordonnées bancaires dans la fiche d’un fournisseur, effectuée un mois plus tôt, est vérifiée par téléphone : elle est authentique.</li>
+        <li>Le personnel, les bailleurs de fonds et le donneur d’ordre public (commissioner) qui gère le contrat de transport sont informés de ce que l’on sait.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel">
+        <h4>Définition de « terminé »</h4>
+        <ul class="clean check">
+          <li>Paie financée jusqu’à la fin du trimestre</li>
+          <li>Fonds affectés vérifiés</li>
+          <li>Une évaluation de la continuité d’exploitation que l’auditeur peut signer</li>
+          <li>Services maintenus ou transférés, non abandonnés</li>
+          <li>Aucune procédure formelle d’insolvabilité, à moins que le conseil n’en choisisse une</li>
+        </ul>
+      </div>
+      <div class="callout"><div class="tag">L’ordre des travaux</div><p><b>Trésorerie, droit, personnes, réputation.</b> L’ordre dans lequel la mission s’est déroulée, et celui qu’il faut reprendre : la prévision d’abord, puis les devoirs qu’elle déclenche, puis les personnes, puis ce qui se dit à l’extérieur.</p></div>
+      <div class="callout bad"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.8L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg>Avant l’arrivée de l’opérationnel</div><p>Voulant rassurer, la présidence avait dit au personnel que la paie était « assurée jusqu’à la fin de l’été ». La prévision établie à la fin de la première semaine allait indiquer cinq semaines.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Établi par Christopher I. V. Farmer · d’après <i>Nobody Else Is Coming</i> (2026), chapitre 10</span><span class="pn">2 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Note au conseil</b> &nbsp;·&nbsp; Une organisation caritative qui a perdu sa prévision</span><span>Une illustration</span></div>
+  <div class="eyebrow">2 · Diagnostic</div>
+  <h2>Un déficit à la cause évidente, et aucune prévision pour le voir</h2>
+  <div class="callout"><div class="tag">La contrainte décisive</div><p class="quote">Personne ne peut dire quelle sera la situation de trésorerie dans six semaines ; chaque décision se prend donc à l’aveugle.</p></div>
+  <div class="tiles three">
+    <div class="tile acc"><div class="lab">Déficit structurel</div><div class="val">£280k</div><div class="note">par an, une fois les lignes de services séparées</div></div>
+    <div class="tile"><div class="lab">Fonds affectés</div><div class="val">Intacts</div><div class="note">rapprochés des relevés bancaires dès les premiers jours</div></div>
+    <div class="tile"><div class="lab">Prévision</div><div class="val">Aucune</div><div class="note">la prévision à treize semaines établie en semaine un est la première que le conseil ait vue</div></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>D’où vient le déficit</h3>
+      <p>Une fois les lignes de services séparées, la cause n’a rien de mystérieux.</p>
+      <ol class="steps">
+        <li><b>Le contrat de transport</b> a été réattribué au printemps précédent à un prix qui ne couvre pas ses frais généraux.</li>
+        <li><b>La plus grosse subvention</b>, versée chaque trimestre d’avance pendant six ans, est passée à l’automne au paiement à terme échu.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Les trois risques</h3>
+      <ol class="steps">
+        <li><b>La paie de la semaine sept</b> dans le scénario défavorable.</li>
+        <li><b>Le renouvellement du contrat de transport</b> aux mêmes conditions qu’auparavant.</li>
+        <li><b>Un assistant comptable</b> à qui l’on a dit de « continuer à tout payer » et qui puise dans des fonds affectés sans s’en rendre compte.</li>
+      </ol>
+      <div class="callout gold"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg>La subvention</div><p>Le même argent, plus tard. La plus grosse subvention avait été versée chaque trimestre d’avance pendant six ans ; depuis l’automne, elle est payée à terme échu, et c’est du premier versement aux nouvelles conditions que dépend toute la prévision.</p></div>
+    </div>
+  </div>
+  <h3>Trésorerie non affectée à partir de la semaine un : deux scénarios, un seul plan</h3>
+  <div class="fig">
+    <div class="legend"><span><i style="background:#138c7c"></i>Encaissements actuels uniquement</span><span><i style="background:#c47d10"></i>Créances échues recouvrées et subvention reçue en semaine 5</span></div>
+    <svg viewBox="0 0 660 114" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="215.0" y1="8" x2="215.0" y2="74" stroke="#e3ddd2" stroke-width="1"/><text x="215.0" y="104.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">wk 0</text><line x1="308.8" y1="8" x2="308.8" y2="74" stroke="#e3ddd2" stroke-width="1"/><text x="308.8" y="104.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">wk 4</text><line x1="402.5" y1="8" x2="402.5" y2="74" stroke="#e3ddd2" stroke-width="1"/><text x="402.5" y="104.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">wk 8</text><line x1="496.2" y1="8" x2="496.2" y2="74" stroke="#e3ddd2" stroke-width="1"/><text x="496.2" y="104.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">wk 12</text><line x1="590.0" y1="8" x2="590.0" y2="74" stroke="#e3ddd2" stroke-width="1"/><text x="590.0" y="104.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">wk 16</text><text x="205.0" y="23.0" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="end" fill="#1c1a17" font-weight="600" >Current receipts only</text><path d="M215,8 h113.2 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-113.2 z" fill="#138c7c"/><text x="340.2" y="23.0" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="start" fill="#1c1a17" font-weight="600" >5 weeks</text><text x="205.0" y="61.0" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="end" fill="#1c1a17" font-weight="600" >Debts collected, grant in week 5</text><path d="M215,46 h324.1 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-324.1 z" fill="#c47d10"/><text x="551.1" y="61.0" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="start" fill="#1c1a17" font-weight="600" >14 weeks</text><line x1="379.1" y1="4" x2="379.1" y2="76" stroke="#b23a3a" stroke-width="1.5" stroke-dasharray="3 3"/><text x="379.1" y="88.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="middle" fill="#b23a3a">payroll, week 7 (downside)</text><line x1="519.7" y1="4" x2="519.7" y2="76" stroke="#b23a3a" stroke-width="1.5" stroke-dasharray="3 3"/><text x="519.7" y="88.0" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".06em" text-anchor="middle" fill="#b23a3a">week 13</text></svg>
+    <div class="cap">Semaines de trésorerie non affectée selon la première prévision à treize semaines, établie en semaine un à partir des relevés bancaires et des conditions réelles de chaque contrat. Le plan a été conçu pour que le scénario de base n’ait pas besoin de se réaliser.</div>
+  </div>
+  <div class="foot"><span>Établi par Christopher I. V. Farmer · d’après <i>Nobody Else Is Coming</i> (2026), chapitre 10</span><span class="pn">3 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Note au conseil</b> &nbsp;·&nbsp; Une organisation caritative qui a perdu sa prévision</span><span>Une illustration</span></div>
+  <div class="eyebrow">3 · Stabiliser</div>
+  <h2>Les treize semaines</h2>
+  <div class="fig">
+    <svg viewBox="0 0 660 240" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="44.0" y1="24" x2="44.0" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="90.2" y1="24" x2="90.2" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="136.3" y1="24" x2="136.3" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="182.5" y1="24" x2="182.5" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="228.6" y1="24" x2="228.6" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="274.8" y1="24" x2="274.8" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="320.9" y1="24" x2="320.9" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="367.1" y1="24" x2="367.1" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="413.2" y1="24" x2="413.2" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="459.4" y1="24" x2="459.4" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="505.5" y1="24" x2="505.5" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="551.7" y1="24" x2="551.7" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="597.8" y1="24" x2="597.8" y2="226" stroke="#ece7de" stroke-width="1"/><line x1="644.0" y1="24" x2="644.0" y2="226" stroke="#ece7de" stroke-width="1"/><text x="67.1" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">1</text><text x="113.2" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">2</text><text x="159.4" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">3</text><text x="205.5" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">4</text><text x="251.7" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">5</text><text x="297.8" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">6</text><text x="344.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">7</text><text x="390.2" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">8</text><text x="436.3" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">9</text><text x="482.5" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">10</text><text x="528.6" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">11</text><text x="574.8" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">12</text><text x="620.9" y="18.0" font-family="IBM Plex Mono,monospace" font-size="8.2" letter-spacing=".06em" text-anchor="middle" fill="#6f685d">13</text><text x="38.0" y="18.0" font-family="IBM Plex Mono,monospace" font-size="7.6" letter-spacing=".06em" text-anchor="end" fill="#6f685d">Week</text><line x1="44" y1="42.0" x2="644" y2="42.0" stroke="#f1ede6" stroke-width="1"/><circle cx="67.1" cy="42.0" r="5.5" fill="var(--acc)" stroke="#fff" stroke-width="2"/><text x="78.1" y="45.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Thirteen-week forecast built from the bank and the contracts</text><line x1="44" y1="66.0" x2="644" y2="66.0" stroke="#f1ede6" stroke-width="1"/><circle cx="67.1" cy="66.0" r="5.5" fill="var(--acc)" stroke="#fff" stroke-width="2"/><text x="78.1" y="69.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Payment schedule replaces the old authorisation limits; the treasurer is its second key</text><line x1="44" y1="90.0" x2="644" y2="90.0" stroke="#f1ede6" stroke-width="1"/><circle cx="251.7" cy="90.0" r="5.5" fill="var(--acc)" stroke="#fff" stroke-width="2"/><text x="262.7" y="93.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Options appraisal to the board, with the same columns for every option</text><line x1="44" y1="114.0" x2="644" y2="114.0" stroke="#f1ede6" stroke-width="1"/><circle cx="251.7" cy="114.0" r="5.5" fill="#0e7a52" stroke="#fff" stroke-width="2"/><text x="262.7" y="117.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >The grant’s first payment in arrears arrives</text><line x1="44" y1="138.0" x2="644" y2="138.0" stroke="#f1ede6" stroke-width="1"/><circle cx="344.0" cy="138.0" r="5.5" fill="#b23a3a" stroke="#fff" stroke-width="2"/><text x="355.0" y="141.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >Payroll at risk on the downside case</text><line x1="44" y1="162.0" x2="644" y2="162.0" stroke="#f1ede6" stroke-width="1"/><circle cx="344.0" cy="162.0" r="5.5" fill="#b23a3a" stroke="#fff" stroke-width="2"/><text x="355.0" y="165.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="start" fill="#1c1a17" font-weight="500" >LGPS exit payment discovered: more than a year’s deficit</text><line x1="44" y1="186.0" x2="644" y2="186.0" stroke="#f1ede6" stroke-width="1"/><circle cx="528.6" cy="186.0" r="5.5" fill="#0e7a52" stroke="#fff" stroke-width="2"/><text x="517.6" y="189.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="end" fill="#1c1a17" font-weight="500" >New finance manager and interim chief executive in post</text><line x1="44" y1="210.0" x2="644" y2="210.0" stroke="#f1ede6" stroke-width="1"/><circle cx="620.9" cy="210.0" r="5.5" fill="#0e7a52" stroke="#fff" stroke-width="2"/><text x="609.9" y="213.6" font-family="Inter,system-ui,sans-serif" font-size="9.6" text-anchor="end" fill="#1c1a17" font-weight="500" >Handover document to the chair</text></svg>
+    <div class="cap">Événements datés du cas. En semaine cinq, le conseil a décidé de proposer au donneur d’ordre le transfert du service de transport ; ce transfert a eu lieu après un retard de trois mois, hors de cette période.</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Les créanciers, traités par catégorie</h3>
+      <table>
+        <tr><th>Catégorie</th><th>Ce qui a été fait</th></tr>
+        <tr><td class="k">La banque</td><td>En premier, prévision à l’appui.</td></tr>
+        <tr><td class="k">HMRC</td><td>Une demande de délai de paiement (time to pay) portant sur un mois de PAYE (retenues à la source sur les salaires), présentée avant l’échéance et accordée.</td></tr>
+        <tr><td class="k">Le propriétaire des locaux</td><td>Celui du centre d’accueil de jour ; il accepte un loyer mensuel.</td></tr>
+        <tr><td class="k">Fournisseurs critiques</td><td>Le fournisseur des cartes carburant et le loueur des minibus : payés aux conditions convenues, le motif étant consigné.</td></tr>
+        <tr><td class="k">Créanciers commerciaux</td><td>Les plus importants, un par un.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Les contrôles qui ont tenu</h3>
+      <ul class="clean">
+        <li>La matrice de scénarios et ses <b>seuils de déclenchement sont consignés au procès-verbal</b> ; le conseil sait ainsi d’avance ce que signifie chaque chiffre.</li>
+        <li>L’<b>échéancier des paiements</b> remplace les anciens plafonds d’autorisation. Le trésorier, qui signe les paiements depuis onze ans et voit dans l’échéancier un affront fait au personnel, est invité à en être la seconde clé, et en devient la plus fiable.</li>
+        <li>Dès que la prévision confirme que la capacité de l’organisation à fonctionner est menacée, <b>la Charity Commission est informée</b>, plan à l’appui.</li>
+        <li>Rien n’est dit au personnel ni aux bailleurs de fonds au-delà de ce que l’on sait.</li>
+      </ul>
+      <div class="callout good"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>Ce qui a tenu l’ensemble</div><p>Une prévision que le conseil n’avait jamais eue, une seconde clé sur chaque paiement, et des créanciers contactés avant l’échéance plutôt qu’après.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Établi par Christopher I. V. Farmer · d’après <i>Nobody Else Is Coming</i> (2026), chapitre 10</span><span class="pn">4 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="run"><span><b>Note au conseil</b> &nbsp;·&nbsp; Une organisation caritative qui a perdu sa prévision</span><span>Une illustration</span></div>
+  <div class="eyebrow">4 · Restructurer, ancrer, partir</div>
+  <h2>L’analyse des options, et ce que le conseil a laissé en place</h2>
+  <p class="lede">L’analyse est soumise au conseil en semaine cinq, avec les mêmes colonnes pour chaque option, afin que rien ne soit comparé à autre chose selon des critères différents.</p>
+  <div class="steps-row" style="grid-template-columns:repeat(5,1fr)">
+    <div class="st"><b>Colonne 1</b>Impact</div><div class="st"><b>Colonne 2</b>Légalité</div><div class="st"><b>Colonne 3</b>Dépendances</div><div class="st"><b>Colonne 4</b>Preuves requises</div><div class="st"><b>Colonne 5</b>Recommandation</div>
+  </div>
+  <table>
+    <tr><th style="width:34%">Option ayant résisté à l’analyse</th><th style="width:30%">Ce que cela change</th><th>Décision</th></tr>
+    <tr><td class="k" style="white-space:normal">Renégocier le prix du contrat de transport au renouvellement, ou le rendre</td><td>Le contrat qui ne couvre pas ses frais généraux cesse de perdre de l’argent, d’une manière ou d’une autre.</td><td><span class="pill good">Décidé</span> Le conseil propose au donneur d’ordre le transfert du service, avec ses quatre salariés, à un autre prestataire.</td></tr>
+    <tr><td class="k" style="white-space:normal">Faire passer le service de visites de convivialité à un modèle animé par des bénévoles</td><td>Un poste de coordination salarié au lieu de trois.</td><td><span class="pill warn">Maintenu, réduit</span> Voir le dilemme à la page suivante.</td></tr>
+    <tr><td class="k" style="white-space:normal">Regrouper deux bureaux en un seul</td><td>À la date de résiliation anticipée prévue par le bail.</td><td><span class="pill">A résisté à l’analyse</span></td></tr>
+  </table>
+  <div class="two">
+    <div>
+      <h3>Ancrer et partir</h3>
+      <ul class="clean">
+        <li>Le <b>dossier de continuité d’exploitation</b> est entre les mains de l’auditeur avant qu’il ne le demande : la prévision, les analyses de sensibilité, les principaux risques, le journal des événements postérieurs à la clôture, et le procès-verbal exposant le principe retenu, avec mention d’une incertitude significative.</li>
+        <li>Le dossier d’une page devient le <b>rapport financier permanent</b> du conseil.</li>
+        <li>L’<b>échéancier des paiements est maintenu</b>, avec un seuil relevé.</li>
+        <li>Une <b>politique de réserves</b> assortie d’un objectif est adoptée, avec un plan sur trois ans pour l’atteindre.</li>
+        <li>Un nouveau responsable financier et une direction générale par intérim sont en poste d’ici la semaine onze ; le document de passation est remis à la présidence en semaine treize.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="callout bad"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.8L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg>La ligne laissée en blanc</div><p>L’analyse des options comportait une colonne « légalité » dont la <b>ligne consacrée aux retraites était restée en blanc</b>. Les quatre salariés du transport étaient les derniers affiliés de l’organisation au Local Government Pension Scheme ; leur transfert aurait fait d’elle un employeur sortant (exiting employer), et l’actuaire du fonds a chiffré le paiement de sortie à <b>plus d’une année de déficit</b>.</p><p>Le conseil l’a appris en semaine sept. Le transfert n’a eu lieu qu’après que le fonds eut accepté un accord de dette différée (deferred debt agreement), en vertu duquel l’organisation continue de verser des cotisations : un retard de trois mois, et un passif qui figurera dans les comptes pendant des années.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Établi par Christopher I. V. Farmer · d’après <i>Nobody Else Is Coming</i> (2026), chapitre 10</span><span class="pn">5 / 6</span></div>
+</section>
+
+<section class="page back">
+  <div class="run"><span><b>Note au conseil</b> &nbsp;·&nbsp; Une organisation caritative qui a perdu sa prévision</span><span>Une illustration</span></div>
+  <div class="eyebrow">5 · Ce qu’il en a coûté, et ce qu’il faut en retenir</div>
+  <h2>La fausse route, le dilemme et l’allure du résultat</h2>
+  <div class="two">
+    <div>
+      <div class="callout bad"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.8L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg>Ce qui a mal tourné</div><p>Le matin de l’appel, avant l’arrivée de l’opérationnel, la présidence avait dit au personnel que la paie était « assurée jusqu’à la fin de l’été ». La prévision établie à la fin de la première semaine indiquait cinq semaines. <b>Rectifier a coûté plus de confiance que ne l’aurait fait la mauvaise nouvelle</b>, et deux des meilleurs coordinateurs sont partis le mois suivant. La règle — ne dire que ce que l’on sait — était la bonne, et elle avait été enfreinte avant que quiconque ait songé à l’appliquer.</p></div>
+      <div class="callout gold"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg>Le dilemme que la méthode n’a pas tranché</div><p>Fallait-il seulement conserver le service de visites de convivialité ? Il perdait de l’argent ; c’était le service pour lequel l’organisation avait été fondée ; et ses bénévoles étaient ses meilleurs ambassadeurs. Les chiffres disaient de le fermer. Les buts de l’organisation disaient de le garder.</p><p>Le conseil l’a conservé sous une forme réduite, financé sur les réserves non affectées pendant deux ans avec un réexamen à dix-huit mois, et deux administrateurs ont fait consigner leur désaccord. La méthode ne pouvait que garantir une décision prise en connaissance de cause et consignée par écrit.</p></div>
+    </div>
+    <div>
+      <div class="fig">
+        <svg viewBox="0 0 330 94" xmlns="http://www.w3.org/2000/svg" role="img"><text x="46.0" y="20.2" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="end" fill="#1c1a17" font-weight="600" >Before</text><path d="M56,8 h164.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-164.0 z" fill="#c47d10"/><text x="232.0" y="20.2" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="start" fill="#1c1a17" font-weight="600" >about £280k a year</text><text x="46.0" y="48.2" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="end" fill="#1c1a17" font-weight="600" >After</text><path d="M56,36 h20.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-20.0 z" fill="#138c7c"/><text x="88.0" y="48.2" font-family="Inter,system-ui,sans-serif" font-size="10.5" text-anchor="start" fill="#1c1a17" font-weight="600" >about £40k a year</text></svg>
+        <div class="cap">Déficit courant. La trésorerie non affectée reste positive jusqu’à la semaine treize, comme le prévoyait le scénario de base. Ces chiffres sont inventés pour montrer l’allure d’un résultat, non pour en décrire un.</div>
+      </div>
+      <div class="copy">
+        <div class="col"><h4>À reprendre</h4><ul class="clean"><li>L’ordre : trésorerie, droit, personnes, réputation</li><li>Un échéancier des paiements dont la seconde clé est confiée à son critique le plus acéré</li><li>Les créanciers par catégorie, motifs consignés</li><li>Une analyse des options dont quelqu’un remplit la ligne « légalité »</li><li>Ne dire que ce que l’on sait</li></ul></div>
+        <div class="col no"><h4>À ne pas reprendre</h4><ul class="clean"><li>Les chiffres, les seuils ou le calendrier : ils tiennent à la taille et à la structure de financement de cette organisation</li><li>Le scénario de base : ce conseil a reçu sa subvention en semaine cinq, et le plan avait été conçu pour que cela ne change rien si elle n’était pas arrivée</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <h3>Lire le cas complet dans le manuel</h3>
+    <p>Cette note suit le cas pratique qui clôt le chapitre 10, « Crise et trésorerie », de <i>Nobody Else Is Coming: An Operator’s Playbook for Crisis, Compliance and Capital</i> (première édition), p. 32–33. Le chapitre expose la méthode que le cas applique : le devoir envers les créanciers depuis l’arrêt <i>Sequana</i>, la prévision à treize semaines, les leviers qui résorbent l’écart, les créanciers par catégorie, les retraites et les sorties.</p>
+    <a class="btn" href="../../../publications/manuscripts/nobody-else-is-coming-first-edition.pdf#page=33">Ouvrir le chapitre 10 à la page du cas ›</a><a class="btn" href="https://doi.org/10.5281/zenodo.24864664">doi:10.5281/zenodo.24864664</a><a class="btn" href="../../../publications/cases/charity-that-lost-its-forecast.pdf">Cette note en PDF</a>
+  </div>
+  <div class="fine">
+    <p><b>Statut.</b> Une illustration : l’organisation, ses chiffres et ses protagonistes sont inventés, et aucune information d’un ancien employeur, client ou bailleur de fonds n’y figure. Ne constitue pas un conseil juridique, financier ou en placement. Le droit est exposé dans son état d’octobre 2026 pour l’Angleterre et le pays de Galles, comme dans le manuel. <b>Licence</b> CC BY-NC 4.0, comme pour le manuel ; toute utilisation commerciale requiert une licence de l’auteur. <b>Auteur</b> Christopher I. V. Farmer, LL.M. (University of Worcester), chercheur indépendant, Genève · https://civfarmer.github.io/</p>
+  </div>
+  <div class="foot"><span>Établi par Christopher I. V. Farmer · d’après <i>Nobody Else Is Coming</i> (2026), chapitre 10</span><span class="pn">6 / 6</span></div>
+</section>
+<script>if(window.self!==window.top){var a=document.querySelector('.webbar a[href$="#warroom"]');if(a)a.style.display='none';}</script>
+<script>(function(){document.querySelectorAll(".langdd").forEach(function(d){var b=d.querySelector(".langbtn"),m=d.querySelector(".langmenu");if(!b||b.dataset.w)return;b.dataset.w=1;b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");});});document.addEventListener("click",function(){document.querySelectorAll(".langmenu").forEach(function(m){m.hidden=true;});});})();</script>
+</body>
+</html>

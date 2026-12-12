@@ -703,7 +703,7 @@ function pMethod() {
     ${SHADOW_LIMITATIONS.map((x) => `<li>${esc(x)}</li>`).join('')}
     <li>Radar cells are published by day. Their time is taken from the Sentinel-1 scene that covers the cell on that day.</li>
   </ol>
-  <h3>Where this comes from</h3><p class="sub">Shadow Watch is the maritime strand of Walsingham, a private research platform. The full platform is not public. This page is a preview on a frozen historical record: it has no live feed and takes no keys.</p>`;
+  <h3>Where this comes from</h3><p class="sub">This page is a preview on a frozen historical record: it has no live feed and takes no keys.</p>`;
 }
 
 function pSources() {
