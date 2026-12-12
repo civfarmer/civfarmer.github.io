@@ -551,6 +551,44 @@
     #v-overview .hero>.stats .stat{flex:0 0 62%;max-width:250px;scroll-snap-align:none}
   }
   @media(min-width:821px){ #v-overview .hero>.stats .stat.clone{display:none} }
+  /* wide screens: draw the page larger so it fills the window; fixed and full-height pieces are sized back to the real window */
+@supports (zoom:1){
+@media (min-width:1800px) and (min-height:850px){ html{zoom:1.25;--pz:1.25} }
+@media (min-width:2300px) and (min-height:1020px){ html{zoom:1.5;--pz:1.5} }
+@media (min-width:3000px) and (min-height:1190px){ html{zoom:1.75;--pz:1.75} }
+@media (min-width:3600px) and (min-height:1500px){ html{zoom:2;--pz:2} }
+@media (min-width:1800px) and (min-height:850px){
+  .app{min-height:calc(100vh / var(--pz))}
+  .side{height:calc(100vh / var(--pz))}
+  .sheet .box{max-height:calc(84vh / var(--pz))}
+  .lanedlg{max-height:calc(88vh / var(--pz))}
+  .lanedlg .ld-body{max-height:calc(88vh / var(--pz) - 84px)}
+  .cfmodal__dialog{width:calc(92vw / var(--pz));height:calc(92vh / var(--pz))}
+  .skyline-canvas.cf-fixed,.bf-sky{zoom:calc(1 / var(--pz))}
+  .bf-air{height:calc(46vh / var(--pz))}
+}
+}
+  /* laptop widths and short windows: more side margin and a tighter top block, so the first screen holds the name, portrait and all four figures */
+@media (min-width:961px) and (max-height:760px){
+  #v-overview .heroframe{width:184px;height:184px}
+  #v-overview .hero.has-photo .heromain::before{width:230px;height:190px}
+}
+
+@media (min-width:961px) and (max-width:1500px){
+  main .wrap{padding-inline:clamp(44px,4.7vw,68px)}
+  #v-overview .heroname{font-size:38px}
+  #v-overview .hero h1.htag-h1{font-size:27px}
+  #v-overview .heroframe{width:184px;height:184px}
+  #v-overview .hero.has-photo .heromain::before{width:230px;height:190px}
+}
+@media (min-width:961px) and (max-height:760px){
+  #v-overview .hero{padding-top:56px;padding-bottom:22px}
+  #v-overview .hero .lead{font-size:16px}
+  #v-overview .hero .cta{margin-top:16px;gap:10px}
+  #v-overview .hero .cta .btn{padding:8px 13px}
+  #v-overview .stats{margin-top:22px}
+  #v-overview .stat{padding:13px 16px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","@id":"https://civfarmer.github.io/#person","name":"Christopher I. V. Farmer","jobTitle":"AI Governance Adviser and Systems Builder","description":"A legally trained adviser and systems builder who takes ownership of ambiguous, high-stakes problems spanning law, enterprise risk, finance, people, operations and technology — converting analysis into decisions, control architecture and working systems. Specialist depth in legal operations and regulatory change, enterprise risk and internal controls, financial-crime and sanctions compliance, AI governance and cross-border data transfer.","url":"https://civfarmer.github.io/","image":"https://civfarmer.github.io/assets/img/portrait-2026-12.jpg","email":"mailto:civfarmer@gmail.com","telephone":"+33682913780","homeLocation":{"@type":"Place","name":"Geneva, Switzerland","address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"}},"address":{"@type":"PostalAddress","addressLocality":"Geneva","addressCountry":"CH"},"sameAs":["https://www.linkedin.com/in/civfarmer","https://github.com/civfarmer","https://orcid.org/0009-0009-4995-2516","https://independent.academia.edu/civfarmer","https://dev.to/civfarmer","https://medium.com/@civfarmer","https://civfarmer.substack.com","https://www.goodreads.com/civfarmer","https://vimeo.com/civfarmer"],"identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0009-4995-2516"},"alumniOf":["University of Worcester","Goldsmiths, University of London"],"knowsAbout":["Enterprise Transformation","Executive Advisory","Legal Operations","Regulatory Change","Enterprise Risk Management","Internal Controls","Business Continuity","Organisational Resilience","Operating Model Design","RegTech","Legal Engineering","Compliance Technology","Sanctions","Anti-Money Laundering","Financial Crime Compliance","Export Controls","AI Governance","Internal Investigations","Asset Tracing","Beneficial Ownership","Risk Intelligence","Economic Coercion","Regulatory Compliance","GDPR","Python"]}
