@@ -134,3 +134,27 @@ window.CF_GA_ID = window.CF_GA_ID || 'G-48E4YLWR81';
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
   window.addEventListener('load',paint);
 })();
+
+/* Amazon links open the reader's own Amazon store. The book's address is the same in every store; only the store changes. */
+(function(){
+  var links=document.querySelectorAll('a[data-amazon]'); if(!links.length) return;
+  var tz='', langs=[], i;
+  try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+  try{ langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']); }catch(e){}
+  var first=(langs[0]||'').toLowerCase().slice(0,2);
+  /* only stores that sell Kindle books */
+  var ZONE={'Europe/London':'co.uk','Europe/Belfast':'co.uk','Europe/Jersey':'co.uk','Europe/Guernsey':'co.uk','Europe/Isle_of_Man':'co.uk','Europe/Dublin':'co.uk',
+    'Europe/Paris':'fr','Europe/Monaco':'fr','Europe/Berlin':'de','Europe/Busingen':'de','Europe/Vienna':'de','Europe/Vaduz':'de','Europe/Luxembourg':'de',
+    'Europe/Madrid':'es','Atlantic/Canary':'es','Europe/Rome':'it','Europe/San_Marino':'it','Europe/Vatican':'it','Europe/Amsterdam':'nl',
+    'Asia/Tokyo':'co.jp','Asia/Kolkata':'in','Asia/Calcutta':'in','America/Sao_Paulo':'com.br','America/Mexico_City':'com.mx',
+    'America/Toronto':'ca','America/Vancouver':'ca','America/Edmonton':'ca','America/Winnipeg':'ca','America/Halifax':'ca','America/St_Johns':'ca','America/Regina':'ca','America/Montreal':'ca',
+    'Pacific/Auckland':'com.au'};
+  var REGION={GB:'co.uk',IE:'co.uk',FR:'fr',DE:'de',AT:'de',ES:'es',IT:'it',NL:'nl',JP:'co.jp',IN:'in',BR:'com.br',MX:'com.mx',CA:'ca',AU:'com.au',NZ:'com.au',US:'com'};
+  var store=ZONE[tz]||'';
+  if(!store&&tz.indexOf('Australia/')===0) store='com.au';
+  if(!store&&tz==='Europe/Zurich') store=first==='fr'?'fr':first==='it'?'it':'de';
+  if(!store&&tz==='Europe/Brussels') store=first==='fr'?'fr':'nl';
+  if(!store){ for(i=0;i<langs.length&&!store;i++){ var m=/-([A-Za-z]{2})$/.exec(langs[i]||''); if(m&&m[1].toUpperCase()==='CH') store=first==='fr'?'fr':first==='it'?'it':'de'; else if(m) store=REGION[m[1].toUpperCase()]||''; } }
+  if(!store) return; /* keep the link the page was written with */
+  for(i=0;i<links.length;i++){ var id=links[i].getAttribute('data-amazon'); if(/^[A-Z0-9]{10}$/.test(id)) links[i].href='https://www.amazon.'+store+'/dp/'+id; }
+})();
