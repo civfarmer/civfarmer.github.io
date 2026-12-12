@@ -9,9 +9,10 @@
 #
 # /CV/ is the business-card page (it links here); the pages that used to live under
 # /CV/ now forward to their addresses on this site, so they stay crawlable too.
-# The one exception is the old copy of the CV PDF, which duplicates /docs/.
+# The old copy of the CV PDF under /CV/docs/ is gone; it is left open here so that crawlers
+# can see that for themselves and drop their stored copy. The current CV is /docs/CV-Christopher-Farmer.pdf,
+# with a plain-text copy beside it at /docs/CV-Christopher-Farmer.md.
 User-agent: *
 Allow: /
-Disallow: /CV/docs/
 
 Sitemap: https://civfarmer.github.io/sitemap.xml
