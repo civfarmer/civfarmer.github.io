@@ -124,6 +124,10 @@
   /* ---- Geneva from the water: Mont Blanc, the Saleve, the quay, the Jet d'Eau, a paddle steamer ---- */
   function sky(live){
     var cvs=el('canvas','bf-sky'); cvs.setAttribute('aria-hidden','true'); D.body.appendChild(cvs);
+    /* aircraft crossing the upper sky, where the page is otherwise empty; none when motion is reduced */
+    if(live&&!still){ var air=el('div','bf-air'); air.setAttribute('aria-hidden','true');
+      air.innerHTML='<div class="bf-plane a"><span class="trail"></span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 13.2 40 11c3-.2 12-.3 17 .6 3 .5 5 1.300 5 2.100s-2 1.500-5 1.900c-5 .7-14 .5-17 .3L26 15l-9 7h-4l5-7.400-9-.6-3 3H3l1.500-4L3 9h3l3 3 9-.5L13 4h4l10 7.200"/></svg></div><div class="bf-plane b"><span class="trail"></span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 13.2 40 11c3-.2 12-.3 17 .6 3 .5 5 1.300 5 2.100s-2 1.500-5 1.900c-5 .7-14 .5-17 .3L26 15l-9 7h-4l5-7.400-9-.6-3 3H3l1.500-4L3 9h3l3 3 9-.5L13 4h4l10 7.200"/></svg></div>';
+      D.body.appendChild(air); }
     var ctx=cvs.getContext('2d'); if(!ctx) return; var w=0,h=0,T=null,anim=live&&!still;
     function tok(){ var cs=getComputedStyle(root), v=function(n,f){ return cs.getPropertyValue(n).trim()||f; };
       T={ink:v('--muted','#7d8ba3'),acc:v('--accent','#43b3a6'),gold:v('--gold','#d4b24c'),light:root.getAttribute('data-theme')==='light'}; }
