@@ -21,7 +21,7 @@
 <style>
   :root{
     --bg:#0b0f17; --bg2:#0e1420; --surface:#131b2a; --surface2:#182133;
-    --ink:#e9eef7; --ink2:#aab7cc; --muted:#7d8ba3; --line:#233145; --line2:#2c3d54;
+    --ink:#f2f5fa; --ink2:#ced5e1; --muted:#9aa6b9; --line:#233145; --line2:#2c3d54;
     --accent:#43b3a6; --accent-ink:#84d6ca; --gold:#d4b24c; --gold-soft:#e6cf8f; --plat:#c9ced4;
     --good:#43c59e; --warn:#e0a13a; --shadow:0 18px 50px -20px rgba(0,0,0,.7);
     --radius:16px; --maxw:1200px;
@@ -321,8 +321,8 @@
   .herobg{position:absolute;left:0;right:0;top:0;height:clamp(420px,64vh,700px);z-index:0;overflow:hidden;pointer-events:none}
   .herobg video,.herobg img.herobg-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:.72}
   html[data-theme="light"] .herobg video,html[data-theme="light"] .herobg img.herobg-v{opacity:.6}
-  /* the still is shifted so the fountain stands in clear sky between the text and the portrait */
-  @media(min-width:821px){.herobg img.herobg-v{object-position:50% 24%;transform:translateX(26%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}}
+  /* the still is shifted and slightly zoomed out: the fountain reads as a faint shape beside the text and the ridge shows to the right of the portrait */
+  @media(min-width:821px){.herobg img.herobg-v{object-position:50% 20%;transform:translateX(8%) scale(.86);transform-origin:100% 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,#000 68%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,#000 68%,transparent 100%);mask-composite:intersect}}
   .herobg-wash{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in oklab,var(--bg) 92%,transparent) 0%,color-mix(in oklab,var(--bg) 55%,transparent) 34%,color-mix(in oklab,var(--bg) 14%,transparent) 66%,transparent 100%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 58%,transparent) 0%,transparent 26%,transparent 60%,var(--bg) 100%)}
   #v-overview .wrap.hero{z-index:1}
   .herobg-alt video{opacity:.55}
