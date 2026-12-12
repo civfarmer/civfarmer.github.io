@@ -329,3 +329,4 @@ body::before {
 .sidenav a.nav-off:hover { background: none; }
 a.link-off { color: var(--ink-soft); text-decoration: underline dotted; cursor: help; }
 .filters-note { flex-basis: 100%; color: var(--ink-soft); font-size: .8rem; }
+[data-theme="light"]{color-scheme:only light}
