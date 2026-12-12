@@ -349,5 +349,30 @@ DATA.B='32.0';render();
   list.forEach(function(e){ d.appendChild(e); });
 })();
 </script>
+<script>
+/* Theme button: the moon offers the dark theme, the sun offers the light one. */
+(function(){
+  if(window.__cfThemeIcon) return;
+  var MOON='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
+  var SUN='<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>';
+  var icons=[], glyphs=[];
+  function scan(){
+    var p=document.querySelectorAll('svg > path'), i, s;
+    for(i=0;i<p.length;i++){ if(p[i].getAttribute('d')===MOON){ s=p[i].parentNode; if(icons.indexOf(s)<0) icons.push(s); } }
+    var b=document.querySelectorAll('button#theme');
+    for(i=0;i<b.length;i++){ if(!b[i].firstElementChild && b[i].textContent.trim()==='\u263D' && glyphs.indexOf(b[i])<0) glyphs.push(b[i]); }
+  }
+  function paint(){
+    scan();
+    var dark=document.documentElement.getAttribute('data-theme')!=='light', i;
+    for(i=0;i<icons.length;i++){ if(icons[i].getAttribute('data-cf-icon')!==(dark?'sun':'moon')){ icons[i].innerHTML=dark?SUN:'<path d="'+MOON+'"/>'; icons[i].setAttribute('data-cf-icon',dark?'sun':'moon'); } }
+    for(i=0;i<glyphs.length;i++){ glyphs[i].textContent=dark?'\u2600\uFE0E':'\u263D'; }
+  }
+  window.__cfThemeIcon=paint;
+  try{ new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
+  window.addEventListener('load',paint);
+})();
+</script>
 </body>
 </html>
