@@ -75,6 +75,13 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
 @keyframes railLabelIn{from{opacity:0}to{opacity:1}}
 /* arriving from another page with the menu already open: no opening animation */
 .cfside.rail-still,.cfside.rail-still *{animation:none!important;transition:none!important}
+/* Moving between pages of the site: the browser cross-fades from one page to the next instead of flashing, and the
+   menu is carried across as one piece so it does not blink. Browsers without this simply load the page as before. */
+@view-transition{navigation:auto}
+@media(min-width:1080px){ .cfside{view-transition-name:cf-rail} }
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-group(cf-rail){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){ @view-transition{navigation:none} }
 /* The menu's mark: my contact-card QR with gold drifting through its dots, turning into my face and back, as on the home page */
   .railqr{display:none}
   @media(min-width:1080px){
