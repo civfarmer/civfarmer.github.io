@@ -9,15 +9,27 @@
     var mq=window.matchMedia(s.id==='side'?'(min-width:961px)':'(min-width:1080px)'),t=0,over=0;
     function op(){s.classList.add('rail-open','rail-was-open')} function cl(){s.classList.remove('rail-open','rail-kept')}
     function kb(a){try{return !!a&&a.matches(':focus-visible')}catch(e){return false}}
+    function within(e){ if(e.target&&e.target.nodeType===1&&s.contains(e.target)) return true; var r=s.getBoundingClientRect(); return r.width>0&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom; }
+    var born=Date.now();
     if(keep&&mq.matches){
       /* rail-still stops the width from animating for a moment; rail-kept stops the opening animations from
          playing at all, and lasts until the menu next closes, so nothing replays once the page has settled */
       s.classList.add('rail-still','rail-kept'); op(); setTimeout(function(){s.classList.remove('rail-still')},450);
-      var first=function(e){ document.removeEventListener('pointermove',first,true); if(e.pointerType==='touch') return; if(s.contains(e.target)) over=1; else if(!over) cl(); };
-      document.addEventListener('pointermove',first,true);
+      /* Is the pointer over the menu? Judged by position as well as by the element under it: while a page is still
+         loading, or mid cross-fade, the browser can report the whole document as the element, which is not the menu. */
+      var t0=Date.now(), track=function(e){
+        if(e.pointerType==='touch'){ document.removeEventListener('pointermove',track,true); return; }
+        if(within(e)){ over=1; return; }
+        if(document.readyState!=='complete'||Date.now()-t0<700) return;   /* too early to trust an outside reading */
+        /* the pointer has really left: close, as an ordinary leave would. The browser does not always report that leave
+           itself, because it never saw the pointer enter a menu that was already under it when the page arrived. */
+        document.removeEventListener('pointermove',track,true); over=0; clearTimeout(t);
+        var a=document.activeElement; if(!(s.contains(a)&&kb(a))) cl();
+      };
+      document.addEventListener('pointermove',track,true);
     }
     s.addEventListener('pointerenter',function(e){if(e.pointerType==='touch'||!mq.matches)return;over=1;clearTimeout(t);t=setTimeout(op,300)});
-    s.addEventListener('pointerleave',function(e){if(e.pointerType==='touch')return;over=0;clearTimeout(t);var a=document.activeElement;if(!(s.contains(a)&&kb(a)))cl()});
+    s.addEventListener('pointerleave',function(e){if(e.pointerType==='touch')return;if(keep&&Date.now()-born<700&&within(e))return;over=0;clearTimeout(t);var a=document.activeElement;if(!(s.contains(a)&&kb(a)))cl()});
     s.addEventListener('focusin',function(e){if(mq.matches&&kb(e.target))op()});
     s.addEventListener('focusout',function(e){if(!s.contains(e.relatedTarget)&&!over)cl()});
     s.addEventListener('click',function(e){
