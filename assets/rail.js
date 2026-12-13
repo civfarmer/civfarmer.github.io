@@ -7,10 +7,12 @@
   function init(s){
     if(s.getAttribute('data-rail')) return; s.setAttribute('data-rail','1');
     var mq=window.matchMedia(s.id==='side'?'(min-width:961px)':'(min-width:1080px)'),t=0,over=0;
-    function op(){s.classList.add('rail-open','rail-was-open')} function cl(){s.classList.remove('rail-open')}
+    function op(){s.classList.add('rail-open','rail-was-open')} function cl(){s.classList.remove('rail-open','rail-kept')}
     function kb(a){try{return !!a&&a.matches(':focus-visible')}catch(e){return false}}
     if(keep&&mq.matches){
-      s.classList.add('rail-still'); op(); setTimeout(function(){s.classList.remove('rail-still')},450);
+      /* rail-still stops the width from animating for a moment; rail-kept stops the opening animations from
+         playing at all, and lasts until the menu next closes, so nothing replays once the page has settled */
+      s.classList.add('rail-still','rail-kept'); op(); setTimeout(function(){s.classList.remove('rail-still')},450);
       var first=function(e){ document.removeEventListener('pointermove',first,true); if(e.pointerType==='touch') return; if(s.contains(e.target)) over=1; else if(!over) cl(); };
       document.addEventListener('pointermove',first,true);
     }
