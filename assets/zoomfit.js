@@ -10,7 +10,10 @@
   if (!(window.CSS && CSS.supports && CSS.supports('zoom', '1'))) return;
   var PRESETS = [0.25, 1 / 3, 0.5, 2 / 3, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
   var RAMP = [[1400, 1], [1900, 1.25], [2400, 1.5], [3000, 1.75], [3600, 2]];
-  var chromium = false, bz = 0, lastDpr = 0;
+  var chromium = false, bz = 0, lastDpr = 0, KEY = 'cf-bz';
+  /* A page that has only just started loading cannot always measure the browser zoom yet (the outer window width reads 0
+     for a moment), so the last good reading is carried from page to page and used until a fresh one is available. */
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (saved && saved.z > 0 && saved.d > 0) { bz = saved.z; lastDpr = saved.d; } } catch (e) {}
   try { chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return /Chromium/.test(b.brand); })); } catch (e) {}
 
   function snap(r) {
@@ -27,6 +30,7 @@
     if (p && dpr / p > 0.98) bz = p;
     else if (bz && lastDpr && dpr !== lastDpr) bz = snap(bz * dpr / lastDpr) || bz * dpr / lastDpr;
     lastDpr = dpr;
+    if (bz) { try { sessionStorage.setItem(KEY, JSON.stringify({ z: bz, d: dpr })); } catch (e) {} }
     return bz;
   }
   /* the same steps the stylesheet uses, applied to the real window size */
@@ -54,6 +58,11 @@
     d.setAttribute('data-fit', (b ? 'browser ' + Math.round(b * 100) + '%' : 'slope') + ', page ' + z);
   }
   fit();
+  /* measure again once the window can be measured, and whenever the page is shown again */
+  if (chromium && !window.outerWidth) { var tries = 0, again = function () { if (window.outerWidth || ++tries > 40) fit(); else setTimeout(again, 25); }; setTimeout(again, 0); }
+  document.addEventListener('DOMContentLoaded', fit);
+  window.addEventListener('load', fit);
+  window.addEventListener('pageshow', fit);
   var queued = 0;
   window.addEventListener('resize', function () {
     if (!queued) queued = requestAnimationFrame(function () { queued = 0; fit(); });
