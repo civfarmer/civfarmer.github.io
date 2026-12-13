@@ -73,6 +73,8 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
 @keyframes railIconIn{from{transform:translate(12.2px,-6.5px)}to{transform:none}}
 @keyframes railIconOut{from{transform:translate(-12.2px,6.5px)}to{transform:none}}
 @keyframes railLabelIn{from{opacity:0}to{opacity:1}}
+/* arriving from another page with the menu already open: no opening animation */
+.cfside.rail-still,.cfside.rail-still *{animation:none!important;transition:none!important}
 /* The menu's mark: my contact-card QR with gold drifting through its dots, turning into my face and back, as on the home page */
   .railqr{display:none}
   @media(min-width:1080px){
