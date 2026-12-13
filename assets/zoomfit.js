@@ -49,7 +49,9 @@
   }
   function fit() {
     var w = window.innerWidth, h = window.innerHeight, b = browserZoom();
-    var z = b ? steps(w * b, h * b) : ramp(w, h);
+    /* The slope is the floor: a measured zoom may make the page larger than the slope would, never smaller, so the page
+       is the same size whether or not the browser zoom could be measured at that moment. */
+    var z = b ? Math.max(steps(w * b, h * b), ramp(w, h)) : ramp(w, h);
     z = Math.round(z * 1000) / 1000;
     d.style.zoom = z;
     d.style.setProperty('--pz', z);
