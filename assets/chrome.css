@@ -108,4 +108,13 @@ body:has(.herobg) h1,body:has(.herobg) .lead,body:has(.herobg) .lede>p{text-shad
   .skyline-canvas.cf-fixed,.bf-sky{zoom:calc(1 / var(--pz))}
   .bf-air{height:calc(46vh / var(--pz))}
 }
+/* zoomfit.js sizes the page from the real window and marks it with .pz, so the same fixes follow that mark too */
+html.pz .app{min-height:calc(100vh / var(--pz))}
+html.pz .side{height:calc(100vh / var(--pz))}
+html.pz .sheet .box{max-height:calc(84vh / var(--pz))}
+html.pz .lanedlg{max-height:calc(88vh / var(--pz))}
+html.pz .lanedlg .ld-body{max-height:calc(88vh / var(--pz) - 84px)}
+html.pz .cfmodal__dialog{width:calc(92vw / var(--pz));height:calc(92vh / var(--pz))}
+html.pz .skyline-canvas.cf-fixed,html.pz .bf-sky{zoom:calc(1 / var(--pz))}
+html.pz .bf-air{height:calc(46vh / var(--pz))}
 }
