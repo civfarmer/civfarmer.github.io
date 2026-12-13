@@ -36,42 +36,93 @@ html[data-theme="light"] .skyline-canvas.cf-fixed{opacity:.38}
 
 @media print{.skyline-canvas.cf-fixed,.cf-toggle{display:none !important}}
 
-/* ---- Sub-pages: the menu rests as an icon rail and opens over the page on hover or keyboard focus,
-        the same behaviour as the home page. The page text gains the width. ---- */
+/* ---- Sub-pages: the same menu as the home page. It rests as a rail of icons with one-line labels and opens over the
+        page once the pointer has rested on it, or at once for keyboard focus (assets/rail.js adds .rail-open). Rows keep
+        one height and the name block keeps its space, so the item under the pointer is still that item when it opens. ---- */
 @media(min-width:1080px){
-  body{padding-left:76px}
-  .herobg{left:76px}
-  .cfside{width:76px;padding:24px 16px;overflow:hidden;z-index:60;transition:width .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,background-color .3s ease}
+  body{padding-left:108px}
+  .herobg{left:108px}
+  .cfside{width:108px;padding:16px 6px;gap:14px;overflow:hidden;z-index:60;transition:width .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,background-color .3s ease}
   .cfside>*{width:224px;flex-shrink:0}
-  .cfside nav{flex-shrink:1}
+  .cfside .cfbrand{min-height:58px}
+  .cfside .cfbrand .nm{font-size:14.5px;letter-spacing:0;white-space:nowrap}
+  .cfside nav{flex-shrink:1;margin-right:0;padding-right:0}
+  .cfside nav a{height:42px;box-sizing:border-box}
   .cfside .cfbrand>div,.cfside nav a>span,.cfside .cfavail,.cfside .cfcv{opacity:0;transition:opacity .18s ease}
   .cfside .cfbtns{flex-direction:row-reverse;justify-content:flex-end}
-  .cfside:hover,.cfside:focus-within{width:264px;padding:24px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28);background:var(--bg2)}
-  .cfside:hover .cfbrand>div,.cfside:focus-within .cfbrand>div,.cfside:hover nav a>span,.cfside:focus-within nav a>span,.cfside:hover .cfavail,.cfside:focus-within .cfavail,.cfside:hover .cfcv,.cfside:focus-within .cfcv{opacity:1;transition:opacity .25s ease .08s}
+  .cfside.rail-open{width:264px;padding:16px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28);background:var(--bg2)}
+  .cfside.rail-open .cfbrand>div,.cfside.rail-open nav a>span,.cfside.rail-open .cfavail,.cfside.rail-open .cfcv{opacity:1;transition:opacity .25s ease .08s}
+  .cfside:not(.rail-open) nav a{flex-direction:column;justify-content:center;gap:2px;padding:0 3px;width:96px;text-align:center}
+  .cfside:not(.rail-open) nav a>span{opacity:1;font-size:9.5px;line-height:1.15;letter-spacing:.01em;white-space:nowrap;max-width:90px}
+  .cfside:not(.rail-open) .cfbtns{width:96px;justify-content:center}
+  .cfside .cftheme{min-height:40px}
+  .cfside:not(.rail-open) .cfcv,.cfside:not(.rail-open) .cfavail{display:none}
+  .cfside:not(.rail-open) .cfbrand>div{visibility:hidden}
 }
+/* Pointing at a menu item turns its icon gold; the current page's icon keeps its own colour */
+@media(min-width:1080px) and (hover:hover){
+  .cfside nav a svg{transition:color .15s ease,opacity .15s ease}
+  .cfside nav a:not(.on):hover svg{color:var(--gold)}
+}
+/* Opening and closing: icons glide between their two positions and the full labels fade in */
+@media(min-width:1080px) and (prefers-reduced-motion:no-preference){
+  .cfside.rail-open nav a>svg{animation:railIconIn .3s cubic-bezier(.2,.7,.2,1)}
+  .cfside.rail-was-open:not(.rail-open) nav a>svg{animation:railIconOut .3s cubic-bezier(.2,.7,.2,1)}
+  .cfside.rail-open nav a>span{animation:railLabelIn .22s ease .08s both}
+}
+@keyframes railIconIn{from{transform:translate(12.2px,-6.5px)}to{transform:none}}
+@keyframes railIconOut{from{transform:translate(-12.2px,6.5px)}to{transform:none}}
+@keyframes railLabelIn{from{opacity:0}to{opacity:1}}
+/* The menu's mark: my contact-card QR with gold drifting through its dots, turning into my face and back, as on the home page */
+  .railqr{display:none}
+  @media(min-width:1080px){
+    .cfside .cfbrand .rl{text-wrap:balance}
+    .railqr{position:relative;flex:0 0 auto;align-self:center;width:44px;height:44px;border-radius:4px;transform-origin:0 0;transition:box-shadow .25s ease}
+    .railqr{display:block}
+    .cfside .cfbrand>img{display:none}
+    .railqr .qrfacewrap{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0}
+    .railqr .qrface{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border-radius:50%;object-fit:cover;border:1px solid var(--accent)}
+    .railqr .qrsheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.45;background:repeating-linear-gradient(135deg,rgb(var(--qr-band) / 0) 0,rgb(var(--qr-band) / 0) 4.56px,rgb(var(--qr-band) / 0.105) 7.31px,rgb(var(--qr-band) / 0.36) 10.06px,rgb(var(--qr-band) / 0.615) 12.81px,rgb(var(--qr-band) / 0.72) 15.56px,rgb(var(--qr-band) / 0.615) 18.31px,rgb(var(--qr-band) / 0.36) 21.06px,rgb(var(--qr-band) / 0.105) 23.81px,rgb(var(--qr-band) / 0) 26.56px,rgb(var(--qr-band) / 0) 31.11px) 0 0/88px 88px}
+    html[data-theme="light"] .railqr .qrsheen{opacity:.5;background:repeating-linear-gradient(135deg,rgb(255 232 160 / 0.0) 0px,rgb(255 232 160 / 0.0) 11.8px,rgb(255 232 160 / 0.468) 14.2px,rgb(255 232 160 / 0.722) 15.56px,rgb(255 232 160 / 0.468) 16.9px,rgb(255 232 160 / 0.0) 19.3px,rgb(255 232 160 / 0.0) 31.11px) 0 0/88px 88px,repeating-linear-gradient(135deg,rgb(var(--qr-band) / 0) 0px,rgb(var(--qr-band) / 0) 4.56px,rgb(var(--qr-band) / 0.14) 7.31px,rgb(var(--qr-band) / 0.48) 10.06px,rgb(var(--qr-band) / 0.8) 12.81px,rgb(var(--qr-band) / 0.92) 15.56px,rgb(var(--qr-band) / 0.8) 18.31px,rgb(var(--qr-band) / 0.48) 21.06px,rgb(var(--qr-band) / 0.14) 23.81px,rgb(var(--qr-band) / 0) 26.56px,rgb(var(--qr-band) / 0) 31.11px) 0 0/88px 88px}
+    .railqr{--qr-top:#1c1714;--qr-bottom:#7e0e0d;--qr-band:232 200 104}
+    html[data-theme="light"] .railqr{--qr-top:#bea78a;--qr-bottom:#7a1810;--qr-band:176 124 14}
+    /* on the light theme the top of the code fades almost to clear, so its top corners are a faint ghost that the gold lights up as it passes;
+       the gold lights the corner markers at full strength here. Tuned so the code still scans for most of the loop. */
+    html[data-theme="light"] .railqr .qrbase{-webkit-mask-image:url(img/cv-qr-dots-mask.png);mask-image:url(img/cv-qr-dots-mask.png);background:linear-gradient(180deg,rgb(164 112 90 / .05) 5.9%,rgb(164 112 90) 40%,var(--qr-bottom) 94.1%)}
+    html[data-theme="light"] .railqr .qrgold{-webkit-mask-image:url(img/cv-qr-dots-mask.png);mask-image:url(img/cv-qr-dots-mask.png)}
+    /* on the light theme the gold is richer and carries a bright glint at its centre, so it reads as polished metal against the cream */
+    html[data-theme="light"] .railqr .qrgold{background:repeating-linear-gradient(135deg,rgb(255 232 160 / 0.0) 0px,rgb(255 232 160 / 0.0) 11.8px,rgb(255 232 160 / 0.468) 14.2px,rgb(255 232 160 / 0.722) 15.56px,rgb(255 232 160 / 0.468) 16.9px,rgb(255 232 160 / 0.0) 19.3px,rgb(255 232 160 / 0.0) 31.11px) 0 0/88px 88px,repeating-linear-gradient(135deg,rgb(var(--qr-band) / 0) 0px,rgb(var(--qr-band) / 0) 4.56px,rgb(var(--qr-band) / 0.14) 7.31px,rgb(var(--qr-band) / 0.48) 10.06px,rgb(var(--qr-band) / 0.8) 12.81px,rgb(var(--qr-band) / 0.92) 15.56px,rgb(var(--qr-band) / 0.8) 18.31px,rgb(var(--qr-band) / 0.48) 21.06px,rgb(var(--qr-band) / 0.14) 23.81px,rgb(var(--qr-band) / 0) 26.56px,rgb(var(--qr-band) / 0) 31.11px) 0 0/88px 88px}
+    .railqr .qrcard{position:absolute;inset:0}
+    .railqr .qrbase{position:absolute;inset:0;-webkit-mask:url(img/cv-qr-dots-mask.png) 0 0/100% 100% no-repeat;mask:url(img/cv-qr-dots-mask.png) 0 0/100% 100% no-repeat;background:linear-gradient(180deg,var(--qr-top) 5.9%,var(--qr-bottom) 94.1%)}
+    .railqr .qrgold{position:absolute;inset:0;pointer-events:none;
+      -webkit-mask:url(img/cv-qr-gold-mask.png) 0 0/100% 100% no-repeat;mask:url(img/cv-qr-gold-mask.png) 0 0/100% 100% no-repeat;
+      background:repeating-linear-gradient(135deg,rgb(var(--qr-band) / 0) 0,rgb(var(--qr-band) / 0) 4.56px,rgb(var(--qr-band) / 0.105) 7.31px,rgb(var(--qr-band) / 0.36) 10.06px,rgb(var(--qr-band) / 0.615) 12.81px,rgb(var(--qr-band) / 0.72) 15.56px,rgb(var(--qr-band) / 0.615) 18.31px,rgb(var(--qr-band) / 0.36) 21.06px,rgb(var(--qr-band) / 0.105) 23.81px,rgb(var(--qr-band) / 0) 26.56px,rgb(var(--qr-band) / 0) 31.11px) 0 0/88px 88px}
+    .cfside:not(.rail-open) .railqr{transform:translate(16px,-10px) scale(1.4545)}
+    .railqr:hover{box-shadow:0 0 0 2px color-mix(in oklab,var(--gold) 45%,transparent)}
+    .railqr:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    html[data-theme="light"] .cfside nav a:not(.on):hover{background:rgba(255,255,255,.45)}
+  }
+  @media(min-width:1080px) and (prefers-reduced-motion:no-preference){
+    .railqr .qrgold{animation:qrGold 9s linear infinite}
+    .railqr .qrcard{animation:qrSwapCode 21.6s infinite}
+    .railqr .qrfacewrap{animation:qrSwapFace 21.6s infinite}
+    .railqr .qrsheen{animation:qrGold 9s linear infinite}
+    .cfside.rail-open .railqr{animation:qrRailIn .3s cubic-bezier(.2,.7,.2,1)}
+    .cfside.rail-was-open:not(.rail-open) .railqr{animation:qrRailOut .3s cubic-bezier(.2,.7,.2,1)}
+  }
+  @media(prefers-reduced-motion:reduce){ .railqr .qrgold,.railqr .qrfacewrap{display:none} }
+  @keyframes qrGold{to{background-position:88px 0}}
+  /* one 21.6 s cycle: the code for 9 s (one loop of gold); a slow 1.8 s dissolve into the face, the code rounding into a circle as it fades;
+     the face for 9 s with the same gold drifting across it; a slow 1.8 s dissolve back, the code squaring up as it returns */
+  @keyframes qrSwapCode{0%,41.667%{opacity:1;clip-path:inset(0 round 4px);animation-timing-function:cubic-bezier(.45,0,.55,1)}50%,91.667%{opacity:0;clip-path:inset(0 round 50%);animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{opacity:1;clip-path:inset(0 round 4px)}}
+  @keyframes qrSwapFace{0%,41.667%{opacity:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}50%,91.667%{opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{opacity:0}}
+  @keyframes qrRailIn{from{transform:translate(2px,-10px) scale(1.4545)}to{transform:none}}
+  @keyframes qrRailOut{from{transform:translateX(14px)}to{transform:translate(16px,-10px) scale(1.4545)}}
 /* With the rail closed there is more room: intro and descriptive text on index pages runs wider instead of leaving the right third empty.
    Article pages (briefings, papers, the book) keep their centred reading column. */
 @media(min-width:1080px){
   .hero .lead,.feature p,.lede .note,.seclede,.rdesc,details.rab p,.movednote,p.ab,.jumpbanner .jb-s,section.sec p,section.sec ul,section.sec ol{max-width:100ch !important}
 }
-/* Sub-pages: small label under each icon while the menu is at rest */
-@media(min-width:1080px){
-  body{padding-left:92px}
-  .herobg{left:92px}
-  .cfside{width:92px;padding:24px 10px}
-  .cfside:not(:hover):not(:focus-within) nav a{flex-direction:column;gap:3px;padding:7px 2px;width:72px;text-align:center}
-  .cfside:not(:hover):not(:focus-within) nav a>span{opacity:1;font-size:9.5px;line-height:1.15;white-space:normal;max-width:72px}
-  .cfside:not(:hover):not(:focus-within) .cfbrand{justify-content:center;width:72px}
-  .cfside:not(:hover):not(:focus-within) .cfbtns{width:72px;justify-content:center}
-}
-@media(min-width:1080px){
-  .cfside:not(:hover):not(:focus-within){gap:10px}
-  .cfside:not(:hover):not(:focus-within) nav{gap:0;margin-top:0}
-  .cfside:not(:hover):not(:focus-within) nav a{padding:5px 2px 6px;gap:2px}
-  .cfside:not(:hover):not(:focus-within) .cfcv,.cfside:not(:hover):not(:focus-within) .cfavail{display:none}
-}
-@media(min-width:1080px){ .cfside:not(:hover):not(:focus-within) .cfbrand>div{display:none} }
-
 /* Language menu on sub-pages */
 .langdd{position:relative;display:inline-block}
 .langdd.sub{position:fixed;top:14px;right:18px;z-index:70}
