@@ -232,11 +232,13 @@ function play(){
   })();
 }
 var rb=document.getElementById('routes');
-Object.keys(R).forEach(function(k){var b=document.createElement('button');b.dataset.k=k;b.innerHTML='<b style="color:var(--paper)">'+R[k].n+'</b><br><span style="font-size:12.5px">'+R[k].s+'</span>';b.addEventListener('click',function(){setRoute(k)});rb.appendChild(b)});
+Object.keys(R).forEach(function(k){var b=document.createElement('button');b.dataset.k=k;b.innerHTML='<b style="color:var(--paper)">'+R[k].n+'</b><br><span style="font-size:12.5px">'+R[k].s+'</span>';b.addEventListener('click',function(){setRoute(k);if(!reduce)play()});rb.appendChild(b)});
 document.getElementById('play').addEventListener('click',play);
 document.getElementById('showcams').addEventListener('change',function(e){camG.classList.toggle('camsoff',false);camEls.forEach(function(el,i){el.style.display=(e.target.checked||seen[i]>=0)?'':'none'})});
 Object.keys(placeEls).forEach(function(p){function go(){var k=Object.keys(R).filter(function(k){return R[k].ends.indexOf(p)>=0&&k!==cur})[0];if(k)setRoute(k)}placeEls[p].addEventListener('click',go);placeEls[p].addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 setRoute('commute');
+/* the first journey starts by itself once the map is on screen */
+if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!map.hidden&&map.getBoundingClientRect().width){io.disconnect();setTimeout(function(){if(!timer&&idx===0)play()},700)}},{threshold:.5});io.observe(map)}
 
 /* ---------- email and passwords (all invented) ---------- */
 var MAIL={
