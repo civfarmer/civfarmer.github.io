@@ -532,7 +532,8 @@
   @keyframes railIconOut{from{transform:translate(-12.2px,6.5px)}to{transform:none}}
   @keyframes railLabelIn{from{opacity:0}to{opacity:1}}
   /* arriving from another page with the menu already open: no opening animation */
-  .side.rail-still,.side.rail-still *{animation:none!important;transition:none!important}
+  .side.rail-still,.side.rail-still *{transition:none!important}
+  .side.rail-kept nav.main a>svg,.side.rail-kept nav.main a>span:not(.kbd),.side.rail-kept .railqr{animation:none!important}
   /* Moving between pages of the site: the browser cross-fades from one page to the next instead of flashing, and the
      menu is carried across as one piece so it does not blink. Browsers without this simply load the page as before. */
   @view-transition{navigation:auto}
