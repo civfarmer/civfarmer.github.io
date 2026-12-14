@@ -81,6 +81,8 @@
   ol.steps li{counter-increment:s;position:relative;padding-left:22pt;margin:0 0 5pt;font-size:9.5pt}
   ol.steps li::before{content:counter(s);position:absolute;left:0;top:1pt;width:15pt;height:15pt;border-radius:50%;background:var(--acc);color:#fff;font-family:var(--mono);font-size:8pt;display:grid;place-items:center}
   table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:4pt 0 10pt}
+  /* on a narrow screen a wide table scrolls inside its own frame, so the page itself never slides sideways */
+  .tscroll{max-width:100%;min-width:0;overflow-x:auto}
   th{text-align:left;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);background:var(--tint);padding:5pt 7pt;border-bottom:1px solid var(--line2)}
   td{padding:5pt 7pt;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
   td.k{font-weight:600;white-space:nowrap}
@@ -253,13 +255,13 @@
   <div class="run"><span><b>Mémorandum d’investissement</b> &nbsp;·&nbsp; Un fondateur qui a failli vendre la centrale pour la construire</span><span>Une illustration</span></div>
   <div class="eyebrow">2 · Capital-risque ou actif</div>
   <h2>La question dont tout le reste dépend</h2>
-  <table>
+  <div class="tscroll"><table>
     <tr><th style="width:34%"></th><th style="width:28%">Levée en capital-risque</th><th>Structure fondée sur la dette</th></tr>
     <tr><td class="k">Part des fondateurs après la levée</td><td>45 %</td><td>Conservée, avec un partenaire minoritaire au capital de la société de projet</td></tr>
     <tr><td class="k">Coût du capital</td><td>Élevé</td><td>Plus bas ; garanti par des sûretés ; amortissable</td></tr>
     <tr><td class="k">Adéquation à un actif sous contrat pour vingt ans</td><td>Faible</td><td>Forte</td></tr>
     <tr><td class="k">Rapidité</td><td>Des semaines</td><td>Des mois ; due diligence lourde</td></tr>
-  </table>
+  </table></div>
   <p class="small" style="margin:-4pt 0 10pt">La comparaison que l’opérationnel a mise sous les yeux du fondateur. Celui-ci a laissé la term sheet expirer la troisième semaine, la conscience tranquille et avec une lettre courtoise.</p>
   <h3>La structure qui a été bâtie</h3>
   <div class="fig">
@@ -332,11 +334,11 @@
     </div>
     <div>
       <div class="callout gold"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg>Le dilemme que la méthode n’a pas tranché</div><p>L’examen du site a révélé, à proximité, un terrain mieux placé, avec environ <b>3 % de production en plus</b>, et les vérifications d’intégrité ont abouti au constat que tout projet provincial doit s’attendre à rechercher : la famille propriétaire comptait parmi ses membres le <b>conjoint d’un membre du conseil de la coopérative</b>, conseil auquel il serait demandé d’approuver le contrat de fourniture.</p><p>Deux voies licites s’offraient. <b>Changer</b> pour le terrain mieux placé, en déclarant la relation à la coopérative et au prêteur, le membre du conseil se récusant et le prix du terrain étant fixé sur la base d’une évaluation indépendante, ce que le prêteur s’est dit prêt à accepter. Ou <b>rester</b> sur le terrain déjà loué, avec une production moindre.</p><p>Les fondateurs sont restés. La méthode a rendu le choix explicite, documenté les deux options et montré au prêteur pourquoi l’une comme l’autre convenait. Elle ne pouvait pas dire aux fondateurs avec quel risque ils préféraient vivre.</p></div>
-      <table>
+      <div class="tscroll"><table>
         <tr><th>Voie</th><th>Production</th><th>Condition</th></tr>
         <tr><td class="k">Changer</td><td>+3%</td><td>Déclaration à la coopérative et au prêteur ; récusation du membre du conseil ; évaluation indépendante</td></tr>
         <tr><td class="k">Rester</td><td>bail en l’état</td><td>Sur le terrain déjà loué, avec une production moindre</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
   <h3>Le temps que cela a pris</h3>
