@@ -81,6 +81,8 @@
   ol.steps li{counter-increment:s;position:relative;padding-left:22pt;margin:0 0 5pt;font-size:9.5pt}
   ol.steps li::before{content:counter(s);position:absolute;left:0;top:1pt;width:15pt;height:15pt;border-radius:50%;background:var(--acc);color:#fff;font-family:var(--mono);font-size:8pt;display:grid;place-items:center}
   table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:4pt 0 10pt}
+  /* on a narrow screen a wide table scrolls inside its own frame, so the page itself never slides sideways */
+  .tscroll{max-width:100%;min-width:0;overflow-x:auto}
   th{text-align:left;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);background:var(--tint);padding:5pt 7pt;border-bottom:1px solid var(--line2)}
   td{padding:5pt 7pt;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
   td.k{font-weight:600;white-space:nowrap}
@@ -253,13 +255,13 @@
   <div class="run"><span><b>Investitionsmemorandum</b> &nbsp;·&nbsp; Ein Gründer, der die Anlage beinahe verkauft hätte, um sie zu bauen</span><span>Eine Veranschaulichung</span></div>
   <div class="eyebrow">2 · Venture oder Anlageobjekt</div>
   <h2>Die Frage, von der alles Weitere abhängt</h2>
-  <table>
+  <div class="tscroll"><table>
     <tr><th style="width:34%"></th><th style="width:28%">Venture-Finanzierung</th><th>Fremdkapitalbasierte Struktur</th></tr>
     <tr><td class="k">Anteil der Gründer nach der Finanzierungsrunde</td><td>45 Prozent</td><td>Bleibt erhalten, mit einem Minderheitspartner im Eigenkapital der Projektgesellschaft</td></tr>
     <tr><td class="k">Kapitalkosten</td><td>Hoch</td><td>Tiefer; besichert; amortisierend</td></tr>
     <tr><td class="k">Eignung für ein Anlageobjekt mit zwanzigjährigem Vertrag</td><td>Schlecht</td><td>Gut</td></tr>
     <tr><td class="k">Tempo</td><td>Wochen</td><td>Monate; aufwendige Due Diligence</td></tr>
-  </table>
+  </table></div>
   <p class="small" style="margin:-4pt 0 10pt">Der Vergleich, den der operativ Verantwortliche dem Gründer vorlegte. Dieser liess das Term Sheet in der dritten Woche verfallen, mit gutem Gewissen und einem höflichen Brief.</p>
   <h3>Die Struktur, die aufgebaut wurde</h3>
   <div class="fig">
@@ -332,11 +334,11 @@
     </div>
     <div>
       <div class="callout gold"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg>Das Dilemma, das die Methode nicht aufgelöst hat</div><p>Die Standortprüfung förderte ein besser gelegenes Grundstück in der Nähe zutage, mit rund <b>drei Prozent mehr Ertrag</b>, und die Integritätsprüfung lieferte jenen Befund, nach dem jedes Projekt in der Provinz von sich aus suchen sollte: Zur Eigentümerfamilie gehörte <b>der Ehepartner eines Mitglieds des Verwaltungsrats der Genossenschaft</b>, also jenes Gremiums, das den Stromliefervertrag genehmigen sollte.</p><p>Zwei rechtmässige Wege standen offen. <b>Wechseln</b> auf das bessere Grundstück, unter Offenlegung der Beziehung gegenüber der Genossenschaft und dem Kreditgeber, mit dem Verwaltungsratsmitglied im Ausstand und einem Preis auf der Grundlage einer unabhängigen Bewertung; der Kreditgeber erklärte, er würde dies akzeptieren. Oder <b>bleiben</b> auf dem bereits gepachteten Grundstück, mit dem tieferen Ertrag.</p><p>Die Gründer blieben. Die Methode machte die Wahl explizit, dokumentierte beide Optionen und zeigte dem Kreditgeber, weshalb jede von beiden tragfähig war. Sie konnte den Gründern nicht sagen, mit welchem Risiko sie lieber leben wollten.</p></div>
-      <table>
+      <div class="tscroll"><table>
         <tr><th>Weg</th><th>Ertrag</th><th>Bedingung</th></tr>
         <tr><td class="k">Wechseln</td><td>+3%</td><td>Offenlegung gegenüber der Genossenschaft und dem Kreditgeber; das Verwaltungsratsmitglied im Ausstand; eine unabhängige Bewertung</td></tr>
         <tr><td class="k">Bleiben</td><td>wie gepachtet</td><td>Auf dem bereits gepachteten Grundstück, mit dem tieferen Ertrag</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
   <h3>Der Zeitbedarf</h3>

@@ -81,6 +81,8 @@
   ol.steps li{counter-increment:s;position:relative;padding-left:22pt;margin:0 0 5pt;font-size:9.5pt}
   ol.steps li::before{content:counter(s);position:absolute;left:0;top:1pt;width:15pt;height:15pt;border-radius:50%;background:var(--acc);color:#fff;font-family:var(--mono);font-size:8pt;display:grid;place-items:center}
   table{width:100%;border-collapse:collapse;font-size:9.2pt;margin:4pt 0 10pt}
+  /* on a narrow screen a wide table scrolls inside its own frame, so the page itself never slides sideways */
+  .tscroll{max-width:100%;min-width:0;overflow-x:auto}
   th{text-align:left;font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);background:var(--tint);padding:5pt 7pt;border-bottom:1px solid var(--line2)}
   td{padding:5pt 7pt;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
   td.k{font-weight:600;white-space:nowrap}
@@ -251,13 +253,13 @@
   <div class="run"><span><b>Investment memorandum</b> &nbsp;·&nbsp; A founder who nearly sold the plant to build it</span><span>An illustration</span></div>
   <div class="eyebrow">2 · Venture or asset</div>
   <h2>The question that decides everything downstream</h2>
-  <table>
+  <div class="tscroll"><table>
     <tr><th style="width:34%"></th><th style="width:28%">Venture raise</th><th>Debt-led structure</th></tr>
     <tr><td class="k">Founders’ share after the raise</td><td>45 per cent</td><td>Retained, with a minority equity partner in the project company</td></tr>
     <tr><td class="k">Cost of capital</td><td>High</td><td>Lower; secured; amortising</td></tr>
     <tr><td class="k">Fit to a twenty-year contracted asset</td><td>Poor</td><td>Strong</td></tr>
     <tr><td class="k">Speed</td><td>Weeks</td><td>Months; heavy diligence</td></tr>
-  </table>
+  </table></div>
   <p class="small" style="margin:-4pt 0 10pt">The comparison the operator put in front of the founder. He let the term sheet lapse in week three, with a clear conscience and a polite letter.</p>
   <h3>The structure that was built</h3>
   <div class="fig">
@@ -330,11 +332,11 @@
     </div>
     <div>
       <div class="callout gold"><div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg>The dilemma the method did not settle</div><p>Site diligence turned up better-placed land nearby, about <b>three per cent more yield</b>, and integrity diligence produced the finding every provincial project should expect to look for: the family that owned it included the <b>spouse of a member of the cooperative’s board</b>, which would be asked to approve the supply agreement.</p><p>Two lawful courses were open. <b>Switch</b> to the better land, disclosing the relationship to the cooperative and the lender, with the board member recused and the land priced on an independent valuation, which the lender said it would accept. Or <b>stay</b> on the land already leased, with the lower yield.</p><p>The founders stayed. The method made the choice explicit, documented both options and showed the lender why either would do. It could not tell the founders which risk they would rather live with.</p></div>
-      <table>
+      <div class="tscroll"><table>
         <tr><th>Course</th><th>Yield</th><th>Condition</th></tr>
         <tr><td class="k">Switch</td><td>+3%</td><td>Disclosure to the cooperative and the lender; the board member recused; an independent valuation</td></tr>
         <tr><td class="k">Stay</td><td>as leased</td><td>On the land already leased, with the lower yield</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
   <h3>The time it took</h3>
