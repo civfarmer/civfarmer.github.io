@@ -352,7 +352,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <h3 id="wbs-and-capex-estimate">4.1 WBS and CapEx estimate</h3>
 <p>Table 1 gives the illustrative Level-1 WBS with three-point CapEx ranges (currency units, "cu", in millions).</p>
 <p><strong>Table 1: Illustrative WBS CapEx (cu millions, notional).</strong> V&amp;V is verification and validation.</p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 6%" />
 <col style="width: 40%" />
@@ -437,13 +437,13 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Learning-curve derivation of the fleet line (1.0).</strong> Naively costing 2,000 shuttles at an illustrative FOAK unit price <code>C1 = 0.90</code> cu gives <code>0.90 × 2,000 = 1,800</code> cu, the largest line in the programme. Applying Wright's law with an illustrative learning rate <code>LR = 0.88</code> (<code>b = −ln 0.88 / ln 2 ≈ 0.184</code>), the cumulative-average unit cost over 2,000 units is <code>C1 · N^(−b) / (1 − b) ≈ 0.272</code> cu, so the total build ≈ <code>2,000 × 0.272 ≈ 543</code> cu; with tooling and spares the fleet most-likely is ≈ 600 cu, one-third of the naive figure. The learning curve is the single largest correction in the estimate, and treating it explicitly is what makes the fleet line credible. The row's low and high values (520 and 780 cu) carry the uncertainty in <code>C1</code> and <code>LR</code>: at the same <code>C1</code> and tooling-and-spares allowance, they correspond to learning rates of about 0.865 and 0.91.</p>
 <p><strong>Aggregate distribution.</strong> Summing the most-likely column gives 3,450 cu, neither the mean nor a safe budget. Monte Carlo aggregation of the seven element distributions under a modest positive correlation (<code>ρ ≈ 0.3</code>) yields an illustrative P50 ≈ 3,940 cu and P80 ≈ 4,490 cu (mean ≈ 3,970 cu). Each element is modelled as triangular, with its most-likely value as the mode and its bounds set so that its low and high values in Table 1 are its 10th and 90th percentiles (§3.2); the elements are joined by a Gaussian copula with a uniform correlation of 0.3, and the figures come from 200,000 draws with a fixed seed (2026). The method funds at ≈ 4,490 cu, with contingency ≈ P80 − P50 ≈ 550 cu on the risk register and a management reserve of ~5% (~225 cu) above P80, a total authorisation of about 4,715 cu. Two traps are avoided: summing most-likely values under-funds by ~1,040 cu against P80, and assuming independence would have produced a falsely tight P80 (≈ 4,290 cu).</p>
 <p><strong>Reference-class triangulation.</strong> Independently applying an illustrative 30% optimism-bias uplift (drawn from a reference class of comparable FOAK programmes) to the naive estimate gives <code>3,450 × 1.30 ≈ 4,485 cu</code>. That the top-down figure (~4,485 cu) and the bottom-up P80-plus-reserve (~4,490–4,715 cu) land in the same region is the signal the method seeks: the estimate is internally consistent and not obviously optimistic.</p>
 <h3 id="technology-readiness-assessment-gate-1">4.2 Technology-readiness assessment (Gate 1)</h3>
 <p><strong>Table 2: Illustrative TRL assessment.</strong></p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 57%" />
 <col style="width: 18%" />
@@ -493,14 +493,14 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td><strong>Pacing item</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The system TRL is 4 (the minimum). Against the conventional TRL 6 commitment threshold, Gate 1 does not pass: the autonomy decision stack (TRL 5) and whole-system integration (TRL 4) are immature. The correct decision is no-go for full commitment, go for a technology-maturation phase that raises the autonomy stack and the integration to TRL 6 via a representative prototype/pilot before the main build is authorised.</p>
 <h3 id="powerenergy-budget-gate-3">4.3 Power/energy budget (Gate 3)</h3>
 <p>Illustratively, 2,000 shuttles averaging 250 kWh/day consume ≈ 500 MWh/day (≈ 150 GWh/year over ~300 operating days). The binding number is peak power: if 40% of the fleet charges concurrently at 150 kW, peak demand is <code>2,000 × 0.40 × 150 kW = 120 MW</code>, ≈ 10 MW at each of the twelve depots. Gate 3 therefore requires securing ≈ 120 MW of firm grid capacity and accommodating the connection lead time within the schedule (§§4.4–4.5); where firm capacity is unavailable in time, the deficit is closed with on-site storage and staged energisation, a design and cost input, not an afterthought.</p>
 <h3 id="schedule-model-in-helm">4.4 Schedule model in Helm</h3>
 <p>Table 3 gives the illustrative Helm seed (durations in working days; dependencies show fractional overlaps and not-before days where used). Working days are converted to months at 20.8 a month (about 250 a year); on Helm's calendar of five working days a week, working day 998 (month 48 on this convention) is calendar day 1,396, about 46 calendar months after the start. Following §3.5, the two long-lead tasks, D and E, are reserved at concept freeze, ahead of the maturation and detailed design that would logically precede them.</p>
 <p><strong>Table 3: Illustrative Helm schedule seed.</strong> V&amp;V is verification and validation.</p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 6%" />
 <col style="width: 33%" />
@@ -596,14 +596,14 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td>Operations</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Deterministic result.</strong> The longest chain is <code>A → D → G → J → K</code> (<code>40+520+120+90+60 = 830</code> working days ≈ month 40), driven by the grid-connection long-lead task D, not the software, even though D is ordered at concept freeze; the autonomy chain via E (650 wd) and the fleet chain via H (648 wd with the 40% overlap) run inside it, with about 180 working days of slack. This is counter-intuitive but characteristic: on an autonomous-systems programme the pacing schedule item is frequently the energy/grid element, because its lead time is the least compressible. Ordering D and E only after detailed design (C), the sequencing §3.5 warns against, would put the finish at 1,040 working days (≈ month 50): reserving the long-lead items early is worth 210 working days (≈ 10 months) here.</p>
 <p><strong>Monte Carlo result.</strong> Perturbing durations by risk class (every task here carries the medium class, Helm's default: a uniform factor of 0.75–1.27 on its duration, scaled by a common per-run factor of 0.93–1.12, with a 3.5% chance of a 1.6× overrun), Helm's seeded simulation (400 runs, Monte Carlo seed 42) yields an illustrative P80 finish ≈ month 47 (970 wd). Against a committed deadline of month 48 (998 wd), Helm reports a confidence of 87%, a buffer of 236 days (168 working days beyond the deterministic finish), the label <em>Viable</em> and a health state of green. The method's reading is less comfortable: at 80% confidence the risk consumes 140 of those 168 working days, leaving a P80 margin of only 28 working days (≈ 1.3 months). That is deliverable but thin, and dominated by a single long-lead item.</p>
 <p><strong>Logged-delay re-planning.</strong> Suppose grid energisation (task D) subsequently slips: the planner appends a <code>blocker</code> event of +60 working days noted "network-operator connection-queue delay". Re-running <code>schedule</code> re-levels the network: D, G, J and K each move 60 working days later, the baseline comparison reports the drift explicitly, and the P80 finish moves out by 60 working days to ≈ month 49.5 (1,030 wd), past the deadline by 32 working days (≈ 1.5 months). Helm's buffer, measured from the deterministic finish (now 890 wd), falls from 236 to 152 days; confidence falls to 72%, the label becomes <em>Viable but tight</em>, and health turns amber. Helm raises no escalation: D still has 158 days of slack against the deadline, so the blocker is logged as a notice ("absorbed by 158d of slack; downstream tasks re-sequenced, no gate impact") and confidence stays above the 60% threshold.</p>
 <p><strong>Escalation.</strong> Read by the method, the same event is a deadline breach, which the analyst frames in Helm's structure. What: grid energisation delayed 60 wd. Tried: expedite request. Impact: about 3 months added to the P80 finish (a deadline breach of ≈ 1.5 months). Options: (a) interim on-site generation to decouple pilot start from full energisation, (b) phased depot energisation to bring part of the network live earlier. The decision-maker is given options to choose between, which is why §3.6 commits on the P80 margin and not on Helm's health alone.</p>
 <h3 id="procurement-posture-gates-2-4-and-strategy">4.5 Procurement posture (Gates 2, 4 and strategy)</h3>
 <p><strong>Table 4: Illustrative procurement and long-lead posture.</strong></p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 16%" />
@@ -671,7 +671,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td>Core IP retained</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Gate 2 (supply chain) does not pass unmitigated: grid connection and advanced compute are concentrated, long-lead single points of failure. With the mitigations shown (early ordering, buffer stock, second-source qualification) residual risk is acceptable and the gate passes conditionally on those mitigations being funded and scheduled. Gate 4 (integration) fails at system TRL 4 and, like Gate 1, is cleared only by the maturation phase (task B and the pilot). The long-lead grid connection is deliberately sequenced first, a bounded early commitment bought to protect against the otherwise unbounded 18–30-month schedule risk that §4.4 shows to be the true critical driver.</p>
 <h3 id="integrated-recommendation">4.6 Integrated recommendation</h3>
 <p>Rolling the layers together for Programme A: fund at ≈ P80 + reserve (≈ 4,715 cu), consistent with the reference class; commit no earlier than the Helm P80 (month 47–48), recognising that the P80 margin is thin and grid-dominated although Helm reports green; but hold full commitment because Gates 1 and 4 fail at system TRL 4. The defensible decision is a staged go: authorise a costed technology-maturation phase (raise autonomy and integration to TRL 6, run the pilot), place the long-lead grid and compute commitments now, and defer full-rate build authorisation to a second gate once maturity and schedule margin are demonstrated. Every figure regenerates from the WBS, the estimate assumptions and the Helm seed-plus-events stated above, which is what lets the staged decision be defended and cheaply re-run as conditions change.</p>
