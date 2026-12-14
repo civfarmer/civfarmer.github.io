@@ -3,6 +3,7 @@
    The page's own older header rows are hidden at these widths by chrome.css; this bar takes their place. No network calls. */
 (function(){
   var d=document, R=d.documentElement;
+  if(R.classList.contains('embed')) return;            /* a page shown inside a lightbox carries no site chrome */
   R.classList.add('cfbar-on');                       /* set before first paint, so the old rows never flash */
   var MOON='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
   function el(t,c){ var e=d.createElement(t); if(c) e.className=c; return e; }

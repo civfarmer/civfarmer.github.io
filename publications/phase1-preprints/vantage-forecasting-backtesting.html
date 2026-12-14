@@ -312,7 +312,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <h3 id="five-domains-five-cadences">4.1 Five domains, five cadences</h3>
 <p>The engine is instantiated across five domains. Each was configured independently with its own company, metrics, constraints, seasonal assumptions, model-policy rationale, and its own granularity and horizon, the design choice central to this paper. Table 1 summarises the configurations.</p>
 <p><strong>Table 1. Domain configurations.</strong></p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 14%" />
 <col style="width: 11%" />
@@ -394,7 +394,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td>HESA; UK DfE; Office for Students</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The policy headlines describe how each domain's forecasts are explained and then constrained; the eligible model families are the same in all five (§3.2). The three inventory domains run on weekly buckets with a 13-week (one-quarter) operational horizon, because breweries, online retailers and hardware manufacturers place replenishment or component orders on a weekly cycle against supplier lead times quoted in weeks (typically 4–8). A monthly bucket cannot time a reorder against a five-week lead time; the weekly quarter horizon is the shortest window that spans the longest lead time plus a review period. The two non-inventory domains run on monthly buckets with a 12-month horizon, because their governing quantities (MRR, ARR, churn, net revenue retention and cash runway for SaaS; termly intakes and tutor capacity for education) are month-native, and a weekly bucket has no operational meaning (MRR is billed monthly; tutors are not staffed per week). Section 6 develops this horizon-matching argument.</p>
 <h3 id="data-provenance-and-what-the-benchmark-can-show">4.2 Data provenance and what the benchmark can show</h3>
 <p>The five datasets are semi-synthetic and are labelled as such throughout the source system. Their seasonal shapes and scales are anchored to real public data where such data exist: for example, alcohol-retail seasonality from the U.S. Census/FRED series MRTSSM4453USN and Boston Beer public filings for the brewery; the fourth-quarter e-commerce peak from FRED ECOMNSA (a quarterly series, so the monthly profile within the year is an assumption) and public DTC filings; Q4 hardware seasonality cross-checked against Sonos and GoPro filings for manufacturing, whose durable-goods (FRED DGORDER) and PMI references, both seasonally adjusted, inform only the demand cycle and the PMI driver; public SaaS churn/retention benchmarks for the SaaS segments; and HESA intake seasonality for education. The operational detail layered onto those shapes (per-SKU weekly volumes, inventory, lead times, per-segment MRR, per-course enrolment) is deterministically generated simulation, seeded for reproducibility, and is explicitly flagged as simulated wherever it appears. Documented, forecast-changing events are overlaid (a July-2023 heatwave, an August-2024 city festival, a pub-group contract from April 2025 for the brewery; a Black-Friday lift and a flash sale for DTC; a component-shortage output cut and a pre-order ramp for manufacturing; an enterprise-logo step and a self-serve churn quarter for SaaS; a corporate-training framework agreement for education).</p>
@@ -406,7 +406,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <h3 id="champion-assignments-and-accuracy">5.1 Champion assignments and accuracy</h3>
 <p>Table 2 reports, for all 31 series, the selected champion, its backtested WAPE (three-step-ahead, four rolling origins), its lead over the runner-up, the next-period point forecast and its 95% prediction interval. Two heavily intermittent lines have WAPE undefined on their backtest window (all held-out actuals were zero); for these the engine ranked by MAE, shown in brackets. The only champion that differs from Version 1.0 of this paper is the Solstice Saison's: the engine's earlier sMAPE fallback gave it to seasonal-naive; the engine's current MAE rule gives it to Croston (§5.3, §6.3).</p>
 <p><strong>Table 2. Per-series champions and backtested error (engine output).</strong> Lead = the champion's margin over the runner-up in WAPE points (in MAE units where WAPE is undefined). Holt = Holt's linear trend; SES = simple exponential smoothing; Regression = OLS on trend and seasonal dummies, "+ drivers" where exogenous drivers are used.</p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 24%" />
@@ -675,12 +675,12 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td>70 (53–88)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Many of these leads are small. Seventeen of the 31 champions lead by less than the engine's own "narrow lead" margin of 1.2 WAPE points or tie outright (the gift set); nine lead by less than half a point, and two, the Nexus Hub (5.06 against 5.13) and the Cloud Engineering Cert (8.21 against 8.24), are dead heats at the precision of the WAPE column.</p>
 <h3 id="distribution-of-champions">5.2 Distribution of champions</h3>
 <p>Across the 31 series the champion distribution is:</p>
 <p><strong>Table 3. Champion frequency across all domains.</strong></p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 28%" />
 <col style="width: 8%" />
@@ -730,7 +730,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td>Brewery saison (ranked on MAE); also tested on the gift set and the spares, where it loses</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>No single family dominates: seven families win at least once, and the largest, Holt-Winters, wins only 8 of the 31 series, so a uniform Holt-Winters deployment would have departed from the backtest's choice for roughly three-quarters of the portfolio (23 of 31). Croston, forced onto the three intermittent lines, wins one of them; §6.3 explains why the three cases differ. Two cautions apply to every count in Table 3: many of the leads behind it are narrow (Table 2), and the distribution itself depends on the backtest configuration (§5.4).</p>
 <h3 id="four-illustrative-rankings">5.3 Four illustrative rankings</h3>
 <p>The value of backtesting is visible in the full challenger rankings. Four examples (WAPE %, best first, unless stated) are instructive.</p>
@@ -741,7 +741,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <h3 id="sensitivity-of-the-champion-assignments">5.4 Sensitivity of the champion assignments</h3>
 <p>Table 2's assignments come from one backtest configuration. Table 4 repeats the selection on the same engine and data with more origins, with the backtest horizon set to the operational horizon (13 weeks, 12 months), and with both.</p>
 <p><strong>Table 4. Champions under alternative backtest configurations (same engine, same data).</strong></p>
-<table>
+<div class="tablewrap"><table>
 <colgroup>
 <col style="width: 22%" />
 <col style="width: 14%" />
@@ -782,7 +782,7 @@ document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <td>Regression 19, Holt-Winters 6, Holt 3, moving average 2, seasonal-naive 1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Ten assignments survive all three changes: the Helios Lager, Tropic IPA, Clear Skies, Holiday Gift Set and Hub v1; the mid-market, partners and legacy SaaS segments; and the UX Design and Business Foundations courses. The other 21 change under at least one. Two features of the table need reading with care. In the monthly domains, twelve origins or a twelve-month horizon leave the earliest training windows shorter than the 24 months Holt-Winters needs, and the engine then drops Holt-Winters from the comparison; three of the monthly changes (the bootcamp, cloud and intro courses, all Holt-Winters champions in Table 2) are this exclusion rather than a measured defeat. And regression's gains at the operational horizon come almost entirely from the regression without drivers (12 of its 14 wins with four origins), so they do not depend on the driver treatment described in §3.2. The near-even spread of Table 3 is a property of the three-step, four-origin window; at the operational horizon regression is the most frequent champion.</p>
 <hr>
 <h2 id="discussion">6. Discussion</h2>
