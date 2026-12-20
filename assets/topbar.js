@@ -17,7 +17,7 @@
     /* the mark: the same animated code-and-portrait as the desktop menu; a plain portrait where a page has none */
     var who=el('div','cfbar-who'), qr=side.querySelector('.railqr'), face=side.querySelector('.cfbrand img'), mark=null;
     if(qr){ mark=qr.cloneNode(true); }
-    else if(face){ mark=el('a','cfbar-face'); mark.href='https://civfarmer.github.io/CV/'; mark.target='_blank'; mark.rel='noopener';
+    else if(face){ mark=el('a','cfbar-face'); mark.href='https://civfarmer.com/CV/'; mark.target='_blank'; mark.rel='noopener';
       mark.setAttribute('aria-label','Christopher Farmer, contact card'); var im=el('img'); im.src=face.getAttribute('src'); im.alt=''; mark.appendChild(im); }
     if(mark){ var box=el('span','cfbar-mark'); box.appendChild(mark); who.appendChild(box); }
 

@@ -1,4 +1,4 @@
-# Christopher I. V. Farmer — civfarmer.github.io
+# Christopher I. V. Farmer — civfarmer.com
 # This site contains only public material; nothing here is restricted.
 # Search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended,
 # Bingbot, Applebot and the rest) are welcome: one permissive block for everyone.
@@ -15,4 +15,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://civfarmer.github.io/sitemap.xml
+Sitemap: https://civfarmer.com/sitemap.xml

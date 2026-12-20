@@ -4,14 +4,14 @@ AI Governance Adviser and Systems Builder, legally trained
 
 Agentic workflows, guardrails and human review · Regulatory rules turned into working tools · Governance, risk and research
 
-Plain-text copy of the CV. PDF: https://civfarmer.github.io/docs/CV-Christopher-Farmer.pdf · Portfolio: https://civfarmer.github.io/
+Plain-text copy of the CV. PDF: https://civfarmer.com/docs/CV-Christopher-Farmer.pdf · Portfolio: https://civfarmer.com/
 
 ## Contact
 
 - Address: 1205 Geneva, Switzerland
 - Telephone: +33 6 82 91 37 80
-- Email: civfarmer@gmail.com
-- Web: civfarmer.github.io · linkedin.com/in/civfarmer
+- Email: christopher@civfarmer.com
+- Web: civfarmer.com · linkedin.com/in/civfarmer
 
 ## Personal
 
@@ -41,7 +41,7 @@ Nearly eleven years at Red Spark Learning, a publicly funded adult-education pro
 
 ## Software built
 
-More than 15 platforms built; ten are shown at civfarmer.github.io, a couple written by hand and most with AI-assisted tooling. Most run entirely offline, so no data leaves the user’s machine, and each states what it cannot see as plainly as what it can.
+More than 15 platforms built; ten are shown at civfarmer.com, a couple written by hand and most with AI-assisted tooling. Most run entirely offline, so no data leaves the user’s machine, and each states what it cannot see as plainly as what it can.
 
 - Ground Truth, three checkers that test a claim against the record. Veritas, built because courts are receiving filings that cite authorities which do not exist, checks each citation against about 76,000 UK judgments and the Retraction Watch database, and reports a citation outside the index as unconfirmed, never as false. Lineage walks about 480,000 filed corporate-control relationships and reports contradictory filings. Chokepoint scores how exposed an importer is to a single supplier cutting it off.
 - Sentinel and Frontier: describe an AI deployment or a transfer of personal data abroad, and they return what the law requires: the EU AI Act risk class and the oversight and logging it triggers, or the lawful basis for the transfer under Swiss, EU and UK rules. Each answer separates settled law from judgement and exports as a dated record.
@@ -128,7 +128,7 @@ One paper was considered by the Swiss Federal Office for National Economic Suppl
 
 Nine law papers on sanctions, coercion and cyber attribution end in a model UK statute. The work then moves to autonomous systems under the CCW, pairing a legal paper on the interval between the last human decision and the effect with a 180-page engineering study of what an emplaced machine can detect, decide and be recalled to do; then to ownership of such machines, AI accountability and outer space law.
 
-Plus one practitioner’s book, Nobody Else Is Coming (2026). Full list with DOIs: civfarmer.github.io/publications
+Plus one practitioner’s book, Nobody Else Is Coming (2026). Full list with DOIs: civfarmer.com/publications
 
 ### Selected papers
 
@@ -152,4 +152,4 @@ Creative writing, music and building small tools that ease administration.
 - International Law Association.
 - World Wide Fund for Nature (WWF).
 
-Portfolio, papers and live demonstrations: civfarmer.github.io/CV
+Portfolio, papers and live demonstrations: civfarmer.com/CV

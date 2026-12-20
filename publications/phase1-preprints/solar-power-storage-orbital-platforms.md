@@ -1,6 +1,6 @@
 # Solar Generation and High-Density Energy Storage for Large Self-Powered Orbital Platforms
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Version 1.0, July 2026.*
 

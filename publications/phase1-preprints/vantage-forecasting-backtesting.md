@@ -1,12 +1,12 @@
 # Comparative Efficacy of Holt-Winters, ETS and Croston Methods in Multi-Industry Rolling-Origin Backtesting
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Version 1.2, December 2026.*
 
 **DOI:** https://doi.org/10.5281/zenodo.24954196
 
-**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: civfarmer@gmail.com.
+**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: office@civfarmer.com.
 
 ---
 
@@ -277,7 +277,7 @@ Across five operationally distinct domains and 31 series, a disciplined procedur
 
 ## Reproducibility statement
 
-All figures in this version were produced by executing the reference engine as published on the author's site since 30 September 2026 (`forecast-engine.js`, at https://civfarmer.github.io/projects/vantage/engine/forecast-engine.js; the SHA-256 checksum of that file begins 590f6f4f44034bce) on the five benchmark datasets published beside it (`brewery-data.js`, `dtc-data.js`, `manufacturing-data.js`, `saas-data.js`, `education-data.js`, unchanged since July 2026) under the protocol of §3.2 (rolling-origin backtest, *H* = 3, four expanding-window folds, ranked by MAE with RMSE as tie-break, WAPE reported where defined) and the operational-horizon forecast of §3.1; the sensitivity runs of §5.4 and the driver re-scoring of §5.3 change only the settings stated there. Because the datasets are deterministically seeded, the evaluation is exactly reproducible. Version 1.0 of this paper (July 2026) was computed with the engine as it stood before 30 September 2026, which ranked by WAPE with an sMAPE fallback; with that rule the engine reproduces the Version 1.0 figures exactly, and the two versions' results differ only in the Solstice Saison's champion and in the metric shown for the two lines without a WAPE. The datasets are semi-synthetic: seasonal shapes anchored to the public sources in Table 1, operational detail clearly labelled simulation.
+All figures in this version were produced by executing the reference engine as published on the author's site since 30 September 2026 (`forecast-engine.js`, at https://civfarmer.com/projects/vantage/engine/forecast-engine.js; the SHA-256 checksum of that file begins 590f6f4f44034bce) on the five benchmark datasets published beside it (`brewery-data.js`, `dtc-data.js`, `manufacturing-data.js`, `saas-data.js`, `education-data.js`, unchanged since July 2026) under the protocol of §3.2 (rolling-origin backtest, *H* = 3, four expanding-window folds, ranked by MAE with RMSE as tie-break, WAPE reported where defined) and the operational-horizon forecast of §3.1; the sensitivity runs of §5.4 and the driver re-scoring of §5.3 change only the settings stated there. Because the datasets are deterministically seeded, the evaluation is exactly reproducible. Version 1.0 of this paper (July 2026) was computed with the engine as it stood before 30 September 2026, which ranked by WAPE with an sMAPE fallback; with that rule the engine reproduces the Version 1.0 figures exactly, and the two versions' results differ only in the Solstice Saison's champion and in the metric shown for the two lines without a WAPE. The datasets are semi-synthetic: seasonal shapes anchored to the public sources in Table 1, operational detail clearly labelled simulation.
 
 ---
 

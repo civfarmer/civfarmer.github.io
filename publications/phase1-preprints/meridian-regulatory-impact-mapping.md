@@ -1,6 +1,6 @@
 # Mapping Real-Time Regulatory Impacts to Asset Vulnerability Under Strict API Budgets
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Data and methodology report. Version 1.2, December 2026.*
 
@@ -8,7 +8,7 @@
 
 **DOI:** <https://doi.org/10.5281/zenodo.24885872>
 
-**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: civfarmer@gmail.com.
+**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: office@civfarmer.com.
 
 ---
 
@@ -62,7 +62,7 @@ The gap this work addresses is the *conjunction* of these threads. Provenance sy
 
 ### 3.1 Shape of the system
 
-Meridian is a Python application over a single SQLite database (schema written to be PostgreSQL-portable: integer primary keys, `TEXT`/`REAL` columns, ISO-8601 dates, JSON stored as text). It comprises source adapters (one per external source); an ingestion runner that turns a fetch into stored records with full provenance and source-health accounting; a linkage engine; an impact-scoring module; a coverage auditor; and a web layer rendering read-models. A separate exporter produces a static, point-in-time HTML snapshot for offline review. The snapshot referenced in this report is the one published on the author's website (<https://civfarmer.github.io/projects/meridian/>), exported at 2026-07-31 07:45Z from data retrieved up to 2026-07-30 17:25Z; it covers 1,317 identity-resolved companies, 1,394 SIX-listed securities, 1,874 regulatory instruments and 50,762 company–regulation matches. Its Companies and Calendar pages were re-rendered from the same data on 7 August 2026; that changed their banner date, and the ages and date windows they compute from it, but no stored value.
+Meridian is a Python application over a single SQLite database (schema written to be PostgreSQL-portable: integer primary keys, `TEXT`/`REAL` columns, ISO-8601 dates, JSON stored as text). It comprises source adapters (one per external source); an ingestion runner that turns a fetch into stored records with full provenance and source-health accounting; a linkage engine; an impact-scoring module; a coverage auditor; and a web layer rendering read-models. A separate exporter produces a static, point-in-time HTML snapshot for offline review. The snapshot referenced in this report is the one published on the author's website (<https://civfarmer.com/projects/meridian/>), exported at 2026-07-31 07:45Z from data retrieved up to 2026-07-30 17:25Z; it covers 1,317 identity-resolved companies, 1,394 SIX-listed securities, 1,874 regulatory instruments and 50,762 company–regulation matches. Its Companies and Calendar pages were re-rendered from the same data on 7 August 2026; that changed their banner date, and the ages and date windows they compute from it, but no stored value.
 
 ### 3.2 The provenance envelope
 
