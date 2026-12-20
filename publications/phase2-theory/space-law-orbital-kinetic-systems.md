@@ -1,6 +1,6 @@
 # Orbital Denial and the Limits of the Outer Space Treaty: The Contested Legal Status of Kinetic and Conventional Space Systems
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Version 1.2, December 2026.*
 
@@ -14,7 +14,7 @@ The Outer Space Treaty of 1967 is the constitutional instrument of the space dom
 
 **Keywords:** Outer Space Treaty; Article IV; peaceful purposes; anti-satellite weapons; orbital denial; weaponisation of space; PAROS; PPWT; responsible behaviours; space debris; Kessler syndrome; Liability Convention; Registration Convention; economic warfare; targeted measures; Magnitsky model.
 
-**Suggested citation:** Christopher I. V. Farmer, 'Orbital Denial and the Limits of the Outer Space Treaty: The Contested Legal Status of Kinetic and Conventional Space Systems' (preprint, version 1.2, December 2026) &lt;<https://civfarmer.github.io/publications/phase2-theory/space-law-orbital-kinetic-systems.html>&gt;. &lt;<https://doi.org/10.5281/zenodo.24885861>&gt;.
+**Suggested citation:** Christopher I. V. Farmer, 'Orbital Denial and the Limits of the Outer Space Treaty: The Contested Legal Status of Kinetic and Conventional Space Systems' (preprint, version 1.2, December 2026) &lt;<https://civfarmer.com/publications/phase2-theory/space-law-orbital-kinetic-systems.html>&gt;. &lt;<https://doi.org/10.5281/zenodo.24885861>&gt;.
 
 **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0). Law and facts are stated as at 16 October 2026.
 
@@ -454,7 +454,7 @@ The policy machinery has understood this, in its way. Having failed for forty ye
 
 *Note to version 1.1 (October 2026): Part 6 is to be read with the author's companion working paper, 'Conventional Counterspace Conduct and the Outer Space Treaty' (working draft v1.2.0, October 2026), which disaggregates the legal bases of the mechanism proposed here: Article VI grounds the licensing conditions, while the export, procurement, insurance and financial consequences each need their own domestic legal basis and jurisdictional nexus.*
 
-*Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com*
+*Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com*
 
 
 

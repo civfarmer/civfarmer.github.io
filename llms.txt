@@ -4,136 +4,136 @@
 
 The live platforms on this site run client-side: everything computes in the visitor's browser, so no subject data ever leaves the page. All platform data is synthetic or a dated, frozen local dataset. The tools are decision-support, not legal advice, and not systems of record.
 
-- Home: https://civfarmer.github.io/
-- CV (plain text, the same wording as the PDF; read this one first): https://civfarmer.github.io/docs/CV-Christopher-Farmer.md
-- CV (PDF): https://civfarmer.github.io/docs/CV-Christopher-Farmer.pdf
-- Sitemap: https://civfarmer.github.io/sitemap.xml
-- Contact card (phone-friendly): https://civfarmer.github.io/CV/
+- Home: https://civfarmer.com/
+- CV (plain text, the same wording as the PDF; read this one first): https://civfarmer.com/docs/CV-Christopher-Farmer.md
+- CV (PDF): https://civfarmer.com/docs/CV-Christopher-Farmer.pdf
+- Sitemap: https://civfarmer.com/sitemap.xml
+- Contact card (phone-friendly): https://civfarmer.com/CV/
 
 ## Platforms
 
-- Shadow Watch — an interactive globe that sets public satellite radar and optical vessel detections against transponder records, showing ships that were seen but not broadcasting: a world view of every sea from December 2025 to July 2026, loaded for the area the user draws, and four detailed frozen windows (Port Klang, Hormuz, Venezuela, the Black Sea); inference is drawn differently from observation, competing explanations sit beside each alert, and no legal determination is made — https://civfarmer.github.io/projects/shadow-watch/index.html
-- Sentinel — AI-Governance & Export-Control Readiness Assessor — returns a deployment's EU AI Act risk class with the obligations triggered, a dual-use export screen (EU Regulation 2021/821, Wassenaar) and the human-control and auditability controls needed, with an audit-ready control record — https://civfarmer.github.io/projects/sentinel/index.html
-- Helm — Automated Project Manager — turns a written brief into a live schedule: dependency graphs, capacity and critical-path planning, blocker tracking and a multi-project portfolio view; log a delay and every view re-plans around it — https://civfarmer.github.io/projects/helm/helm-platform.dc.html
-- FRIS — Forensic & Regulatory Intelligence Suite — a forensic workbench for financial-crime investigations: 23 analysis engines spanning beneficial-ownership tracing, sanctions and adverse-media screening, crypto peel-chain tracing and an insolvency-recovery waterfall; ~20,000 lines of vanilla JavaScript, offline — https://civfarmer.github.io/projects/fris/FRIS-Standalone.html
-- Sanctions Suite — four offline screening tools on one dated, checksummed OpenSanctions snapshot (308,597 sanctions and crime entities): screen a name or a manifest, trace a counterparty's route to a designated party, produce a dated attestation with source checksums — https://civfarmer.github.io/projects/sanctions-suite/index.html
-- Frontier — Cross-border Data-Transfer & TIA Assessor — determines the lawful basis for moving personal data across a border (EU GDPR Chapter V, Swiss FADP, UK GDPR), runs a Schrems II-style Transfer Impact Assessment and exports an audit-ready record — https://civfarmer.github.io/projects/frontier/index.html
-- Meridian — Regulatory & Market Intelligence — a market tracker that flags the regulatory changes most likely to hit a company, matching rules, amendments and sanctions moves to each issuer's actual business; provenance-first, every figure carries its own source and as-of date — https://civfarmer.github.io/projects/meridian/index.html
-- Ground Truth — three instruments that check a claim against the authoritative record with the network disconnected: Chokepoint (economic-coercion exposure across 323,929 importer-product cells), Veritas (does a cited authority exist, resolve and stand unretracted), Lineage (479,762 filed corporate control relationships) — https://civfarmer.github.io/projects/ground-truth/index.html
-- Vantage — Forecasting & Predictive Analytics — a multi-industry demand-forecasting sandbox with a dependency-free engine (Holt-Winters, ETS, Croston, OLS) back-tested on rolling origins — https://civfarmer.github.io/projects/vantage/Vantage.dc.html
+- Shadow Watch — an interactive globe that sets public satellite radar and optical vessel detections against transponder records, showing ships that were seen but not broadcasting: a world view of every sea from December 2025 to July 2026, loaded for the area the user draws, and four detailed frozen windows (Port Klang, Hormuz, Venezuela, the Black Sea); inference is drawn differently from observation, competing explanations sit beside each alert, and no legal determination is made — https://civfarmer.com/projects/shadow-watch/index.html
+- Sentinel — AI-Governance & Export-Control Readiness Assessor — returns a deployment's EU AI Act risk class with the obligations triggered, a dual-use export screen (EU Regulation 2021/821, Wassenaar) and the human-control and auditability controls needed, with an audit-ready control record — https://civfarmer.com/projects/sentinel/index.html
+- Helm — Automated Project Manager — turns a written brief into a live schedule: dependency graphs, capacity and critical-path planning, blocker tracking and a multi-project portfolio view; log a delay and every view re-plans around it — https://civfarmer.com/projects/helm/helm-platform.dc.html
+- FRIS — Forensic & Regulatory Intelligence Suite — a forensic workbench for financial-crime investigations: 23 analysis engines spanning beneficial-ownership tracing, sanctions and adverse-media screening, crypto peel-chain tracing and an insolvency-recovery waterfall; ~20,000 lines of vanilla JavaScript, offline — https://civfarmer.com/projects/fris/FRIS-Standalone.html
+- Sanctions Suite — four offline screening tools on one dated, checksummed OpenSanctions snapshot (308,597 sanctions and crime entities): screen a name or a manifest, trace a counterparty's route to a designated party, produce a dated attestation with source checksums — https://civfarmer.com/projects/sanctions-suite/index.html
+- Frontier — Cross-border Data-Transfer & TIA Assessor — determines the lawful basis for moving personal data across a border (EU GDPR Chapter V, Swiss FADP, UK GDPR), runs a Schrems II-style Transfer Impact Assessment and exports an audit-ready record — https://civfarmer.com/projects/frontier/index.html
+- Meridian — Regulatory & Market Intelligence — a market tracker that flags the regulatory changes most likely to hit a company, matching rules, amendments and sanctions moves to each issuer's actual business; provenance-first, every figure carries its own source and as-of date — https://civfarmer.com/projects/meridian/index.html
+- Ground Truth — three instruments that check a claim against the authoritative record with the network disconnected: Chokepoint (economic-coercion exposure across 323,929 importer-product cells), Veritas (does a cited authority exist, resolve and stand unretracted), Lineage (479,762 filed corporate control relationships) — https://civfarmer.com/projects/ground-truth/index.html
+- Vantage — Forecasting & Predictive Analytics — a multi-industry demand-forecasting sandbox with a dependency-free engine (Holt-Winters, ETS, Croston, OLS) back-tested on rolling origins — https://civfarmer.com/projects/vantage/Vantage.dc.html
 
-Also on the site: Morris Anderson Construction — a commercial client build (public site, build-cost estimator and client portal; design and estimator preview with demo data) — https://civfarmer.github.io/projects/morris-anderson/index.html
+Also on the site: Morris Anderson Construction — a commercial client build (public site, build-cost estimator and client portal; design and estimator preview with demo data) — https://civfarmer.com/projects/morris-anderson/index.html
 
 ## Case studies
 
 Case studies from the ten platforms, read as evidence of regulatory judgement. Each names a compliance failure mode, the control designed for it, and the legal reasoning behind the build.
 
-- All case studies: https://civfarmer.github.io/case-studies/index.html
-- Shadow Watch — satellite vessel detections set against transponder records, built so that an inference is never mistaken for an observation — https://civfarmer.github.io/case-studies/shadow-watch.html
-- Sentinel — one deterministic pass over the two legal questions a regulated AI programme must answer together: is it lawful to build and use, and is it lawful to move — https://civfarmer.github.io/case-studies/sentinel.html
-- Helm — a scheduling engine that turns a written brief into a live programme and, when something slips, re-plans every view while keeping the record of why — https://civfarmer.github.io/case-studies/helm.html
-- FRIS — twenty-three analysis engines for financial-crime investigations, built to trace value through the third parties that formal sanctions and AML regimes struggle to reach — https://civfarmer.github.io/case-studies/fris.html
-- Sanctions Suite — a screening desk, an ownership-exposure graph, a vessel screener and a portfolio console, all on one checksummed OpenSanctions snapshot, running with the network cable unplugged — https://civfarmer.github.io/case-studies/sanctions-suite.html
-- Frontier — is this cross-border transfer of personal data lawful, and can you prove it? Three regimes in one rules engine — https://civfarmer.github.io/case-studies/frontier.html
-- Meridian — a provenance-first intelligence platform that answers the board's real question: which regulatory changes actually hit us, and does it matter — https://civfarmer.github.io/case-studies/meridian.html
-- Ground Truth — three questions, four open registers, and no network call once the data has loaded — https://civfarmer.github.io/case-studies/ground-truth.html
-- Vantage — a forecasting engine that shows its error before it shows its forecast — https://civfarmer.github.io/case-studies/vantage.html
+- All case studies: https://civfarmer.com/case-studies/index.html
+- Shadow Watch — satellite vessel detections set against transponder records, built so that an inference is never mistaken for an observation — https://civfarmer.com/case-studies/shadow-watch.html
+- Sentinel — one deterministic pass over the two legal questions a regulated AI programme must answer together: is it lawful to build and use, and is it lawful to move — https://civfarmer.com/case-studies/sentinel.html
+- Helm — a scheduling engine that turns a written brief into a live programme and, when something slips, re-plans every view while keeping the record of why — https://civfarmer.com/case-studies/helm.html
+- FRIS — twenty-three analysis engines for financial-crime investigations, built to trace value through the third parties that formal sanctions and AML regimes struggle to reach — https://civfarmer.com/case-studies/fris.html
+- Sanctions Suite — a screening desk, an ownership-exposure graph, a vessel screener and a portfolio console, all on one checksummed OpenSanctions snapshot, running with the network cable unplugged — https://civfarmer.com/case-studies/sanctions-suite.html
+- Frontier — is this cross-border transfer of personal data lawful, and can you prove it? Three regimes in one rules engine — https://civfarmer.com/case-studies/frontier.html
+- Meridian — a provenance-first intelligence platform that answers the board's real question: which regulatory changes actually hit us, and does it matter — https://civfarmer.com/case-studies/meridian.html
+- Ground Truth — three questions, four open registers, and no network call once the data has loaded — https://civfarmer.com/case-studies/ground-truth.html
+- Vantage — a forecasting engine that shows its error before it shows its forecast — https://civfarmer.com/case-studies/vantage.html
 
 ## Briefings
 
 Short answers to commonly asked questions on AI governance, sanctions and data transfers, and longer briefings. Each page is dated and gives its sources. General information, not legal advice.
 
-- Index: https://civfarmer.github.io/briefings/
-- Does the EU AI Act apply to companies outside the EU?: https://civfarmer.github.io/briefings/does-the-eu-ai-act-apply-outside-the-eu.html
-- What is the shadow fleet, and how does it work?: https://civfarmer.github.io/briefings/what-is-the-shadow-fleet.html
-- What is human in the loop in AI, and is it required by law?: https://civfarmer.github.io/briefings/what-is-human-in-the-loop-ai.html
-- When do you need a transfer impact assessment?: https://civfarmer.github.io/briefings/when-do-you-need-a-transfer-impact-assessment.html
-- What is the OFAC 50 Percent Rule?: https://civfarmer.github.io/briefings/what-is-the-ofac-50-percent-rule.html
+- Index: https://civfarmer.com/briefings/
+- Does the EU AI Act apply to companies outside the EU?: https://civfarmer.com/briefings/does-the-eu-ai-act-apply-outside-the-eu.html
+- What is the shadow fleet, and how does it work?: https://civfarmer.com/briefings/what-is-the-shadow-fleet.html
+- What is human in the loop in AI, and is it required by law?: https://civfarmer.com/briefings/what-is-human-in-the-loop-ai.html
+- When do you need a transfer impact assessment?: https://civfarmer.com/briefings/when-do-you-need-a-transfer-impact-assessment.html
+- What is the OFAC 50 Percent Rule?: https://civfarmer.com/briefings/what-is-the-ofac-50-percent-rule.html
 
 ## Publications
 
-26 works, 2024–2026: international law, economics, engineering. Preprints, publication editions and working drafts; none has yet been peer reviewed. Each work is deposited on Zenodo; its DOI is given with it. Nothing here is legal advice. Index: https://civfarmer.github.io/publications/index.html — relationship map: https://civfarmer.github.io/publications/map.html
+26 works, 2024–2026: international law, economics, engineering. Preprints, publication editions and working drafts; none has yet been peer reviewed. Each work is deposited on Zenodo; its DOI is given with it. Nothing here is legal advice. Index: https://civfarmer.com/publications/index.html — relationship map: https://civfarmer.com/publications/map.html
 
 Economic warfare and the privatisation of hostile power (a nine-paper sequence, written to be read in order):
 
-- Economic Warfare: The Unregulated War — 2024 LL.M. dissertation, thesis of record, awarded a Distinction; DOI: https://doi.org/10.5281/zenodo.23462116 — https://civfarmer.github.io/publications/economic-warfare/00-economic-warfare-the-unregulated-war-2024-dissertation.pdf
-- Economic Warfare: The Unregulated War — 2026 publication edition, revised December 2026; 53 pages, 20,100 words, 165 notes; DOI: https://doi.org/10.5281/zenodo.24885851 — https://civfarmer.github.io/publications/economic-warfare/00-economic-warfare-the-unregulated-war-2026.pdf
-- Paper 1 — Economic Warfare after the Embargo (2026, publication edition, revised December 2026; 44 pages, 18,100 words, 82 notes; DOI: https://doi.org/10.5281/zenodo.24885852) — https://civfarmer.github.io/publications/economic-warfare/01-economic-warfare-after-the-embargo.pdf
-- Paper 2 — The Algorithmic Auxiliary (2026, publication edition, revised December 2026; 47 pages, 17,800 words, 71 notes; DOI: https://doi.org/10.5281/zenodo.24885853) — https://civfarmer.github.io/publications/economic-warfare/02-the-algorithmic-auxiliary.pdf
-- Paper 3 — Sovereignty in Fragments (2026, publication edition, revised December 2026; 47 pages, 19,100 words, 54 notes; DOI: https://doi.org/10.5281/zenodo.24885855) — https://civfarmer.github.io/publications/economic-warfare/03-sovereignty-in-fragments.pdf
-- Paper 3B — The MOSAIC Protocol (2026, publication edition, revised December 2026; 49 pages, 18,000 words, 46 notes; DOI: https://doi.org/10.5281/zenodo.24885857) — https://civfarmer.github.io/publications/economic-warfare/03b-the-mosaic-protocol.pdf
-- Paper 4 — Private Sovereigns at War (2026, publication edition, revised December 2026; 52 pages, 19,900 words, 69 notes; DOI: https://doi.org/10.5281/zenodo.24885858) — https://civfarmer.github.io/publications/economic-warfare/04-private-sovereigns-at-war.pdf
-- Paper 5 — The UK Economic Warfare Prevention and Response Act (2026, publication edition, revised December 2026; the instrument drafted in full; 84 pages, 34,400 words, 109 notes; DOI: https://doi.org/10.5281/zenodo.24885859) — https://civfarmer.github.io/publications/economic-warfare/05-uk-economic-warfare-prevention-and-response-act.pdf
-- Paper 6 — The Attribution Threshold (2026, publication edition, revised December 2026; 50 pages, 20,000 words, 74 notes; DOI: https://doi.org/10.5281/zenodo.24885860) — https://civfarmer.github.io/publications/economic-warfare/06-the-attribution-threshold.pdf
+- Economic Warfare: The Unregulated War — 2024 LL.M. dissertation, thesis of record, awarded a Distinction; DOI: https://doi.org/10.5281/zenodo.23462116 — https://civfarmer.com/publications/economic-warfare/00-economic-warfare-the-unregulated-war-2024-dissertation.pdf
+- Economic Warfare: The Unregulated War — 2026 publication edition, revised December 2026; 53 pages, 20,100 words, 165 notes; DOI: https://doi.org/10.5281/zenodo.24885851 — https://civfarmer.com/publications/economic-warfare/00-economic-warfare-the-unregulated-war-2026.pdf
+- Paper 1 — Economic Warfare after the Embargo (2026, publication edition, revised December 2026; 44 pages, 18,100 words, 82 notes; DOI: https://doi.org/10.5281/zenodo.24885852) — https://civfarmer.com/publications/economic-warfare/01-economic-warfare-after-the-embargo.pdf
+- Paper 2 — The Algorithmic Auxiliary (2026, publication edition, revised December 2026; 47 pages, 17,800 words, 71 notes; DOI: https://doi.org/10.5281/zenodo.24885853) — https://civfarmer.com/publications/economic-warfare/02-the-algorithmic-auxiliary.pdf
+- Paper 3 — Sovereignty in Fragments (2026, publication edition, revised December 2026; 47 pages, 19,100 words, 54 notes; DOI: https://doi.org/10.5281/zenodo.24885855) — https://civfarmer.com/publications/economic-warfare/03-sovereignty-in-fragments.pdf
+- Paper 3B — The MOSAIC Protocol (2026, publication edition, revised December 2026; 49 pages, 18,000 words, 46 notes; DOI: https://doi.org/10.5281/zenodo.24885857) — https://civfarmer.com/publications/economic-warfare/03b-the-mosaic-protocol.pdf
+- Paper 4 — Private Sovereigns at War (2026, publication edition, revised December 2026; 52 pages, 19,900 words, 69 notes; DOI: https://doi.org/10.5281/zenodo.24885858) — https://civfarmer.com/publications/economic-warfare/04-private-sovereigns-at-war.pdf
+- Paper 5 — The UK Economic Warfare Prevention and Response Act (2026, publication edition, revised December 2026; the instrument drafted in full; 84 pages, 34,400 words, 109 notes; DOI: https://doi.org/10.5281/zenodo.24885859) — https://civfarmer.com/publications/economic-warfare/05-uk-economic-warfare-prevention-and-response-act.pdf
+- Paper 6 — The Attribution Threshold (2026, publication edition, revised December 2026; 50 pages, 20,000 words, 74 notes; DOI: https://doi.org/10.5281/zenodo.24885860) — https://civfarmer.com/publications/economic-warfare/06-the-attribution-threshold.pdf
 
 Autonomous systems and the law of the machine:
 
-- Regulating Robots by Owning Them (2026, preprint, Version 1.2, December 2026; 50 pages, 27,009 words, 65 notes; DOI: https://doi.org/10.5281/zenodo.24885733) — https://civfarmer.github.io/publications/manuscripts/regulating-robots-by-owning-them.pdf
-- Holding a Civil Reserve by Owning It Rather Than by Requiring It — a submission to the Swiss Confederation on the retained-interest model, submitted to the WBF/DEFR on 19 October 2026; first version 6 August 2026; restyled text, December 2026 (21 pages): https://civfarmer.github.io/publications/manuscripts/swiss-submission-retained-interest.pdf — DOI: https://doi.org/10.5281/zenodo.24885734
-- A Robot Left in a Field Is a Mine the Law Cannot See (2026, preprint; version 3, 7 December 2026, with a postscript of 15 October 2026 and a closing note) — DOI: https://doi.org/10.5281/zenodo.24910765 (version 3; all versions: https://doi.org/10.5281/zenodo.21971255) — https://civfarmer.github.io/publications/manuscripts/a-robot-left-in-a-field-v3.pdf
-- The Interval, Not the Autonomy (2026, preprint; version 3, 7 December 2026, with a postscript of 15 October 2026 and a closing note) — DOI: https://doi.org/10.5281/zenodo.24910764 (version 3; all versions: https://doi.org/10.5281/zenodo.21970777) — https://civfarmer.github.io/publications/manuscripts/the-interval-not-the-autonomy-v3.pdf
-- The Emplaced Machine: Energy, Detection, Recall and Control in Closed Ground-Denial Systems (2026, preprint, v2.12.6 of 7 December 2026; not yet peer reviewed; 222 pages, 182 notes; DOI: https://doi.org/10.5281/zenodo.24901674; versions through v2.10.0 circulated as Holding Ground with Machines That Do Not Move) — https://civfarmer.github.io/publications/manuscripts/the-emplaced-machine-v2.12.6.pdf — reproducibility archive https://civfarmer.github.io/publications/manuscripts/the-emplaced-machine-reproducibility-v2.12.2.zip
+- Regulating Robots by Owning Them (2026, preprint, Version 1.2, December 2026; 50 pages, 27,009 words, 65 notes; DOI: https://doi.org/10.5281/zenodo.24885733) — https://civfarmer.com/publications/manuscripts/regulating-robots-by-owning-them.pdf
+- Holding a Civil Reserve by Owning It Rather Than by Requiring It — a submission to the Swiss Confederation on the retained-interest model, submitted to the WBF/DEFR on 19 October 2026; first version 6 August 2026; restyled text, December 2026 (21 pages): https://civfarmer.com/publications/manuscripts/swiss-submission-retained-interest.pdf — DOI: https://doi.org/10.5281/zenodo.24885734
+- A Robot Left in a Field Is a Mine the Law Cannot See (2026, preprint; version 3, 7 December 2026, with a postscript of 15 October 2026 and a closing note) — DOI: https://doi.org/10.5281/zenodo.24910765 (version 3; all versions: https://doi.org/10.5281/zenodo.21971255) — https://civfarmer.com/publications/manuscripts/a-robot-left-in-a-field-v3.pdf
+- The Interval, Not the Autonomy (2026, preprint; version 3, 7 December 2026, with a postscript of 15 October 2026 and a closing note) — DOI: https://doi.org/10.5281/zenodo.24910764 (version 3; all versions: https://doi.org/10.5281/zenodo.21970777) — https://civfarmer.com/publications/manuscripts/the-interval-not-the-autonomy-v3.pdf
+- The Emplaced Machine: Energy, Detection, Recall and Control in Closed Ground-Denial Systems (2026, preprint, v2.12.6 of 7 December 2026; not yet peer reviewed; 222 pages, 182 notes; DOI: https://doi.org/10.5281/zenodo.24901674; versions through v2.10.0 circulated as Holding Ground with Machines That Do Not Move) — https://civfarmer.com/publications/manuscripts/the-emplaced-machine-v2.12.6.pdf — reproducibility archive https://civfarmer.com/publications/manuscripts/the-emplaced-machine-reproducibility-v2.12.2.zip
 
 Space law and orbital conduct:
 
-- Orbital Denial and the Limits of the Outer Space Treaty (2026, preprint, Version 1.2, December 2026; 76 notes; DOI: https://doi.org/10.5281/zenodo.24885861) — https://civfarmer.github.io/publications/phase2-theory/space-law-orbital-kinetic-systems.html — PDF (34 pages): https://civfarmer.github.io/publications/phase2-theory/space-law-orbital-kinetic-systems.pdf
-- Conventional Counterspace Conduct and the Outer Space Treaty (2026, preprint, Version 1.3.0, December 2026; 18 pages; DOI: https://doi.org/10.5281/zenodo.24885864) — https://civfarmer.github.io/publications/drafts/Counterspace_Conduct_and_Outer_Space_Treaty_v1.3.0.pdf
-- Authorising Planetary Defence (2026, working draft v0.4.0, December 2026; 23 pages; DOI: https://doi.org/10.5281/zenodo.24885867) — https://civfarmer.github.io/publications/drafts/Authorising_Planetary_Defence_v0.4.0.pdf
+- Orbital Denial and the Limits of the Outer Space Treaty (2026, preprint, Version 1.2, December 2026; 76 notes; DOI: https://doi.org/10.5281/zenodo.24885861) — https://civfarmer.com/publications/phase2-theory/space-law-orbital-kinetic-systems.html — PDF (34 pages): https://civfarmer.com/publications/phase2-theory/space-law-orbital-kinetic-systems.pdf
+- Conventional Counterspace Conduct and the Outer Space Treaty (2026, preprint, Version 1.3.0, December 2026; 18 pages; DOI: https://doi.org/10.5281/zenodo.24885864) — https://civfarmer.com/publications/drafts/Counterspace_Conduct_and_Outer_Space_Treaty_v1.3.0.pdf
+- Authorising Planetary Defence (2026, working draft v0.4.0, December 2026; 23 pages; DOI: https://doi.org/10.5281/zenodo.24885867) — https://civfarmer.com/publications/drafts/Authorising_Planetary_Defence_v0.4.0.pdf
 
 Verification, compliance and regulatory systems:
 
-- The Magnitsky Model for AI: Localised Legislative Cascades (2026, preprint, Version 1.2, December 2026; 37 notes; DOI: https://doi.org/10.5281/zenodo.24885868) — https://civfarmer.github.io/publications/phase2-theory/magnitsky-model-for-ai.html — PDF (23 pages): https://civfarmer.github.io/publications/phase2-theory/magnitsky-model-for-ai.pdf — policy simulator: https://civfarmer.github.io/publications/magnitsky-simulator/
-- Who Pays to Check the Machine (2026, preprint, revised December 2026; 49 pages, 23,350 words, 159 notes; DOI: https://doi.org/10.5281/zenodo.24885736) — https://civfarmer.github.io/publications/manuscripts/who-pays-to-check-the-machine.pdf
-- Coercion Without an Author (2026, preprint, revised December 2026; 53 pages, about 25,700 words, 139 notes; DOI: https://doi.org/10.5281/zenodo.24864095) — https://civfarmer.github.io/publications/manuscripts/coercion-without-an-author.pdf
-- Strategic Procurement and Feasibility Modelling for Large-Scale Autonomous Systems (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24885735) — https://civfarmer.github.io/publications/phase2-theory/large-scale-autonomous-systems-feasibility.html — PDF (16 pages): https://civfarmer.github.io/publications/phase2-theory/large-scale-autonomous-systems-feasibility.pdf
-- Sentinel: A Methods & Positioning Note (2026, positioning note, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24954199) — https://civfarmer.github.io/publications/sentinel-positioning-note.html — PDF (3 pages): https://civfarmer.github.io/publications/sentinel-positioning-note.pdf
+- The Magnitsky Model for AI: Localised Legislative Cascades (2026, preprint, Version 1.2, December 2026; 37 notes; DOI: https://doi.org/10.5281/zenodo.24885868) — https://civfarmer.com/publications/phase2-theory/magnitsky-model-for-ai.html — PDF (23 pages): https://civfarmer.com/publications/phase2-theory/magnitsky-model-for-ai.pdf — policy simulator: https://civfarmer.com/publications/magnitsky-simulator/
+- Who Pays to Check the Machine (2026, preprint, revised December 2026; 49 pages, 23,350 words, 159 notes; DOI: https://doi.org/10.5281/zenodo.24885736) — https://civfarmer.com/publications/manuscripts/who-pays-to-check-the-machine.pdf
+- Coercion Without an Author (2026, preprint, revised December 2026; 53 pages, about 25,700 words, 139 notes; DOI: https://doi.org/10.5281/zenodo.24864095) — https://civfarmer.com/publications/manuscripts/coercion-without-an-author.pdf
+- Strategic Procurement and Feasibility Modelling for Large-Scale Autonomous Systems (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24885735) — https://civfarmer.com/publications/phase2-theory/large-scale-autonomous-systems-feasibility.html — PDF (16 pages): https://civfarmer.com/publications/phase2-theory/large-scale-autonomous-systems-feasibility.pdf
+- Sentinel: A Methods & Positioning Note (2026, positioning note, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24954199) — https://civfarmer.com/publications/sentinel-positioning-note.html — PDF (3 pages): https://civfarmer.com/publications/sentinel-positioning-note.pdf
 
 Applied systems and forecasting:
 
-- Deterministic Peel Chains for Regulatory Compliance in Autonomous, Offline Environments (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24885871) — https://civfarmer.github.io/publications/phase1-preprints/fris-deterministic-peel-chains.html — PDF (16 pages): https://civfarmer.github.io/publications/phase1-preprints/fris-deterministic-peel-chains.pdf
-- Mapping Real-Time Regulatory Impacts to Asset Vulnerability Under Strict API Budgets (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24885872) — https://civfarmer.github.io/publications/phase1-preprints/meridian-regulatory-impact-mapping.html — PDF (17 pages): https://civfarmer.github.io/publications/phase1-preprints/meridian-regulatory-impact-mapping.pdf
-- Comparative Efficacy of Holt-Winters, ETS and Croston Methods in Multi-Industry Rolling-Origin Backtesting (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24954196) — https://civfarmer.github.io/publications/phase1-preprints/vantage-forecasting-backtesting.html — PDF (18 pages): https://civfarmer.github.io/publications/phase1-preprints/vantage-forecasting-backtesting.pdf
+- Deterministic Peel Chains for Regulatory Compliance in Autonomous, Offline Environments (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24885871) — https://civfarmer.com/publications/phase1-preprints/fris-deterministic-peel-chains.html — PDF (16 pages): https://civfarmer.com/publications/phase1-preprints/fris-deterministic-peel-chains.pdf
+- Mapping Real-Time Regulatory Impacts to Asset Vulnerability Under Strict API Budgets (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24885872) — https://civfarmer.com/publications/phase1-preprints/meridian-regulatory-impact-mapping.html — PDF (17 pages): https://civfarmer.com/publications/phase1-preprints/meridian-regulatory-impact-mapping.pdf
+- Comparative Efficacy of Holt-Winters, ETS and Croston Methods in Multi-Industry Rolling-Origin Backtesting (2026, preprint, Version 1.2, December 2026; DOI: https://doi.org/10.5281/zenodo.24954196) — https://civfarmer.com/publications/phase1-preprints/vantage-forecasting-backtesting.html — PDF (18 pages): https://civfarmer.com/publications/phase1-preprints/vantage-forecasting-backtesting.pdf
 
 Practitioner handbook (grey literature):
 
-- Nobody Else Is Coming: An Operator's Playbook for Crisis, Compliance and Capital (first edition, October 2026; DOI: https://doi.org/10.5281/zenodo.24864664; Kindle edition: https://www.amazon.com/dp/B0HTKF9ZWD; ISBN 979-8149604296) — a method for taking charge of a problem nobody owns in a small organisation, applied to crisis and cash, compliance architecture and project finance; its worked cases are invented illustrations, not records — https://civfarmer.github.io/publications/nobody-else-is-coming.html
+- Nobody Else Is Coming: An Operator's Playbook for Crisis, Compliance and Capital (first edition, October 2026; DOI: https://doi.org/10.5281/zenodo.24864664; Kindle edition: https://www.amazon.com/dp/B0HTKF9ZWD; ISBN 979-8149604296) — a method for taking charge of a problem nobody owns in a small organisation, applied to crisis and cash, compliance architecture and project finance; its worked cases are invented illustrations, not records — https://civfarmer.com/publications/nobody-else-is-coming.html
   The three worked cases, as case studies (illustrations, not records: the organisations, figures and people are invented; each links to its chapter):
-  - A charity that lost its forecast — the worked case from chapter 10, crisis and cash, as a six-page case study: https://civfarmer.github.io/publications/cases/charity-that-lost-its-forecast.html (PDF: https://civfarmer.github.io/publications/cases/charity-that-lost-its-forecast.pdf)
-  - Four weeks to prove what it delivered — the worked case from chapter 11, compliance architecture, as a six-page case study: https://civfarmer.github.io/publications/cases/four-weeks-to-prove-what-it-delivered.html (PDF: https://civfarmer.github.io/publications/cases/four-weeks-to-prove-what-it-delivered.pdf)
-  - A founder who nearly sold the plant to build it — the worked case from chapter 12, capital and structure, as a six-page case study: https://civfarmer.github.io/publications/cases/founder-who-nearly-sold-the-plant.html (PDF: https://civfarmer.github.io/publications/cases/founder-who-nearly-sold-the-plant.pdf)
-  Companion: three example deliverables, published beside the playbook (each PDF is an image of the page with no text layer; the descriptions are at https://civfarmer.github.io/publications/nobody-else-is-coming.html#examples):
-  - Insolvency Avoidance and Crisis Intervention — a simulated worked example of an insolvency-avoidance and crisis-intervention plan for a charity; the organisation and figures are invented; 7 pages — https://civfarmer.github.io/publications/examples/example-charity-crisis-intervention.pdf
-  - Red Spark Learning C.I.C. — Operational Scaling: Portfolio Brief — a representation of the documentation of the compliance and operating controls Christopher ran as Director and Head of Legal & Compliance at Red Spark Learning C.I.C., 2018–2025 (statutory director from July 2021); not simulated: the figures are his own, and confidential details are redacted; 4 pages — https://civfarmer.github.io/publications/examples/example-operating-model-red-spark.pdf
-  - Project Finance and Structuring Advisory: a utility-scale solar project — a project-finance and structuring advisory worked example for a utility-scale solar project in a Philippine island province; client and place names removed; 5 pages — https://civfarmer.github.io/publications/examples/example-solar-project-finance.pdf
+  - A charity that lost its forecast — the worked case from chapter 10, crisis and cash, as a six-page case study: https://civfarmer.com/publications/cases/charity-that-lost-its-forecast.html (PDF: https://civfarmer.com/publications/cases/charity-that-lost-its-forecast.pdf)
+  - Four weeks to prove what it delivered — the worked case from chapter 11, compliance architecture, as a six-page case study: https://civfarmer.com/publications/cases/four-weeks-to-prove-what-it-delivered.html (PDF: https://civfarmer.com/publications/cases/four-weeks-to-prove-what-it-delivered.pdf)
+  - A founder who nearly sold the plant to build it — the worked case from chapter 12, capital and structure, as a six-page case study: https://civfarmer.com/publications/cases/founder-who-nearly-sold-the-plant.html (PDF: https://civfarmer.com/publications/cases/founder-who-nearly-sold-the-plant.pdf)
+  Companion: three example deliverables, published beside the playbook (each PDF is an image of the page with no text layer; the descriptions are at https://civfarmer.com/publications/nobody-else-is-coming.html#examples):
+  - Insolvency Avoidance and Crisis Intervention — a simulated worked example of an insolvency-avoidance and crisis-intervention plan for a charity; the organisation and figures are invented; 7 pages — https://civfarmer.com/publications/examples/example-charity-crisis-intervention.pdf
+  - Red Spark Learning C.I.C. — Operational Scaling: Portfolio Brief — a representation of the documentation of the compliance and operating controls Christopher ran as Director and Head of Legal & Compliance at Red Spark Learning C.I.C., 2018–2025 (statutory director from July 2021); not simulated: the figures are his own, and confidential details are redacted; 4 pages — https://civfarmer.com/publications/examples/example-operating-model-red-spark.pdf
+  - Project Finance and Structuring Advisory: a utility-scale solar project — a project-finance and structuring advisory worked example for a utility-scale solar project in a Philippine island province; client and place names removed; 5 pages — https://civfarmer.com/publications/examples/example-solar-project-finance.pdf
 
 ## Research Lab
 
-Independent research on space systems, robotics and space law, with interactive tools that run the papers' own screening code in the browser: https://civfarmer.github.io/publications/research-lab.html
+Independent research on space systems, robotics and space law, with interactive tools that run the papers' own screening code in the browser: https://civfarmer.com/publications/research-lab.html
 
-- Solar Generation and High-Density Energy Storage for Large Self-Powered Orbital Platforms — https://civfarmer.github.io/publications/phase1-preprints/solar-power-storage-orbital-platforms.html
-- Geomagnetic Attitude Control and Slew Dynamics of Very Large Flexible Space Structures — https://civfarmer.github.io/publications/phase2-theory/geomagnetic-attitude-control-large-structures.html
-- A Software-First Spatial-Intelligence Layer for Contact-Capable Robots — https://civfarmer.github.io/publications/phase2-theory/spatial-intelligence-robotics.html
-- Interactive: protective spatial intelligence in 3D — https://civfarmer.github.io/projects/spatial-demo/index.html
-- Interactive: ARGUS-PD tradespace explorer — https://civfarmer.github.io/projects/argus-explorer/index.html
-- Interactive: geomagnetic orbit screen (3D) — https://civfarmer.github.io/projects/geomag-orbit/index.html
-- Interactive: launch architecture and projectile (3D) — https://civfarmer.github.io/projects/argus-3d/index.html
-- Interactive: slew-time / dipole tradeoff — https://civfarmer.github.io/projects/slew-tradeoff/index.html
-- Interactive: evidence-gate sequence — https://civfarmer.github.io/projects/evidence-gates/index.html
+- Solar Generation and High-Density Energy Storage for Large Self-Powered Orbital Platforms — https://civfarmer.com/publications/phase1-preprints/solar-power-storage-orbital-platforms.html
+- Geomagnetic Attitude Control and Slew Dynamics of Very Large Flexible Space Structures — https://civfarmer.com/publications/phase2-theory/geomagnetic-attitude-control-large-structures.html
+- A Software-First Spatial-Intelligence Layer for Contact-Capable Robots — https://civfarmer.com/publications/phase2-theory/spatial-intelligence-robotics.html
+- Interactive: protective spatial intelligence in 3D — https://civfarmer.com/projects/spatial-demo/index.html
+- Interactive: ARGUS-PD tradespace explorer — https://civfarmer.com/projects/argus-explorer/index.html
+- Interactive: geomagnetic orbit screen (3D) — https://civfarmer.com/projects/geomag-orbit/index.html
+- Interactive: launch architecture and projectile (3D) — https://civfarmer.com/projects/argus-3d/index.html
+- Interactive: slew-time / dipole tradeoff — https://civfarmer.com/projects/slew-tradeoff/index.html
+- Interactive: evidence-gate sequence — https://civfarmer.com/projects/evidence-gates/index.html
 
 ## Languages
 
-- English (original): https://civfarmer.github.io/
-- Français: https://civfarmer.github.io/fr/
-- Deutsch: https://civfarmer.github.io/de/
+- English (original): https://civfarmer.com/
+- Français: https://civfarmer.com/fr/
+- Deutsch: https://civfarmer.com/de/
 - The papers, PDFs and the tools' own screens are in English in all three.
 
 ## Contact
 
-- Email: civfarmer@gmail.com
+- Email: office@civfarmer.com
 - LinkedIn: https://www.linkedin.com/in/civfarmer
 - GitHub: https://github.com/civfarmer
 - ORCID: https://orcid.org/0009-0009-4995-2516
 - Location: Geneva, Switzerland (Swiss B permit — work-authorised, no sponsorship needed)
 - Phone: +33 6 82 91 37 80 (mobile; French number, Geneva-based)
-- Contact file (vCard): https://civfarmer.github.io/christopher-farmer.vcf
-- Privacy: https://civfarmer.github.io/privacy.html
+- Contact file (vCard): https://civfarmer.com/christopher-farmer.vcf
+- Privacy: https://civfarmer.com/privacy.html

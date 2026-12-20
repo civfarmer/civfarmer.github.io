@@ -1,6 +1,6 @@
 # A Software-First Spatial-Intelligence Layer for Contact-Capable Robots: Perception, Dynamic Tracking, Impact Recovery, and Governance-by-Design
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Phase II systems-architecture / theory paper. Version 1.0, July 2026.*
 

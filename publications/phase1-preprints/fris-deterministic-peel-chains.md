@@ -1,12 +1,12 @@
 # Deterministic Peel Chains for Regulatory Compliance in Autonomous, Offline Environments
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Version 1.2, December 2026.* This document describes a working reference implementation, the *Forensic & Regulatory Intelligence Suite* (FRIS). All private-party data used to exercise the system is synthetic and labelled as such; the regulatory, sanctions and enforcement reference data are real, dated and source-linked, as described in §6.
 
 **DOI:** https://doi.org/10.5281/zenodo.24885871
 
-**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: civfarmer@gmail.com.
+**Licence:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: office@civfarmer.com.
 
 ---
 

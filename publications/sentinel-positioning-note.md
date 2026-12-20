@@ -1,6 +1,6 @@
 # Sentinel: A Methods & Positioning Note
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Positioning note; not peer reviewed. Version 1.2, December 2026. Companion to the Sentinel readiness assessor. Law stated as of 16 October 2026. Decision-support, not legal advice.*
 
@@ -45,6 +45,6 @@ Sentinel does not give legal advice, and nothing it returns is an official contr
 
 ---
 
-*Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com*
+*Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com*
 
-*Suggested citation:* Christopher I. V. Farmer, 'Sentinel: A Methods & Positioning Note' (positioning note, version 1.2, December 2026) &lt;<https://civfarmer.github.io/publications/sentinel-positioning-note.html>&gt;, also at &lt;<https://doi.org/10.5281/zenodo.24954199>&gt;. *Licence:* Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: civfarmer@gmail.com.
+*Suggested citation:* Christopher I. V. Farmer, 'Sentinel: A Methods & Positioning Note' (positioning note, version 1.2, December 2026) &lt;<https://civfarmer.com/publications/sentinel-positioning-note.html>&gt;, also at &lt;<https://doi.org/10.5281/zenodo.24954199>&gt;. *Licence:* Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: office@civfarmer.com.

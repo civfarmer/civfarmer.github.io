@@ -1,6 +1,6 @@
 # Geomagnetic Attitude Control and Slew Dynamics of Very Large Flexible Space Structures
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Phase II Theory Paper. July 2026.*
 

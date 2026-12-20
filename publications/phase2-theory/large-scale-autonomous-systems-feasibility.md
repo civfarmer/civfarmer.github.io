@@ -1,10 +1,10 @@
 # Strategic Procurement and Feasibility Modelling for Large-Scale Autonomous Systems
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Methodology paper. Version 1.2, December 2026.*
 
-*Suggested citation:* Christopher I. V. Farmer, 'Strategic Procurement and Feasibility Modelling for Large-Scale Autonomous Systems' (version 1.2, 2026) preprint. <https://doi.org/10.5281/zenodo.24885735>. ORCID [0009-0009-4995-2516](https://orcid.org/0009-0009-4995-2516). *Licence:* Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: civfarmer@gmail.com.
+*Suggested citation:* Christopher I. V. Farmer, 'Strategic Procurement and Feasibility Modelling for Large-Scale Autonomous Systems' (version 1.2, 2026) preprint. <https://doi.org/10.5281/zenodo.24885735>. ORCID [0009-0009-4995-2516](https://orcid.org/0009-0009-4995-2516). *Licence:* Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use needs a licence from the author: office@civfarmer.com.
 
 > Scope note. This is a domain-general systems-engineering methodology paper. It presents transferable modelling techniques for estimating cost, schedule, and risk on very large, capital-intensive autonomous and infrastructure programmes, for example large renewable-energy build-outs, hyperscale data-centre programmes, autonomous logistics networks, and space infrastructure. The worked illustration is a generic, de-identified civilian autonomous-freight programme. All numerical values in the illustration are notional and labelled as such; they are not empirical estimates for any real programme.
 

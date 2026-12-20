@@ -1,6 +1,6 @@
 # The Magnitsky Model for AI: Localised Legislative Cascades as a Response to AI-Driven Circumvention of International Law
 
-**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com**
+**Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com**
 
 *Preprint; not yet peer reviewed. Version 1.2, December 2026.*
 
@@ -12,7 +12,7 @@ International law's enforcement architecture is state-centric and treaty-mediate
 
 **Keywords:** economic warfare; Magnitsky Act; targeted sanctions; artificial intelligence governance; extraterritoriality; the Brussels effect; corporate veil; responsibility gap; treaty rigidity; legislative cascade.
 
-**Suggested citation:** Christopher I. V. Farmer, 'The Magnitsky Model for AI: Localised Legislative Cascades as a Response to AI-Driven Circumvention of International Law' (preprint, version 1.2, December 2026) &lt;<https://civfarmer.github.io/publications/phase2-theory/magnitsky-model-for-ai.html>&gt;. &lt;<https://doi.org/10.5281/zenodo.24885868>&gt;.
+**Suggested citation:** Christopher I. V. Farmer, 'The Magnitsky Model for AI: Localised Legislative Cascades as a Response to AI-Driven Circumvention of International Law' (preprint, version 1.2, December 2026) &lt;<https://civfarmer.com/publications/phase2-theory/magnitsky-model-for-ai.html>&gt;. &lt;<https://doi.org/10.5281/zenodo.24885868>&gt;.
 
 **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0). Law and facts are stated as at 16 October 2026.
 
@@ -176,7 +176,7 @@ The argument of this paper is best understood as an evolution of, and a correcti
 
 Designation has limits, and Part 7 conceded them: its coerciveness, its rule-of-law costs, its dependence on shared norms, and its weakness against actors indifferent to market access. The claim made here is about sequence and comparison. Against a harm that is already operating and a treaty process that will take a decade, the localised legislative cascade is the instrument that can act now, and the norms it enforces, replicated across enacting legislatures and hardened by market practice into settled expectation, are the substrate on which a durable treaty could one day be built. The cascade would precede the convention, as domestic practice has always preceded and shaped customary and conventional international law. The practical choice is between enforcing the norm now, by cascade, and waiting to enforce it later by a convention that would be out of date by the time it entered into force. A targeted national instrument can reach the person who uses an AI system and a corporate structure to escape responsibility.
 
-[^1]: Christopher I V Farmer, 'Economic Warfare: The Unregulated War' (LLM dissertation, University of Worcester 2024) chs 1–2 (on indirect, third-party warfare conducted in the interstices of a state-centric legal order) &lt;<https://doi.org/10.5281/zenodo.23462116>&gt; &lt;<https://civfarmer.github.io/publications/economic-warfare/00-economic-warfare-the-unregulated-war-2024-dissertation.pdf>&gt; accessed 16 October 2026. Cited hereafter as Farmer, *Unregulated War*; chapter and section references are to the dissertation as submitted in January 2024. A publication edition, revised December 2026, is at &lt;<https://doi.org/10.5281/zenodo.24885851>&gt; (concept DOI &lt;<https://doi.org/10.5281/zenodo.23462117>&gt;).
+[^1]: Christopher I V Farmer, 'Economic Warfare: The Unregulated War' (LLM dissertation, University of Worcester 2024) chs 1–2 (on indirect, third-party warfare conducted in the interstices of a state-centric legal order) &lt;<https://doi.org/10.5281/zenodo.23462116>&gt; &lt;<https://civfarmer.com/publications/economic-warfare/00-economic-warfare-the-unregulated-war-2024-dissertation.pdf>&gt; accessed 16 October 2026. Cited hereafter as Farmer, *Unregulated War*; chapter and section references are to the dissertation as submitted in January 2024. A publication edition, revised December 2026, is at &lt;<https://doi.org/10.5281/zenodo.24885851>&gt; (concept DOI &lt;<https://doi.org/10.5281/zenodo.23462117>&gt;).
 
 [^2]: ibid ch 1(3)(1) (PMSCs), ch 1(4) (the individual and the state), ch 2 (multinational corporations in conflict-affected regions), ch 3 (cyber-mercenaries) and ch 7(2) (the "democratisation" of economic-warfare capability among ultra-wealthy individuals, multinational corporations and non-state actors). Both figures compared are yearly. Between Forbes's 2025 and 2026 lists of the world's billionaires, the estimated net worth of the richest individual, Elon Musk, grew by about half a trillion US dollars, the nearest published measure of his income for the year; in 2025, the latest year in the World Bank's data, only about thirty states had a gross domestic product, the value of a year's output, above 500 billion US dollars, and Tuvalu's was about 57 million: Forbes, 'Forbes 40th Annual World's Billionaires List' (press release, 10 March 2026) &lt;<https://www.businesswire.com/news/home/20260310629058/en>&gt; accessed 6 December 2026; World Bank, 'GDP (current US$)' (World Development Indicators, NY.GDP.MKTP.CD) &lt;<https://data.worldbank.org/indicator/NY.GDP.MKTP.CD>&gt; accessed 6 December 2026.
 
@@ -329,7 +329,7 @@ Designation has limits, and Part 7 conceded them: its coerciveness, its rule-of-
 
 *Author's note: This is a preprint circulated for scholarly discussion. Its foundations lie in the author's LL.M. dissertation, "Economic Warfare: The Unregulated War" (University of Worcester 2024), a separate and self-standing work that treats economic warfare, indirect proxy conduct and the Magnitsky instruments at length, and which is available in its own right. That dissertation is cited throughout the present paper as prior work, and this paper is written to be read independently of it. The paper extends and, in its conclusion, revises the dissertation's position: where the dissertation paired an eventual international charter with inspiring domestic legislation, this paper treats localised legislation as the primary remedy and the treaty as, at most, its downstream consequence. The "double veil" framing of Part 3 is the author's own, and the doctrinal mechanism of Part 5 (AI-conduct-triggered designation) is the author's proposal for law reform, offered as a model for legislative adaptation. Comments are welcome.*
 
-*Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · civfarmer@gmail.com*
+*Christopher I. V. Farmer, LL.M. (University of Worcester) · Independent Researcher · office@civfarmer.com*
 
 
 
