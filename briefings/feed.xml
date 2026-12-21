@@ -216,6 +216,70 @@
 <h2>What is human in the loop in agentic AI?</h2>
 <p>An agent takes many small actions in sequence, so asking a person to approve each one defeats the point of using it. The workable pattern is to sort actions by what they can break. Reversible, low-stakes actions run on their own. Actions that are hard to undo wait for approval: sending money, sending a message outside the organisation, deleting records. Everything is logged, and someone can always stop the run.</p>
 <p class="work"><strong>Where this meets my work.</strong> <a href="https://civfarmer.com/case-studies/sentinel.html">Sentinel</a>, a readiness assessor I built, works out a system's likely risk tier under the EU AI Act and lists the oversight controls that tier calls for, including override, pause and stop authority. It is decision support, not a legal classification.</p><p><em>First published at <a href="https://civfarmer.com/briefings/what-is-human-in-the-loop-ai.html">https://civfarmer.com/briefings/what-is-human-in-the-loop-ai.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
+<item><title>What is ISO 42001, and where do the AI Convention and OECD principles fit?</title><link>https://civfarmer.com/briefings/what-is-iso-42001.html</link><guid isPermaLink="true">https://civfarmer.com/briefings/what-is-iso-42001.html</guid><pubDate>Sat, 28 Nov 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Briefing</category><description>ISO 42001 is the certifiable standard for managing AI in an organisation. What it requires, whether it is mandatory, and how it fits with the EU AI Act.</description><content:encoded><![CDATA[<p>ISO 42001 (formally ISO/IEC 42001) is the international standard for running AI responsibly inside an organisation. Independent auditors can certify against it. The Council of Europe AI Convention and the OECD and G7 principles work at another level, setting commitments for governments that reach companies through law or voluntary pledges.</p><div class="short"><p class="lab">In brief</p>
+<ul>
+<li>ISO 42001 is a voluntary management system standard for AI, published in December 2023. Certification is possible; we know of no law that requires it.</li>
+<li>A certificate does not by itself show compliance with the EU AI Act.</li>
+<li>The Council of Europe AI Convention (CETS No. 225) is a binding treaty for its parties. On 28 November 2026 it was not yet in force.</li>
+<li>The OECD AI Principles and the G7 Hiroshima code are voluntary, but many national and regional AI rules borrow their definitions.</li>
+</ul></div>
+
+<h2>What is ISO 42001?</h2>
+<p>It is the international standard for an AI management system. It sets out what an organisation needs to have in place to govern its AI and to keep improving how it does so, whether it builds AI products or only uses them.</p>
+<p>A management system is the set of policies, roles, processes and records an organisation uses to keep something under control. ISO 42001 covers the organisation and how it governs AI. It does not test whether a particular model is accurate or fair.</p>
+
+<h2>What does ISO 42001 cover, and what does it require?</h2>
+<ul>
+<li>An AI policy approved by top management, with named roles and responsibilities.</li>
+<li>A defined scope: which AI systems and activities the management system covers.</li>
+<li>A repeatable way to assess AI risks and decide how to treat them.</li>
+<li>Impact assessments on how a system may affect individuals, groups and society.</li>
+<li>Controls across the life of each system, from data and design to monitoring and retirement, with a record of which controls apply and why.</li>
+<li>Internal audit, management review, and correction of what goes wrong.</li>
+</ul>
+
+<h2>ISO 42001 vs ISO 27001: what is the difference?</h2>
+<p>They share the same high-level structure that ISO uses for all its management system standards, so the clauses on leadership, planning, audit and review line up. A company that already holds ISO 27001 for information security, or ISO 9001 for quality, can extend its existing system.</p>
+<p>The subject matter differs. ISO 27001 manages risks to information. ISO 42001 manages the risks of developing and using AI, including effects on people outside the organisation.</p>
+
+<h2>ISO 42001 vs ISO 42005 and ISO 23894</h2>
+<p>These two companion standards give guidance on the parts organisations find hardest. ISO/IEC 23894, published in February 2023, explains how to manage AI-specific risk within existing risk management. ISO/IEC 42005, published in May 2025, gives guidance on assessing how an AI system and its foreseeable uses may affect people. Both are guidance only, and certification is against ISO 42001 alone.</p>
+
+<h2>Is ISO 42001 certifiable, and is it mandatory?</h2>
+<p>An independent certification body can audit the management system and, if it meets the requirements, issue a certificate. Since July 2025, ISO/IEC 42006 has set extra requirements for those bodies. The aim is that a certificate from one means much the same as a certificate from another.</p>
+<p>We know of no law in the EU, the UK or Switzerland that requires an ISO 42001 certificate. Customers ask for one in procurement, and boards and auditors value a recognised structure.</p>
+
+<h2>Does ISO 42001 satisfy the EU AI Act?</h2>
+<p>Not on its own. Under the Act, a system built to a harmonised European standard cited in the Official Journal is presumed to meet the matching requirements. ISO 42001 has not been cited. The first standard to be cited, EN 18286 on quality management for high-risk AI, was named in a Commission decision of 12 October 2026 and supports the quality management duty in Article 17.</p>
+<p>The overlap is large all the same. Much of what the Act asks of a provider, such as risk management, documentation, logging and human oversight, is work an ISO 42001 system already organises. Each of the Act's requirements still has to be checked on its own terms.</p>
+<h2>What is the Council of Europe AI Convention?</h2>
+<p>The Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law, CETS No. 225, is the first legally binding international treaty on AI. It was adopted on 17 May 2024 and opened for signature in Vilnius on 5 September 2024. Its signatories include the EU, the United Kingdom, the United States, Canada and Japan. Switzerland signed on 27 March 2025.</p>
+<p>Its parties, which can be states or the EU, must make sure that activities across the life of AI systems respect human rights, democracy and the rule of law. That includes transparency, oversight, impact assessment and effective remedies. Public authorities, and private companies acting for them, are covered directly. For the rest of the private sector, each party must address the risks and declare how it will do so. The EU has declared that it will apply the treaty's principles and obligations to companies placing AI on the market or using it in the EU.</p>
+<p>The treaty enters into force on the first day of the month after three months have passed since five signatories, at least three of them Council of Europe member states, have consented to be bound. By 28 November 2026 two had done so: the EU on 15 May 2026 and Bosnia and Herzegovina on 28 October 2026. Switzerland intends to ratify and to amend Swiss law first, with a consultation draft due in spring 2027.</p>
+
+<h2>What are the OECD AI Principles and the G7 Hiroshima AI Process?</h2>
+<p>The OECD AI Principles are a recommendation of the OECD Council, adopted on 22 May 2019 and revised in November 2023 and May 2024, partly to deal with generative AI. They set five values-based principles, such as transparency and accountability, and five recommendations to governments. Their influence comes partly from their definitions: the EU, the Council of Europe and the United States use the OECD definition of an AI system.</p>
+<p>The G7 Hiroshima AI Process began under Japan's presidency in 2023. It produced guiding principles and a voluntary code of conduct for organisations developing advanced AI. Since February 2025 the OECD has run a reporting framework in which companies publish how they apply the code. Version 2.0 launched on 28 May 2026, and more than 50 organisations pledged to report with it.</p>
+
+<h2>How do these AI governance frameworks fit together?</h2>
+<div class="tw"><table class="tt">
+<thead><tr><th></th><th>Who it binds</th><th>Legal force</th><th>Can a company be certified?</th></tr></thead>
+<tbody>
+<tr><th>ISO/IEC 42001</th><td>Organisations that adopt it</td><td>Voluntary standard</td><td>Yes</td></tr>
+<tr><th>Council of Europe AI Convention</th><td>States and the EU once they ratify</td><td>Binding treaty, not yet in force</td><td>No</td></tr>
+<tr><th>OECD Principles and Hiroshima code</th><td>Adhering governments, and companies that sign up</td><td>Political commitment and voluntary code</td><td>No, but companies can report publicly</td></tr>
+</tbody></table></div>
+<p>The treaty and the principles shape what laws should achieve. ISO 42001 gives an organisation an auditable structure for managing AI, which helps it show how it meets those laws. A certificate is not proof of legal compliance.</p>
+
+<h2>Is ISO 42001 worth it?</h2>
+<p>That depends on who is asking for proof. A business selling AI products to banks, public bodies or large enterprises may find that a certificate shortens procurement and answers many due diligence questions at once. One that only uses AI internally may get most of the benefit from building the management system without paying for the audit.</p>
+<ul>
+<li>Start with an inventory of the AI systems in use and who owns each.</li>
+<li>Extend an existing ISO 27001 or ISO 9001 system where there is one.</li>
+<li>Use ISO/IEC 42005 to structure impact assessments, then check each against what the EU AI Act and data protection law require.</li>
+<li>Watch the Swiss implementing bill, which will decide what the Convention means for Swiss companies.</li>
+</ul>
+<p class="work"><strong>Where this meets my work.</strong> <a href="https://civfarmer.com/case-studies/sentinel.html">Sentinel</a>, a readiness assessor I built, works out where a system likely falls under the EU AI Act and lists the controls that follow. That is the separate mapping step an ISO 42001 certificate does not cover. It is decision support, not legal advice. My paper <a href="https://civfarmer.com/publications/phase2-theory/magnitsky-model-for-ai.html">The Magnitsky Model for AI</a> looks at a different gap: how national laws can reach cross-border misuse of AI while treaties such as this one wait for ratification.</p><p><em>First published at <a href="https://civfarmer.com/briefings/what-is-iso-42001.html">https://civfarmer.com/briefings/what-is-iso-42001.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
 <item><title>When do you need a transfer impact assessment?</title><link>https://civfarmer.com/briefings/when-do-you-need-a-transfer-impact-assessment.html</link><guid isPermaLink="true">https://civfarmer.com/briefings/when-do-you-need-a-transfer-impact-assessment.html</guid><pubDate>Sat, 21 Nov 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Weekly answer</category><description>You need a transfer impact assessment (TIA) when personal data leaves the EU under standard contractual clauses. When it is required and what goes in it.</description><content:encoded><![CDATA[<p><strong>Short answer.</strong> You need a transfer impact assessment (TIA) when you send personal data from the EU to a country the European Commission has not judged adequate, and you rely on a contractual safeguard, most often the standard contractual clauses. Where the Commission has judged a country adequate, which is called an adequacy decision, you do not need one. The UK asks for the same kind of assessment and calls it a transfer risk assessment (TRA). Switzerland expects one too.</p><h2>What is a transfer impact assessment?</h2>
 <p>It is a written answer to one question. Would the law and practice of the destination country, above all government access to data, stop the recipient from keeping the promises in the transfer contract? If the answer is yes, the assessment records what extra measures close the gap, or that the transfer should not go ahead.</p>
 <p>The phrase appears nowhere in the GDPR. The duty comes from the EU Court of Justice in Schrems II (Case C-311/18, 16 July 2020). The standard contractual clauses are model contract terms the Commission publishes for these transfers, and the 2021 version wrote the duty into the contract. Under Clause 14 both parties confirm they have assessed the destination's laws and practices, and they must document that assessment and give it to a regulator who asks.</p>
