@@ -44,6 +44,8 @@ Case studies from the ten platforms, read as evidence of regulatory judgement. E
 Short answers to commonly asked questions on AI governance, sanctions and data transfers, and longer briefings. Each page is dated and gives its sources. General information, not legal advice.
 
 - Index: https://civfarmer.com/briefings/
+- Who is responsible when AI makes a mistake?: https://civfarmer.com/briefings/who-is-responsible-when-ai-makes-a-mistake.html
+- Can lawyers use AI in court?: https://civfarmer.com/briefings/can-lawyers-use-ai-in-court.html
 - Does the EU AI Act apply to companies outside the EU?: https://civfarmer.com/briefings/does-the-eu-ai-act-apply-outside-the-eu.html
 - What is the shadow fleet, and how does it work?: https://civfarmer.com/briefings/what-is-the-shadow-fleet.html
 - What is human in the loop in AI, and is it required by law?: https://civfarmer.com/briefings/what-is-human-in-the-loop-ai.html

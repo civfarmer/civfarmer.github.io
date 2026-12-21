@@ -41,12 +41,16 @@
     D.querySelectorAll('table.tt tr[data-d]').forEach(function(tr){ tr.classList.add(new Date(tr.getAttribute('data-d'))<=now?'now':'soon'); }); }
 
   /* ---- panels ---- */
+  var LG=(document.documentElement.lang||'en').slice(0,2), LOC={fr:'fr-CH',de:'de-CH'}[LG]||'en-GB';
+  var TX={fr:{'In numbers':'En chiffres','The timetable at a glance':'Le calendrier en un coup d\u2019\u0153il','Today':'Aujourd\u2019hui','applies now':'s\u2019applique d\u00e9j\u00e0','today':'aujourd\u2019hui','still to come':'\u00e0 venir'},
+          de:{'In numbers':'In Zahlen','The timetable at a glance':'Der Zeitplan im \u00dcberblick','Today':'Heute','applies now':'gilt bereits','today':'heute','still to come':'noch ausstehend'}};
+  function tx(k){ return (TX[LG]&&TX[LG][k])||k; }
   var V={};
   V.stats=function(box){
-    var items=JSON.parse(box.getAttribute('data-items')); box.appendChild(el('p','vh',box.getAttribute('data-title')||'In numbers'));
+    var items=JSON.parse(box.getAttribute('data-items')); box.appendChild(el('p','vh',box.getAttribute('data-title')||tx('In numbers')));
     var g=el('div','stats'); box.appendChild(g);
     items.forEach(function(it){ var t=el('div','stat-t'); var b=el('b',null,'0'); t.appendChild(b); t.appendChild(el('span',null,it.l)); if(it.s) t.appendChild(el('i',null,it.s)); g.appendChild(t);
-      var fmt=function(v){ return (it.d?v.toFixed(it.d):Math.round(v).toLocaleString('en-GB'))+(it.u||''); };
+      var fmt=function(v){ return (it.d?v.toFixed(it.d):Math.round(v).toLocaleString(LOC))+(it.u||''); };
       if(still){ b.textContent=fmt(it.n); return; }
       seen(t,function(){ var t0=null,dur=1300; (function f(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3); b.textContent=fmt(it.n*e); if(p<1) requestAnimationFrame(f); })(performance.now()); });
     });
@@ -54,15 +58,15 @@
   };
   V.timeline=function(box){
     var items=JSON.parse(box.getAttribute('data-items')), now=new Date(), n=0, placed=false;
-    box.appendChild(el('p','vh','The timetable at a glance'));
+    box.appendChild(el('p','vh',tx('The timetable at a glance')));
     var ol=el('ol','tl');
     items.forEach(function(it){ var past=new Date(it.d)<=now;
-      if(!past&&!placed){ placed=true; var td=el('li','today','<b>Today</b>'+now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})); ol.appendChild(td); }
+      if(!past&&!placed){ placed=true; var td=el('li','today','<b>'+tx('Today')+'</b>'+now.toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'})); ol.appendChild(td); }
       if(past) n++; var k=it.t.lastIndexOf(' '); ol.appendChild(el('li',past?'now':'', '<b>'+it.t.slice(0,k)+' <span>'+it.t.slice(k+1)+'</span></b>'+it.l)); });
     box.appendChild(ol); ol.style.gridTemplateColumns='repeat('+ol.children.length+',minmax(0,1fr))';
     if(window.innerWidth<=760) ol.style.gridTemplateColumns='1fr';
     window.addEventListener('resize',function(){ ol.style.gridTemplateColumns=window.innerWidth<=760?'1fr':'repeat('+ol.children.length+',minmax(0,1fr))'; });
-    box.appendChild(el('div','tlk','<span class="a">applies now</span><span class="c">today</span><span>still to come</span>'));
+    box.appendChild(el('div','tlk','<span class="a">'+tx('applies now')+'</span><span class="c">'+tx('today')+'</span><span>'+tx('still to come')+'</span>'));
     var go=function(){ ol.classList.add('go'); [].forEach.call(ol.children,function(li,i){ li.style.transitionDelay=(still?0:i*110)+'ms'; });
       ol.style.setProperty('--done',(placed?((n+0.02)/ol.children.length*100):100)+'%'); };
     if(still) go(); else seen(ol,go,0.3);
