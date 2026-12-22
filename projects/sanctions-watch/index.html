@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sanctions Watch: every recorded sanction case on a globe, 1949 to 2025 · Christopher Farmer</title>
+<meta name="description" content="Sanctions Watch: an interactive globe of the sanctions states and international bodies have imposed on one another since 1949. Move through the years to see who was under sanctions, who imposed them, what kind they were and why, case by case.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c9a35c' stroke-width='3'/%3E%3Cpath d='M20 38l9-12 7 8 8-11' fill='none' stroke='%23e1512f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shadow-watch/vendor/cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="../shadow-watch/sw.css">
+<link rel="stylesheet" href="sm.css">
+<link rel="canonical" href="https://civfarmer.com/projects/sanctions-watch/index.html">
+<meta property="og:title" content="Sanctions Watch: who sanctioned whom, and when, 1949 to 2025">
+<meta property="og:description" content="An interactive globe of the sanctions states and international bodies have imposed on one another since 1949, month by month, with the type and purpose of every case.">
+<meta property="og:url" content="https://civfarmer.com/projects/sanctions-watch/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sanctions Watch","url":"https://civfarmer.com/projects/sanctions-watch/index.html","description":"An interactive globe of the sanctions states and international bodies have imposed on one another since 1949, month by month, with the type and purpose of every case.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.com/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.com/"},"creator":{"@type":"Person","@id":"https://civfarmer.com/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.com/"},"isPartOf":{"@id":"https://civfarmer.com/#website"}}</script>
+</head>
+<body>
+<div id="app" class="app sm" data-panel="now">
+  <header class="bar">
+    <a class="brand" href="../shadow-watch-suite/index.html" title="Back to the Shadow Watch Suite">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 32h40M32 12c9 8 9 32 0 40M32 12c-9 8-9 32 0 40" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M22 38l8-10 6 7 7-9" fill="none" class="ln" stroke-width="2.6"/></svg>
+      <span class="bn"><b>Sanctions Watch</b><i>Who sanctioned whom, 1949 to 2025</i></span>
+    </a>
+    <nav class="builds" aria-label="Builds"><a href="../shadow-watch/index.html">Shadow Watch</a><a class="on" href="index.html" aria-current="page">Sanctions Watch</a><a href="../shadow-watch-together/index.html">Together</a></nav>
+    <span class="spacer"></span>
+    <button class="ghost" id="aboutBtn" type="button">How to read this</button>
+  </header>
+
+  <section class="deck" aria-label="Timeline">
+    <div class="deck-ctl">
+      <button id="play" class="play" type="button" aria-label="Play through the years"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="daystep" role="group" aria-label="Step one month">
+        <button id="prevM" type="button" title="Back one month" aria-label="Back one month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="nextM" type="button" title="Forward one month" aria-label="Forward one month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="now"><b id="nowDate">—</b><span id="nowSub">—</span></div>
+      <label class="sel speed">Speed
+        <select id="speed"><option value="1">1 month a step</option><option value="3" selected>3 months a step</option><option value="12">1 year a step</option></select>
+      </label>
+      <label class="sel">Showing
+        <select id="mode"><option value="target" selected>under sanctions</option><option value="sender">imposing sanctions</option></select>
+      </label>
+    </div>
+    <div class="deck-track"><canvas id="tl" height="64" aria-label="Timeline: drag to change the date"></canvas></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <nav class="rail" aria-label="Views">
+    <button data-p="now" class="on" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>On this date</span></button>
+    <button data-p="country" type="button"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Country</span></button>
+    <button data-p="cases" type="button"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6"/></svg><span>Cases</span></button>
+    <button data-p="filters" type="button"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button>
+    <button data-p="method" type="button"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10h14l-5-10V3"/></svg><span>Method</span></button>
+    <button data-p="sources" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h6z"/></svg><span>Sources</span></button>
+  </nav>
+
+  <main class="stage">
+    <div id="globe" aria-label="Interactive globe"></div>
+    <div class="stage-tools">
+      <button id="homeBtn" class="tool ico" type="button" title="Whole world" aria-label="Whole world"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg></button>
+      <button id="arcBtn" class="tool on" type="button" title="Lines between the selected country and its counterparts"><svg viewBox="0 0 24 24"><path d="M4 17c3-9 13-9 16 0"/><circle cx="4" cy="17" r="1.6"/><circle cx="20" cy="17" r="1.6"/></svg>Lines</button>
+    </div>
+    <div class="flt" id="fltNote" hidden></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="zoomer" role="group" aria-label="Zoom">
+      <button id="zoomOut" type="button" aria-label="Zoom out">&minus;</button>
+      <input id="zoom" type="range" min="0" max="1000" value="0" aria-label="Zoom level">
+      <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    </div>
+    <div class="loading" id="loading"><div class="ld"><i></i><span>Loading the record…</span></div></div>
+  </main>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <button class="grab" id="grab" type="button" aria-label="Open or close the panel"><i></i></button>
+    <div class="pbody" id="pbody"></div>
+  </aside>
+</div>
+
+<div class="sheet" id="about" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="aboutT">
+    <h2 id="aboutT">Sanctions, month by month, since 1949</h2>
+    <p>Every country on this globe is shaded by the number of <b>sanction cases in force</b> against it on the date shown. Switch to <b>imposing sanctions</b> to see the other side: who was doing the sanctioning.</p>
+    <p>A case is one sender's measures against one target for one set of reasons. A long, escalating campaign can be several cases; a single embargo is one. So the shading counts recorded cases, not how severe they were.</p>
+    <ul>
+      <li><b>Drag the timeline</b> or press play to move through the years.</li>
+      <li><b>Select a country</b> to list its cases and draw lines to the other side of each one.</li>
+      <li><b>Filter</b> by type of measure, purpose, financial measure or sender.</li>
+    </ul>
+    <p class="fine">The record runs from 1949 to the end of 2025. Cases still in force at the end of 2025 are shown as in force after it. States that no longer exist are drawn on today's borders. Nothing here is a legal opinion on any measure.</p>
+    <div class="row"><button class="primary" id="aboutClose" type="button">Open the globe</button></div>
+  </div>
+</div>
+
+<script>window.CESIUM_BASE_URL="../shadow-watch/vendor/cesium/";</script>
+<script src="../shadow-watch/vendor/cesium/Cesium.js"></script>
+<script type="module" src="sm.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shadow and Sanctions Watch: ships and sanctions together, 2017 to 2025 · Christopher Farmer</title>
+<meta name="description" content="Shadow and Sanctions Watch: radar sightings of ships from 2017 to 2025 set against the sanctions record. Each country’s waters are shaded by the share of ships not broadcasting, month by month, beside the sanction cases in force, with detailed windows around months when sanctions changed.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c9a35c' stroke-width='3'/%3E%3Ccircle cx='38' cy='27' r='5' fill='%23e1512f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shadow-watch/vendor/cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="sw.css">
+<link rel="canonical" href="https://civfarmer.com/projects/shadow-watch-together/index.html">
+<meta property="og:title" content="Shadow and Sanctions Watch: ships and sanctions together">
+<meta property="og:description" content="Shadow and Sanctions Watch: radar sightings of ships from 2017 to 2025 set against the sanctions record. Each country’s waters are shaded by the share of ships not broadcasting, month by month, beside the sanction cases in force, with detailed windows around months when sanctions changed.">
+<meta property="og:url" content="https://civfarmer.com/projects/shadow-watch-together/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.com/case-studies/img/shadow-watch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shadow and Sanctions Watch","url":"https://civfarmer.com/projects/shadow-watch-together/index.html","description":"Shadow and Sanctions Watch: radar sightings of ships from 2017 to 2025 set against the sanctions record. Each country’s waters are shaded by the share of ships not broadcasting, month by month, beside the sanction cases in force, with detailed windows around months when sanctions changed.","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.com/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.com/"},"isPartOf":{"@id":"https://civfarmer.com/#website"}}</script>
+</head>
+<body>
+<div id="app" class="app" data-panel="scenario">
+  <header class="bar">
+    <a class="brand" href="../shadow-watch-suite/index.html" title="Back to the Shadow Watch Suite">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 32h40M32 12c9 8 9 32 0 40M32 12c-9 8-9 32 0 40" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><circle cx="41" cy="25" r="4.5" class="dot"/></svg>
+      <span class="bn"><b>Shadow and Sanctions Watch</b><i>Ships and sanctions, 2017 to 2025</i></span>
+    </a>
+    <nav class="scen" id="scen" aria-label="Scenario"></nav>
+    <nav class="builds" aria-label="Builds"><a href="../shadow-watch/index.html">Shadow Watch</a><a href="../sanctions-watch/index.html">Sanctions Watch</a><a class="on" href="index.html" aria-current="page">Together</a></nav>
+    <button class="ghost" id="aboutBtn" type="button">How to read this</button>
+  </header>
+
+  <section class="deck" aria-label="Timeline">
+    <div class="deck-ctl">
+      <button id="play" class="play" type="button" aria-label="Play the period"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="daystep" role="group" aria-label="Step one day">
+        <button id="prevDay" type="button" title="Back one day" aria-label="Back one day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="nextDay" type="button" title="Forward one day" aria-label="Forward one day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="now"><b id="nowDate">—</b><span id="nowSub">—</span></div>
+      <label class="sel speed">Speed
+        <select id="speed"><option value="6">6 min a step</option><option value="30">30 min a step</option><option value="60">1 h a step</option><option value="180">3 h a step</option><option value="360" selected>6 h a step</option><option value="720">12 h a step</option><option value="1440">1 day a step</option></select>
+      </label>
+      <label class="sel">Showing
+        <select id="trail"><option value="6">last 6 hours</option><option value="24">last 24 hours</option><option value="72" selected>last 3 days</option><option value="168">last 7 days</option><option value="100000">whole period</option></select>
+      </label>
+    </div>
+    <div class="deck-track"><canvas id="tl" height="64" aria-label="Timeline: drag to change the date"></canvas></div>
+    <div class="legend" id="legend">
+      <span><i class="k dark"></i>seen, not broadcasting</span>
+      <span><i class="k ais"></i>seen and matched to a transponder</span>
+      <span><i class="k ev"></i>loitering or meeting at sea</span>
+      <span><i class="k inf"></i>dashed: inferred, not observed</span>
+      <span><i class="k ps"></i>on the timeline: a radar pass that day</span>
+    </div>
+  </section>
+
+  <nav class="rail" aria-label="Views">
+    <button data-p="scenario" class="on" type="button"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Scenario</span></button>
+    <button data-p="layers" type="button"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg><span>Layers</span></button>
+    <button data-p="method" type="button"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10h14l-5-10V3"/></svg><span>Method</span></button>
+    <button data-p="sources" type="button"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6"/></svg><span>Sources</span></button>
+  </nav>
+
+  <main class="stage">
+    <div id="globe" aria-label="Interactive globe"></div>
+    <div class="stage-tools">
+      <button id="drawBtn" class="tool" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5" stroke-dasharray="3 2.5"/><path d="M12 9v6M9 12h6"/></svg>Draw a watch area</button>
+      <button id="homeBtn" class="tool ico" type="button" title="Back to the scenario view" aria-label="Back to the scenario view"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg></button>
+    </div>
+    <div class="modes" id="modes" role="group" aria-label="World view">
+      <button id="modeDots" class="on" type="button">Sightings by day</button><button id="modeHeat" type="button">Heat by month</button>
+    </div>
+    <div class="heatnote" id="heatNote" hidden></div>
+    <div class="wprompt" id="wprompt" hidden>
+      <button class="x" id="wpClose" type="button" aria-label="Close this note">&times;</button>
+      <b>No ships are loaded yet</b>
+      <span>Move the globe to the sea you want, then draw round it. Only that area is loaded, for every date on the timeline.</span>
+      <button class="primary" id="wpDraw" type="button">Draw an area</button>
+    </div>
+    <div class="polybar" id="polybar" hidden>
+      <span id="polyMsg">Click to place the first corner. Drag to move the globe.</span>
+      <button id="polyDone" type="button" class="primary" disabled>Finish shape</button>
+      <button id="polyUndo" type="button" disabled>Undo corner</button>
+      <button id="polyCancel" type="button">Cancel</button>
+    </div>
+    <div class="zoomer" role="group" aria-label="Zoom">
+      <button id="zoomOut" type="button" aria-label="Zoom out">&minus;</button>
+      <input id="zoom" type="range" min="0" max="1000" value="0" aria-label="Zoom level">
+      <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    </div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="loading" id="loading"><div class="ld"><i></i><span>Loading the record…</span></div></div>
+  </main>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <button class="grab" id="grab" type="button" aria-label="Open or close the panel"><i></i></button>
+    <div class="pbody" id="pbody"></div>
+  </aside>
+</div>
+
+<div class="sheet" id="about" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="aboutT">
+    <h2 id="aboutT">When sanctions change, do ships change how they broadcast?</h2>
+    <p>This page sets two public records side by side: radar sightings of ships from January 2017 to December 2025, and the sanction cases states and international bodies imposed over the same years.</p>
+    <p>At sea, a ship seen by satellite with <b>no matching transponder signal</b> is counted as not broadcasting. Each month the sea is shaded by the share of sightings not broadcasting, from yellow to red. Each country is shaded by the number of <b>sanction cases in force</b> against it.</p>
+    <ul>
+      <li><b>Press play</b> to run the months from 2017 to 2025.</li>
+      <li><b>Select a country</b> to see the share not broadcasting in its waters against its sanctions, with a before and after for each case that began.</li>
+      <li><b>Open a detailed window</b> to see the ships themselves, a day at a time or down to six minutes, around a month when sanctions changed.</li>
+    </ul>
+    <p class="fine">Every sighting and every case is from a public record. Nothing is simulated. A change in the share is something to look into, not proof of what caused it, and nothing here is a legal determination about any vessel, owner, cargo or measure.</p>
+    <div class="row"><button class="primary" id="aboutClose" type="button">Open the globe</button></div>
+  </div>
+</div>
+
+<script>window.CESIUM_BASE_URL="../shadow-watch/vendor/cesium/";</script>
+<script src="../shadow-watch/vendor/cesium/Cesium.js"></script>
+<script type="module" src="sw.js"></script>
+</body>
+</html>
