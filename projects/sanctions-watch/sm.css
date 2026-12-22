@@ -1,0 +1,51 @@
+/* Sanctions Watch: Shadow Watch's identity (sw.css) plus what this build adds. */
+.brand .ln{stroke:var(--dark)}
+.sm .bar .builds{display:inline-flex;flex:0 0 auto;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.sm .bar .builds a{padding:5px 11px;font-size:12px;font-weight:600;color:var(--paper2);text-decoration:none;border-left:1px solid var(--line)}
+.sm .bar .builds a:first-child{border-left:0}
+.sm .bar .builds a:hover{color:var(--paper)}
+.sm .bar .builds a.on{background:var(--plat);color:#14120f}
+.tip[hidden]{display:none}
+.sm .spacer{flex:1 1 auto}
+.legend .ramp{display:inline-flex;gap:0;border-radius:2px;overflow:hidden;vertical-align:middle}
+.legend .ramp i{width:16px;height:9px;display:block}
+.legend .num{font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.tip{position:absolute;z-index:7;pointer-events:none;background:rgba(20,18,15,.94);border:1px solid var(--brass2);border-radius:9px;padding:6px 10px;font-size:12.5px;color:var(--paper2);max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.tip b{display:block;font-family:var(--serif);font-size:15px;color:var(--paper)}
+.flt{position:absolute;left:14px;bottom:26px;z-index:5;max-width:min(360px,calc(100% - 230px));background:rgba(20,18,15,.9);backdrop-filter:blur(6px);border:1px solid var(--brass2);border-left:3px solid var(--brass);border-radius:10px;padding:8px 11px;font-size:12.5px;color:var(--paper2)}
+.flt b{color:var(--paper)} .flt button{margin-left:6px}
+.clist{list-style:none;margin:10px 0;padding:0}
+.clist li{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px;background:var(--ink3);transition:.15s}
+.clist li:hover{border-color:var(--line2)}
+.clist li.open{border-color:var(--brass)}
+.clist .hd{display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+.clist .hd b{font-family:var(--serif);font-size:15px;color:var(--paper);line-height:1.25}
+.clist .hd time{flex:0 0 auto;font-family:var(--mono);font-size:10.5px;color:var(--brass);white-space:nowrap;padding-top:2px}
+.clist .ln2{font-size:12.5px;color:var(--mute);margin-top:3px}
+.clist .det{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--paper2)}
+.clist .det dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+.clist .det dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.clist .det dd{margin:0}
+.tag.t-trade{border-color:#7d6a3a;color:#e0c27e} .tag.t-arms{border-color:#8b3a2c;color:#ff9d83} .tag.t-military{border-color:#7c4b6b;color:#e0a3cb}
+.tag.t-financial{border-color:#3d6b5c;color:#8fd3b9} .tag.t-travel{border-color:#4d5d7a;color:#a9bde0} .tag.t-other{border-color:var(--line2);color:var(--paper2)}
+.rank{list-style:none;margin:8px 0;padding:0;counter-reset:r}
+.rank li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px;color:var(--paper2)}
+.rank li:hover{color:var(--paper)}
+.rank li::before{counter-increment:r;content:counter(r);font-family:var(--mono);font-size:10px;color:var(--mute);width:16px}
+.rank li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank li i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--paper)}
+.rank li u{display:block;height:4px;border-radius:2px;background:var(--dark);text-decoration:none;opacity:.8}
+.rank.snd li u{background:var(--brass)}
+.rank li .bw{width:70px;flex:0 0 70px}
+.spark{width:100%;height:58px;display:block;margin:8px 0 2px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;background:none;color:var(--paper2)}
+.chip.on{border-color:var(--brass);color:var(--paper);background:rgba(201,163,92,.14)}
+select.full{width:100%;background:var(--ink3);border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--paper);font:inherit;margin:6px 0}
+.flab{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+.sm .stage-tools{left:14px;top:14px}
+@media(max-width:860px){
+  .sm .bar .builds{display:none}
+  .flt{left:10px;bottom:96px;max-width:calc(100% - 20px)}
+  .tip{display:none!important}
+}

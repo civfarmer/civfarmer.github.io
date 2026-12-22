@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Watch Suite: ships, sanctions, and the two together · Christopher Farmer</title>
+<meta name="description" content="Shadow Watch Suite: three builds on two public records. Shadow Watch sets what satellites saw at sea against what ships broadcast. Sanctions Watch maps every recorded sanction case from 1949 to 2025. The third sets the two side by side from 2017 to 2025.">
+<meta name="theme-color" content="#14120f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c9a35c' stroke-width='3'/%3E%3Ccircle cx='38' cy='27' r='5' fill='%23e1512f'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://civfarmer.com/projects/shadow-watch-suite/index.html">
+<meta property="og:title" content="Shadow Watch Suite: ships, sanctions, and the two together">
+<meta property="og:description" content="Three builds on two public records: ships seen by satellite but not broadcasting, every recorded sanction case since 1949, and the two side by side from 2017 to 2025.">
+<meta property="og:url" content="https://civfarmer.com/projects/shadow-watch-suite/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christopher Farmer">
+<meta property="og:image" content="https://civfarmer.com/case-studies/img/shadow-watch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Shadow Watch Suite","url":"https://civfarmer.com/projects/shadow-watch-suite/index.html","description":"Three builds on two public records: Shadow Watch, Sanctions Watch, and the two side by side from 2017 to 2025.","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://civfarmer.com/#person","name":"Christopher I. V. Farmer","url":"https://civfarmer.com/"},"isPartOf":{"@id":"https://civfarmer.com/#website"},"hasPart":[{"@type":"WebApplication","name":"Shadow Watch","url":"https://civfarmer.com/projects/shadow-watch/index.html"},{"@type":"WebApplication","name":"Sanctions Watch","url":"https://civfarmer.com/projects/sanctions-watch/index.html"},{"@type":"WebApplication","name":"Shadow and Sanctions Watch","url":"https://civfarmer.com/projects/shadow-watch-together/index.html"}]}</script>
+<style>
+:root{
+  --ink:#14120f; --ink2:#1c1915; --ink3:#262219; --line:#3a342a; --line2:#5b5345;
+  --paper:#ece4d2; --paper2:#c2b9a4; --mute:#8f8773;
+  --brass:#c9a35c; --brass2:#8a6f3c; --plat:#c9ced4; --dark:#e1512f; --ais:#f0c93a;
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,rgba(201,163,92,.10),transparent 60%),var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--brass)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+.bar{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--ink2),var(--ink))}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--paper);text-decoration:none}
+.brand svg{width:34px;height:34px;color:var(--brass);flex:0 0 auto} .brand .dot{fill:var(--dark)}
+.bn{display:flex;flex-direction:column;line-height:1.15} .bn b{font-family:var(--serif);font-size:18.5px}
+.bn i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.back{margin-left:auto;font-size:14px;color:var(--paper2);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px}
+.back:hover{color:var(--paper);border-color:var(--plat)}
+
+.intro{padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(18px,3vw,30px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.intro h1{font-size:clamp(30px,4.4vw,46px);margin:10px 0 14px;letter-spacing:.005em}
+.intro p{max-width:760px;margin:0 0 10px;color:var(--paper2);font-size:17px}
+.intro p b{color:var(--paper);font-weight:600}
+
+.builds{list-style:none;margin:0 auto;padding:0 clamp(16px,4vw,40px) 20px;display:grid;gap:22px}
+.build{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center;padding:clamp(16px,2.4vw,24px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(38,34,25,.55),rgba(28,25,21,.35))}
+.build:hover{border-color:var(--line2)}
+.media{position:relative;margin:0;aspect-ratio:16/10;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#0d0c0a}
+.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media .play{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(20,18,15,.82);color:var(--paper);font:600 12.5px var(--sans);cursor:pointer}
+.media .play svg{width:12px;height:12px}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.build h2{font-size:clamp(23px,2.6vw,29px);margin:6px 0 2px}
+.build .sub{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--brass);margin-bottom:12px}
+.build p{margin:0 0 10px;color:var(--paper2)}
+.build p b{color:var(--paper);font-weight:600}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;padding:0}
+.facts li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid var(--brass);background:var(--brass);color:#1a1509}
+.btn svg{width:15px;height:15px}
+.btn:hover{background:#d6b26c}
+.btn.ghost{background:none;color:var(--paper);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--plat)}
+.k{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:baseline;margin:0 2px}
+.k.dark{background:var(--dark)} .k.ais{background:var(--ais)}
+
+.foot{border-top:1px solid var(--line);margin-top:16px;padding:22px 0 34px;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.foot a{color:var(--paper2)}
+.foot .fine{flex:1 1 320px}
+
+@media(max-width:820px){
+  .build{grid-template-columns:1fr}
+  .back span{display:none}
+}
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html#projects" title="Back to the portfolio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 32h40M32 12c9 8 9 32 0 40M32 12c-9 8-9 32 0 40" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><circle cx="41" cy="25" r="4.5" class="dot"/></svg>
+      <span class="bn"><b>Shadow Watch Suite</b><i>Ships · sanctions · together</i></span>
+    </a>
+    <a class="back" href="../../index.html#projects">&larr; <span>Back to the </span>portfolio</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <div class="eyebrow">Three builds · two public records</div>
+    <h1>Ships at sea, sanctions on land, and the weeks where the two meet</h1>
+    <p><b>Shadow Watch</b> sets what satellites saw at sea against what ships broadcast. <b>Sanctions Watch</b> maps every sanction case recorded from 1949 to 2025. The third sets the two side by side from 2017 to 2025, to see whether ships change how they broadcast when sanctions change.</p>
+    <p>Each one runs on its own, on a frozen public record. Pick one to open it.</p>
+  </section>
+
+  <ol class="builds wrap">
+    <li class="build" id="shadow-watch">
+      <figure class="media">
+        <img src="../../case-studies/img/shadow-watch.jpg" alt="" loading="lazy">
+        <video muted loop playsinline preload="none" data-src="../shadow-watch/demo.mp4" aria-label="Demo of Shadow Watch: the world view over the Strait of Hormuz, stepping through the dates"></video>
+      </figure>
+      <div>
+        <span class="num">One</span>
+        <h2>Shadow Watch</h2>
+        <span class="sub">Ships seen by satellite but not broadcasting</span>
+        <p>A globe that sets what satellites <b>saw</b> against what ships <b>broadcast</b>. A vessel seen in a radar or optical image with no matching transponder signal is drawn <i class="k dark"></i> red; one that matches is <i class="k ais"></i> yellow.</p>
+        <p>Four detailed historical windows (Port Klang, Hormuz, the Venezuelan oil coast and the Black Sea) and a view of every sea from 8 December 2025 to 21 July 2026, loaded for the area you draw. Draw a box round a cluster and read it pass by pass: returns, hulls as a range, and sharp changes with the competing explanations beside them.</p>
+        <ul class="facts"><li>Sentinel-1 radar · Sentinel-2 optical</li><li>Transponder matching</li><li>Inference labelled</li></ul>
+        <div class="acts">
+          <a class="btn" href="../shadow-watch/index.html">Open Shadow Watch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="../shadow-watch/index.html" target="_blank" rel="noopener">New tab</a>
+        </div>
+      </div>
+    </li>
+
+    <li class="build" id="sanctions-watch">
+      <figure class="media">
+        <img src="img/sanctions-watch.jpg" alt="" loading="lazy">
+        <video muted loop playsinline preload="none" data-src="../sanctions-watch/demo.mp4" aria-label="Demo of Sanctions Watch: the years from 1949 to 2025 passing on the globe, then the cases against Russia and who imposed them"></video>
+      </figure>
+      <div>
+        <span class="num">Two</span>
+        <h2>Sanctions Watch</h2>
+        <span class="sub">Who sanctioned whom, 1949 to 2025</span>
+        <p>All 1,794 cases in the Global Sanctions Data Base on a globe, month by month. Each country is shaded by the <b>cases in force</b> against it; switch sides to see who was <b>imposing</b> them.</p>
+        <p>Select a country for its cases, with a line to the other side of each one. Filter by type of measure, purpose, financial measure or sender. States that no longer exist, such as the Soviet Union and Yugoslavia, are drawn on present-day borders.</p>
+        <ul class="facts"><li>Global Sanctions Data Base, Release 5</li><li>1949 to December 2025</li><li>Cases counted, not severity</li></ul>
+        <div class="acts">
+          <a class="btn" href="../sanctions-watch/index.html">Open Sanctions Watch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="../sanctions-watch/index.html" target="_blank" rel="noopener">New tab</a>
+        </div>
+      </div>
+    </li>
+
+    <li class="build" id="together">
+      <figure class="media">
+        <img src="img/together.jpg" alt="" loading="lazy">
+        <video muted loop playsinline preload="none" data-src="../shadow-watch-together/demo.mp4" aria-label="Demo of Shadow and Sanctions Watch: the months from 2017 to 2025 on the globe, Russia's waters set against its sanctions, then the ships off Crimea around February 2022"></video>
+      </figure>
+      <div>
+        <span class="num">Three</span>
+        <h2>Shadow and Sanctions Watch</h2>
+        <span class="sub">Ships and sanctions together, 2017 to 2025</span>
+        <p>Radar sightings of ships from 2017 to 2025, set against the sanctions record month by month. The sea is shaded by the share of ships <b>not broadcasting</b>, the land by the <b>sanction cases in force</b>.</p>
+        <p>Select a country to set its waters against its sanctions, with the share not broadcasting in the three months before and after each case began. Detailed windows around Iran and Venezuela in 2018 and Russia in 2022 show the ships themselves, down to six minutes at a time.</p>
+        <ul class="facts"><li>2017 to 2025</li><li>35 million radar sightings</li><li>Before and after each case</li></ul>
+        <div class="acts">
+          <a class="btn" href="../shadow-watch-together/index.html">Open the two together <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="../shadow-watch-together/index.html" target="_blank" rel="noopener">New tab</a>
+        </div>
+      </div>
+    </li>
+  </ol>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="fine">Frozen public records. Nothing is simulated, and nothing here is a legal determination about any vessel, owner, cargo or measure. Every data stream and licence is listed inside each build under Sources.</span>
+    <a href="../../case-studies/shadow-watch.html">Shadow Watch case study</a>
+    <a href="../../index.html#projects">Back to the portfolio</a>
+  </div>
+</footer>
+
+<script>
+/* Demo clips load only when their card comes into view, and play only while it is on screen.
+   With reduced motion set, a clip waits for a press of its Play button. */
+(function(){
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
+  function arm(v){ if (!v.getAttribute('src')) { v.src = v.getAttribute('data-src'); v.addEventListener('loadeddata', function(){ var img = v.parentNode.querySelector('img'); if (img) img.style.visibility = 'hidden'; }, {once:true}); v.addEventListener('error', function(){ v.remove(); }, {once:true}); } }
+  function go(v){ arm(v); var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  if (still) {
+    vids.forEach(function(v){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'play';
+      b.innerHTML = '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Play demo';
+      b.addEventListener('click', function(){ if (v.paused) { go(v); b.lastChild.nodeValue = 'Pause demo'; } else { v.pause(); b.lastChild.nodeValue = 'Play demo'; } });
+      v.parentNode.appendChild(b);
+    });
+    return;
+  }
+  if (!('IntersectionObserver' in window)) { vids.forEach(go); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) go(e.target); else if (!e.target.paused) e.target.pause(); }); }, {threshold:.35});
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
+</body>
+</html>
