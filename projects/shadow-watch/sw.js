@@ -2,8 +2,10 @@
 // Everything drawn is a dated observation from the files in ./data. Nothing is generated.
 import { shadowPicture, tankerClass, SHADOW_LIMITATIONS, DEFAULT_EPS_KM } from './lib/shadows.mjs';
 import { haversineKm } from './lib/geo.mjs';
-import { SCENARIOS, ORDER, SOURCES, LISTS, BOXES, WORLD } from './scenarios.js';
+import { SCENARIOS, ORDER, SOURCES, LISTS, BOXES, WORLD, STRAITS } from './scenarios.js';
 import { makeWorld, tailImage } from './world.mjs';
+import { makeHourly } from './hourly.mjs';
+import { makeTracks } from './tracks.mjs';
 
 const C = window.Cesium;
 const $ = (s, r = document) => r.querySelector(s);
@@ -18,7 +20,7 @@ const S = {
   id: null, data: null, t0: 0, tMax: 0, now: 0, trail: 72, speed: 360, playing: false, timer: null,
   panel: 'scenario', sel: null, vessel: null, watch: null, picture: null, passSel: null, drawing: false,
   cargo: 'none', refM: 0, vq: '', vf: 'all',
-  layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false, tails: true },
+  layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false, tails: true, hourly: true, tracks: true },
   world: false, heat: false, area: null, wAll: false, poly: null,
   imagery: 'sat',
 };
@@ -145,14 +147,17 @@ function refresh() {
   if (ents.bounds) ents.bounds.show = S.layers.bounds;
   $('#nowDate').textContent = fmtDay(S.now);
   const d = dateOf(S.now);
-  $('#nowSub').textContent = narrow() ? `${nf(seen)} seen · ${nf(dark)} dark` : `${hhmm(S.now)} UTC · ${nf(seen)} seen · ${nf(dark)} not broadcasting`;
+  const at = S.now; $('#nowSub').textContent = narrow() ? `${nf(seen)} seen · ${nf(dark)} dark` : `${hhmm(S.now)} UTC · satellite: ${nf(seen)} seen, ${nf(dark)} not broadcasting`;
+  Hourly.show(S.now, S.layers.hourly).then((n) => { if (at === S.now && !S.world && Hourly.H.base && S.layers.hourly) $('#nowSub').textContent += narrow() ? ` · ${nf(n)} broadcasting` : ` · ${nf(n)} broadcasting this hour`; });
   drawTimeline(); drawShadows(); render();
 }
 
 // ---------- timeline ----------
 const tl = $('#tl'); let bins = null;
 const LEGEND = $('#legend').innerHTML;
-const WLEGEND = '<span><i class="k dark"></i>seen, not broadcasting</span><span><i class="k ais"></i>seen and matched to a transponder</span><span><i class="k tl"></i>tail: heading estimated from the image</span><span><i class="k box"></i>brass boxes: the four detailed windows</span>';
+const HLEGEND = '<span><i class="k hr"></i>broadcasting this hour, faded for the two hours before</span>';
+const TLEGEND = '<span><i class="k lst"></i>tanker on a sanctions list</span><span><i class="k oth"></i>other tanker</span><span><i class="k sil"></i>tanker silent for 2 hours or more</span><span><i class="k dark"></i>satellite: seen, not broadcasting</span><span><i class="k ais"></i>satellite: seen and matched</span>';
+const WLEGEND = '<span><i class="k dark"></i>seen, not broadcasting</span><span><i class="k ais"></i>seen and matched to a transponder</span><span><i class="k tl"></i>tail: heading estimated from the image</span><span><i class="k box"></i>brass boxes: the detailed windows</span>';
 function buildBins() {
   const D = S.data; const days = Math.ceil(S.tMax / 1440);
   bins = { days, a: new Array(days).fill(0), d: new Array(days).fill(0), p: new Array(days).fill(0), max: 1 };
@@ -228,6 +233,76 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- the world record ----------
 const World = makeWorld({ C, scene, viewer, S, cc, COL, render });
+const Hourly = makeHourly({ C, scene, render, colour: COL.ais });
+const Tracks = makeTracks({ C, scene, render });
+S.trk = null; S.trOff = 0;
+// steps follow the data: the hourly transponder record is the finest in the windows, so the shortest step is an hour
+// (the Danish straits hold every tanker's own broadcast positions, so they also offer quarter-hour steps)
+function setSpeedOptions(value) {
+  const opts = [[60, '1 h a step'], [180, '3 h a step'], [360, '6 h a step'], [720, '12 h a step'], [1440, '1 day a step']];
+  if (S.id === 'straits') opts.unshift([15, '15 min a step']);
+  const sp = $('#speed'); sp.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); sp.value = String(value); S.speed = +sp.value;
+}
+async function loadStraits(first) {
+  await loadWorld(first); S.id = 'straits';
+  [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === 'straits'));
+  try { await Tracks.load(STRAITS.tracks); } catch (e) { console.warn('[sw] tracks', e); }
+  if (Tracks.T.idx) S.trOff = Math.round((Date.parse(Tracks.T.idx.first + 'T00:00:00Z') - S.t0) / 60000);
+  const b = STRAITS.box; S.area = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; S.wAll = false; World.setArea(S.area, false); drawArea(); setTrailOptions('area', 6);
+  S.now = Math.max(1, Math.round((Date.parse(STRAITS.open + ':00Z') - S.t0) / 60000)); setSpeedOptions(15);
+  $('#legend').innerHTML = TLEGEND; $('#wprompt').hidden = true;
+  try { history.replaceState(null, '', '#straits'); } catch (e) { /* file:// */ }
+  document.title = 'Shadow Watch — tankers in the Danish straits · Christopher Farmer';
+  home(1.6); await refreshWorld(); setPanel('scenario', true);
+}
+const hrs = (m) => (m >= 90 ? `${Math.round(m / 60)} h` : `${m} min`);
+const tDT = (m) => fmtDT(m + S.trOff);
+function selectTanker(v) { S.trk = v; Tracks.T.sel = v; if (S.panel !== 'scenario') setPanel('scenario'); else renderPanel(); document.getElementById('app').classList.add('open'); refresh(); requestAnimationFrame(() => { const b = $('#pbody'); if (b) b.scrollTop = 0; }); }
+async function flyToTanker(v, t) {
+  const T = Tracks.T; if (!T.idx) return; const k = Math.floor(t / 1440); let best = null;
+  for (const kk of [k, k - 1]) { const d = await Tracks.day(kk); if (!d) continue; for (let i = 0; i < d.n; i++) if (d.vs[i] === v && d.t[i] <= t + 60 && (!best || d.t[i] > best.t)) best = { t: d.t[i], x: T.X(d.x[i]), y: T.Y(d.y[i]) }; if (best) break; }
+  if (best) viewer.camera.flyTo({ destination: C.Cartesian3.fromDegrees(best.x, best.y - 0.12, 60000), orientation: { pitch: C.Math.toRadians(-60) }, duration: 1.4, complete: render });
+}
+function updateTrkLive() { const el = document.getElementById('trklive'); if (el) el.innerHTML = trkLive(S.trk); }
+function trkLive(v) {
+  const T = Tracks.T; const tn = S.now - S.trOff; const on = T.D[v] && T.D[v].show; const g = T.idx.gaps.find((x) => x[0] === v && tn >= x[1] && tn < x[4]);
+  return g ? `<b class="sil">Silent now</b>, since ${esc(tDT(g[1]))}, for ${hrs(g[4] - g[1])} in all` : on ? '<b>Broadcasting</b> at the time shown' : 'Not in the box at the time shown';
+}
+function pStraits() {
+  const w = STRAITS, T = Tracks.T, I = T.idx; if (!I) return '<p>Loading the tanker record.</p>';
+  const V = I.vessels; const nl = V.filter((v) => v.s).length; const lastDay = I.days[I.days.length - 1].d;
+  let h = `<div class="eyebrow">Detailed window · every tanker's own positions</div><h2>${esc(w.title)}</h2><p class="sub">${esc(w.where)}</p>`;
+  if (S.trk !== null && V[S.trk]) {
+    const v = V[S.trk], L = Tracks.listings(v), gs = I.gaps.filter((g) => g[0] === S.trk);
+    h += `<div class="alert low trk"><h4>${esc(v.n || 'Unnamed tanker')} <button class="link" data-a="trk" data-v="">close</button></h4>
+    <p class="sub">IMO ${esc(v.i || 'not given')} · MMSI ${esc(v.m)}${v.L ? ` · ${nf(v.L)} m` : ''} · ${nf(Math.round(Object.values(v.h || {}).reduce((a, b) => a + b, 0) / 60))} hours with a position in the box</p>
+    <p id="trklive">${trkLive(S.trk)}</p>
+    ${L.length ? `<p class="sub">On a sanctions list in the OpenSanctions record of 2 August 2026:</p><ul class="clist">${L.map((x) => `<li><span class="when">${esc(x[1])}</span><b>${esc(x[0])}</b><small>${esc(x[2])}</small></li>`).join('')}</ul>` : '<p class="sub">Not matched to a sanctions list in the OpenSanctions record of 2 August 2026.</p>'}
+    <h4>Silences inside the box</h4>${gs.length ? `<ul class="clist">${gs.map((g) => `<li data-a="trkgo" data-t="${g[1] + S.trOff}"><span class="when">${esc(tDT(g[1]).replace(' UTC', ''))}</span><b>silent for ${hrs(g[4] - g[1])}</b><small>from ${g[3].toFixed(2)}°, ${g[2].toFixed(2)}° to ${g[6].toFixed(2)}°, ${g[5].toFixed(2)}°</small></li>`).join('')}</ul>` : '<p class="sub">None: whenever it was under way well inside the box, a position came in at least every two hours.</p>'}</div>`;
+  }
+  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was well inside the box, and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
+  <div class="facts"><div class="fact"><b>${nf(V.length)}</b><span>tankers in the box, ${esc(I.first)} to ${esc(lastDay)}</span></div><div class="fact"><b>${nf(nl)}</b><span>of them on a sanctions list by 2 August 2026</span></div><div class="fact d"><b>${nf(I.gaps.length)}</b><span>silences of two hours or more while under way inside the box</span></div><div class="fact"><b>${nf(I.gaps.filter((g) => V[g[0]].s).length)}</b><span>of them by listed tankers</span></div></div>`;
+  const lg = I.gaps.filter((g) => V[g[0]].s).sort((a, b) => (b[4] - b[1]) - (a[4] - a[1])).slice(0, 8).sort((a, b) => a[1] - b[1]);
+  if (lg.length) h += `<h3>Listed tankers going silent</h3><p class="sub">The longest silences by tankers on a sanctions list, while well inside the box. Select one to go to the hour before it fell silent.</p>
+  <ul class="clist">${lg.map((g) => `<li data-a="trkgap" data-v="${g[0]}" data-t="${Math.max(1, g[1] - 60)}"><span class="when">${esc(tDT(g[1]).replace(' UTC', ''))}</span><b>${esc(V[g[0]].n || V[g[0]].m)}</b><small>silent for ${hrs(g[4] - g[1])}</small></li>`).join('')}</ul>`;
+  const groups = {};
+  V.forEach((v, k) => { if (!v.s) return; for (const [au, sd] of Tracks.listings(v)) if (sd >= I.first && sd <= lastDay) { const g = `${sd}|${au}`; const arr = (groups[g] = groups[g] || []); if (!arr.includes(k)) arr.push(k); } });
+  const keys = Object.keys(groups).sort();
+  if (keys.length) {
+    h += `<h3>Tankers listed while this window runs</h3><p class="sub">Grouped by the day and the authority that listed them. For each tanker, the hours it spent in the box and its silences there, before that day and after it. The day itself is left out. A tanker already listed by someone else appears in more than one group.</p>`;
+    for (const key of keys) {
+      const [d, au] = key.split('|'); const di = I.days.findIndex((x) => x.d === d); if (di < 0) continue;
+      const rows = groups[key].map((k) => ({ k, v: V[k], ba: Tracks.beforeAfter(k, di) })).sort((a, b) => (b.ba.mb - b.ba.ma) - (a.ba.mb - a.ba.ma));
+      const sum = rows.reduce((a, r) => ({ mb: a.mb + r.ba.mb, ma: a.ma + r.ba.ma, hb: a.hb + r.ba.hb, ha: a.ha + r.ba.ha }), { mb: 0, ma: 0, hb: 0, ha: 0 });
+      const per = (g, m) => (m >= 600 ? Math.round(g / m * 1000) / 10 : null); const pb = per(sum.hb, sum.mb), pa = per(sum.ha, sum.ma);
+      h += `<h4>${esc(fmtDay((Date.parse(d + 'T00:00:00Z') - S.t0) / 60000))} · ${esc(au)} · ${rows.length} ${rows.length === 1 ? 'tanker' : 'tankers'}</h4>
+      <p class="sub">${(() => { const bo = rows.filter((r) => r.ba.mb > 0 && r.ba.ma === 0).length, ao = rows.filter((r) => r.ba.mb === 0 && r.ba.ma > 0).length, both = rows.filter((r) => r.ba.mb > 0 && r.ba.ma > 0).length; return `<b>${bo}</b> came through the straits before that day and not after it, to ${esc(fmtDay((Date.parse(lastDay + 'T00:00:00Z') - S.t0) / 60000))}; <b>${both}</b> came through both before and after; <b>${ao}</b> only after.`; })()} Together: ${nf(Math.round(sum.mb / 60))} hours in the box before, silent ${pb === null ? 'not enough time to compare' : `for ${pb} hours in every 100`}; ${nf(Math.round(sum.ma / 60))} hours after, silent ${pa === null ? 'not enough time to compare' : `for ${pa} hours in every 100`}.</p>
+      <ul class="clist">${rows.map((r) => `<li data-a="trk" data-v="${r.k}"><span class="when">${nf(Math.round(r.ba.mb / 60))} h before<br>${nf(Math.round(r.ba.ma / 60))} h after</span><b>${esc(r.v.n || r.v.m)}</b><small>IMO ${esc(r.v.i)}</small><em>silences before ${r.ba.gb}, after ${r.ba.ga}</em></li>`).join('')}</ul>`;
+    }
+  }
+  h += `<div class="alert low"><h4>Read this window with care</h4>${esc(w.note)} A change after a listing is something to look into, not proof that the listing caused it.</div>`;
+  return h;
+}
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const TRAILS = { win: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[6, 'last 6 hours'], [24, 'last 24 hours'], [48, 'last 2 days'], [72, 'last 3 days']], area: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
 function setTrailOptions(kind, value) { const t = $('#trail'); t.innerHTML = TRAILS[kind].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); t.value = String(value); S.trail = value; }
@@ -251,13 +326,15 @@ async function refreshWorld() {
   const empty = !S.area && !S.wAll; $('#wprompt').hidden = !empty || !!S.poly || S.promptOff;
   if (empty) { await World.show(S.now, 0); $('#nowSub').textContent = narrow() ? 'draw an area to load it' : 'no ships loaded · draw an area to load its sightings'; render(); return; }
   $('#nowSub').textContent = 'loading';
-  const ok = await World.show(S.now, S.trail * 60); if (!ok || k !== S.now) return;
-  const c = World.W.counts;
-  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${hhmm(S.now)} · ${nf(c.seen)} seen · ${nf(c.dark)} dark` : `${hhmm(S.now)} UTC · ${nf(c.seen)} seen ${S.wAll ? 'worldwide' : 'in your area'} · ${nf(c.dark)} not broadcasting`;
+  const [ok] = await Promise.all([World.show(S.now, S.trail * 60), Tracks.show(S.now - S.trOff, S.layers.tracks && S.id === 'straits')]); if (!ok || k !== S.now) return;
+  const c = World.W.counts; const TT = Tracks.T;
+  const ts = S.id === 'straits' && TT.idx && S.layers.tracks ? (narrow() ? ` · ${nf(TT.shown)} tankers · ${nf(TT.silent)} silent` : ` · ${nf(TT.shown)} tankers broadcasting, ${nf(TT.silent)} silent`) : '';
+  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${hhmm(S.now)} · ${nf(c.seen)} seen · ${nf(c.dark)} dark${ts}` : `${hhmm(S.now)} UTC · satellite: ${nf(c.seen)} seen, ${nf(c.dark)} not broadcasting${ts}`;
+  if (S.trk !== null && S.panel === 'scenario') updateTrkLive();
 }
 function setHeatMode(on) {
   S.heat = on; stop(); if (on) { cancelPoly(); $('#wprompt').hidden = true; } $('#modeDots').classList.toggle('on', !on); $('#modeHeat').classList.toggle('on', on); $('#heatNote').hidden = !on;
-  $('#legend').innerHTML = on ? '<span><i class="k heat"></i>radar sightings with no transponder match, per 11 km square, whole month</span><span><i class="k box"></i>brass boxes: the four detailed windows</span>' : (S.world ? WLEGEND : LEGEND);
+  $('#legend').innerHTML = on ? '<span><i class="k heat"></i>radar sightings with no transponder match, per 11 km square, whole month</span><span><i class="k box"></i>brass boxes: the detailed windows</span>' : (S.world ? WLEGEND : LEGEND);
   refresh(); if (S.panel === 'scenario') renderPanel();
 }
 async function loadWorld(first) {
@@ -271,7 +348,7 @@ async function loadWorld(first) {
   S.sel = null; S.vessel = null; S.watch = null; S.picture = null; S.passSel = null;
   buildScene();
   bins = { days: idx.days.length, a: idx.days.map((d) => d.m), d: idx.days.map((d) => d.u), p: idx.days.map(() => 0), max: Math.max(1, ...idx.days.map((d) => d.m + d.u)) };
-  const open = Math.max(0, idx.days.findIndex((d) => d.d === '2026-03-10')); S.now = open * 1440 + 720;
+  const open = Math.max(0, idx.days.findIndex((d) => d.d === '2026-03-10')); S.now = open * 1440 + 720; setSpeedOptions(360);
   World.setArea(S.area, S.wAll); setTrailOptions(S.wAll ? 'world' : 'area', S.wAll ? 24 : 72); document.getElementById('app').classList.add('is-world'); drawArea();
   $('#drawBtn').lastChild.textContent = 'Draw an area';
   $('#modeDots').classList.add('on'); $('#modeHeat').classList.remove('on'); $('#heatNote').hidden = true;
@@ -281,12 +358,13 @@ async function loadWorld(first) {
   home(first ? 3.2 : 1.8); await refreshWorld(); setPanel('scenario', true);
   setTimeout(() => $('#loading').classList.add('off'), 250);
 }
-function leaveWorld() { if (!S.world) return; cancelPoly(); clearEnt('area'); clearEnt('areaFill'); $('#wprompt').hidden = true; $('#drawBtn').lastChild.textContent = 'Draw a watch area'; World.clear(); S.world = false; S.heat = false; document.getElementById('app').classList.remove('is-world'); $('#heatNote').hidden = true; $('#legend').innerHTML = LEGEND; setTrailOptions('win', 72); }
+function leaveWorld() { if (!S.world) return; Tracks.clear(); S.trk = null; cancelPoly(); clearEnt('area'); clearEnt('areaFill'); $('#wprompt').hidden = true; $('#drawBtn').lastChild.textContent = 'Draw a watch area'; World.clear(); S.world = false; S.heat = false; document.getElementById('app').classList.remove('is-world'); $('#heatNote').hidden = true; $('#legend').innerHTML = LEGEND; setTrailOptions('win', 72); }
 
 // ---------- scenario ----------
 async function loadScenario(id, first) {
-  if (id === 'world') return loadWorld(first);
-  leaveWorld();
+  if (id === 'world') { Tracks.clear(); S.trk = null; return loadWorld(first); }
+  if (id === 'straits') return loadStraits(first);
+  leaveWorld(); Hourly.set(`data/hourly/${id}/`, null);
   stop(); S.id = id; const meta = SCENARIOS[id];
   $('#loading').classList.remove('off');
   [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === id));
@@ -298,6 +376,7 @@ async function loadScenario(id, first) {
   D.ev.forEach((e, i) => { if (e[5] >= 0) D.obs[e[5]].ev.push(i); if (e[7] >= 0) D.obs[e[7]].ev.push(i); });
   buildScene(); buildBins();
   S.now = Math.min(S.tMax, Math.round((Date.parse(meta.open + 'Z') - S.t0) / 60000));
+  Hourly.set(`data/hourly/${id}/`, D.window[0]); setSpeedOptions(60); $('#legend').innerHTML = LEGEND + HLEGEND;
   S.trail = 72; $('#trail').value = '72';
   try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// */ }
   document.title = `Shadow Watch — ${meta.title} · Christopher Farmer`;
@@ -306,6 +385,7 @@ async function loadScenario(id, first) {
   setTimeout(() => $('#loading').classList.add('off'), 250);
 }
 function home(dur = 1.6) {
+  if (S.id === 'straits') { const [w, s, e, n] = STRAITS.box; viewer.camera.flyTo({ destination: C.Rectangle.fromDegrees(w - 0.6, s - 0.4 - (narrow() ? 3 : 0), e + 0.6, n + 0.3), duration: dur, complete: render }); return; }
   if (S.world) { viewer.camera.flyTo({ destination: C.Cartesian3.fromDegrees(narrow() ? 60 : 55, 22, narrow() ? 2.3e7 : 1.75e7), duration: dur, complete: render }); return; }
   const [w, s, e, n] = S.data.bbox; const px = (e - w) * 0.35, py = (n - s) * 0.45; const low = narrow() ? (n - s) * 1.1 : 0;
   viewer.camera.flyTo({ destination: C.Rectangle.fromDegrees(w - px, s - py - low, e + px, n + py), duration: dur, complete: render });
@@ -316,6 +396,7 @@ $('#homeBtn').addEventListener('click', () => home());
 const handler = new C.ScreenSpaceEventHandler(scene.canvas);
 handler.setInputAction((m) => {
   if (S.poly) { addVertex(m.position); return; }
+  if (S.id === 'straits') { const hit0 = scene.pick(m.position); if (hit0 && hit0.id && (hit0.id.k === 'trk' || hit0.id.k === 'gap')) { selectTanker(hit0.id.k === 'trk' ? hit0.id.v : Tracks.T.idx.gaps[hit0.id.g][0]); return; } }
   if (S.drawing) return;
   const hit = scene.pick(m.position);
   if (hit && hit.id && hit.id.k) { select(hit.id); } else if (S.sel) { S.sel = null; clearEnt('sel'); renderPanel(); render(); }
@@ -534,6 +615,7 @@ function candidates(i) {
 }
 
 function pScenario() {
+  if (S.id === 'straits') return pStraits();
   if (S.world) return pWorld();
   const m = SCENARIOS[S.id], st = S.data.stats;
   const dark = st.radar_unmatched + st.optical_unmatched, all = st.radar_returns + st.optical;
@@ -573,8 +655,8 @@ function pWorld() {
   <p class="sub"><b>Sightings by day</b> draws every detection inside your area for the date shown, red where nothing matched a transponder and yellow where something did. Older days fade, so a group of ships under way reads as a trail. A short tail behind a point is the heading estimated from the optical image.</p>
   <p class="sub"><b>Heat by month</b> covers the whole world at once: radar sightings with no transponder match, added up over the calendar month, in squares about 11 km across. It is a quick way to see where to draw. It does not show individual ships or single days.</p>
   <div class="alert low"><h4>Read the gaps with care</h4>${m.caveat}</div>
-  <h3>The four detailed windows</h3>
-  <ul class="vlist">${ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(SCENARIOS[id].short)}</b><small>${esc(SCENARIOS[id].when)} · named vessels, events and watch areas</small></li>`).join('')}</ul>
+  <h3>The detailed windows</h3>
+  <ul class="vlist">${ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(SCENARIOS[id].short)}</b><small>${esc(SCENARIOS[id].when)} · ${id === 'straits' ? 'every tanker by its own positions' : 'named vessels, events, watch areas and hourly traffic'}</small></li>`).join('')}</ul>
   <h3>What the record holds</h3>
   <p class="sub">${nf(st.optical)} optical detections from Sentinel-2 and ${nf(st.radar)} radar returns from Sentinel-1, as published by Global Fishing Watch. Positions are rounded to about 600 m for this view. Pulled on ${esc(fmtAccess(S.data.accessed))} and not changed since.</p>
   <p class="sub"><button class="link" data-a="wall">Load the whole world instead (slow)</button></p>`;
@@ -587,12 +669,12 @@ function pWorldSel(id) {
   <p class="sub">${r.opt ? fmtDT(dayMin + r.mins) : r.timed ? fmtDT(dayMin + r.mins) + ' (time of the radar scene covering this cell)' : fmtDay(dayMin) + ' (no scene time found; shown at midday)'}<br>${r.lat.toFixed(2)}°, ${r.lon.toFixed(2)}°${r.opt ? ' (rounded to about 600 m)' : ' (cell centre, about 1 km)'}</p>
   <p>${r.opt ? `<span class="tag s2">Length ${r.len ? 'about ' + r.len + ' m' : 'not measured'}</span>${r.hdg >= 0 ? `<span class="tag s2">Heading about ${r.hdg}°</span>` : ''}` : `<span class="tag">${r.cnt} return${r.cnt > 1 ? 's' : ''} in this cell</span>`}</p>`;
   if (cls) h += `<p class="sub">A hull of about ${r.len} m sits in the size band of a <b>${esc(cls.name)}</b>. That is a size class, not an identification: container ships and bulk carriers come in the same lengths.</p>`;
-  h += `<p class="sub">${r.matched ? 'The provider matched this sighting to a transponder. The world record keeps the match but not the name. Names are held in the four detailed windows.' : 'No transponder signal was matched to this sighting. Small craft, fixed structures the provider missed, and gaps in transponder reception all produce the same result.'}</p>`;
+  h += `<p class="sub">${r.matched ? 'The provider matched this sighting to a transponder. The world record keeps the match but not the name. Names are held in the detailed windows.' : 'No transponder signal was matched to this sighting. Small craft, fixed structures the provider missed, and gaps in transponder reception all produce the same result.'}</p>`;
   if (r.hdg >= 0) h += `<p class="sub">The tail on the globe trails behind the hull along this heading. Length and heading are the provider's estimates from the image.</p>`;
   return h;
 }
 function pWindowsOnly(what) {
-  return `<div class="eyebrow">${esc(what)}</div><h2>Open a detailed window for this</h2><p>${esc(what)} use the named vessels, events and radar pass times, which the record holds for the four detailed windows. The world view carries the sightings only.</p>
+  return `<div class="eyebrow">${esc(what)}</div><h2>Open a detailed window for this</h2><p>${esc(what)} use the named vessels, events and radar pass times, which the record holds for the detailed windows. The world view carries the sightings only.</p>
   <ul class="vlist">${ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(SCENARIOS[id].short)}</b><small>${esc(SCENARIOS[id].when)}</small></li>`).join('')}</ul>`;
 }
 const fmtAccess = (s) => { const d = new Date(s + 'T00:00:00Z'); return `${d.getUTCDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
@@ -682,6 +764,8 @@ function pLayers() {
   ${row('events', 'Loitering and meetings at sea', 'From transponder tracks. Green.')}
   ${row('passes', 'Where the radar looked', 'Outline of each Sentinel-1 scene in the day before the date shown. No outline means no radar pass, not empty water.')}
   ${row('bounds', 'Edge of the record', 'The brass box. Nothing was pulled outside it.')}
+  ${row('hourly', 'Broadcasting ships, hour by hour (detailed windows)', 'Every cell of about a kilometre where a ship was broadcasting its transponder in the hour shown, with the two hours before fading behind it. No names, and no ships that were not broadcasting: those appear only as red satellite sightings.')}
+  ${row('tracks', 'Tanker tracks (Danish straits)', 'Every tanker by its own broadcast positions, one every three minutes, from the Danish Maritime Authority. Brass for tankers on a sanctions list; a red ring where one went silent for two hours or more.')}
   <h3>Imagery</h3><div class="row"><span class="seg"><button data-a="img" data-v="sat" class="${S.imagery === 'sat' ? 'on' : ''}">Satellite</button><button data-a="img" data-v="ne" class="${S.imagery === 'ne' ? 'on' : ''}">Natural Earth</button></span></div>
   <p class="sub">The satellite layer is a cloud-free mosaic from 2016 and 2017, used as a backdrop. It does not show the ships or the dates on the timeline. Its tiles are fetched from a public map server run by EOX, which sees your IP address as any map server does. Natural Earth is stored with the page and works with no connection.</p>`;
 }
@@ -727,6 +811,10 @@ $('#pbody').addEventListener('click', (ev) => {
   if (a === 'wdraw') { startPoly(); return; }
   if (a === 'wclear') { clearArea(); return; }
   if (a === 'wall') { loadWholeWorld(); return; }
+  if (a === 'trk') { if (el.dataset.v === '') { S.trk = null; Tracks.T.sel = null; renderPanel(); refresh(); } else selectTanker(+el.dataset.v); return; }
+  if (a === 'trkgo') { stop(); setNow(+el.dataset.t + 1); return; }
+  if (a === 'trkgap') { stop(); S.now = +el.dataset.t + S.trOff; selectTanker(+el.dataset.v); flyToTanker(+el.dataset.v, +el.dataset.t); return; }
+  if (a === 'wbox' && el.dataset.id === 'straits') { loadScenario('straits'); return; }
   if (a === 'wbox') { const b = BOXES[el.dataset.id]; if (S.heat) setHeatMode(false); setArea([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]); return; }
   if (a === 'goto') setPanel(el.dataset.p);
   if (a === 'clearwatch') { setWatch(null); S.picture = null; renderPanel(); }
@@ -740,7 +828,7 @@ $('#pbody').addEventListener('click', (ev) => {
 $('#pbody').addEventListener('input', (ev) => { if (ev.target.id === 'vq') { S.vq = ev.target.value; renderPanel(); } });
 $('#pbody').addEventListener('change', (ev) => { const k = ev.target.dataset.l; if (!k) return; S.layers[k] = ev.target.checked; if (S.watch) analyse(); refresh(); });
 
-Object.assign(window.__sw, { setWatch, select, setPanel, loadScenario, showVessel, setNow });
+Object.assign(window.__sw, { setWatch, select, setPanel, loadScenario, showVessel, setNow, Tracks, Hourly, selectTanker });
 
 // ---------- start ----------
 const sc = $('#scen');

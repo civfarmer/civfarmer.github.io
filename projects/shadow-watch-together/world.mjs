@@ -127,5 +127,47 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
     W.heatKey = key; render(); return h;
   }
 
-  return { W, index, show, repaint, record, clear, setHeat, drop, setArea, setSource, source };
+  // ---------- hourly transponder presence: broadcasting ships, hour by hour, in cells of a hundredth of a degree ----------
+  // One file per day. Each record: cell centre, hour of the day, number of vessels broadcasting from that cell in that hour.
+  const H = { base: null, days: new Map(), count: 0 };
+  const hCol = [0.95, 0.6, 0.32].map((a) => cc(COL.ais, a));
+  const hNear = new C.NearFarScalar(3e4, 1.25, 4e6, 0.5);
+  function setHourly(base) { for (const k of [...H.days.keys()]) hDrop(k); H.base = base || null; H.count = 0; }
+  function hDrop(k) { const d = H.days.get(k); if (d && d.pts) scene.primitives.remove(d.pts); H.days.delete(k); }
+  async function hEnsure(k) {
+    if (!H.base || !W.idx || k < 0 || k >= W.idx.days.length) return null;
+    let d = H.days.get(k); if (d) return d.promise || d;
+    const day = W.idx.days[k].d.replace(/-/g, '');
+    const promise = (async () => {
+      try {
+        const r = await fetch(`${H.base}h${day}.bin`); if (!r.ok) throw new Error('hourly ' + day);
+        const v = new DataView(await r.arrayBuffer()); const n = v.getUint32(0, true);
+        const pts = scene.primitives.add(new C.PointPrimitiveCollection()); const P = new Array(n), hr = new Uint8Array(n), nv = new Uint8Array(n);
+        for (let i = 0, o = 4; i < n; i++, o += 6) {
+          const x = v.getInt16(o, true) / 182, y = v.getInt16(o + 2, true) / 364; hr[i] = v.getUint8(o + 4); nv[i] = v.getUint8(o + 5);
+          P[i] = pts.add({ position: C.Cartesian3.fromDegrees(x, y, 15), pixelSize: nv[i] > 1 ? 3.4 : 2.6, color: hCol[0], show: false, scaleByDistance: hNear });
+        }
+        const out = { k, pts, P, hr, nv }; if (!H.days.has(k)) { scene.primitives.remove(pts); return null; } H.days.set(k, out); return out;
+      } catch (e) { console.warn('[world] hourly', e); H.days.set(k, { k, P: [], hr: [], nv: [] }); return null; }
+    })();
+    H.days.set(k, { k, promise, P: [], hr: [], nv: [] }); return promise;
+  }
+  // the hour on screen is bright; the two hours before it fade, so a ship under way reads as a short line of dots
+  async function showHourly(now, on) {
+    if (!H.base) return 0; const cur = Math.floor((now - 1) / 60); const k1 = Math.floor((now - 1) / 1440), k0 = Math.floor((now - 181) / 1440);
+    for (const k of [...H.days.keys()]) if (k > k1 + 1 || k < k0 - 1) hDrop(k);
+    if (on) await Promise.all([k0, k1].filter((k, i, a) => a.indexOf(k) === i).map(hEnsure));
+    let count = 0;
+    for (const d of H.days.values()) {
+      if (!d.pts) continue;
+      for (let i = 0; i < d.P.length; i++) {
+        const age = cur - (d.k * 24 + d.hr[i]); const v = on && age >= 0 && age < 3; const p = d.P[i];
+        if (v) { p.color = hCol[age]; if (age === 0) count += d.nv[i]; }
+        if (p.show !== v) p.show = v;
+      }
+    }
+    if (on && k1 + 1 < W.idx.days.length) hEnsure(k1 + 1);
+    H.count = count; render(); return count;
+  }
+  return { W, H, index, show, repaint, record, clear, setHeat, drop, setArea, setSource, source, setHourly, showHourly };
 }
