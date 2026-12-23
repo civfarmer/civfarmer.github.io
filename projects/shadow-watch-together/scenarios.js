@@ -6,7 +6,7 @@ export const BOXES = { klang: [100.2, 2.0, 102.0, 3.7], hormuz: [55.4, 24.6, 58.
 export const WORLD = {
   short: 'December 2025', when: 'where the records meet', title: 'Every sea in December 2025, with the sanctions then in force',
   where: 'Ships: every sea between 80° south and 80° north, 8 to 31 December 2025, loaded for the area you draw · Sanctions: every country, as recorded to December 2025',
-  intro: 'The last month of the sanctions record and the first weeks of Shadow Watch\'s live record. Countries are shaded by the sanction cases in force against them. Click round a stretch of sea and the ships seen there are loaded, a day at a time or down to six minutes, as each satellite pass comes in.',
+  intro: 'The last month of the sanctions record and the first weeks of Shadow Watch\'s live record. Countries are shaded by the sanction cases in force against them. Click round a stretch of sea and the ships seen there are loaded, a day at a time or down to an hour, as each satellite pass comes in.',
   caveat: 'Satellites do not look everywhere every day. Radar passes concentrate on coasts, Europe and the main shipping lanes, and optical images need daylight and clear sky. Open ocean with no points was mostly not looked at that day. It was not seen to be empty.',
 };
 
@@ -15,27 +15,32 @@ export const WORLD = {
 export const YEARS = { short: '2017 to 2025', when: 'month by month' };
 export const WINDOWS = {
   'iran-2018': {
-    short: 'Iran', when: 'Jun–Oct 2018', u: 'IRN', key: '2018-08', box: [48.5, 24.8, 58.8, 30.5],
-    title: 'Iran and the Gulf, June to October 2018', where: 'The Gulf and the Strait of Hormuz · 1 June to 31 October 2018 · radar only',
-    note: 'The box takes in most of the Gulf, so it includes the ports of Iran\'s neighbours as well as Iran\'s own. Optical images in this record start on 1 January 2019, so this window has radar sightings only.',
+    short: 'Iran', when: 'Jun–Oct 2018', u: 'IRN', key: '2018-08', box: [48.0, 22.4, 61.8, 30.6],
+    title: 'Iran, the Gulf and the Gulf of Oman, June to October 2018', where: 'The Gulf, the Strait of Hormuz and the Gulf of Oman to Chabahar · 1 June to 31 October 2018 · radar only',
+    note: 'The box takes in the whole Gulf and the Gulf of Oman, so it includes the ports and anchorages of Iran\'s neighbours, Fujairah among them, as well as Iran\'s own. Optical images in this record start on 1 January 2019, so this window has radar sightings only.',
   },
   'venezuela-2018': {
-    short: 'Venezuela', when: 'Sep 2018–Mar 2019', u: 'VEN', key: '2018-11', box: [-72.5, 9.8, -61.5, 12.8],
-    title: 'The Venezuelan coast, September 2018 to March 2019', where: 'From the Gulf of Venezuela to the Paria peninsula · 1 September 2018 to 31 March 2019',
-    note: 'The box takes in Aruba, Curaçao and Bonaire, whose terminals handle traffic of their own. Optical images in this record start on 1 January 2019, so the first four months are radar only.',
+    short: 'Venezuela', when: 'Sep 2018–Mar 2019', u: 'VEN', key: '2018-11', box: [-73.0, 9.6, -60.5, 13.2],
+    title: 'The Venezuelan coast, September 2018 to March 2019', where: 'From the Gulf of Venezuela to the Gulf of Paria, with Aruba, Curaçao and Bonaire · 1 September 2018 to 31 March 2019',
+    note: 'The box takes in Aruba, Curaçao, Bonaire and the north-west of Trinidad, whose terminals handle traffic of their own. Optical images in this record start on 1 January 2019, so the first four months are radar only.',
   },
   'russia-2022': {
-    short: 'Russia', when: 'Dec 2021–Apr 2022', u: 'RUS', key: '2022-02', box: [33.0, 43.5, 40.0, 47.4],
-    title: 'The north-east Black Sea and the Sea of Azov, December 2021 to April 2022', where: 'Crimea, the Kerch Strait, Novorossiysk and the Sea of Azov · 1 December 2021 to 30 April 2022',
-    note: 'One of the two Sentinel-1 radar satellites stopped working on 23 December 2021, so there are far fewer radar sightings from then on. Compare the share not broadcasting, not the number of ships. The box takes in Ukrainian waters as well as Russian ones.',
+    short: 'Russia', when: 'Dec 2021–Apr 2022', u: 'RUS', key: '2022-02', box: [31.5, 42.8, 41.8, 47.5],
+    title: 'The north-east Black Sea and the Sea of Azov, December 2021 to April 2022', where: 'Crimea, the Kerch Strait, the Sea of Azov, Novorossiysk, Tuapse and the coast to Georgia · 1 December 2021 to 30 April 2022',
+    note: 'One of the two Sentinel-1 radar satellites stopped working on 23 December 2021, so there are far fewer radar sightings from then on. Compare the share not broadcasting, not the number of ships. The box takes in Ukrainian and Georgian waters as well as Russian ones.',
   },
   'russia-2022-12': {
-    short: 'Russia', when: 'Oct 2022–Feb 2023', u: 'RUS', key: '2022-12', box: [33.0, 43.5, 40.0, 47.4],
-    title: 'The north-east Black Sea, October 2022 to February 2023', where: 'Crimea, the Kerch Strait, Novorossiysk and the Sea of Azov · 1 October 2022 to 28 February 2023',
-    note: 'The same box as the February 2022 window, ten months later. It takes in Ukrainian waters as well as Russian ones.',
+    short: 'Russia', when: 'Oct 2022–Feb 2023', u: 'RUS', key: '2022-12', box: [31.5, 42.8, 41.8, 47.5],
+    title: 'The north-east Black Sea, October 2022 to February 2023', where: 'Crimea, the Kerch Strait, the Sea of Azov, Novorossiysk, Tuapse and the coast to Georgia · 1 October 2022 to 28 February 2023',
+    note: 'The same box as the February 2022 window, ten months later. It takes in Ukrainian and Georgian waters as well as Russian ones.',
+  },
+  'denmark-2025': {
+    short: 'Russia · Danish straits', when: 'Apr–Jun 2025', u: 'RUS', key: '2025-05', open: '2025-05-20T06:00', box: [9.4, 54.2, 13.3, 58.0], tracks: 'data/tracks/denmark-2025/',
+    title: 'Tankers in the Danish straits, April to June 2025', where: 'The Skagerrak entrance, the Kattegat, the Great Belt, the Sound and the western Baltic · 1 April to 30 June 2025',
+    note: 'Danish coastal stations receive almost every transponder in these waters, so a silence here is unusual. It can still be a ship at berth with its transponder off, a receiver fault or a ship behind land. The sanctions list record is the OpenSanctions snapshot of 2 August 2026; the listing dates are the ones it gives.',
   },
 };
-export const WIN_ORDER = ['iran-2018', 'venezuela-2018', 'russia-2022', 'russia-2022-12'];
+export const WIN_ORDER = ['russia-2022', 'russia-2022-12', 'denmark-2025', 'iran-2018', 'venezuela-2018'];
 
 export const SCENARIOS = {
   klang: {
@@ -120,6 +125,9 @@ export const SOURCES = [
   { what: 'Radar vessel detections, matched and unmatched', cite: `Global Fishing Watch, dataset public-global-sar-presence, through the ${a('https://globalfishingwatch.org/our-apis/', 'Global Fishing Watch API')} version 3. Derived by Global Fishing Watch from Copernicus Sentinel-1 radar. Published as daily counts in cells of one hundredth of a degree. 1 January 2017 to 7 December 2025 pulled on 21 and 22 December 2026; 8 to 31 December 2025 pulled on 4 December 2026.`, lic: 'CC BY-NC 4.0 · © Global Fishing Watch' },
   { what: 'Optical vessel detections with measured length', cite: `Global Fishing Watch, dataset public-global-sentinel2-presence, through the same API. Derived by Global Fishing Watch from Copernicus Sentinel-2 imagery. The record holds them from 1 January 2019.`, lic: 'CC BY-NC 4.0 · © Global Fishing Watch' },
   { what: 'Where and when the radar looked', cite: `Sentinel-1 scene footprints from the ${a('https://dataspace.copernicus.eu/', 'Copernicus Data Space Ecosystem')} catalogue, used to give each radar sighting the time of its pass.`, lic: 'Contains modified Copernicus Sentinel data, 2017 to 2025' },
+  { what: 'Tanker positions in the Danish straits', cite: `Danish Maritime Authority, ${a('https://www.dma.dk/safety-at-sea/navigational-information/ais-data', 'historical AIS data')}, 1 April to 30 June 2025, downloaded on 22 December 2026 and cut to the box. Tankers only, one position every three minutes.`, lic: 'Public sector information, Danish Act no. 596 of 24 June 2005' },
+  { what: 'Ships broadcasting, hour by hour (other windows)', cite: `Global Fishing Watch, dataset public-global-presence, through the same API, hourly, in cells of one hundredth of a degree. Pulled on 22 December 2026.`, lic: 'CC BY-NC 4.0 · © Global Fishing Watch' },
+  { what: 'Tankers on sanctions lists (Danish straits)', cite: `${a('https://www.opensanctions.org/', 'OpenSanctions')} vessel entities, snapshot of 2 August 2026, matched on IMO number, with the listing dates that record gives.`, lic: 'CC BY-NC 4.0' },
   { what: 'Sanctions in force', cite: `Felbermayr, G., A. Kirilakha, C. Syropoulos, E. Yalcin and Y. V. Yotov (2020), "The Global Sanctions Data Base", European Economic Review, 129, 103561 (Release 5, to December 2025). Read through ${a('../sanctions-watch/index.html', 'Sanctions Watch')}.`, lic: 'Data obtained from globalsanctionsdatabase.com' },
   { what: 'Country coasts for the waters of each country', cite: `${a('https://www.naturalearthdata.com/', 'Natural Earth')} admin 0 countries at 1:50 million.`, lic: 'Public domain' },
   { what: 'Satellite backdrop', cite: `${a('https://s2maps.eu', 'Sentinel-2 cloudless')} by EOX IT Services GmbH, 2016 mosaic. A backdrop only: it does not show the dates on the timeline.`, lic: 'CC BY 4.0 · contains modified Copernicus Sentinel data 2016 and 2017' },
