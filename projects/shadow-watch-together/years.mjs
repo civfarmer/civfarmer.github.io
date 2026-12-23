@@ -1,6 +1,7 @@
 // The years 2017 to 2025: radar sightings summed by month, set against the sanctions record.
 // Every number here is a sum or a share of dated sightings in ./data. Nothing is estimated or filled in.
 import { caseOn, sideUnits, mi, TYPES, TYPE_LABEL } from '../sanctions-watch/core.mjs';
+import { ARCHIVE } from '../shadow-watch/ship-data.mjs';
 
 export const Y0 = mi(2017, 1);              // January 2017 in the sanctions record's month count
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -18,11 +19,11 @@ export function makeYears({ C, viewer, render }) {
   const Y = { W: null, n: 0, years: new Map(), layer: null, layerKey: -1, sel: null, cache: new Map() };
 
   async function load() {
-    if (!Y.W) { Y.W = await (await fetch('data/waters.json')).json(); Y.n = Y.W.months; Y.endKnown = new Set(Y.W.endMonthKnown || []); }
+    if (!Y.W) { Y.W = await (await fetch(ARCHIVE + 'years/waters.json')).json(); Y.n = Y.W.months; Y.endKnown = new Set(Y.W.endMonthKnown || []); }
     return Y.W;
   }
   async function yearBuf(y) {
-    if (!Y.years.has(y)) Y.years.set(y, fetch(`data/sea-${y}.bin`).then((r) => { if (!r.ok) throw new Error('sea ' + y); return r.arrayBuffer(); }));
+    if (!Y.years.has(y)) Y.years.set(y, fetch(`${ARCHIVE}years/sea-${y}.bin`).then((r) => { if (!r.ok) throw new Error('sea ' + y); return r.arrayBuffer(); }));
     return Y.years.get(y);
   }
   // one picture of the sea for a month: half-degree squares, coloured by the share not broadcasting

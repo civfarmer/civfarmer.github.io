@@ -1,11 +1,12 @@
 // Shadow Watch — a frozen public record of vessel detections, read on a globe.
-// Everything drawn is a dated observation from the files in ./data. Nothing is generated.
+// Everything drawn is a dated observation from the shared ship-data archive and the sanctions record. Nothing is generated.
 import { shadowPicture, tankerClass, SHADOW_LIMITATIONS, DEFAULT_EPS_KM } from '../shadow-watch/lib/shadows.mjs';
 import { haversineKm } from '../shadow-watch/lib/geo.mjs';
 import { SCENARIOS, ORDER, SOURCES, LISTS, BOXES, WORLD, YEARS, WINDOWS, WIN_ORDER } from './scenarios.js';
 import { makeWorld, tailImage } from './world.mjs';
 import { makeYears, Y0, monthLabel, monShort, pct, SEA_RAMP } from './years.mjs';
 import { makeTracks } from './tracks.mjs';
+import { ARCHIVE, WIN_DATA } from '../shadow-watch/ship-data.mjs';
 import { loadRecord, countsOn, makeLayerProvider, unitAt, shownFor, unitName, mi as sMonth, fmtMonth as sFmtMonth, TYPES as S_TYPES } from '../sanctions-watch/core.mjs';
 
 const C = window.Cesium;
@@ -21,7 +22,7 @@ const S = {
   id: null, data: null, t0: 0, tMax: 0, now: 0, trail: 72, speed: 360, playing: false, timer: null,
   panel: 'scenario', sel: null, vessel: null, watch: null, picture: null, passSel: null, drawing: false,
   cargo: 'none', refM: 0, vq: '', vf: 'all',
-  layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false, tails: true, sanctions: true, sea: true, hourly: true, tracks: true },
+  layers: { radar: true, optical: true, matched: true, dark: true, events: true, passes: true, bounds: true, big: false, tails: true, sanctions: true, sea: false, hourly: true, tracks: true },
   world: false, heat: false, area: null, wAll: false, poly: null, years: false, win: null,
   imagery: 'sat',
 };
@@ -202,50 +203,63 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction((mv) => {
 
 // ---------- the years 2017 to 2025: the share of ships not broadcasting, month by month, under the sanctions ----------
 const Years = makeYears({ C, viewer, render });
-const yMonth = () => Math.max(0, Math.min(Years.Y.n - 1, Math.floor((S.now - 1) / 1440)));
-const YLEGEND = () => `<span class="sea"><i class="k" style="background:linear-gradient(90deg,${SEA_RAMP.join(',')});width:30px;border-radius:2px;height:8px"></i>sea: share of radar sightings not broadcasting, low to high</span>`;
+// the month on screen, counted from January 2017
+const yMonth = () => { const d = dateOf(Math.max(0, S.now - 1)); return Math.max(0, Math.min(Years.Y.n - 1, (d.getUTCFullYear() - 2017) * 12 + d.getUTCMonth())); };
+// minutes from 1 January 2017 to the start of month j (j counted from January 2017)
+const monthStart = (j) => (Date.UTC(2017 + Math.floor(j / 12), j % 12, 1) - S.t0) / 60000;
+const YLEGEND = () => '<span><i class="k dark"></i>seen, not broadcasting</span><span><i class="k ais"></i>seen and matched to a transponder</span>' + (S.layers.sea ? `<span class="sea"><i class="k" style="background:linear-gradient(90deg,${SEA_RAMP.join(',')});width:30px;border-radius:2px;height:8px"></i>sea, month by month: share not broadcasting, low to high</span>` : '');
 async function loadYears(first) {
   stop(); if (S.world) leaveWorld(); S.id = 'years'; S.win = null; S.years = true; S.heat = false;
   $('#loading').classList.remove('off');
   [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === 'years'));
   try { $('#scen').querySelector('.on').scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* older browsers */ }
   await Years.load(); if (!SAN.R) await updateSanctions(true);
+  World.setSource(ARCHIVE, '2017-01-01', '2025-12-31'); World.setHourly(null); Tracks.clear(); S.trk = null;
+  const idx = await World.index();
+  S.data = { id: 'years', bbox: [-180, -80, 180, 80], window: [idx.days[0].d, idx.days[idx.days.length - 1].d], accessed: idx.accessed, det: [], ves: [], ev: [], pass: [], obs: [], stats: idx.stats };
+  S.t0 = Date.parse(idx.days[0].d + 'T00:00:00Z'); S.tMax = idx.days.length * 1440;
+  S.sel = null; S.vessel = null; S.watch = null; S.picture = null; S.passSel = null; buildScene();
+  S.world = true; S.area = null; S.wAll = true; World.setArea(null, true);
   const G = Years.Y.W.global, n = Years.Y.n;
-  S.t0 = Date.UTC(2017, 0, 1); S.tMax = n * 1440; S.speed = 1440; S.data = null;
   bins = { days: n, a: G.tot.map((t, j) => t - G.unm[j]), d: G.unm.slice(), p: new Array(n).fill(0), max: Math.max(...G.tot) };
-  document.getElementById('app').classList.add('in-years'); clearEnt('wboxes'); clearEnt('bounds');
+  setSpeedOptions(1440); setTrailOptions('years', 72);
+  document.getElementById('app').classList.add('in-years', 'is-world'); clearEnt('wboxes'); clearEnt('bounds');
   $('#legend').innerHTML = YLEGEND(); legendSan();
-  if (S.now < 1440 || S.now > S.tMax) S.now = 1440;
+  // open on the last place visited in this view, or on the week Russia invaded Ukraine
+  S.now = S.yNow || Math.round((Date.UTC(2022, 1, 20, 12) - S.t0) / 60000);
   try { history.replaceState(null, '', '#years'); } catch (e) { /* file:// */ }
   document.title = 'Shadow and Sanctions Watch — 2017 to 2025 · Christopher Farmer';
   home(first ? 3.2 : 1.8); await refreshYears(true); setPanel('scenario', true);
   setTimeout(() => $('#loading').classList.add('off'), 250);
 }
 function leaveYears() {
-  if (!S.years) return; S.years = false; Years.hide(); SAN.override = null; Years.Y.sel = null;
-  document.getElementById('app').classList.remove('in-years'); S.speed = +$('#speed').value; S.now = 720; updateSanctions(true);
+  if (!S.years) return; S.yNow = S.now; S.years = false; Years.hide(); SAN.override = null; Years.Y.sel = null;
+  document.getElementById('app').classList.remove('in-years'); leaveWorld(); S.speed = +$('#speed').value; updateSanctions(true);
 }
 async function refreshYears(full) {
-  const j = yMonth(); SAN.override = Y0 + j;
+  const j = yMonth(), k = S.now; SAN.override = null;
   await updateSanctions(full); if (!S.years) return;
   if (S.layers.sea) Years.show(j); else Years.hide();
-  const G = Years.Y.W.global; const p = pct(G.unm[j], G.tot[j]);
-  $('#nowDate').textContent = monthLabel(j);
-  $('#nowSub').textContent = narrow() ? `${p}% not broadcasting · ${nf(SAN.n)} cases` : `${p}% of ${nf(G.tot[j])} radar sightings not broadcasting · ${nf(SAN.n)} sanction cases in force`;
-  drawTimeline(); updateYearsPanel(); render();
+  await refreshWorld(); if (!S.years || k !== S.now) return;
+  if (!/loading|not in the record/.test($('#nowSub').textContent)) $('#nowSub').textContent += narrow() ? ` · ${nf(SAN.n)} cases` : ` · ${nf(SAN.n)} sanction cases in force`;
+  updateYearsPanel(); render();
 }
-function drawYearsTimeline(g, W, H, top, base, bw) {
-  const j = yMonth(); g.fillStyle = 'rgba(201,163,92,.16)'; g.fillRect(j * bw, top - 3, bw, base - top + 3);
+function drawYearsTimeline(g, W, H, top, base) {
+  const X = (m) => m / S.tMax * W; const j = yMonth();
+  g.fillStyle = 'rgba(201,163,92,.16)'; g.fillRect(X(monthStart(j)), top - 3, X(monthStart(j + 1)) - X(monthStart(j)), base - top + 3);
   for (let i = 0; i < bins.days; i++) {
-    const hA = bins.a[i] / bins.max * (base - top - 4), hD = bins.d[i] / bins.max * (base - top - 4), x = i * bw + 0.5, w = Math.max(1, bw - 1);
+    const x0 = X(monthStart(i)), x1 = X(monthStart(i + 1));
+    const hA = bins.a[i] / bins.max * (base - top - 4), hD = bins.d[i] / bins.max * (base - top - 4), x = x0 + 0.5, w = Math.max(1, x1 - x0 - 1);
     g.fillStyle = COL.ais; g.globalAlpha = 0.8; g.fillRect(x, base - hA - hD, w, hA); g.fillStyle = COL.dark; g.globalAlpha = 0.95; g.fillRect(x, base - hD, w, hD); g.globalAlpha = 1;
   }
   g.strokeStyle = '#3a342a'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, base + 0.5); g.lineTo(W, base + 0.5); g.stroke();
   g.font = '10px ui-monospace,Menlo,Consolas,monospace'; g.textBaseline = 'top';
   const every = W < 420 ? 2 : 1;
-  for (let y = 0; y < 9; y += every) { const x = y * 12 * bw; g.fillStyle = '#5b5345'; g.fillRect(x, base, 1, 4); g.fillStyle = '#8f8773'; g.fillText(String(2017 + y), x + 3, base + 4); }
-  // where a sanction against the selected country began
-  if (Years.Y.sel && SAN.R) for (const c of Years.casesFor(SAN.R, Years.Y.sel).cases) { const k = c.b - Y0; if (k < 0 || k >= bins.days) continue; const x = (k + 0.5) * bw; g.fillStyle = COL.brass; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 4, 4); g.lineTo(x, 8); g.lineTo(x - 4, 4); g.closePath(); g.fill(); }
+  for (let y = 0; y < 9; y += every) { const x = X(monthStart(y * 12)); g.fillStyle = '#5b5345'; g.fillRect(x, base, 1, 4); g.fillStyle = '#8f8773'; g.fillText(String(2017 + y), x + 3, base + 4); }
+  // where a sanction against the selected country began (the record gives the month, so the mark sits on its first day)
+  if (Years.Y.sel && SAN.R) for (const c of Years.casesFor(SAN.R, Years.Y.sel).cases) { const k = c.b - Y0; if (k < 0 || k >= bins.days) continue; const x = X(monthStart(k)); g.fillStyle = COL.brass; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 4, 4); g.lineTo(x, 8); g.lineTo(x - 4, 4); g.closePath(); g.fill(); }
+  const x1 = X(S.now); g.strokeStyle = COL.brass; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, 0); g.lineTo(x1, base); g.stroke();
+  g.fillStyle = COL.brass; g.beginPath(); g.arc(x1, base, 4.5, 0, 7); g.fill();
 }
 // in a window, the brass diamonds mark the first day of each month in which a sanction against the country began
 function winMarks() {
@@ -268,16 +282,18 @@ function selectCountry(k) {
 const yCountryName = (k) => unitName(SAN.R, k, Y0 + yMonth());
 function pYears() {
   const G = Years.Y.W.global, j = yMonth(), k = Years.Y.sel;
+  const st = S.data.stats;
   let h = `<div class="eyebrow">2017 to 2025 · both records</div><h2>When sanctions change, do ships change how they broadcast?</h2>
-  <p class="sub">Every month from January 2017 to December 2025 · ${nf(G.tot.reduce((a, b) => a + b, 0))} radar sightings · the sanctions record month by month</p>
-  <p>The sea is shaded by the share of radar sightings that matched no transponder: <b>yellow</b> where most of the ships seen were broadcasting, <b>red</b> where most were not. The land is shaded by the sanction cases in force, as in Sanctions Watch. Press play to run the months, or select a country to set its waters against its sanctions.</p>
+  <p class="sub">Every day from 1 January 2017 to 31 December 2025 · ${nf(st.radar)} radar sightings and ${nf(st.optical)} optical detections · the sanctions record month by month</p>
+  <p>Every ship the satellites saw, day by day, as in Shadow Watch: <b>red</b> where a ship was seen but not broadcasting its transponder, <b>yellow</b> where it was. The land is shaded by the sanction cases in force that month, as in Sanctions Watch. Select a country to set its waters against its sanctions, then step across the month a case began and watch the ships either side of it.</p>
   <div class="facts" id="yfacts">${yFacts()}</div>`;
   if (k) h += yCountry(k);
   else h += `<div class="alert low"><h4>Select a country</h4>Click a country on the globe, or start with one of these.</div>
   <div class="row">${['IRN', 'VEN', 'RUS', 'PRK', 'SYR'].map((c) => `<button class="btn" data-a="ycountry" data-k="${c}">${esc(yCountryName(c))}</button>`).join('')}</div>`;
-  h += `<h3>Ship by ship, around a change</h3><p class="sub">Each window covers a few months either side of a month when sanctions changed: the satellite sightings at each pass and the ships broadcasting hour by hour. The Danish straits window follows every tanker by its own positions.</p>
+  h += `<p class="sub">Under Layers, <b>The sea by month</b> shades the sea by the share not broadcasting each month, to see the long run at a glance.</p>
+  <h3>Hour by hour, around a change</h3><p class="sub">Each window covers a few months either side of a month when sanctions changed and adds the ships broadcasting hour by hour. The Danish straits window follows every tanker by its own positions.</p>
   <ul class="vlist">${WIN_ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(WINDOWS[id].short)}</b><small>${esc(WINDOWS[id].when)}</small></li>`).join('')}<li data-a="scen" data-id="world"><b>December 2025</b><small>every sea, where the two records meet</small></li></ul>
-  <div class="alert low"><h4>Read the shading with care</h4>Radar does not look everywhere every month, and less was imaged after one of the two Sentinel-1 satellites stopped working on 23 December 2021. The share not broadcasting also falls worldwide over these years, as transponder coverage grows. Compare a country with the world line on its chart, and read a change as something to look into, not as proof of what caused it.</div>`;
+  <div class="alert low"><h4>Read this with care</h4>Satellites do not look everywhere every day, so open sea with no points was mostly not looked at. Radar does not look everywhere every month, and less was imaged after one of the two Sentinel-1 satellites stopped working on 23 December 2021. The share not broadcasting also falls worldwide over these years, as transponder coverage grows. Compare a country with the world line on its chart, and read a change as something to look into, not as proof of what caused it.</div>`;
   return h;
 }
 function yFacts() {
@@ -300,7 +316,7 @@ function yCountry(k) {
     const what = ba ? (ba.thin ? `too few sightings to compare (${nf(ba.bt)} before, ${nf(ba.at)} after)` : `before ${ba.b}% · after ${ba.a}% · <b class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? 'up' : d < 0 ? 'down' : 'no change'}${d ? ' ' + Math.abs(d) + (Math.abs(d) === 1 ? ' point' : ' points') : ''}</b>`) : (sr ? 'too close to the edge of the record to compare' : '');
     h += `<li data-a="ymonth" data-j="${c.b - Y0}"><span class="when">${esc(monShort(c.b - Y0))}</span><b>${esc(c.s)}</b><small>${esc(Years.typesOf(c).join(', '))}</small>${what ? `<em>${what}</em>` : ''}</li>`;
   }
-  return h + '</ul><p class="sub">Cases that began in the same month share the same before and after. Select one to move to that month.</p>';
+  return h + '</ul><p class="sub">Cases that began in the same month share the same before and after. Select one to go to the first day of that month.</p>';
 }
 function yCountryStat(k) {
   const sr = Years.series(k), j = yMonth(); const { inForce } = Years.casesFor(SAN.R, k);
@@ -342,7 +358,7 @@ function pTracks() {
     ${L.length ? `<p class="sub">On a sanctions list in the OpenSanctions record of 2 August 2026:</p><ul class="clist">${L.map((x) => `<li><span class="when">${esc(x[1])}</span><b>${esc(x[0])}</b><small>${esc(x[2])}</small></li>`).join('')}</ul>` : '<p class="sub">Not matched to a sanctions list in the OpenSanctions record of 2 August 2026.</p>'}
     <h4>Silences inside the box</h4>${gs.length ? `<ul class="clist">${gs.map((g) => `<li data-a="trkgo" data-t="${g[1]}"><span class="when">${esc(fmtDT(g[1]).replace(' UTC', ''))}</span><b>silent for ${hrs(g[4] - g[1])}</b><small>from ${g[3].toFixed(2)}°, ${g[2].toFixed(2)}° to ${g[6].toFixed(2)}°, ${g[5].toFixed(2)}°</small></li>`).join('')}</ul>` : '<p class="sub">None: whenever it was under way well inside the box, a position came in at least every two hours.</p>'}</div>`;
   }
-  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was well inside the box, and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
+  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was well inside the box, in waters where the Danish stations hear ships under way almost every minute, and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
   <div class="facts"><div class="fact"><b>${nf(V.length)}</b><span>tankers in the box, ${esc(I.first)} to ${esc(lastDay)}</span></div><div class="fact"><b>${nf(nl)}</b><span>of them on a sanctions list by 2 August 2026</span></div><div class="fact d"><b>${nf(I.gaps.length)}</b><span>silences of two hours or more while under way inside the box</span></div><div class="fact"><b>${nf(I.gaps.filter((g) => V[g[0]].s).length)}</b><span>of them by listed tankers</span></div></div>`;
   const lg = I.gaps.map((g, i) => ({ g, i })).filter((x) => V[x.g[0]].s).sort((a, b) => (b.g[4] - b.g[1]) - (a.g[4] - a.g[1])).slice(0, 8).sort((a, b) => a.g[1] - b.g[1]);
   if (lg.length) h += `<h3>Listed tankers going silent</h3><p class="sub">The longest silences by tankers on a sanctions list, while well inside the box. Select one to go to the hour before it fell silent.</p>
@@ -396,7 +412,7 @@ function pWindow() {
   <div class="alert low"><h4>Read this window with care</h4>${esc(w.note)} A change in the share is something to look into, not proof of what caused it.</div>
   <div class="row"><button class="btn" data-a="scen" data-id="years">Back to the years</button></div>
   <h3>What the window holds</h3>
-  <p class="sub">${nf(st.radar)} radar sightings${st.optical ? ` and ${nf(st.optical)} optical detections` : ''} over ${nf(st.days)} days, cut from the archive pulled on 21 and 22 December 2026 and not changed since.</p>`;
+  <p class="sub">${nf(st.radar)} radar sightings${st.optical ? ` and ${nf(st.optical)} optical detections` : ''} over ${nf(st.days)} days, read from the archive of daily sightings pulled on 21 and 22 December 2026 and not changed since.</p>`;
 }
 
 // ---------- timeline ----------
@@ -419,7 +435,7 @@ function drawTimeline() {
   const g = tl.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const W = r.width, H = r.height, top = 9, base = H - 15, bw = W / bins.days;
   g.clearRect(0, 0, W, H);
-  if (S.years) return drawYearsTimeline(g, W, H, top, base, bw);
+  if (S.years) return drawYearsTimeline(g, W, H, top, base);
   const x1 = S.now / S.tMax * W, x0 = S.world && S.heat ? monthSpan()[0] / S.tMax * W : Math.max(0, (S.now - S.trail * 60) / S.tMax * W);
   const xEnd = S.world && S.heat ? monthSpan()[1] / S.tMax * W : x1;
   g.fillStyle = 'rgba(201,163,92,.13)'; g.fillRect(x0, top - 3, xEnd - x0, base - top + 3);
@@ -446,7 +462,7 @@ function drawTimeline() {
   g.fillStyle = COL.brass; g.beginPath(); g.arc(x1, base, 4.5, 0, 7); g.fill();
 }
 function setNow(min, quiet) {
-  S.now = Math.max(6, Math.min(S.tMax, Math.round(min / 6) * 6));
+  S.now = Math.max(1, Math.min(S.tMax, Math.round(min)));
   refresh(); if (!quiet && (S.panel === 'watch')) renderPanel();
 }
 let dragging = false;
@@ -482,12 +498,12 @@ document.addEventListener('keydown', (e) => {
 // ---------- the world record ----------
 const World = makeWorld({ C, scene, viewer, S, cc, COL, render });
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const TRAILS = { win: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[6, 'last 6 hours'], [24, 'last 24 hours'], [48, 'last 2 days'], [72, 'last 3 days']], area: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
+const TRAILS = { years: [[0, 'off'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days']], win: [[0, 'off'], [6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[0, 'off'], [6, 'last 6 hours'], [24, 'last 24 hours'], [48, 'last 2 days'], [72, 'last 3 days']], area: [[0, 'off'], [6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
 // steps follow the data: the hourly transponder record is the finest in the windows, so the shortest step is an hour
 // (the Danish window holds every ship's own broadcast positions, so it also offers quarter-hour steps)
 function setSpeedOptions(value) {
-  const opts = [[60, '1 h a step'], [180, '3 h a step'], [360, '6 h a step'], [720, '12 h a step'], [1440, '1 day a step']];
-  if (S.win && WINDOWS[S.win].tracks) opts.unshift([15, '15 min a step']);
+  const opts = S.years ? [[360, '6 h a step'], [1440, '1 day a step'], [10080, '1 week a step']] : [[60, '1 h a step'], [180, '3 h a step'], [360, '6 h a step'], [720, '12 h a step'], [1440, '1 day a step']];
+  if (S.win && WINDOWS[S.win].tracks) opts.unshift([5, '5 min a step'], [10, '10 min a step'], [15, '15 min a step']);
   const sp = $('#speed'); sp.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); sp.value = String(value); S.speed = +sp.value;
 }
 function setTrailOptions(kind, value) { const t = $('#trail'); t.innerHTML = TRAILS[kind].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); t.value = String(value); S.trail = value; }
@@ -516,7 +532,7 @@ async function refreshWorld() {
   const c = World.W.counts; const TT = Tracks.T;
   const hs = TT.idx && S.layers.tracks ? (narrow() ? ` · ${nf(TT.shown)} tankers · ${nf(TT.silent)} silent` : ` · ${nf(TT.shown)} tankers broadcasting, ${nf(TT.silent)} silent`) : World.H.base && S.layers.hourly ? (narrow() ? ` · ${nf(hb)} broadcasting` : ` · ${nf(hb)} broadcasting this hour`) : '';
   if (S.trk !== null && S.trk !== undefined && S.panel === 'scenario') updateTrkLive();
-  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${hhmm(S.now)} · ${nf(c.seen)} seen · ${nf(c.dark)} dark${hs}` : `${hhmm(S.now)} UTC · satellite: ${nf(c.seen)} seen, ${nf(c.dark)} not broadcasting${hs}`;
+  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : !S.trail ? (narrow() ? `${hhmm(S.now)} · satellite off${hs}` : `${hhmm(S.now)} UTC · satellite sightings off${hs}`) : narrow() ? `${hhmm(S.now)} · ${nf(c.seen)} seen · ${nf(c.dark)} dark${hs}` : `${hhmm(S.now)} UTC · satellite: ${nf(c.seen)} seen, ${nf(c.dark)} not broadcasting${hs}`;
 }
 function setHeatMode(on) {
   S.heat = on; stop(); if (on) { cancelPoly(); $('#wprompt').hidden = true; } $('#modeDots').classList.toggle('on', !on); $('#modeHeat').classList.toggle('on', on); $('#heatNote').hidden = !on;
@@ -528,15 +544,22 @@ async function loadWorld(first, win) {
   $('#loading').classList.remove('off');
   [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === S.id));
   try { $('#scen').querySelector('.on').scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* older browsers */ }
-  World.setSource(win ? `data/windows/${win}/` : '../shadow-watch/data/world/', win ? null : '2025-12-31');
-  World.setHourly(win && !WINDOWS[win].tracks ? `data/hourly/${win}/` : null); setSpeedOptions(win ? (WINDOWS[win].tracks ? 15 : 60) : 360);
-  if (win && WINDOWS[win].tracks) { try { await Tracks.load(WINDOWS[win].tracks); } catch (e) { console.warn('[sw] tracks', e); } } else Tracks.clear();
+  World.setSource(ARCHIVE, win ? WINDOWS[win].from : '2025-12-08', win ? WINDOWS[win].to : '2025-12-31');
+  World.setHourly(win && !WINDOWS[win].tracks ? `${WIN_DATA}hourly/${win}/` : null); setSpeedOptions(win ? (WINDOWS[win].tracks ? 15 : 60) : 360);
+  if (win && WINDOWS[win].tracks) { try { await Tracks.load(`${WIN_DATA}tracks/${WINDOWS[win].tracks}/`); } catch (e) { console.warn('[sw] tracks', e); } } else Tracks.clear();
   if (win) { const b = WINDOWS[win].box; S.area = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; S.wAll = false; }
   else if (was) { S.area = null; S.wAll = false; }
   document.getElementById('app').classList.toggle('is-window', !!win);
   if (!SAN.R) await updateSanctions(true);
   S.trk = null; await Years.load();
-  const idx = await World.index();
+  let idx = await World.index();
+  // a window counts only the sightings inside its own box, kept beside the windows' other files
+  if (win) {
+    const cn = await (await fetch(`${WIN_DATA}counts/${win}.json`)).json(); const by = new Map(cn.days.map((d) => [d.d, d]));
+    const days = idx.days.map((d) => ({ ...d, ...(by.get(d.d) || { m: 0, u: 0, rm: 0, ru: 0 }) }));
+    const sum = (f) => days.reduce((a, d) => a + f(d), 0); const radar = sum((d) => d.rm + d.ru), all = sum((d) => d.m + d.u);
+    idx = World.W.idx = { ...idx, days, stats: { ...idx.stats, all, radar, optical: all - radar, unmatched: sum((d) => d.u) } };
+  }
   S.data = { id: 'world', bbox: [-180, -80, 180, 80], window: [idx.days[0].d, idx.days[idx.days.length - 1].d], accessed: idx.accessed, det: [], ves: [], ev: [], pass: [], obs: [], stats: idx.stats };
   S.t0 = Date.parse(idx.days[0].d + 'T00:00:00Z'); S.tMax = idx.days.length * 1440;
   S.sel = null; S.vessel = null; S.watch = null; S.picture = null; S.passSel = null;
@@ -963,7 +986,7 @@ function pLayers() {
   ${row('tails', 'Heading tails', 'A short tail trailing behind each optical detection, along the heading the provider estimated from the image. Radar detections carry no heading.')}
   ${row('big', 'Only hulls of 120 m or more', 'Keeps optical detections of tanker size and hides the rest, including radar cells, which carry no length.')}
   ${row('hourly', 'Broadcasting ships, hour by hour (detailed windows)', 'Every cell of about a kilometre where a ship was broadcasting its transponder in the hour shown, with the two hours before fading behind it. No names, and no ships that were not broadcasting: those appear only as red satellite sightings.')}
-  ${row('sea', 'The sea by month (2017 to 2025 view)', 'Half-degree squares shaded by the share of radar sightings that matched no transponder that month: yellow where most were broadcasting, red where most were not. Fainter squares had fewer sightings.')}
+  ${row('sea', 'The sea by month (2017 to 2025 view)', 'Off unless you turn it on. Half-degree squares shaded by the share of radar sightings that matched no transponder that month: yellow where most were broadcasting, red where most were not. Fainter squares had fewer sightings.')}
   ${row('sanctions', 'Sanctions in force', 'Shades each country by the sanction cases in force against it in the month shown, from the Global Sanctions Data Base. That record ends in December 2025; later months show the cases still in force then.')}
   <h3>Imagery</h3><div class="row"><span class="seg"><button data-a="img" data-v="sat" class="${S.imagery === 'sat' ? 'on' : ''}">Satellite</button><button data-a="img" data-v="ne" class="${S.imagery === 'ne' ? 'on' : ''}">Natural Earth</button></span></div>
   <p class="sub">The satellite layer is a cloud-free mosaic from 2016 and 2017, used as a backdrop. It does not show the ships or the dates on the timeline. Its tiles are fetched from a public map server run by EOX, which sees your IP address as any map server does. Natural Earth is stored with the page and works with no connection.</p>`;
@@ -976,7 +999,7 @@ function pMethod() {
   <p><b>3. On land, a count of cases.</b> Each country is shaded by the sanction cases in force against it in the month on screen, as the Global Sanctions Data Base records them. A case is one sender's measures against one target for one set of purposes. The count shows how much has been imposed and recorded, not how severe it was.</p>
   <p><b>4. Groups are counted by member.</b> A case imposed on a group of states counts against each member in that year. The full method, with the cases behind each count, is in ${'<a href="../sanctions-watch/index.html" target="_blank" rel="noopener">Sanctions Watch</a>'}.</p>
   <p><b>5. A country's waters.</b> Every radar sighting within 200 nautical miles of a coast is counted for the country whose coast is nearest. That is close to, but not the same as, the exclusive economic zones in law, which are set by treaty and agreement. Sightings further out are left out of the country figures but still shade the sea.</p>
-  <p><b>6. Months, not days.</b> The radar sightings are summed by calendar month, matched and unmatched, for each country's waters and for half-degree squares of sea. The sanctions record gives the month a case began, not the day, so a before and after compares the three months either side and leaves the month itself out.</p>
+  <p><b>6. Days on the globe, months in the figures.</b> The globe shows every sighting on the day it was made. For the charts and the before and after, the radar sightings are summed by calendar month, matched and unmatched, for each country's waters and for half-degree squares of sea. The sanctions record gives the month a case began, not the day, so a before and after compares the three months either side and leaves the month itself out.</p>
   <p><b>7. Shares, not counts.</b> How much the radar imaged changed over these years, most of all when one of the two Sentinel-1 satellites stopped working on 23 December 2021. The share not broadcasting is far less affected by that than the number of sightings, so the share is what is compared.</p>
   <h3>What this cannot tell you</h3>
   <ol class="lim">
@@ -1004,7 +1027,7 @@ function renderPanel() {
   if (keep) { const i = $('#vq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   if (S.years && S.panel === 'scenario') updateYearsPanel();
 }
-$('#pbody').addEventListener('pointerdown', (ev) => { const cv = ev.target.closest('#ychart'); if (!cv || !cv._map) return; stop(); const r = cv.getBoundingClientRect(); setNow((cv._map(ev.clientX - r.left) + 1) * 1440); });
+$('#pbody').addEventListener('pointerdown', (ev) => { const cv = ev.target.closest('#ychart'); if (!cv || !cv._map) return; stop(); const r = cv.getBoundingClientRect(); setNow(monthStart(cv._map(ev.clientX - r.left)) + 720); });
 $('#pbody').addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a;
   if (a === 'draw') setDrawing(true);
@@ -1017,7 +1040,7 @@ $('#pbody').addEventListener('click', (ev) => {
   if (a === 'trk') { if (el.dataset.v === '') { S.trk = null; Tracks.T.sel = null; renderPanel(); refresh(); } else selectTanker(+el.dataset.v); return; }
   if (a === 'trkgo') { stop(); setNow(+el.dataset.t + 1); return; }
   if (a === 'trkgap') { stop(); S.now = +el.dataset.t; selectTanker(+el.dataset.v); flyToTanker(+el.dataset.v, +el.dataset.t); return; }
-  if (a === 'ymonth') { stop(); setNow((+el.dataset.j + 1) * 1440); return; }
+  if (a === 'ymonth') { stop(); setNow(monthStart(+el.dataset.j) + 720); return; }
   if (a === 'wbox') { const b = BOXES[el.dataset.id]; if (S.heat) setHeatMode(false); setArea([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]); return; }
   if (a === 'goto') setPanel(el.dataset.p);
   if (a === 'clearwatch') { setWatch(null); S.picture = null; renderPanel(); }
@@ -1029,7 +1052,7 @@ $('#pbody').addEventListener('click', (ev) => {
   if (a === 'img') { S.imagery = el.dataset.v; if (satLayer) satLayer.show = S.imagery === 'sat'; renderPanel(); render(); }
 });
 $('#pbody').addEventListener('input', (ev) => { if (ev.target.id === 'vq') { S.vq = ev.target.value; renderPanel(); } });
-$('#pbody').addEventListener('change', (ev) => { const k = ev.target.dataset.l; if (!k) return; S.layers[k] = ev.target.checked; if (k === 'sanctions') { updateSanctions(true); return; } if (k === 'sea' || k === 'hourly') { refresh(); return; } if (S.watch) analyse(); refresh(); });
+$('#pbody').addEventListener('change', (ev) => { const k = ev.target.dataset.l; if (!k) return; S.layers[k] = ev.target.checked; if (k === 'sanctions') { updateSanctions(true); return; } if (k === 'sea' || k === 'hourly') { if (S.years) { $('#legend').innerHTML = YLEGEND(); legendSan(); } refresh(); return; } if (S.watch) analyse(); refresh(); });
 
 Object.assign(window.__sw, { setWatch, select, setPanel, loadScenario, showVessel, setNow, SAN, updateSanctions, Years, selectCountry, Tracks, selectTanker });
 
