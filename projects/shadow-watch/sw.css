@@ -31,12 +31,12 @@ a{color:var(--brass)}
 .ghost{flex:0 0 auto;background:none;border:0;border-bottom:1px solid var(--line2);padding:2px 0;cursor:pointer;color:var(--paper2);font-size:12.5px} .ghost:hover{color:var(--paper);border-color:var(--plat)}
 
 /* timeline deck */
-.deck{grid-area:deck;border-bottom:1px solid var(--line);background:var(--ink2);padding:8px 16px 6px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ctl track" "leg leg";column-gap:16px;row-gap:4px;align-items:center}
+.deck{grid-area:deck;border-bottom:1px solid var(--line);background:var(--ink2);padding:8px 16px 6px;display:grid;grid-template-columns:auto minmax(260px,1fr);grid-template-areas:"ctl track" "leg leg";column-gap:16px;row-gap:4px;align-items:center}
 .deck-ctl{grid-area:ctl;display:flex;align-items:center;gap:12px}
 .play{width:42px;height:42px;border-radius:50%;border:1px solid var(--brass);background:radial-gradient(circle at 35% 30%,#3a301b,var(--ink3));color:var(--brass);cursor:pointer;display:grid;place-items:center;flex:0 0 auto;transition:.15s}
 .play:hover{background:var(--brass);color:#1a1509} .play svg{width:18px;height:18px} .play.on{background:var(--brass);color:#1a1509}
-.now{display:flex;flex-direction:column;line-height:1.15;min-width:150px} .now b{font-family:var(--serif);font-size:19px} .now span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute)}
-.sel{display:flex;flex-direction:column;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);gap:2px}
+.now{display:flex;flex-direction:column;line-height:1.15;min-width:150px;max-width:460px} .now b{font-family:var(--serif);font-size:19px} .now span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute)}
+.sel{display:flex;flex-direction:column;white-space:nowrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);gap:2px}
 .sel select{background:var(--ink3);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-family:var(--sans);font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--paper)}
 .deck-track{grid-area:track;min-width:0} #tl{width:100%;height:64px;display:block;cursor:ew-resize;touch-action:none}
 .legend{grid-area:leg;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:11.5px;color:var(--paper2)}

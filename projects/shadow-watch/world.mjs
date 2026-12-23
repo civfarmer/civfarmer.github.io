@@ -8,6 +8,10 @@ export function tailImage() {
   return c;
 }
 
+import { ARCHIVE } from './ship-data.mjs';
+// Shadow Watch's own period in the shared archive: from 8 December 2025, where the record's latest pull begins
+const FIRST_DAY = '2025-12-08';
+
 export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   const W = { idx: null, days: new Map(), want: [], heat: new Map(), heatLayer: null, heatKey: null, loading: 0, counts: { seen: 0, dark: 0 }, area: null, all: false };
   const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
@@ -23,7 +27,7 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   const tailScale = new C.NearFarScalar(3e4, 1.5, 2.5e6, 0.55);
   const tailFade = new C.NearFarScalar(1.6e6, 1, 4.5e6, 0);
 
-  async function index() { if (!W.idx) W.idx = await (await fetch('data/world/index.json')).json(); return W.idx; }
+  async function index() { if (!W.idx) { const x = await (await fetch(ARCHIVE + 'index.json')).json(); x.days = x.days.filter((d) => d.d >= FIRST_DAY); x.stats = { ...x.stats, days: x.days.length, unmatched: x.days.reduce((a, d) => a + d.u, 0), all: x.days.reduce((a, d) => a + d.m + d.u, 0), radar: x.days.reduce((a, d) => a + d.rm + d.ru, 0) }; x.stats.optical = x.stats.all - x.stats.radar; x.accessed = '2026-12-04'; W.idx = x; } return W.idx; }
 
   // tb: one byte per radar cell, the time of the Sentinel-1 scene that covered it (6-minute units), 255 where none was found
   function parse(buf, tb) {
@@ -55,7 +59,7 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
     if (!rec.f) { d = { k, R: null, P: [], T: [], missing: true, age: -2 }; W.days.set(k, d); return d; }
     const promise = (async () => {
       W.loading++;
-      try { const [buf, tbuf] = await Promise.all([fetch(`data/world/${rec.f}`).then((r) => r.arrayBuffer()), rec.t ? fetch(`data/world/${rec.t}`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null) : null]); const day = build(k, parse(buf, tbuf ? new Uint8Array(tbuf) : null)); if (!W.days.has(k)) { scene.primitives.remove(day.pts); scene.primitives.remove(day.tails); return null; } W.days.set(k, day); return day; }
+      try { const [buf, tbuf] = await Promise.all([fetch(ARCHIVE + rec.f).then((r) => r.arrayBuffer()), rec.t ? fetch(ARCHIVE + rec.t).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null) : null]); const day = build(k, parse(buf, tbuf ? new Uint8Array(tbuf) : null)); if (!W.days.has(k)) { scene.primitives.remove(day.pts); scene.primitives.remove(day.tails); return null; } W.days.set(k, day); return day; }
       finally { W.loading--; }
     })();
     W.days.set(k, { k, promise, P: [], T: [], age: -2 });
@@ -99,7 +103,7 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   function ramp(c) { const t = Math.min(1, Math.log(1 + c) / Math.log(1 + 60)); const stops = [[110, 22, 14, 150], [200, 58, 30, 205], [240, 140, 46, 232], [255, 226, 150, 250]]; const x = t * 3, i = Math.min(2, Math.floor(x)), f = x - i; return stops[i].map((v, j) => Math.round(v + (stops[i + 1][j] - v) * f)); }
   async function heatCanvas(key) {
     if (W.heat.has(key)) return W.heat.get(key);
-    const buf = await (await fetch(`data/world/heat-${key}.bin`)).arrayBuffer(); const v = new DataView(buf); const n = v.getUint32(0, true);
+    const buf = await (await fetch(`${ARCHIVE}heat/heat-${key}.bin`)).arrayBuffer(); const v = new DataView(buf); const n = v.getUint32(0, true);
     const c = document.createElement('canvas'); c.width = 3600; c.height = 1600; const g = c.getContext('2d'); const im = g.createImageData(3600, 1600); let cells = 0, total = 0;
     for (let i = 0, o = 4; i < n; i++, o += 6) {
       const x = v.getInt16(o, true) + 1800, y = 800 - 1 - v.getInt16(o + 2, true), cnt = v.getUint16(o + 4, true);

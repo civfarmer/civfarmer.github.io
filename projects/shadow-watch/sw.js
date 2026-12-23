@@ -6,6 +6,7 @@ import { SCENARIOS, ORDER, SOURCES, LISTS, BOXES, WORLD, STRAITS } from './scena
 import { makeWorld, tailImage } from './world.mjs';
 import { makeHourly } from './hourly.mjs';
 import { makeTracks } from './tracks.mjs';
+import { WIN_DATA } from './ship-data.mjs';
 
 const C = window.Cesium;
 const $ = (s, r = document) => r.querySelector(s);
@@ -147,7 +148,7 @@ function refresh() {
   if (ents.bounds) ents.bounds.show = S.layers.bounds;
   $('#nowDate').textContent = fmtDay(S.now);
   const d = dateOf(S.now);
-  const at = S.now; $('#nowSub').textContent = narrow() ? `${nf(seen)} seen · ${nf(dark)} dark` : `${hhmm(S.now)} UTC · satellite: ${nf(seen)} seen, ${nf(dark)} not broadcasting`;
+  const at = S.now; $('#nowSub').textContent = !S.trail ? (narrow() ? `${hhmm(S.now)} · satellite off` : `${hhmm(S.now)} UTC · satellite sightings off`) : narrow() ? `${nf(seen)} seen · ${nf(dark)} dark` : `${hhmm(S.now)} UTC · satellite: ${nf(seen)} seen, ${nf(dark)} not broadcasting`;
   Hourly.show(S.now, S.layers.hourly).then((n) => { if (at === S.now && !S.world && Hourly.H.base && S.layers.hourly) $('#nowSub').textContent += narrow() ? ` · ${nf(n)} broadcasting` : ` · ${nf(n)} broadcasting this hour`; });
   drawTimeline(); drawShadows(); render();
 }
@@ -198,7 +199,7 @@ function drawTimeline() {
   g.fillStyle = COL.brass; g.beginPath(); g.arc(x1, base, 4.5, 0, 7); g.fill();
 }
 function setNow(min, quiet) {
-  S.now = Math.max(6, Math.min(S.tMax, Math.round(min / 6) * 6));
+  S.now = Math.max(1, Math.min(S.tMax, Math.round(min)));
   refresh(); if (!quiet && (S.panel === 'watch')) renderPanel();
 }
 let dragging = false;
@@ -240,13 +241,13 @@ S.trk = null; S.trOff = 0;
 // (the Danish straits hold every tanker's own broadcast positions, so they also offer quarter-hour steps)
 function setSpeedOptions(value) {
   const opts = [[60, '1 h a step'], [180, '3 h a step'], [360, '6 h a step'], [720, '12 h a step'], [1440, '1 day a step']];
-  if (S.id === 'straits') opts.unshift([15, '15 min a step']);
+  if (S.id === 'straits') opts.unshift([5, '5 min a step'], [10, '10 min a step'], [15, '15 min a step']);
   const sp = $('#speed'); sp.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); sp.value = String(value); S.speed = +sp.value;
 }
 async function loadStraits(first) {
   await loadWorld(first); S.id = 'straits';
   [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === 'straits'));
-  try { await Tracks.load(STRAITS.tracks); } catch (e) { console.warn('[sw] tracks', e); }
+  try { await Tracks.load(`${WIN_DATA}tracks/${STRAITS.tracks}/`); } catch (e) { console.warn('[sw] tracks', e); }
   if (Tracks.T.idx) S.trOff = Math.round((Date.parse(Tracks.T.idx.first + 'T00:00:00Z') - S.t0) / 60000);
   const b = STRAITS.box; S.area = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; S.wAll = false; World.setArea(S.area, false); drawArea(); setTrailOptions('area', 6);
   S.now = Math.max(1, Math.round((Date.parse(STRAITS.open + ':00Z') - S.t0) / 60000)); setSpeedOptions(15);
@@ -280,7 +281,7 @@ function pStraits() {
     ${L.length ? `<p class="sub">On a sanctions list in the OpenSanctions record of 2 August 2026:</p><ul class="clist">${L.map((x) => `<li><span class="when">${esc(x[1])}</span><b>${esc(x[0])}</b><small>${esc(x[2])}</small></li>`).join('')}</ul>` : '<p class="sub">Not matched to a sanctions list in the OpenSanctions record of 2 August 2026.</p>'}
     <h4>Silences inside the box</h4>${gs.length ? `<ul class="clist">${gs.map((g) => `<li data-a="trkgo" data-t="${g[1] + S.trOff}"><span class="when">${esc(tDT(g[1]).replace(' UTC', ''))}</span><b>silent for ${hrs(g[4] - g[1])}</b><small>from ${g[3].toFixed(2)}°, ${g[2].toFixed(2)}° to ${g[6].toFixed(2)}°, ${g[5].toFixed(2)}°</small></li>`).join('')}</ul>` : '<p class="sub">None: whenever it was under way well inside the box, a position came in at least every two hours.</p>'}</div>`;
   }
-  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was well inside the box, and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
+  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was well inside the box, in waters where the Danish stations hear ships under way almost every minute, and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
   <div class="facts"><div class="fact"><b>${nf(V.length)}</b><span>tankers in the box, ${esc(I.first)} to ${esc(lastDay)}</span></div><div class="fact"><b>${nf(nl)}</b><span>of them on a sanctions list by 2 August 2026</span></div><div class="fact d"><b>${nf(I.gaps.length)}</b><span>silences of two hours or more while under way inside the box</span></div><div class="fact"><b>${nf(I.gaps.filter((g) => V[g[0]].s).length)}</b><span>of them by listed tankers</span></div></div>`;
   const lg = I.gaps.filter((g) => V[g[0]].s).sort((a, b) => (b[4] - b[1]) - (a[4] - a[1])).slice(0, 8).sort((a, b) => a[1] - b[1]);
   if (lg.length) h += `<h3>Listed tankers going silent</h3><p class="sub">The longest silences by tankers on a sanctions list, while well inside the box. Select one to go to the hour before it fell silent.</p>
@@ -304,7 +305,7 @@ function pStraits() {
   return h;
 }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const TRAILS = { win: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[6, 'last 6 hours'], [24, 'last 24 hours'], [48, 'last 2 days'], [72, 'last 3 days']], area: [[6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
+const TRAILS = { win: [[0, 'off'], [6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [100000, 'whole period']], world: [[0, 'off'], [6, 'last 6 hours'], [24, 'last 24 hours'], [48, 'last 2 days'], [72, 'last 3 days']], area: [[0, 'off'], [6, 'last 6 hours'], [24, 'last 24 hours'], [72, 'last 3 days'], [168, 'last 7 days'], [336, 'last 14 days']] };
 function setTrailOptions(kind, value) { const t = $('#trail'); t.innerHTML = TRAILS[kind].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); t.value = String(value); S.trail = value; }
 const wDay = () => Math.max(0, Math.floor((S.now - 1) / 1440));
 function monthSpan() { const d = dateOf(S.now - 1); const a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1), b = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); return [Math.max(0, (a - S.t0) / 60000), Math.min(S.tMax, (b - S.t0) / 60000)]; }
@@ -329,7 +330,7 @@ async function refreshWorld() {
   const [ok] = await Promise.all([World.show(S.now, S.trail * 60), Tracks.show(S.now - S.trOff, S.layers.tracks && S.id === 'straits')]); if (!ok || k !== S.now) return;
   const c = World.W.counts; const TT = Tracks.T;
   const ts = S.id === 'straits' && TT.idx && S.layers.tracks ? (narrow() ? ` · ${nf(TT.shown)} tankers · ${nf(TT.silent)} silent` : ` · ${nf(TT.shown)} tankers broadcasting, ${nf(TT.silent)} silent`) : '';
-  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : narrow() ? `${hhmm(S.now)} · ${nf(c.seen)} seen · ${nf(c.dark)} dark${ts}` : `${hhmm(S.now)} UTC · satellite: ${nf(c.seen)} seen, ${nf(c.dark)} not broadcasting${ts}`;
+  $('#nowSub').textContent = c.missing && !c.seen ? 'this day is not in the record' : !S.trail ? (narrow() ? `${hhmm(S.now)} · satellite off${ts}` : `${hhmm(S.now)} UTC · satellite sightings off${ts}`) : narrow() ? `${hhmm(S.now)} · ${nf(c.seen)} seen · ${nf(c.dark)} dark${ts}` : `${hhmm(S.now)} UTC · satellite: ${nf(c.seen)} seen, ${nf(c.dark)} not broadcasting${ts}`;
   if (S.trk !== null && S.panel === 'scenario') updateTrkLive();
 }
 function setHeatMode(on) {
@@ -364,11 +365,11 @@ function leaveWorld() { if (!S.world) return; Tracks.clear(); S.trk = null; canc
 async function loadScenario(id, first) {
   if (id === 'world') { Tracks.clear(); S.trk = null; return loadWorld(first); }
   if (id === 'straits') return loadStraits(first);
-  leaveWorld(); Hourly.set(`data/hourly/${id}/`, null);
+  leaveWorld(); Hourly.set(`${WIN_DATA}hourly/${id}/`, null);
   stop(); S.id = id; const meta = SCENARIOS[id];
   $('#loading').classList.remove('off');
   [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === id));
-  const D = await (await fetch(`data/${id}.json`)).json();
+  const D = await (await fetch(`${WIN_DATA}scenarios/${id}.json`)).json();
   S.data = D; S.t0 = Date.parse(D.window[0] + 'T00:00:00Z'); S.tMax = Math.round((Date.parse(D.window[1] + 'T00:00:00Z') - S.t0) / 60000) + 1440;
   S.sel = null; S.vessel = null; S.watch = null; S.picture = null; S.passSel = null; S.vq = ''; S.vf = 'all';
   D.obs = D.ves.map(() => ({ det: [], ev: [] }));
@@ -376,7 +377,7 @@ async function loadScenario(id, first) {
   D.ev.forEach((e, i) => { if (e[5] >= 0) D.obs[e[5]].ev.push(i); if (e[7] >= 0) D.obs[e[7]].ev.push(i); });
   buildScene(); buildBins();
   S.now = Math.min(S.tMax, Math.round((Date.parse(meta.open + 'Z') - S.t0) / 60000));
-  Hourly.set(`data/hourly/${id}/`, D.window[0]); setSpeedOptions(60); $('#legend').innerHTML = LEGEND + HLEGEND;
+  Hourly.set(`${WIN_DATA}hourly/${id}/`, D.window[0]); setSpeedOptions(60); $('#legend').innerHTML = LEGEND + HLEGEND;
   S.trail = 72; $('#trail').value = '72';
   try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// */ }
   document.title = `Shadow Watch — ${meta.title} · Christopher Farmer`;

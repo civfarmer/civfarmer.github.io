@@ -8,10 +8,12 @@ export function tailImage() {
   return c;
 }
 
-// The record in use: Shadow Watch's world record up to the end of the sanctions record, or one of the detailed windows
-// cut from the 2017 to 2025 archive. Every window keeps the same day-file format.
-let DATA = '../shadow-watch/data/world/';
-let LAST_DAY = '2025-12-31';
+// The record in use: the shared archive of daily sightings, read for the span of the view on screen (2017 to 2025,
+// one of the detailed windows, or December 2025). The archive is kept once and Shadow Watch reads the same files.
+import { ARCHIVE } from '../shadow-watch/ship-data.mjs';
+let DATA = ARCHIVE;
+let FIRST_DAY = '2017-01-01', LAST_DAY = '2025-12-31';
+let RAW = null;   // the archive's index, fetched once and shared by every view
 
 export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   const W = { idx: null, days: new Map(), want: [], heat: new Map(), heatLayer: null, heatKey: null, loading: 0, counts: { seen: 0, dark: 0 }, area: null, all: false };
@@ -28,9 +30,18 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   const tailScale = new C.NearFarScalar(3e4, 1.5, 2.5e6, 0.55);
   const tailFade = new C.NearFarScalar(1.6e6, 1, 4.5e6, 0);
 
-  function setSource(base, last) { if (base === DATA && last === LAST_DAY) return; clear(); W.idx = null; DATA = base; LAST_DAY = last || '9999-12-31'; }
+  function setSource(base, first, last) { first = first || '0000-01-01'; last = last || '9999-12-31'; if (base === DATA && first === FIRST_DAY && last === LAST_DAY) return; clear(); W.idx = null; if (base !== DATA) RAW = null; DATA = base; FIRST_DAY = first; LAST_DAY = last; }
   const source = () => DATA;
-  async function index() { if (!W.idx) { const x = await (await fetch(DATA + 'index.json')).json(); x.days = x.days.filter((d) => d.d <= LAST_DAY); x.stats = { ...x.stats, days: x.days.length, unmatched: x.days.reduce((a, d) => a + d.u, 0), all: x.days.reduce((a, d) => a + d.m + d.u, 0) }; W.idx = x; } return W.idx; }
+  async function index() {
+    if (!W.idx) {
+      if (!RAW) RAW = fetch(DATA + 'index.json').then((r) => { if (!r.ok) throw new Error('index ' + r.status); return r.json(); });
+      const R = await RAW; const days = R.days.filter((d) => d.d >= FIRST_DAY && d.d <= LAST_DAY);
+      const sum = (f) => days.reduce((a, d) => a + f(d), 0); const radar = sum((d) => (d.rm || 0) + (d.ru || 0)), all = sum((d) => d.m + d.u);
+      // the archive's latest pull starts on 8 December 2025
+      W.idx = { ...R, days, accessed: FIRST_DAY >= '2025-12-08' ? '2026-12-04' : '2026-12-22', stats: { days: days.length, all, radar, optical: all - radar, unmatched: sum((d) => d.u), missing: days.filter((d) => !d.f).length } };
+    }
+    return W.idx;
+  }
 
   // tb: one byte per radar cell, the time of the Sentinel-1 scene that covered it (6-minute units), 255 where none was found
   function parse(buf, tb) {
@@ -106,7 +117,7 @@ export function makeWorld({ C, scene, viewer, S, cc, COL, render }) {
   function ramp(c) { const t = Math.min(1, Math.log(1 + c) / Math.log(1 + 60)); const stops = [[110, 22, 14, 150], [200, 58, 30, 205], [240, 140, 46, 232], [255, 226, 150, 250]]; const x = t * 3, i = Math.min(2, Math.floor(x)), f = x - i; return stops[i].map((v, j) => Math.round(v + (stops[i + 1][j] - v) * f)); }
   async function heatCanvas(key) {
     if (W.heat.has(key)) return W.heat.get(key);
-    const buf = await (await fetch(`${DATA}heat-${key}.bin`)).arrayBuffer(); const v = new DataView(buf); const n = v.getUint32(0, true);
+    const buf = await (await fetch(`${ARCHIVE}heat/heat-${key}.bin`)).arrayBuffer(); const v = new DataView(buf); const n = v.getUint32(0, true);
     const c = document.createElement('canvas'); c.width = 3600; c.height = 1600; const g = c.getContext('2d'); const im = g.createImageData(3600, 1600); let cells = 0, total = 0;
     for (let i = 0, o = 4; i < n; i++, o += 6) {
       const x = v.getInt16(o, true) + 1800, y = 800 - 1 - v.getInt16(o + 2, true), cnt = v.getUint16(o + 4, true);
