@@ -188,7 +188,7 @@ button.link{background:none;border:0;padding:0;color:var(--mute);text-decoration
 @media(max-width:1180px){ .bar .builds{display:none} }
 @media(max-width:860px){ .sannote{right:10px;left:10px;top:100px;bottom:auto;max-width:none;padding:6px 10px;font-size:12px} .sannote .ex{display:none} .tip{display:none!important} }
 /* the years 2017 to 2025: months, not ships, so the ship controls rest */
-.in-years .sannote,.in-years #modes,.in-years #drawBtn,.in-years .wprompt,.in-years #heatNote{display:none!important}
+.in-years .sannote,.in-years #modes,.in-years .wprompt,.in-years #heatNote{display:none!important}
 /* a detailed window: its box is set, and it has no monthly heat grids */
 .is-window #modes,.is-window #drawBtn,.is-window .wprompt,.is-window #heatNote{display:none!important}
 .ychart{position:relative;height:170px;margin:10px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--ink3);padding:4px 2px 0}
@@ -212,3 +212,5 @@ button.link{background:none;border:0;padding:0;color:var(--mute);text-decoration
 .legend .k.sil{background:none;border:2px solid var(--dark)}
 .alert.trk h4{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 b.sil{color:#ff9d83}
+.handoff{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:9;max-width:min(520px,calc(100% - 28px));background:rgba(20,18,15,.94);border:1px solid var(--line2);border-left:3px solid var(--brass);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--paper2);transition:opacity .5s}
+.handoff.out{opacity:0}

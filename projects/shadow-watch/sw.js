@@ -7,6 +7,7 @@ import { makeWorld, tailImage } from './world.mjs';
 import { makeHourly } from './hourly.mjs';
 import { makeTracks } from './tracks.mjs';
 import { WIN_DATA } from './ship-data.mjs';
+import { readHandOff, applyView, wireBuildLinks, handOffNote } from './hand-off.mjs';
 
 const C = window.Cesium;
 const $ = (s, r = document) => r.querySelector(s);
@@ -249,7 +250,7 @@ async function loadStraits(first) {
   [...$('#scen').children].forEach((b) => b.classList.toggle('on', b.dataset.id === 'straits'));
   try { await Tracks.load(`${WIN_DATA}tracks/${STRAITS.tracks}/`); } catch (e) { console.warn('[sw] tracks', e); }
   if (Tracks.T.idx) S.trOff = Math.round((Date.parse(Tracks.T.idx.first + 'T00:00:00Z') - S.t0) / 60000);
-  const b = STRAITS.box; S.area = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; S.wAll = false; World.setArea(S.area, false); drawArea(); setTrailOptions('area', 6);
+  const b = STRAITS.sat || STRAITS.box; S.area = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; S.wAll = false; World.setArea(S.area, false); drawArea(); setTrailOptions('area', 6);
   S.now = Math.max(1, Math.round((Date.parse(STRAITS.open + ':00Z') - S.t0) / 60000)); setSpeedOptions(15);
   $('#legend').innerHTML = TLEGEND; $('#wprompt').hidden = true;
   try { history.replaceState(null, '', '#straits'); } catch (e) { /* file:// */ }
@@ -279,12 +280,12 @@ function pStraits() {
     <p class="sub">IMO ${esc(v.i || 'not given')} · MMSI ${esc(v.m)}${v.L ? ` · ${nf(v.L)} m` : ''} · ${nf(Math.round(Object.values(v.h || {}).reduce((a, b) => a + b, 0) / 60))} hours with a position in the box</p>
     <p id="trklive">${trkLive(S.trk)}</p>
     ${L.length ? `<p class="sub">On a sanctions list in the OpenSanctions record of 2 August 2026:</p><ul class="clist">${L.map((x) => `<li><span class="when">${esc(x[1])}</span><b>${esc(x[0])}</b><small>${esc(x[2])}</small></li>`).join('')}</ul>` : '<p class="sub">Not matched to a sanctions list in the OpenSanctions record of 2 August 2026.</p>'}
-    <h4>Silences inside the box</h4>${gs.length ? `<ul class="clist">${gs.map((g) => `<li data-a="trkgo" data-t="${g[1] + S.trOff}"><span class="when">${esc(tDT(g[1]).replace(' UTC', ''))}</span><b>silent for ${hrs(g[4] - g[1])}</b><small>from ${g[3].toFixed(2)}°, ${g[2].toFixed(2)}° to ${g[6].toFixed(2)}°, ${g[5].toFixed(2)}°</small></li>`).join('')}</ul>` : '<p class="sub">None: whenever it was under way well inside the box, a position came in at least every two hours.</p>'}</div>`;
+    <h4>Silences in the inner waters</h4>${gs.length ? `<ul class="clist">${gs.map((g) => `<li data-a="trkgo" data-t="${g[1] + S.trOff}"><span class="when">${esc(tDT(g[1]).replace(' UTC', ''))}</span><b>silent for ${hrs(g[4] - g[1])}</b><small>from ${g[3].toFixed(2)}°, ${g[2].toFixed(2)}° to ${g[6].toFixed(2)}°, ${g[5].toFixed(2)}°</small></li>`).join('')}</ul>` : '<p class="sub">None: whenever it was under way well inside the box, a position came in at least every two hours.</p>'}</div>`;
   }
-  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was well inside the box, in waters where the Danish stations hear ships under way almost every minute, and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
-  <div class="facts"><div class="fact"><b>${nf(V.length)}</b><span>tankers in the box, ${esc(I.first)} to ${esc(lastDay)}</span></div><div class="fact"><b>${nf(nl)}</b><span>of them on a sanctions list by 2 August 2026</span></div><div class="fact d"><b>${nf(I.gaps.length)}</b><span>silences of two hours or more while under way inside the box</span></div><div class="fact"><b>${nf(I.gaps.filter((g) => V[g[0]].s).length)}</b><span>of them by listed tankers</span></div></div>`;
+  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was in the inner waters the Danish stations cover closely (see the note further down), and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
+  <div class="facts"><div class="fact"><b>${nf(V.length)}</b><span>tankers in the box, ${esc(I.first)} to ${esc(lastDay)}</span></div><div class="fact"><b>${nf(nl)}</b><span>of them on a sanctions list by 2 August 2026</span></div><div class="fact d"><b>${nf(I.gaps.length)}</b><span>silences of two hours or more while under way in the inner waters</span></div><div class="fact"><b>${nf(I.gaps.filter((g) => V[g[0]].s).length)}</b><span>of them by listed tankers</span></div></div>`;
   const lg = I.gaps.filter((g) => V[g[0]].s).sort((a, b) => (b[4] - b[1]) - (a[4] - a[1])).slice(0, 8).sort((a, b) => a[1] - b[1]);
-  if (lg.length) h += `<h3>Listed tankers going silent</h3><p class="sub">The longest silences by tankers on a sanctions list, while well inside the box. Select one to go to the hour before it fell silent.</p>
+  if (lg.length) h += `<h3>Listed tankers going silent</h3><p class="sub">The longest silences by tankers on a sanctions list, in the inner waters. Select one to go to the hour before it fell silent.</p>
   <ul class="clist">${lg.map((g) => `<li data-a="trkgap" data-v="${g[0]}" data-t="${Math.max(1, g[1] - 60)}"><span class="when">${esc(tDT(g[1]).replace(' UTC', ''))}</span><b>${esc(V[g[0]].n || V[g[0]].m)}</b><small>silent for ${hrs(g[4] - g[1])}</small></li>`).join('')}</ul>`;
   const groups = {};
   V.forEach((v, k) => { if (!v.s) return; for (const [au, sd] of Tracks.listings(v)) if (sd >= I.first && sd <= lastDay) { const g = `${sd}|${au}`; const arr = (groups[g] = groups[g] || []); if (!arr.includes(k)) arr.push(k); } });
@@ -350,13 +351,20 @@ async function loadWorld(first) {
   buildScene();
   bins = { days: idx.days.length, a: idx.days.map((d) => d.m), d: idx.days.map((d) => d.u), p: idx.days.map(() => 0), max: Math.max(1, ...idx.days.map((d) => d.m + d.u)) };
   const open = Math.max(0, idx.days.findIndex((d) => d.d === '2026-03-10')); S.now = open * 1440 + 720; setSpeedOptions(360);
+  // arriving from one of the other builds: the same moment, or the nearest one this record holds
+  const HO = S.handed;
+  if (HO && HO.at !== null) {
+    const m = Math.round((HO.at - S.t0) / 60000); S.now = m < 0 ? 720 : m >= S.tMax ? S.tMax - 720 : Math.max(1, m);
+    if (m < 0) handOffNote(`Shadow Watch's record starts on ${fmtDay(0)}, so it opened on that day.`);
+    else if (m >= S.tMax) handOffNote(`Shadow Watch's record ends on ${fmtDay(S.tMax - 1)}, so it opened on that day.`);
+  }
   World.setArea(S.area, S.wAll); setTrailOptions(S.wAll ? 'world' : 'area', S.wAll ? 24 : 72); document.getElementById('app').classList.add('is-world'); drawArea();
   $('#drawBtn').lastChild.textContent = 'Draw an area';
   $('#modeDots').classList.add('on'); $('#modeHeat').classList.remove('on'); $('#heatNote').hidden = true;
   $('#legend').innerHTML = WLEGEND;
   try { history.replaceState(null, '', '#world'); } catch (e) { /* file:// */ }
   document.title = 'Shadow Watch — the world, day by day · Christopher Farmer';
-  home(first ? 3.2 : 1.8); await refreshWorld(); setPanel('scenario', true);
+  if (!(HO && applyView(C, viewer, HO.view))) home(first ? 3.2 : 1.8); await refreshWorld(); setPanel('scenario', true);
   setTimeout(() => $('#loading').classList.add('off'), 250);
 }
 function leaveWorld() { if (!S.world) return; Tracks.clear(); S.trk = null; cancelPoly(); clearEnt('area'); clearEnt('areaFill'); $('#wprompt').hidden = true; $('#drawBtn').lastChild.textContent = 'Draw a watch area'; World.clear(); S.world = false; S.heat = false; document.getElementById('app').classList.remove('is-world'); $('#heatNote').hidden = true; $('#legend').innerHTML = LEGEND; setTrailOptions('win', 72); }
@@ -483,7 +491,9 @@ function addVertex(pos) {
 function finishPoly() { if (!S.poly || S.poly.length < 3) return; const p = S.poly; cancelPoly(); setArea(p); }
 function drawArea() {
   clearEnt('area'); clearEnt('areaFill'); if (!S.area) return;
-  ents.area = viewer.entities.add({ polyline: { positions: closed(S.area), width: 2.2, arcType: C.ArcType.RHUMB, material: cc(COL.brass, 0.95) } });
+  // in the Danish straits the satellite sightings cover the whole region; the brass outline marks where the tracks are
+  const ob = S.id === 'straits' && STRAITS.sat ? STRAITS.box : null; const outline = ob ? [[ob[0], ob[1]], [ob[2], ob[1]], [ob[2], ob[3]], [ob[0], ob[3]]] : S.area;
+  ents.area = viewer.entities.add({ polyline: { positions: closed(outline), width: 2.2, arcType: C.ArcType.RHUMB, material: cc(COL.brass, 0.95) } });
 }
 function setArea(poly, fly = true) {
   S.area = poly; S.wAll = false; World.setArea(poly, false); drawArea(); setTrailOptions('area', 72); $('#wprompt').hidden = true;
@@ -842,4 +852,12 @@ if (!seen) $('#about').hidden = false;
 viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(78, 12, 2.2e7) });
 initImagery();
 const want = (location.hash || '').slice(1);
-loadScenario(SCENARIOS[want] ? want : 'world', true).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });
+wireBuildLinks(C, viewer, () => (S.data ? S.t0 + S.now * 60000 : null));
+// from another build: open the world view on the same date and place, with the ships in view loaded
+async function openHanded(HO) {
+  S.handed = HO; await loadScenario('world', true); S.handed = null;
+  const r = viewer.camera.computeViewRectangle(); const h = viewer.camera.positionCartographic.height;
+  if (r && h < 4.5e6) { const d = C.Math.toDegrees; setArea([[d(r.west), d(r.south)], [d(r.east), d(r.south)], [d(r.east), d(r.north)], [d(r.west), d(r.north)]], false); } else loadWholeWorld();
+}
+const HO0 = readHandOff();
+(HO0.at !== null || HO0.view ? openHanded(HO0) : loadScenario(SCENARIOS[want] ? want : 'world', true)).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });

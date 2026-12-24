@@ -35,9 +35,9 @@ export const WINDOWS = {
     note: 'The same box as the February 2022 window, ten months later. It takes in every Black Sea coast, not only Russia\'s.',
   },
   'denmark-2025': {
-    short: 'Russia · Danish straits', when: 'Apr–Jun 2025', u: 'RUS', key: '2025-05', from: '2025-04-01', to: '2025-06-30', open: '2025-05-20T06:00', box: [7.5, 53.6, 15.6, 58.8], tracks: 'denmark-2025',
-    title: 'Tankers in the Danish straits, April to June 2025', where: 'From the German Bight and the mouth of the Eider up the Jutland coast, through the Skagerrak, the Kattegat, the Belts and the Sound, and east past Bornholm · 1 April to 30 June 2025',
-    note: 'Danish coastal stations receive almost every transponder in these waters, so a silence here is unusual. It can still be a ship at berth with its transponder off, a receiver fault or a ship behind land. The sanctions list record is the OpenSanctions snapshot of 2 August 2026; the listing dates are the ones it gives.',
+    short: 'Danish straits', when: 'Apr–Jun 2025', u: 'RUS', key: '2025-05', from: '2025-04-01', to: '2025-06-30', open: '2025-05-20T06:00', box: [1.0, 53.0, 17.0, 59.5], sat: [-4.0, 49.0, 31.0, 66.5], tracks: 'denmark-2025',
+    title: 'Tankers in the Danish straits, April to June 2025', where: 'From the southern North Sea, off England and the Netherlands, to Bornholm: the German Bight and the mouth of the Eider, the coast of Jutland, the Skagerrak, the Kattegat, the Belts, the Sound and the western Baltic · 1 April to 30 June 2025',
+    note: 'Tankers are followed across the whole brass box, as far as the Danish stations reach. Silences are counted only in the inner waters those stations cover closely: the straits, the western Baltic to Bornholm, the Skagerrak and the coast of Jutland to the mouth of the Eider. Out in the open North Sea ships pass in and out of reach of offshore receivers, so a gap there says nothing about the ship. Satellite sightings are drawn for the whole region, from the North Sea to the Gulf of Finland. A silence in the inner waters can still be a ship at berth with its transponder off, a receiver fault or a ship behind land. The sanctions list record is the OpenSanctions snapshot of 2 August 2026; the listing dates are the ones it gives.',
   },
 };
 export const WIN_ORDER = ['russia-2022', 'russia-2022-12', 'denmark-2025', 'iran-2018', 'venezuela-2018'];

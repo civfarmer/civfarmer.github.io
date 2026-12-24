@@ -4,6 +4,7 @@ import {
   loadRecord, countsOn, caseOn, passes, sideUnits, makeLayerProvider, unitAt, shownFor, unitName, eraUnit, centreOf,
   TYPES, TYPE_LABEL, OBJ_LABEL, SUCC_LABEL, FS_LABEL, TRADE_LABEL, MON, MONTHS, Y0, mi, yearOf, monOf, fmtMonth, fmtMon,
 } from './core.mjs';
+import { readHandOff, applyView, wireBuildLinks, handOffNote } from '../shadow-watch/hand-off.mjs';
 
 const C = window.Cesium;
 const $ = (s, r = document) => r.querySelector(s);
@@ -103,7 +104,7 @@ function legend() {
   $('#legend').innerHTML = `<span>${S.mode === 'sender' ? 'Cases a country is part of imposing' : 'Cases in force against a country'}</span>
     <span class="num">1</span><span class="ramp">${r}</span><span class="num">21+</span>
     <span><i class="k" style="background:none;border:1.5px solid #e6c27a"></i>selected</span>
-    <span><i class="k inf"></i>lines: the other side of each case in force</span>`;
+    <span><i class="k inf"></i>lines: the other side of each case in force (point at one for its cases)</span>`;
 }
 
 // ---------- timeline ----------
@@ -168,8 +169,24 @@ document.addEventListener('keydown', (e) => {
 const handler = new C.ScreenSpaceEventHandler(scene.canvas);
 const lonLatAt = (pos) => { const p = viewer.camera.pickEllipsoid(pos, scene.globe.ellipsoid); if (!p) return null; const c = C.Cartographic.fromCartesian(p); return [C.Math.toDegrees(c.longitude), C.Math.toDegrees(c.latitude)]; };
 const tip = $('#tip');
+// the line under the pointer, if any: the cases it stands for
+function arcAt(pos) { if (!arcEnts.length) return null; const hit = scene.pick(pos, 6, 6); return hit && hit.id && hit.id.swArc ? hit.id.swArc : null; }
+function arcTip(a) {
+  const me = unitName(S.R, S.sel, S.m), them = unitName(S.R, a.k, S.m);
+  const head = a.side === 'target' ? `${esc(them)} against ${esc(me)}` : `${esc(me)} against ${esc(them)}`;
+  const on = a.cases.filter((c) => caseOn(c, S.m)), list = (on.length ? on : a.cases).slice().sort((x, y) => y.b - x.b);
+  const line = (c) => `<li><span>${esc(when(c))}</span> ${esc(TYPES.filter((t, i) => (c.ty >> i) & 1).map((t) => TYPE_LABEL[t]).join(', ') || 'Measures not recorded')}${c.ob.length ? ` · <i>${esc(c.ob.map((o) => OBJ_LABEL[o] || o).join('; '))}</i>` : ''}</li>`;
+  return `<b>${head}</b>${nf(on.length)} ${on.length === 1 ? 'case' : 'cases'} in force in ${esc(fmtMonth(S.m))}${a.cases.length > on.length ? `, ${nf(a.cases.length - on.length)} more in the cases shown` : ''}
+    <ul class="arcl">${list.slice(0, 4).map(line).join('')}</ul>${list.length > 4 ? `<span class="more">and ${nf(list.length - 4)} more. Click the line to list them all.</span>` : '<span class="more">Click the line to list them.</span>'}`;
+}
 handler.setInputAction((mv) => {
   if (narrow()) return;
+  const arc = arcAt(mv.endPosition);
+  if (arc) {
+    tip.innerHTML = arcTip(arc); tip.classList.add('wide'); const r = scene.canvas.getBoundingClientRect();
+    tip.style.left = Math.min(mv.endPosition.x + 14, r.width - 340) + 'px'; tip.style.top = Math.min(mv.endPosition.y + 14, r.height - 200) + 'px'; tip.hidden = false; scene.canvas.style.cursor = 'pointer'; return;
+  }
+  tip.classList.remove('wide');
   const ll = lonLatAt(mv.endPosition); const u = ll && unitAt(S.R, ll[0], ll[1], S.m);
   if (!u) { tip.hidden = true; scene.canvas.style.cursor = ''; return; }
   const sh = shownFor(S.R, u, S.m, S.counts); const name = unitName(S.R, sh.unit, S.m);
@@ -179,6 +196,8 @@ handler.setInputAction((mv) => {
   scene.canvas.style.cursor = 'pointer';
 }, C.ScreenSpaceEventType.MOUSE_MOVE);
 handler.setInputAction((ev) => {
+  const arc = arcAt(ev.position);
+  if (arc) { S.pair = { me: S.sel, ...arc }; S.cq = ''; tip.hidden = true; setPanel('cases'); return; }
   const ll = lonLatAt(ev.position); const u = ll && unitAt(S.R, ll[0], ll[1], S.m);
   if (!u) { select(null); return; }
   const sh = shownFor(S.R, u, S.m, S.counts); select(sh.unit);
@@ -213,13 +232,13 @@ function drawArcs() {
       if (!involved(c, S.sel, side)) continue;
       const other = sideUnits(c, side === 'target' ? 'sender' : 'target', S.m);
       if (other.size > 8) continue; // bodies with many members are listed, not drawn
-      for (const k of other) { if (k === S.sel) continue; const key = k + side; seen.set(key, { k, side, n: (seen.get(key)?.n || 0) + 1 }); }
+      for (const k of other) { if (k === S.sel) continue; const key = k + side; const was = seen.get(key); seen.set(key, { k, side, n: (was?.n || 0) + 1, cases: [...(was?.cases || []), c] }); }
     }
   }
-  for (const { k, side, n } of [...seen.values()].sort((x, y) => y.n - x.n).slice(0, 60)) {
+  for (const { k, side, n, cases } of [...seen.values()].sort((x, y) => y.n - x.n).slice(0, 60)) {
     const p = centreOf(S.R, k); if (!p) continue;
     const col = side === 'target' ? COL.dark : COL.brass;
-    arcEnts.push(viewer.entities.add({ polyline: { positions: arcPositions(p, me), width: Math.min(4.5, 1.4 + n * 0.5), arcType: C.ArcType.NONE, material: new C.PolylineGlowMaterialProperty({ glowPower: 0.18, color: cc(col, 0.85) }) } }));
+    arcEnts.push(viewer.entities.add({ swArc: { k, side, cases }, polyline: { positions: arcPositions(p, me), width: Math.min(4.5, 1.4 + n * 0.5), arcType: C.ArcType.NONE, material: new C.PolylineGlowMaterialProperty({ glowPower: 0.18, color: cc(col, 0.85) }) } }));
   }
   render();
 }
@@ -342,9 +361,13 @@ function drawSpark() {
 function pCases() {
   const q = S.cq.trim().toLowerCase();
   const base = S.caseScope === 'all' ? S.R.cases.filter((c) => passes(c, S.F)) : S.cases;
-  const list = base.filter((c) => !q || c.s.toLowerCase().includes(q) || c.t.toLowerCase().includes(q) || String(c.id) === q).sort((a, b) => b.b - a.b);
+  // from a line on the globe: only the cases between the two countries it joins
+  const P = S.pair && S.pair.me === S.sel ? S.pair : null; if (!P) S.pair = null;
+  const pairIds = P ? new Set(P.cases.map((c) => c.id)) : null;
+  const list = base.filter((c) => (!pairIds || pairIds.has(c.id)) && (!q || c.s.toLowerCase().includes(q) || c.t.toLowerCase().includes(q) || String(c.id) === q)).sort((a, b) => b.b - a.b);
   return `<div class="eyebrow">Cases</div><h2>${S.caseScope === 'all' ? 'Every case' : `In force in ${esc(fmtMonth(S.m))}`}</h2>
   <div class="row"><span class="seg"><button data-a="scope" data-v="now" class="${S.caseScope === 'now' ? 'on' : ''}">In force on this date</button><button data-a="scope" data-v="all" class="${S.caseScope === 'all' ? 'on' : ''}">Every case</button></span></div>
+  ${P ? `<p class="sub">Only the cases on the line between <b>${esc(unitName(S.R, P.me, S.m))}</b> and <b>${esc(unitName(S.R, P.k, S.m))}</b>. <button class="link" data-a="unpair">Show all cases</button></p>` : ''}
   <input class="search" id="cq" placeholder="Search a country or sender" value="${esc(S.cq)}" autocomplete="off">
   <p class="sub">${nf(list.length)} ${list.length === 1 ? 'case' : 'cases'}${q ? ' matching' : ''}, newest first. Open one for its measures, purpose and outcome.</p>
   <ul class="clist">${list.slice(0, 200).map(caseItem).join('')}</ul>${list.length > 200 ? '<p class="sub">Showing the first 200. Narrow the search to see the rest.</p>' : ''}`;
@@ -413,6 +436,7 @@ $('#pbody').addEventListener('click', (ev) => {
   if (a === 'pick') { select(el.dataset.k, true); return; }
   if (a === 'fsender') { S.F.sender = el.dataset.k; refilter(); setPanel('filters'); return; }
   if (a === 'open') { const id = +el.dataset.id; S.open = S.open === id ? null : id; renderPanel(); return; }
+  if (a === 'unpair') { S.pair = null; renderPanel(); return; }
   if (a === 'scope') { S.caseScope = el.dataset.v; renderPanel(); return; }
   if (a === 'mode') { setMode(el.dataset.v); return; }
   if (a === 'type') { const t = el.dataset.v; if (S.F.types.has(t) && S.F.types.size > 1) S.F.types.delete(t); else S.F.types.add(t); refilter(); return; }
@@ -446,8 +470,12 @@ $('#aboutClose').addEventListener('click', () => { $('#about').hidden = true; tr
 $('#about').addEventListener('click', (e) => { if (e.target.id === 'about') $('#about').hidden = true; });
 let seen = false; try { seen = sessionStorage.getItem('sm-seen') === '1'; } catch (e) { /* private mode */ }
 if (!seen) $('#about').hidden = false;
-viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(30, 20, 2.1e7) });
+const HO = readHandOff();
+if (!applyView(C, viewer, HO.view)) viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(30, 20, 2.1e7) });
 initImagery();
+// the record is monthly: hand the exact moment back if the month has not changed, or the first of the month otherwise
+const monthOfT = (t) => { const d = new Date(t); return mi(d.getUTCFullYear(), d.getUTCMonth() + 1); };
+wireBuildLinks(C, viewer, () => (S.m === undefined || S.m === null ? null : S.at && monthOfT(S.at) === S.m ? S.at : Date.UTC(yearOf(S.m), monOf(S.m), 1, 12)));
 
 function fromUrl() {
   const p = new URLSearchParams(location.search);
@@ -459,8 +487,12 @@ function fromUrl() {
 loadRecord('./').then((R) => {
   S.R = R; S.last = R.meta.last; S.m = S.last;
   const want = fromUrl();
+  if (HO.at !== null) {
+    const m = monthOfT(HO.at); S.m = Math.max(0, Math.min(S.last, m)); S.at = m === S.m ? HO.at : null;
+    if (m > S.last) handOffNote(`Sanctions Watch's record ends in ${fmtMonth(S.last)}, so it opened there.`);
+  }
   $('#mode').value = S.mode; legend(); series(); setMonth(S.m);
   if (want && R.units[want]) select(want, true);
   $('#loading').classList.add('off');
 }).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });
-Object.assign(window.__sm, { setMonth, select, setMode });
+Object.assign(window.__sm, { setMonth, select, setMode, viewer, arcEnts: () => arcEnts });

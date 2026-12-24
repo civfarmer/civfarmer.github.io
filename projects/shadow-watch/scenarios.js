@@ -3,12 +3,12 @@
 export const ORDER = ['blacksea', 'straits', 'hormuz', 'klang', 'venezuela'];
 // The Danish straits: every tanker's own broadcast positions, April and May 2026, on the world record's satellite sightings
 export const STRAITS = {
-  short: 'Danish straits', when: 'Apr–May 2026', box: [7.5, 53.6, 15.6, 58.8], tracks: 'denmark-2026', open: '2026-04-23T06:00',
-  title: 'Tankers in the Danish straits, April and May 2026', where: 'From the German Bight and the mouth of the Eider up the Jutland coast, through the Skagerrak, the Kattegat, the Belts and the Sound, and east past Bornholm · 1 April to 31 May 2026',
-  note: 'Danish coastal stations receive almost every transponder in these waters, so a silence here is unusual. It can still be a ship at berth with its transponder off, a receiver fault or a ship behind land. The sanctions list record is the OpenSanctions snapshot of 2 August 2026; the listing dates are the ones it gives.',
+  short: 'Danish straits', when: 'Apr–May 2026', box: [1.0, 53.0, 17.0, 59.5], sat: [-4.0, 49.0, 31.0, 66.5], tracks: 'denmark-2026', open: '2026-04-23T06:00',
+  title: 'Tankers in the Danish straits, April and May 2026', where: 'From the southern North Sea, off England and the Netherlands, to Bornholm: the German Bight and the mouth of the Eider, the coast of Jutland, the Skagerrak, the Kattegat, the Belts, the Sound and the western Baltic · 1 April to 31 May 2026',
+  note: 'Tankers are followed across the whole brass box, as far as the Danish stations reach. Silences are counted only in the inner waters those stations cover closely: the straits, the western Baltic to Bornholm, the Skagerrak and the coast of Jutland to the mouth of the Eider. Out in the open North Sea ships pass in and out of reach of offshore receivers, so a gap there says nothing about the ship. Satellite sightings are drawn for the whole region, from the North Sea to the Gulf of Finland. A silence in the inner waters can still be a ship at berth with its transponder off, a receiver fault or a ship behind land. The sanctions list record is the OpenSanctions snapshot of 2 August 2026; the listing dates are the ones it gives.',
 };
 // The edge of each detailed window, drawn as a brass box on the world view.
-export const BOXES = { straits: [7.5, 53.6, 15.6, 58.8], klang: [99.6, 1.0, 104.6, 4.0], hormuz: [54.0, 24.0, 60.0, 27.6], venezuela: [-68.6, 10.0, -62.0, 12.6], blacksea: [33.0, 43.6, 40.2, 47.4] };
+export const BOXES = { straits: [1.0, 53.0, 17.0, 59.5], klang: [99.6, 1.0, 104.6, 4.0], hormuz: [54.0, 24.0, 60.0, 27.6], venezuela: [-68.6, 10.0, -62.0, 12.6], blacksea: [33.0, 43.6, 40.2, 47.4] };
 export const WORLD = {
   short: 'World', when: 'Dec 2025–Jul 2026', title: 'Every sea, December 2025 to July 2026',
   where: 'The whole globe between 80° south and 80° north · 8 December 2025 to 21 July 2026 · loaded for the area you draw',

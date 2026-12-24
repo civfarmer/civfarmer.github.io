@@ -7,6 +7,7 @@ import { makeWorld, tailImage } from './world.mjs';
 import { makeYears, Y0, monthLabel, monShort, pct, SEA_RAMP } from './years.mjs';
 import { makeTracks } from './tracks.mjs';
 import { ARCHIVE, WIN_DATA } from '../shadow-watch/ship-data.mjs';
+import { readHandOff, applyView, wireBuildLinks, handOffNote } from '../shadow-watch/hand-off.mjs';
 import { loadRecord, countsOn, makeLayerProvider, unitAt, shownFor, unitName, mi as sMonth, fmtMonth as sFmtMonth, TYPES as S_TYPES } from '../sanctions-watch/core.mjs';
 
 const C = window.Cesium;
@@ -219,7 +220,7 @@ async function loadYears(first) {
   S.data = { id: 'years', bbox: [-180, -80, 180, 80], window: [idx.days[0].d, idx.days[idx.days.length - 1].d], accessed: idx.accessed, det: [], ves: [], ev: [], pass: [], obs: [], stats: idx.stats };
   S.t0 = Date.parse(idx.days[0].d + 'T00:00:00Z'); S.tMax = idx.days.length * 1440;
   S.sel = null; S.vessel = null; S.watch = null; S.picture = null; S.passSel = null; buildScene();
-  S.world = true; S.area = null; S.wAll = true; World.setArea(null, true);
+  S.world = true; S.area = S.yArea || null; S.wAll = !S.area; World.setArea(S.area, S.wAll); drawArea();
   const G = Years.Y.W.global, n = Years.Y.n;
   bins = { days: n, a: G.tot.map((t, j) => t - G.unm[j]), d: G.unm.slice(), p: new Array(n).fill(0), max: Math.max(...G.tot) };
   setSpeedOptions(1440); setTrailOptions('years', 72);
@@ -227,14 +228,21 @@ async function loadYears(first) {
   $('#legend').innerHTML = YLEGEND(); legendSan();
   // open on the last place visited in this view, or on the week Russia invaded Ukraine
   S.now = S.yNow || Math.round((Date.UTC(2022, 1, 20, 12) - S.t0) / 60000);
+  // arriving from one of the other builds: the same moment, or the nearest one this view holds
+  const HO = S.handed;
+  if (HO && HO.at !== null) {
+    const m = Math.round((HO.at - S.t0) / 60000); S.now = m < 0 ? 720 : m >= S.tMax ? S.tMax - 720 : Math.max(1, m);
+    if (m < 0) handOffNote(`This view starts on ${fmtDay(0)}, so it opened on that day.`);
+    else if (m >= S.tMax) handOffNote(`This view ends on ${fmtDay(S.tMax - 1)}, where the sanctions record ends, so it opened on that day.`);
+  }
   try { history.replaceState(null, '', '#years'); } catch (e) { /* file:// */ }
   document.title = 'Shadow and Sanctions Watch — 2017 to 2025 · Christopher Farmer';
-  home(first ? 3.2 : 1.8); await refreshYears(true); setPanel('scenario', true);
+  if (!(HO && applyView(C, viewer, HO.view))) home(first ? 3.2 : 1.8); await refreshYears(true); setPanel('scenario', true);
   setTimeout(() => $('#loading').classList.add('off'), 250);
 }
 function leaveYears() {
-  if (!S.years) return; S.yNow = S.now; S.years = false; Years.hide(); SAN.override = null; Years.Y.sel = null;
-  document.getElementById('app').classList.remove('in-years'); leaveWorld(); S.speed = +$('#speed').value; updateSanctions(true);
+  if (!S.years) return; S.yNow = S.now; S.yArea = S.wAll ? null : S.area; cancelPoly(); S.years = false; Years.hide(); SAN.override = null; Years.Y.sel = null;
+  document.getElementById('app').classList.remove('in-years'); leaveWorld(); S.area = null; S.wAll = false; S.speed = +$('#speed').value; updateSanctions(true);
 }
 async function refreshYears(full) {
   const j = yMonth(), k = S.now; SAN.override = null;
@@ -290,6 +298,8 @@ function pYears() {
   if (k) h += yCountry(k);
   else h += `<div class="alert low"><h4>Select a country</h4>Click a country on the globe, or start with one of these.</div>
   <div class="row">${['IRN', 'VEN', 'RUS', 'PRK', 'SYR'].map((c) => `<button class="btn" data-a="ycountry" data-k="${c}">${esc(yCountryName(c))}</button>`).join('')}</div>`;
+  h += S.wAll ? `<div class="alert low"><h4>Ships: the whole world</h4>Every sighting on Earth is drawn for each day, which can make stepping through the days slow on some computers. Draw an area to load only the ships inside it: it is much quicker, and the countries keep their sanctions shading everywhere.<div class="row" style="margin-top:8px"><button class="btn" data-a="wdraw">Draw an area</button></div></div>`
+    : `<div class="alert low"><h4>Ships: only inside your area</h4>The globe loads the ships inside the brass outline, so stepping through the days stays quick. The countries keep their sanctions shading everywhere.<div class="row" style="margin-top:8px"><button class="btn" data-a="wall">Show the whole world again</button><button class="btn" data-a="wdraw">Draw a new area</button></div></div>`;
   h += `<p class="sub">Under Layers, <b>The sea by month</b> shades the sea by the share not broadcasting each month, to see the long run at a glance.</p>
   <h3>Hour by hour, around a change</h3><p class="sub">Each window covers a few months either side of a month when sanctions changed and adds the ships broadcasting hour by hour. The Danish straits window follows every tanker by its own positions.</p>
   <ul class="vlist">${WIN_ORDER.map((id) => `<li data-a="scen" data-id="${id}"><b>${esc(WINDOWS[id].short)}</b><small>${esc(WINDOWS[id].when)}</small></li>`).join('')}<li data-a="scen" data-id="world"><b>December 2025</b><small>every sea, where the two records meet</small></li></ul>
@@ -356,12 +366,12 @@ function pTracks() {
     <p class="sub">IMO ${esc(v.i || 'not given')} · MMSI ${esc(v.m)}${v.L ? ` · ${nf(v.L)} m` : ''} · ${nf(Math.round(Object.values(v.h || {}).reduce((a, b) => a + b, 0) / 60))} hours with a position in the box</p>
     <p id="trklive">${trkLive(S.trk)}</p>
     ${L.length ? `<p class="sub">On a sanctions list in the OpenSanctions record of 2 August 2026:</p><ul class="clist">${L.map((x) => `<li><span class="when">${esc(x[1])}</span><b>${esc(x[0])}</b><small>${esc(x[2])}</small></li>`).join('')}</ul>` : '<p class="sub">Not matched to a sanctions list in the OpenSanctions record of 2 August 2026.</p>'}
-    <h4>Silences inside the box</h4>${gs.length ? `<ul class="clist">${gs.map((g) => `<li data-a="trkgo" data-t="${g[1]}"><span class="when">${esc(fmtDT(g[1]).replace(' UTC', ''))}</span><b>silent for ${hrs(g[4] - g[1])}</b><small>from ${g[3].toFixed(2)}°, ${g[2].toFixed(2)}° to ${g[6].toFixed(2)}°, ${g[5].toFixed(2)}°</small></li>`).join('')}</ul>` : '<p class="sub">None: whenever it was under way well inside the box, a position came in at least every two hours.</p>'}</div>`;
+    <h4>Silences in the inner waters</h4>${gs.length ? `<ul class="clist">${gs.map((g) => `<li data-a="trkgo" data-t="${g[1]}"><span class="when">${esc(fmtDT(g[1]).replace(' UTC', ''))}</span><b>silent for ${hrs(g[4] - g[1])}</b><small>from ${g[3].toFixed(2)}°, ${g[2].toFixed(2)}° to ${g[6].toFixed(2)}°, ${g[5].toFixed(2)}°</small></li>`).join('')}</ul>` : '<p class="sub">None: whenever it was under way well inside the box, a position came in at least every two hours.</p>'}</div>`;
   }
-  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was well inside the box, in waters where the Danish stations hear ships under way almost every minute, and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
-  <div class="facts"><div class="fact"><b>${nf(V.length)}</b><span>tankers in the box, ${esc(I.first)} to ${esc(lastDay)}</span></div><div class="fact"><b>${nf(nl)}</b><span>of them on a sanctions list by 2 August 2026</span></div><div class="fact d"><b>${nf(I.gaps.length)}</b><span>silences of two hours or more while under way inside the box</span></div><div class="fact"><b>${nf(I.gaps.filter((g) => V[g[0]].s).length)}</b><span>of them by listed tankers</span></div></div>`;
+  h += `<p>Every tanker in the box, from its own transponder broadcasts as received by Danish coastal stations, one position every three minutes. Press play to watch them move. <b>Brass</b> tankers are on a sanctions list; the line behind each is its last hour. A <b>red ring</b> marks where a tanker went silent: no position for two hours or more while it was in the inner waters the Danish stations cover closely (see the note further down), and at least 2 km further on by the time it was heard again, so it was under way, not tied up. Select a tanker for its record.</p>
+  <div class="facts"><div class="fact"><b>${nf(V.length)}</b><span>tankers in the box, ${esc(I.first)} to ${esc(lastDay)}</span></div><div class="fact"><b>${nf(nl)}</b><span>of them on a sanctions list by 2 August 2026</span></div><div class="fact d"><b>${nf(I.gaps.length)}</b><span>silences of two hours or more while under way in the inner waters</span></div><div class="fact"><b>${nf(I.gaps.filter((g) => V[g[0]].s).length)}</b><span>of them by listed tankers</span></div></div>`;
   const lg = I.gaps.map((g, i) => ({ g, i })).filter((x) => V[x.g[0]].s).sort((a, b) => (b.g[4] - b.g[1]) - (a.g[4] - a.g[1])).slice(0, 8).sort((a, b) => a.g[1] - b.g[1]);
-  if (lg.length) h += `<h3>Listed tankers going silent</h3><p class="sub">The longest silences by tankers on a sanctions list, while well inside the box. Select one to go to the hour before it fell silent.</p>
+  if (lg.length) h += `<h3>Listed tankers going silent</h3><p class="sub">The longest silences by tankers on a sanctions list, in the inner waters. Select one to go to the hour before it fell silent.</p>
   <ul class="clist">${lg.map(({ g }) => `<li data-a="trkgap" data-v="${g[0]}" data-t="${Math.max(1, g[1] - 60)}"><span class="when">${esc(fmtDT(g[1]).replace(' UTC', ''))}</span><b>${esc(V[g[0]].n || V[g[0]].m)}</b><small>silent for ${hrs(g[4] - g[1])}</small></li>`).join('')}</ul>`;
   // tankers listed while this window runs, grouped by the date and the authority that listed them
   const groups = {};
@@ -547,7 +557,7 @@ async function loadWorld(first, win) {
   World.setSource(ARCHIVE, win ? WINDOWS[win].from : '2025-12-08', win ? WINDOWS[win].to : '2025-12-31');
   World.setHourly(win && !WINDOWS[win].tracks ? `${WIN_DATA}hourly/${win}/` : null); setSpeedOptions(win ? (WINDOWS[win].tracks ? 15 : 60) : 360);
   if (win && WINDOWS[win].tracks) { try { await Tracks.load(`${WIN_DATA}tracks/${WINDOWS[win].tracks}/`); } catch (e) { console.warn('[sw] tracks', e); } } else Tracks.clear();
-  if (win) { const b = WINDOWS[win].box; S.area = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; S.wAll = false; }
+  if (win) { const b = WINDOWS[win].sat || WINDOWS[win].box; S.area = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; S.wAll = false; }
   else if (was) { S.area = null; S.wAll = false; }
   document.getElementById('app').classList.toggle('is-window', !!win);
   if (!SAN.R) await updateSanctions(true);
@@ -615,8 +625,8 @@ $('#homeBtn').addEventListener('click', () => home());
 // ---------- picking ----------
 const handler = new C.ScreenSpaceEventHandler(scene.canvas);
 handler.setInputAction((m) => {
-  if (S.years) { pickCountry(m.position); return; }
   if (S.poly) { addVertex(m.position); return; }
+  if (S.years) { pickCountry(m.position); return; }
   if (S.drawing) return;
   const hit = scene.pick(m.position);
   if (hit && hit.id && hit.id.k) { select(hit.id); } else if (S.sel) { S.sel = null; clearEnt('sel'); renderPanel(); render(); }
@@ -703,15 +713,17 @@ function addVertex(pos) {
 function finishPoly() { if (!S.poly || S.poly.length < 3) return; const p = S.poly; cancelPoly(); setArea(p); }
 function drawArea() {
   clearEnt('area'); clearEnt('areaFill'); if (!S.area) return;
-  ents.area = viewer.entities.add({ polyline: { positions: closed(S.area), width: 2.2, arcType: C.ArcType.RHUMB, material: cc(COL.brass, 0.95) } });
+  // where a window's satellite sightings cover a wider region, the brass outline marks the window's own box
+  const W0 = S.win && WINDOWS[S.win]; const ob = W0 && W0.sat ? W0.box : null; const outline = ob ? [[ob[0], ob[1]], [ob[2], ob[1]], [ob[2], ob[3]], [ob[0], ob[3]]] : S.area;
+  ents.area = viewer.entities.add({ polyline: { positions: closed(outline), width: 2.2, arcType: C.ArcType.RHUMB, material: cc(COL.brass, 0.95) } });
 }
 function setArea(poly, fly = true) {
-  S.area = poly; S.wAll = false; World.setArea(poly, false); drawArea(); setTrailOptions('area', 72); $('#wprompt').hidden = true;
+  S.area = poly; S.wAll = false; World.setArea(poly, false); drawArea(); if (S.years) setTrailOptions('years', S.trail || 72); else setTrailOptions('area', 72); $('#wprompt').hidden = true;
   if (fly && poly) { const xs = poly.map((q) => q[0]), ys = poly.map((q) => q[1]); const px = (Math.max(...xs) - Math.min(...xs)) * 0.25 + 0.05, py = (Math.max(...ys) - Math.min(...ys)) * 0.25 + 0.05; viewer.camera.flyTo({ destination: C.Rectangle.fromDegrees(Math.min(...xs) - px, Math.min(...ys) - py, Math.max(...xs) + px, Math.max(...ys) + py), duration: 1.3, complete: render }); }
   S.sel = null; clearEnt('sel'); refresh(); if (S.panel === 'scenario' || S.panel === 'selected') { S.panel = 'scenario'; renderPanel(); }
 }
-function clearArea() { stop(); S.area = null; S.wAll = false; World.setArea(null, false); drawArea(); S.sel = null; clearEnt('sel'); refresh(); renderPanel(); }
-function loadWholeWorld() { stop(); S.area = null; S.wAll = true; World.setArea(null, true); drawArea(); setTrailOptions('world', 24); $('#wprompt').hidden = true; refresh(); renderPanel(); }
+function clearArea() { if (S.years) { loadWholeWorld(); return; } stop(); S.area = null; S.wAll = false; World.setArea(null, false); drawArea(); S.sel = null; clearEnt('sel'); refresh(); renderPanel(); }
+function loadWholeWorld() { stop(); S.area = null; S.wAll = true; World.setArea(null, true); drawArea(); if (S.years) setTrailOptions('years', S.trail || 72); else setTrailOptions('world', 24); $('#wprompt').hidden = true; refresh(); renderPanel(); }
 $('#polyDone').addEventListener('click', finishPoly);
 $('#polyUndo').addEventListener('click', () => { if (S.poly && S.poly.length) { S.poly.pop(); drawDraft(); polyHint(); } });
 $('#polyCancel').addEventListener('click', cancelPoly);
@@ -1054,7 +1066,7 @@ $('#pbody').addEventListener('click', (ev) => {
 $('#pbody').addEventListener('input', (ev) => { if (ev.target.id === 'vq') { S.vq = ev.target.value; renderPanel(); } });
 $('#pbody').addEventListener('change', (ev) => { const k = ev.target.dataset.l; if (!k) return; S.layers[k] = ev.target.checked; if (k === 'sanctions') { updateSanctions(true); return; } if (k === 'sea' || k === 'hourly') { if (S.years) { $('#legend').innerHTML = YLEGEND(); legendSan(); } refresh(); return; } if (S.watch) analyse(); refresh(); });
 
-Object.assign(window.__sw, { setWatch, select, setPanel, loadScenario, showVessel, setNow, SAN, updateSanctions, Years, selectCountry, Tracks, selectTanker });
+Object.assign(window.__sw, { setArea, loadWholeWorld, setWatch, select, setPanel, loadScenario, showVessel, setNow, SAN, updateSanctions, Years, selectCountry, Tracks, selectTanker });
 
 // ---------- start ----------
 const sc = $('#scen');
@@ -1067,4 +1079,6 @@ if (!seen) $('#about').hidden = false;
 viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(78, 12, 2.2e7) });
 initImagery();
 const want = (location.hash || '').slice(1);
-loadScenario(want === 'world' || WINDOWS[want] ? want : 'years', true).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });
+wireBuildLinks(C, viewer, () => (S.data ? S.t0 + S.now * 60000 : null));
+const HO0 = readHandOff(); if (HO0.at !== null || HO0.view) S.handed = HO0;
+loadScenario(!S.handed && (want === 'world' || WINDOWS[want]) ? want : 'years', true).then(() => { S.handed = null; }).catch((e) => { console.error(e); $('#loading').innerHTML = '<div class="ld"><span>The record could not be loaded. Reload the page to try again.</span></div>'; });
