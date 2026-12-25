@@ -11,7 +11,7 @@
 
   function boot(){
     var cv=D.createElement('canvas'); cv.className='cf-snow'; cv.setAttribute('aria-hidden','true');
-    cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none';
+    cv.style.cssText='position:fixed;left:0;top:0;width:100%;z-index:-1;pointer-events:none';
     D.body.appendChild(cv);
     /* the name frosts over as the lake freezes: a layer of rime grows down from the top of each letter.
        Each element keeps its own colour underneath, so the name stays as readable as before. */
@@ -29,22 +29,24 @@
     frostNames(); setTimeout(frostNames,1500); addEventListener('resize',function(){ setTimeout(frostNames,60); });
     var lastF=-1; function setFrost(v){ root.setAttribute('data-frost',v.toFixed(3)); if(Math.abs(v-lastF)>0.008||v===0||v===1){ lastF=v; root.style.setProperty('--cf-frost',v.toFixed(3)); } }
     var x=cv.getContext('2d'); if(!x) return;
-    var dpr=Math.min(2,window.devicePixelRatio||1), W=0, H=0, COL=3, bank=[], flakes=[], frost=0, t0=performance.now(), lastT=t0;
+    var restored=null, dpr=Math.min(2,window.devicePixelRatio||1), W=0, H=0, COL=3, bank=[], flakes=[], frost=0, t0=performance.now(), lastT=t0;
     /* where the page has the lake scene the bank stays low, so the frozen lake and the steamer stay in view */
     var lake=!!D.querySelector('.bf-sky');
     function maxBank(){ return lake?(W<700?9:13):(W<700?22:32); }
-    function size(){ var oldW=W, old=bank; W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    function size(){ var oldW=W, old=bank; W=innerWidth; H=(window.visualViewport&&visualViewport.height)||innerHeight; cv.style.height=H+'px'; cv.width=W*dpr; cv.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
       var n=Math.ceil(W/COL)+2; bank=new Array(n); for(var i=0;i<n;i++) bank[i]=old.length?old[Math.min(old.length-1,Math.floor(i*old.length/n))]:5+Math.sin(i*0.21)*1.5;
-      var want=Math.min(150,Math.round(W*H/9000)); while(flakes.length<want) flakes.push(flake(true)); flakes.length=want; }
+      var want=Math.min(CAP,Math.round(W*H/AREA)); while(flakes.length<want) flakes.push(flake(true)); flakes.length=want; }
+    /* more and faster snow on the home page and the card than on Briefings */
+    var P=location.pathname, KIND=/\/briefings\//.test(P)?'b':(/^\/CV\//i.test(P)?'c':'h'), AREA={b:9000,c:5200,h:3800}[KIND], CAP={b:150,c:240,h:330}[KIND], SPD={b:1,c:1.45,h:1.85}[KIND];
     var TINTS=['#ffffff','#ffffff','#ffffff','#e4f2ff','#d3e9fd','#c6e2fb'], glints=[];
-    function flake(any){ var g=Math.random()<(fast?0.06:0.014); return {x:Math.random()*W, y:any?Math.random()*H:-6, r:g?4.2+Math.random()*1.6:0.9+Math.random()*2.1, v:(g?0.13:0.16)+Math.random()*0.3, ph:Math.random()*6.3, sw:0.25+Math.random()*0.45, c:TINTS[(Math.random()*TINTS.length)|0], g:g, rot:Math.random()*6.3}; }
+    function flake(any){ var g=Math.random()<(fast?0.06:0.014); return {x:Math.random()*W, y:any?Math.random()*H:-6, r:g?4.2+Math.random()*1.6:0.9+Math.random()*2.1, v:((g?0.13:0.16)+Math.random()*0.3)*SPD, ph:Math.random()*6.3, sw:0.25+Math.random()*0.45, c:TINTS[(Math.random()*TINTS.length)|0], g:g, rot:Math.random()*6.3}; }
     /* now and then a gold six-armed crystal, in the site's own gold, which glints for a while where it lands */
     function crystal(f,t){ x.save(); x.translate(f.x,f.y); x.rotate(f.rot+t*0.25); x.strokeStyle='#d4b24c'; x.lineWidth=1.1; x.globalAlpha=0.95; x.beginPath(); for(var a=0;a<6;a++){ var c=Math.cos(a*1.0472), s2=Math.sin(a*1.0472), r=f.r; x.moveTo(0,0); x.lineTo(c*r,s2*r); x.moveTo(c*r*0.55,s2*r*0.55); x.lineTo(c*r*0.55+Math.cos(a*1.0472+0.7)*r*0.35,s2*r*0.55+Math.sin(a*1.0472+0.7)*r*0.35); x.moveTo(c*r*0.55,s2*r*0.55); x.lineTo(c*r*0.55+Math.cos(a*1.0472-0.7)*r*0.35,s2*r*0.55+Math.sin(a*1.0472-0.7)*r*0.35); } x.stroke(); x.restore(); }
     function add(xp,r){ var c=Math.round(xp/COL), mb=maxBank(), amt=r*2.4*(fast?3:1);
       for(var k=-3;k<=3;k++){ var j=c+k; if(j<0||j>=bank.length) continue; var g=amt*Math.exp(-(k*k)/4.5); bank[j]=Math.min(mb,bank[j]+g); } }
     function smooth(){ var p=bank[0]; for(var i=1;i<bank.length-1;i++){ var cur=bank[i], a=(p+bank[i+1])/2; bank[i]=cur*0.92+a*0.08; p=cur; } }
-    function wipe(px,py){ if(py<H-maxBank()-40) return; var c=Math.round(px/COL), R=Math.round(30/COL);
-      for(var k=-R;k<=R;k++){ var j=c+k; if(j<0||j>=bank.length) continue; var f=1-Math.abs(k)/(R+1); bank[j]=Math.max(0,bank[j]-maxBank()*0.6*f); } }
+    function wipe(px,py){ var c=Math.round(px/COL); if(c<0||c>=bank.length||py<H-bank[c]-22) return; var R=Math.round(26/COL);
+      for(var k=-R;k<=R;k++){ var j=c+k; if(j<0||j>=bank.length) continue; var f=1-Math.abs(k)/(R+1); bank[j]=Math.max(0,bank[j]-maxBank()*0.14*f); } }
     function frame(ts){ requestAnimationFrame(frame); if(D.hidden) return;
       var dt=Math.min(3,(ts-lastT)/16.7); lastT=ts; x.clearRect(0,0,W,H);
       if(off){ if(frost>0){ frost=Math.max(0,frost-0.004*dt); setFrost(frost); } return; }
@@ -67,9 +69,15 @@
       x.strokeStyle=LT?'rgba(140,170,205,.38)':'rgba(160,200,240,.65)'; x.lineWidth=LT?1.1:1.4; x.beginPath(); for(var q=0;q<bank.length;q++){ var yy=H-bank[q]+0.8; if(q) x.lineTo(q*COL,yy); else x.moveTo(0,yy); } x.stroke();
       glints=glints.filter(function(g){ return ts-g.t<25000; });
       glints.forEach(function(g,k){ var c=Math.max(0,Math.min(bank.length-1,Math.round(g.x/COL))); if(bank[c]<3) return; var gy=H-bank[c]+2, tw=0.5+0.5*Math.sin(ts/260+k*1.7), sz=2+tw*2.5; x.globalAlpha=(1-(ts-g.t)/25000)*(0.45+0.55*tw); x.strokeStyle='#d4b24c'; x.lineWidth=1.2; x.beginPath(); x.moveTo(g.x-sz,gy); x.lineTo(g.x+sz,gy); x.moveTo(g.x,gy-sz); x.lineTo(g.x,gy+sz); x.stroke(); }); x.globalAlpha=1; }
+    var SKEY='cf-snow-state';
+    try{ var sv=JSON.parse(sessionStorage.getItem(SKEY)||'null'); if(sv&&sv.b&&sv.b.length){ restored=sv; } }catch(e){}
+    function save(){ try{ var mb=maxBank(); sessionStorage.setItem(SKEY,JSON.stringify({b:bank.map(function(v){ return Math.round(v/mb*100)/100; }),f:Math.round(frost*1000)/1000})); }catch(e){} }
+    addEventListener('pagehide',save); D.addEventListener('visibilitychange',function(){ if(D.hidden) save(); });
     function pt(e){ var p=e.touches?e.touches[0]:e; if(p) wipe(p.clientX,p.clientY); }
     addEventListener('mousemove',pt,{passive:true}); addEventListener('touchmove',pt,{passive:true}); addEventListener('touchstart',pt,{passive:true});
-    addEventListener('resize',size); size(); requestAnimationFrame(frame);
+    addEventListener('resize',size); if(window.visualViewport) visualViewport.addEventListener('resize',size); size();
+    if(restored){ var mb=maxBank(), rb=restored.b; for(var i=0;i<bank.length;i++) bank[i]=Math.max(bank[i],(rb[Math.min(rb.length-1,Math.floor(i*rb.length/bank.length))]||0)*mb); frost=Math.min(1,restored.f||0); setFrost(frost); }
+    requestAnimationFrame(frame);
   }
   function go(){ setTimeout(boot,60); }
   if(D.readyState==='complete') go(); else addEventListener('load',go);

@@ -131,6 +131,8 @@
     /* aircraft crossing the upper sky, where the page is otherwise empty; none when motion is reduced */
     if(live&&!still){ var air=el('div','bf-air'); air.setAttribute('aria-hidden','true');
       air.innerHTML='<div class="bf-plane a"><span class="trail"></span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 13.2 40 11c3-.2 12-.3 17 .6 3 .5 5 1.300 5 2.100s-2 1.500-5 1.900c-5 .7-14 .5-17 .3L26 15l-9 7h-4l5-7.400-9-.6-3 3H3l1.500-4L3 9h3l3 3 9-.5L13 4h4l10 7.200"/></svg></div><div class="bf-plane b"><span class="trail"></span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 13.2 40 11c3-.2 12-.3 17 .6 3 .5 5 1.300 5 2.100s-2 1.500-5 1.900c-5 .7-14 .5-17 .3L26 15l-9 7h-4l5-7.400-9-.6-3 3H3l1.500-4L3 9h3l3 3 9-.5L13 4h4l10 7.200"/></svg></div><div class="bf-plane c"><span class="trail"></span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 13.2 40 11c3-.2 12-.3 17 .6 3 .5 5 1.300 5 2.100s-2 1.500-5 1.900c-5 .7-14 .5-17 .3L26 15l-9 7h-4l5-7.400-9-.6-3 3H3l1.500-4L3 9h3l3 3 9-.5L13 4h4l10 7.200"/></svg></div><div class="bf-plane d"><span class="trail"></span><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 13.2 40 11c3-.2 12-.3 17 .6 3 .5 5 1.300 5 2.100s-2 1.500-5 1.900c-5 .7-14 .5-17 .3L26 15l-9 7h-4l5-7.400-9-.6-3 3H3l1.500-4L3 9h3l3 3 9-.5L13 4h4l10 7.200"/></svg></div>';
+      /* in December and January the first aircraft is Father Christmas in his sleigh, with a trail of gold */
+      var mo=new Date().getMonth(); if(mo===11||mo===0||/[?&]snow=(1|fast)\b/.test(location.search)){ var pa=air.querySelector('.bf-plane.a'); if(pa){ pa.classList.add('sleigh'); var ps=pa.querySelector('svg'); if(ps) ps.outerHTML='<svg class="sl" viewBox="0 0 124 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M44 15 C60 13 70 13 78 14M44 17 C62 16 82 15 101 14"/><path d="M78 17l-3 8M83 17l1 8M88 17l-2 8M92 16l3 8M100 16l-3 8M105 16l1 8M110 16l-2 8M114 15l3 8"/><path d="M93 8l-2-5M93 8l3-4M94 5l2-2M91 5l-2-1M115 7l-2-5M115 7l3-4M116 4l2-2M113 4l-2-1"/><path d="M6 27 H48 c4 0 6-2 6-5"/></g><g fill="currentColor"><ellipse cx="86" cy="14" rx="8" ry="3.6"/><path d="M92 12.5 l3-4 3 .5-1 2.6-3 2.4z"/><ellipse cx="108" cy="13" rx="8" ry="3.6"/><path d="M114 11.5 l3-4 3 .5-1 2.6-3 2.4z"/><path d="M12 24 L10 15 h30 l6 -3 v4 l-4 8z"/><circle cx="26" cy="9" r="3.2"/><path d="M22 14 h9 l-1 3 h-7z"/></g><path d="M23.5 7 L30 6.6 L33.5 2.8z" fill="#c0392b"/><circle cx="34" cy="2.6" r="1.1" fill="#fff"/><circle cx="120.5" cy="8.8" r="1.1" fill="#d9534f"/></svg>'; } }
       D.body.appendChild(air); }
     var ctx=cvs.getContext('2d'); if(!ctx) return; var w=0,h=0,T=null,anim=live&&!still;
     function tok(){ var cs=getComputedStyle(root), v=function(n,f){ return cs.getPropertyValue(n).trim()||f; };
@@ -172,6 +174,10 @@
       if(FR>0){ ctx.globalAlpha=FR*(L?0.75:0.6); ctx.fillStyle=L?'#eef4fa':'#dfe8f2'; ctx.fillRect(0,base,w,30); ctx.globalAlpha=FR*(L?0.45:0.5); ctx.strokeStyle=L?'#b9c3cc':'#ffffff'; ctx.lineWidth=0.8; for(var c=0;c<9;c++){ var cx0=((c*0.137+0.05)%1)*w, cy0=base+6+(c%4)*5; ctx.beginPath(); ctx.moveTo(cx0,cy0); ctx.lineTo(cx0+18+(c%3)*9,cy0+((c%2)?4:-3)); ctx.lineTo(cx0+30+(c%5)*7,cy0+((c%2)?1:2)); ctx.stroke(); } }
       ctx.globalAlpha=(L?0.5:0.35)*(1-FR); ctx.strokeStyle=L?'#ffffff':T.acc; ctx.lineWidth=1;
       for(var k=0;k<16;k++){ var lx=((k/16+t*0.006*(k%3+1))%1)*w, ly=base+5+(k%5)*5; ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(lx+14+(k%4)*5,ly); ctx.stroke(); }
+      /* the Jet d'Eau, leaning with the wind */
+      jet.forEach(function(p){ var ic=p.ice<FR*0.8; ctx.fillStyle=ic?(L?'#ffffff':'#eaf5ff'):(p.b?T.acc:(L?'#ffffff':T.acc)); ctx.globalAlpha=Math.max(0,1-p.a/p.l)*(ic?1:(p.b?(L?0.5:0.45):(L?0.95:0.8))); ctx.beginPath(); ctx.arc(p.x,p.y,p.s*(ic?1.5:1),0,6.3); ctx.fill(); if(ic&&p.ice<FR*0.12){ ctx.strokeStyle=L?'#c8a24a':'#ffffff'; ctx.lineWidth=0.9; var z=p.s*2.6; ctx.beginPath(); ctx.moveTo(p.x-z,p.y); ctx.lineTo(p.x+z,p.y); ctx.moveTo(p.x,p.y-z); ctx.lineTo(p.x,p.y+z); ctx.stroke(); } });
+      /* frozen spray gathers as a small mound of ice where the jet meets the lake */
+      if(FR>0.3){ var jx=w*0.744; ctx.globalAlpha=Math.min(1,(FR-0.3)*1.6); ctx.fillStyle=L?'#ffffff':'#eaf5ff'; ctx.beginPath(); ctx.moveTo(jx-22,base+4); ctx.quadraticCurveTo(jx,base-12*FR,jx+26,base+4); ctx.closePath(); ctx.fill(); }
       /* sailing boats */
       ctx.globalAlpha=L?0.9:0.6;
       [[.5,1],[.9,.8]].forEach(function(s,k){ var x=s[0]*w+Math.sin(t*0.2+k)*6*(1-FR), y=base+7+Math.sin(t*1.1+k*2)*1.2*(1-FR), z=s[1]; ctx.fillStyle=L?'#ffffff':'#dfe6f0'; ctx.beginPath(); ctx.moveTo(x,y-20*z); ctx.lineTo(x,y-2); ctx.lineTo(x+11*z,y-2); ctx.closePath(); ctx.fill();
@@ -179,9 +185,11 @@
       /* paddle steamer, crossing right to left */
       var px=(1.12-((t/95)%1.3))*w, py=base+13, SA=1;
       /* winter: the steamer breaks a channel through the ice; open water behind it closes up again */
-      if(FR>0.05){ var cl=Math.min(w*0.45,320), cg=ctx.createLinearGradient(px+70,0,px+70+cl,0); cg.addColorStop(0,'rgba(0,0,0,1)'); cg.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.save(); ctx.globalAlpha=Math.min(1,FR*1.4)*0.85; ctx.globalCompositeOperation='destination-out'; ctx.fillStyle=cg; ctx.fillRect(px+62,py-6,cl+8,9); ctx.restore();
-        ctx.globalAlpha=Math.min(1,FR*1.4)*0.28; ctx.fillStyle=T.acc; ctx.fillRect(px+62,py-6,cl*0.7,9);
+      if(FR>0.05){ var cl=Math.min(w*0.45,320), cg=ctx.createLinearGradient(px+62,0,px+70+cl,0); cg.addColorStop(0,'rgba(0,0,0,1)'); cg.addColorStop(1,'rgba(0,0,0,0)');
+        /* the ice is taken away along the channel and the lake's own water colour put back, both on the same fade, so open water blends into the ice */
+        var ca=Math.min(1,FR*1.4); ctx.save(); ctx.globalAlpha=ca; ctx.globalCompositeOperation='destination-out'; ctx.fillStyle=cg; ctx.fillRect(px+62,py-6,cl+8,9); ctx.restore();
+        ctx.fillStyle=T.acc; var hx=String(ctx.fillStyle), hm=hx.charAt(0)==='#'?[parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)]:(hx.match(/\d+(\.\d+)?/g)||[67,179,166]).map(Number), rr=hm[0]|0, gg2=hm[1]|0, bb=hm[2]|0, wg=ctx.createLinearGradient(px+62,0,px+70+cl,0);
+        wg.addColorStop(0,'rgba('+rr+','+gg2+','+bb+',0.22)'); wg.addColorStop(1,'rgba('+rr+','+gg2+','+bb+',0)'); ctx.globalAlpha=ca; ctx.fillStyle=wg; ctx.fillRect(px+62,py-6,cl+8,9);
         ctx.fillStyle=L?'#ffffff':'#e8f3ff'; for(var ic=0;ic<22;ic++){ var u=ic/22, ix=px+74+u*cl+((ic*37)%11)-5, iy=py-6+((ic%2)?8:-1)+Math.sin(t*1.6+ic)*0.6; ctx.globalAlpha=Math.min(1,FR*1.4)*(1-u)*(L?0.95:0.8); ctx.beginPath(); ctx.moveTo(ix,iy); ctx.lineTo(ix+3+(ic%3),iy-1); ctx.lineTo(ix+5+(ic%4),iy+1.5); ctx.lineTo(ix+1,iy+2); ctx.closePath(); ctx.fill(); }
         for(var sp=0;sp<7;sp++){ var sx2=px-1+((t*40+sp*13)%9), sy2=py-3-((t*30+sp*7)%8); ctx.globalAlpha=Math.min(1,FR*1.4)*0.8*(1-((t*30+sp*7)%8)/8); ctx.beginPath(); ctx.arc(sx2,sy2,1.1,0,6.3); ctx.fill(); } }
       ctx.globalAlpha=(L?0.95:0.7)*SA;
@@ -193,10 +201,6 @@
       ctx.fillStyle=L?'#ffffff':T.ink; puffs=puffs.filter(function(p){ return p.a<1; });
       puffs.forEach(function(p){ if(anim){ p.a+=0.006; p.y-=0.22; p.x+=0.28; } ctx.globalAlpha=(1-p.a)*(L?0.7:0.3)*SA; ctx.beginPath(); ctx.arc(p.x,p.y,3+p.a*9,0,6.3); ctx.fill(); });
       ctx.globalAlpha=(L?0.6:0.4)*SA; ctx.strokeStyle=L?'#ffffff':T.acc; ctx.beginPath(); ctx.moveTo(px+80,py+1); ctx.lineTo(px+128,py+3); ctx.stroke();
-      /* the Jet d'Eau, leaning with the wind */
-      jet.forEach(function(p){ var ic=p.ice<FR*0.8; ctx.fillStyle=ic?(L?'#ffffff':'#eaf5ff'):(p.b?T.acc:(L?'#ffffff':T.acc)); ctx.globalAlpha=Math.max(0,1-p.a/p.l)*(ic?1:(p.b?(L?0.5:0.45):(L?0.95:0.8))); ctx.beginPath(); ctx.arc(p.x,p.y,p.s*(ic?1.5:1),0,6.3); ctx.fill(); if(ic&&p.ice<FR*0.12){ ctx.strokeStyle=L?'#c8a24a':'#ffffff'; ctx.lineWidth=0.9; var z=p.s*2.6; ctx.beginPath(); ctx.moveTo(p.x-z,p.y); ctx.lineTo(p.x+z,p.y); ctx.moveTo(p.x,p.y-z); ctx.lineTo(p.x,p.y+z); ctx.stroke(); } });
-      /* frozen spray gathers as a small mound of ice where the jet meets the lake */
-      if(FR>0.3){ var jx=w*0.744; ctx.globalAlpha=Math.min(1,(FR-0.3)*1.6); ctx.fillStyle=L?'#ffffff':'#eaf5ff'; ctx.beginPath(); ctx.moveTo(jx-22,base+4); ctx.quadraticCurveTo(jx,base-12*FR,jx+26,base+4); ctx.closePath(); ctx.fill(); }
       ctx.globalAlpha=1; }
     function loop(ts){ if(!D.hidden){ step(); draw(ts); } requestAnimationFrame(loop); }
     window.addEventListener('resize',size); try{ new MutationObserver(function(){ T=null; if(!anim) draw(performance.now()); }).observe(root,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
