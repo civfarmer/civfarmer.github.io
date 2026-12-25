@@ -230,3 +230,5 @@ html[data-theme="light"] .bf-plane.d{opacity:.26}
 .bf-plane.sleigh .trail{height:3px;width:min(30vw,360px);margin-right:0;background:radial-gradient(circle,#d4b24c 0 1.2px,transparent 1.6px) 0 50%/9px 3px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
 html[data-theme="light"] .bf-plane.sleigh{opacity:.72}
 .bf-plane.a.sleigh{opacity:.78}
+/* phones and tablets: the sky starts below the fixed top bar, so the aircraft and the sleigh are never hidden behind it */
+@media(max-width:1079px){.bf-air{top:64px;height:42vh}.bf-plane.a{top:22%}.bf-plane.b{top:40%}}
