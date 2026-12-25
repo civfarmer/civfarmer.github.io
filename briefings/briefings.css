@@ -232,3 +232,5 @@ html[data-theme="light"] .bf-plane.sleigh{opacity:.72}
 .bf-plane.a.sleigh{opacity:.78}
 /* phones and tablets: the sky starts below the fixed top bar, so the aircraft and the sleigh are never hidden behind it */
 @media(max-width:1079px){.bf-air{top:64px;height:42vh}.bf-plane.a{top:22%}.bf-plane.b{top:40%}}
+/* the sleigh crosses the sky about two and a half times faster than the aircraft */
+.bf-plane.a.sleigh{animation-duration:30s;animation-delay:-6s}
