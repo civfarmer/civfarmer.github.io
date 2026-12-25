@@ -7,27 +7,43 @@
   var forced=/[?&]snow=(1|fast)\b/.test(location.search), fast=/[?&]snow=fast\b/.test(location.search);
   if(!(forced||m===11||m===0)) return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var off=false;
+  var off=false, me=D.currentScript, FROST_ONLY=!!(me&&me.hasAttribute('data-frost-only'));
 
   function boot(){
-    var cv=D.createElement('canvas'); cv.className='cf-snow'; cv.setAttribute('aria-hidden','true');
-    cv.style.cssText='position:fixed;left:0;top:0;width:100%;z-index:-1;pointer-events:none';
-    D.body.appendChild(cv);
     /* the name frosts over as the lake freezes: a layer of rime grows down from the top of each letter.
        Each element keeps its own colour underneath, so the name stays as readable as before. */
     var st=D.createElement('style');
-    var ICE='linear-gradient(172deg,rgba(246,251,255,.96) 0%,rgba(226,240,255,.6) 36%,rgba(226,240,255,0) 66%)', ICEL='linear-gradient(172deg,rgba(140,178,216,.7) 0%,rgba(165,196,228,.38) 36%,rgba(165,196,228,0) 66%)';
-    st.textContent='.cf-frost{position:relative}'+
-      '.cf-frost::after{content:attr(data-cf-frost);position:absolute;left:0;top:0;right:0;bottom:0;padding:inherit;box-sizing:border-box;white-space:inherit;overflow:hidden;text-overflow:inherit;pointer-events:none;'+
+    var ICE='linear-gradient(174deg,rgba(176,220,255,1) 0%,rgba(196,230,255,.85) 30%,rgba(210,236,255,.35) 58%,rgba(210,236,255,0) 78%)', ICEL='linear-gradient(174deg,rgba(120,170,220,.95) 0%,rgba(150,192,232,.7) 30%,rgba(170,205,238,.3) 58%,rgba(170,205,238,0) 78%)';
+    st.textContent='.cf-frost,.cf-hf{position:relative}'+
+      '.cf-frost::after,.cf-hf::after{content:attr(data-cf-frost);position:absolute;left:0;top:0;right:0;bottom:0;padding:inherit;box-sizing:border-box;white-space:inherit;overflow:hidden;text-overflow:inherit;pointer-events:none;'+
       '-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background-image:'+ICE+';opacity:var(--cf-frost,0);'+
-      'filter:drop-shadow(0 0 2px rgba(200,228,255,.6))}'+
-      'html[data-theme="light"] .cf-frost::after{background-image:'+ICEL+';filter:drop-shadow(0 0 1.5px rgba(150,190,230,.5))}';
+      'filter:drop-shadow(0 0 3px rgba(150,205,255,.85)) drop-shadow(0 0 1px rgba(220,240,255,.9))}'+
+      'html[data-theme="light"] .cf-frost::after,html[data-theme="light"] .cf-hf::after{background-image:'+ICEL+';filter:drop-shadow(0 0 2px rgba(120,175,225,.6))}'+
+      '.cf-hf::after{opacity:0}.cf-hf.cf-run::after{animation:cf-thaw 15s ease-in-out forwards}'+
+      '@keyframes cf-thaw{0%{opacity:0}28%{opacity:1}52%{opacity:1}100%{opacity:0}}';
     D.head.appendChild(st);
     var nameSel='.nm, .heroname'+(/^\/CV\//i.test(location.pathname)?', .stage h1':'');
     /* the frost is a second copy of the name laid exactly over it, so the name itself, its colour and its shadow are untouched */
     function frostNames(){ D.querySelectorAll(nameSel).forEach(function(n){ n.classList.add('cf-frost'); n.setAttribute('data-cf-frost',(n.innerText||n.textContent||'').replace(/[ \t\r\n]+/g,' ').trim()); }); }
     frostNames(); setTimeout(frostNames,1500); addEventListener('resize',function(){ setTimeout(frostNames,60); });
+    /* headings frost over as they come into view and then gently thaw; again each time they come back into view */
+    var hSel='main h1, main h2, article h1, article h2, .hero h1, .hero h2, section h1, section h2, .stage h1';
+    function frostHeads(){ D.querySelectorAll(hSel).forEach(function(h){ if(h.closest('nav,header .cfbar,.cfside,.side,.topbar,footer,dialog,button,.cf-frost')||h.classList.contains('cf-frost')) return;
+        if(!h.classList.contains('cf-hf')){ var pc=getComputedStyle(h,'::after').content; if(pc&&pc!=='none'&&pc!=='normal') return; }
+        var t=(h.innerText||'').replace(/[ \t\r\n]+/g,' ').trim(); if(!t||t.length>140) return; h.setAttribute('data-cf-frost',t);
+        if(!h.classList.contains('cf-hf')){ h.classList.add('cf-hf'); h.addEventListener('animationend',function(){ h.classList.remove('cf-run'); h._cfDone=1; }); if(io) io.observe(h); } }); }
+    var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ var h=e.target;
+        if(e.isIntersecting&&e.intersectionRatio>0.6){ if(!h.classList.contains('cf-run')&&!h._cfSeen){ h._cfSeen=1; void h.offsetWidth; h.classList.add('cf-run'); } }
+        else if(!e.isIntersecting){ h._cfSeen=0; } }); },{threshold:[0,0.6]}):null;
+    frostHeads(); setTimeout(frostHeads,1500); addEventListener('resize',function(){ setTimeout(frostHeads,80); });
     var lastF=-1; function setFrost(v){ root.setAttribute('data-frost',v.toFixed(3)); if(Math.abs(v-lastF)>0.008||v===0||v===1){ lastF=v; root.style.setProperty('--cf-frost',v.toFixed(3)); } }
+    if(FROST_ONLY){ var fo=0; try{ var sv0=JSON.parse(sessionStorage.getItem('cf-snow-state')||'null'); if(sv0) fo=sv0.f||0; }catch(e){}
+      setFrost(fo); var tmr=setInterval(function(){ fo=Math.min(1,fo+0.004); setFrost(fo); if(fo>=1) clearInterval(tmr); },500);
+      addEventListener('pagehide',function(){ try{ var sv1=JSON.parse(sessionStorage.getItem('cf-snow-state')||'null')||{b:[]}; sv1.f=fo; sessionStorage.setItem('cf-snow-state',JSON.stringify(sv1)); }catch(e){} });
+      return; }
+    var cv=D.createElement('canvas'); cv.className='cf-snow'; cv.setAttribute('aria-hidden','true');
+    cv.style.cssText='position:fixed;left:0;top:0;width:100%;z-index:-1;pointer-events:none';
+    D.body.appendChild(cv);
     var x=cv.getContext('2d'); if(!x) return;
     var restored=null, dpr=Math.min(2,window.devicePixelRatio||1), W=0, H=0, COL=3, bank=[], flakes=[], frost=0, t0=performance.now(), lastT=t0;
     /* where the page has the lake scene the bank stays low, so the frozen lake and the steamer stay in view */

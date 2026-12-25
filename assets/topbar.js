@@ -66,3 +66,7 @@
   }
   if(d.readyState==='loading') d.addEventListener('DOMContentLoaded',build); else build();
 })();
+/* winter (1 December to 31 January): pages without the snow still get the frost on the name and headings */
+(function(){ var m=new Date().getMonth(); if(!(m===11||m===0||/[?&]snow=(1|fast)\b/.test(location.search))) return;
+  if(document.querySelector('script[src*="snow.js"]')) return;
+  var s=document.createElement('script'); s.src='/assets/snow.js'; s.defer=true; s.setAttribute('data-frost-only','1'); document.head.appendChild(s); })();

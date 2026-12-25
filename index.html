@@ -478,7 +478,8 @@
   @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2')}
   @media(min-width:961px){ .heroname{display:block;font-family:"Cormorant Garamond","Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(34px,3.2vw,44px);letter-spacing:.005em;line-height:1.05;color:var(--ink);margin-bottom:10px;text-shadow:0 0 8px var(--bg),0 0 14px var(--bg)} .side .brand .nm{font-size:14.5px;letter-spacing:0;white-space:nowrap} }
   @media(max-width:960px){ .topbar .brand .nm{font-size:14px!important;letter-spacing:0} }
-  @media(max-width:380px){ .topbar .brand .nm .mi{display:none} }
+  .topbar .brand .nm .mi{display:none} /* phone top bar: "Christopher Farmer"; the full name stays in the menu */
+  @media(max-width:480px){ .topbar .langbtn .car{display:none} .topbar .langbtn{padding:0 9px} .topbar .tbacts{gap:4px!important} .topbar .tbacts .btn.icon{width:36px;padding:8px} .tbwho{gap:7px} } /* room for the whole name */
   @media(min-width:821px){ .hero.has-photo .heromain::before{width:calc(clamp(150px,15vw,206px) + 52px)} }
   .lane-wide{grid-column:1/-1}
   @media(min-width:1180px){ .lanes-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch} .lanes-grid .lane-wide{grid-column:auto} }
