@@ -23,29 +23,24 @@
       '-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;'+
       'background-image:'+TX+','+FILL+';background-size:96px 96px,100% 100%;background-repeat:repeat,no-repeat;'+
       '-webkit-text-stroke:.035em rgba(236,247,255,.95);'+
-      'filter:url(#cf-rime) drop-shadow(0 0 2px rgba(170,215,255,.7)) drop-shadow(0 0 7px rgba(130,190,245,.3));opacity:var(--cf-frost,0)}'+
+      'filter:url(#cf-rime) drop-shadow(0 0 2px rgba(170,215,255,.7)) drop-shadow(0 0 7px rgba(130,190,245,.3));}'+
       '.cf-frost::after{background-size:58px 58px,100% 100%;-webkit-text-stroke-width:.04em;filter:url(#cf-rime-s) drop-shadow(0 0 1.5px rgba(170,215,255,.75))}'+
       'html[data-theme="light"] .cf-frost::after,html[data-theme="light"] .cf-hf::after{background-image:'+TX+','+FILLL+';background-blend-mode:normal;-webkit-text-stroke:.05em rgba(250,253,255,.97);'+
         'filter:url(#cf-rime) drop-shadow(0 1px .6px rgba(25,55,95,.55)) drop-shadow(0 0 2.5px rgba(70,120,180,.35))}'+
-      'html[data-theme="light"] .cf-frost::after{background-image:'+TX+',linear-gradient(180deg,rgba(246,251,255,.8) 0%,rgba(190,220,246,.44) 34%,rgba(140,186,230,.4) 62%,rgba(212,233,251,.66) 100%);background-size:46px 46px,100% 100%;-webkit-text-stroke:.03em rgba(255,255,255,.92);filter:url(#cf-rime-s) drop-shadow(0 .7px .3px rgba(22,52,95,.85)) drop-shadow(0 0 1.5px rgba(70,130,200,.5))}'+
+      'html[data-theme="light"] .cf-frost::after{background-image:'+TX+',linear-gradient(180deg,rgba(240,248,255,.8) 0%,rgba(150,195,238,.5) 30%,rgba(60,115,185,.55) 64%,rgba(30,75,140,.62) 100%);background-size:46px 46px,100% 100%;-webkit-text-stroke:.03em rgba(255,255,255,.92);filter:url(#cf-rime-s) drop-shadow(0 .7px .3px rgba(22,52,95,.85)) drop-shadow(0 0 1.5px rgba(70,130,200,.5))}'+
       'html[data-theme="light"] .heroname.cf-frost::after{-webkit-text-stroke-width:.035em}'+
       /* headings: the ice creeps up the letters, holds, melts away, and after a pause freezes again, for as long as the heading is in view */
-      '.cf-hf::after{opacity:0;-webkit-mask-image:linear-gradient(to top,#000 42%,transparent 58%);mask-image:linear-gradient(to top,#000 42%,transparent 58%);'+
-        '-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}'+
-      '.cf-hf.cf-run::after{animation:cf-ice 24s ease-in-out infinite}'+
-      '@keyframes cf-ice{0%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}'+
-        '26%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}'+
-        '52%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}'+
-        '78%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}'+
-        '79%,100%{opacity:0;-webkit-mask-position:0 0;mask-position:0 0}}'+
+      /* headings and the name: the ice climbs the letters in three stages, holds, melts back in three stages, then freezes again */
+      '.cf-hf::after,.cf-frost::after{opacity:0;-webkit-mask-image:linear-gradient(to top,#000 42%,transparent 58%);mask-image:linear-gradient(to top,#000 42%,transparent 58%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0%;mask-position:0 0%}'+
+      '.cf-hf.cf-run::after{animation:cf-ice 30s ease-in-out infinite}.cf-frost::after{animation:cf-ice 30s ease-in-out infinite}'+
+      '@keyframes cf-ice{0%{opacity:1;-webkit-mask-position:0 0%;mask-position:0 0%}7%,14%{opacity:1;-webkit-mask-position:0 46%;mask-position:0 46%}21%,28%{opacity:1;-webkit-mask-position:0 73%;mask-position:0 73%}35%,56%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}62%,68%{opacity:.85;-webkit-mask-position:0 73%;mask-position:0 73%}74%,80%{opacity:.6;-webkit-mask-position:0 46%;mask-position:0 46%}88%,100%{opacity:0;-webkit-mask-position:0 0%;mask-position:0 0%}}'+
       /* icicles grow once the letters have frozen, drip as they melt, and are gone before the next freeze */
       '.cf-icl{position:absolute;display:block;pointer-events:none;z-index:1;background-repeat:no-repeat;background-size:100% 100%;transform-origin:50% 0;transform:scaleY(0);opacity:0}'+
-      '.cf-hf.cf-run .cf-icl{animation:cf-icl 24s ease-in-out infinite}'+
+      '.cf-hf.cf-run .cf-icl,.cf-icl.cf-icl-s{animation:cf-icl 30s ease-in-out infinite}'+
       '.cf-hf,.cf-flk-host{isolation:isolate}.cf-flk{position:absolute;display:block;pointer-events:none;z-index:-1;background-repeat:no-repeat;background-size:100% 100%;opacity:0}'+
-      '.cf-hf.cf-run .cf-flk{animation:cf-flk 24s ease-in-out infinite}.cf-flk.cf-flk-s{opacity:clamp(0,calc(var(--cf-frost,0)*1.5 - .3),1);animation:none}'+
-      '@keyframes cf-flk{0%,6%{opacity:0;transform:translateY(-.12em) rotate(-4deg)}28%,54%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(.1em) rotate(4deg)}}'+
-      '.cf-icl.cf-icl-s{transform:scaleY(clamp(0,calc(var(--cf-frost,0)*1.6 - .5),1));opacity:clamp(0,calc(var(--cf-frost,0)*2 - .6),1);animation:none}'+
-      '@keyframes cf-icl{0%,16%{transform:scaleY(0);opacity:0}32%{transform:scaleY(.65);opacity:.95}50%{transform:scaleY(1);opacity:.95}60%{transform:scaleY(1.06) translateY(.03em);opacity:.6}68%,100%{transform:scaleY(1.1) translateY(.08em);opacity:0}}';
+      '.cf-hf.cf-run .cf-flk,.cf-flk.cf-flk-s{animation:cf-flk 30s ease-in-out infinite}'+
+      '@keyframes cf-flk{0%,4%{opacity:0;transform:translateY(-.12em) rotate(-4deg)}35%,58%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(.1em) rotate(4deg)}}'+
+      '@keyframes cf-icl{0%,30%{transform:scaleY(0);opacity:0}38%{transform:scaleY(.55);opacity:.95}46%,56%{transform:scaleY(1);opacity:.95}64%{transform:scaleY(1.06) translateY(.03em);opacity:.6}74%,100%{transform:scaleY(1.1) translateY(.08em);opacity:0}}';
     var sv=D.createElementNS('http://www.w3.org/2000/svg','svg'); sv.setAttribute('aria-hidden','true'); sv.setAttribute('width','0'); sv.setAttribute('height','0');
     sv.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
     sv.innerHTML='<filter id="cf-rime" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>'+
