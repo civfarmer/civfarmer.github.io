@@ -13,28 +13,66 @@
     /* the name frosts over as the lake freezes: a layer of rime grows down from the top of each letter.
        Each element keeps its own colour underneath, so the name stays as readable as before. */
     var st=D.createElement('style');
-    var ICE='linear-gradient(174deg,rgba(176,220,255,1) 0%,rgba(196,230,255,.85) 30%,rgba(210,236,255,.35) 58%,rgba(210,236,255,0) 78%)', ICEL='linear-gradient(174deg,rgba(120,170,220,.95) 0%,rgba(150,192,232,.7) 30%,rgba(170,205,238,.3) 58%,rgba(170,205,238,0) 78%)';
+    /* ice: a copy of the words laid exactly over them, filled with clear blue ice, cracked through, with a shine on top
+       and a slightly rough edge. Icicles hang under headings while they are frozen. */
+    var TX='url(/assets/img/frost.webp)',
+        FILL='linear-gradient(180deg,rgba(240,249,255,.96) 0%,rgba(175,214,246,.66) 38%,rgba(118,172,228,.55) 70%,rgba(205,232,255,.85) 100%)',
+        FILLL='linear-gradient(180deg,rgba(228,242,253,.98) 0%,rgba(142,188,230,.96) 42%,rgba(84,140,202,.96) 74%,rgba(168,208,240,.98) 100%)';
     st.textContent='.cf-frost,.cf-hf{position:relative}'+
-      '.cf-frost::after,.cf-hf::after{content:attr(data-cf-frost);position:absolute;left:0;top:0;right:0;bottom:0;padding:inherit;box-sizing:border-box;white-space:inherit;overflow:hidden;text-overflow:inherit;pointer-events:none;'+
-      '-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background-image:'+ICE+';opacity:var(--cf-frost,0);'+
-      'filter:drop-shadow(0 0 3px rgba(150,205,255,.85)) drop-shadow(0 0 1px rgba(220,240,255,.9))}'+
-      'html[data-theme="light"] .cf-frost::after,html[data-theme="light"] .cf-hf::after{background-image:'+ICEL+';filter:drop-shadow(0 0 2px rgba(120,175,225,.6))}'+
-      '.cf-hf::after{opacity:0}.cf-hf.cf-run::after{animation:cf-thaw 15s ease-in-out forwards}'+
-      '@keyframes cf-thaw{0%{opacity:0}28%{opacity:1}52%{opacity:1}100%{opacity:0}}';
+      '.cf-frost::after,.cf-hf::after{content:attr(data-cf-frost);position:absolute;left:0;top:0;right:0;bottom:0;padding:inherit;box-sizing:border-box;white-space:inherit;overflow:visible;text-overflow:inherit;pointer-events:none;'+
+      '-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;'+
+      'background-image:'+TX+','+FILL+';background-size:96px 96px,100% 100%;background-repeat:repeat,no-repeat;'+
+      '-webkit-text-stroke:.035em rgba(236,247,255,.95);'+
+      'filter:url(#cf-rime) drop-shadow(0 0 2px rgba(170,215,255,.7)) drop-shadow(0 0 7px rgba(130,190,245,.3));opacity:var(--cf-frost,0)}'+
+      '.cf-frost::after{background-size:58px 58px,100% 100%;-webkit-text-stroke-width:.04em;filter:url(#cf-rime-s) drop-shadow(0 0 1.5px rgba(170,215,255,.75))}'+
+      'html[data-theme="light"] .cf-frost::after,html[data-theme="light"] .cf-hf::after{background-image:'+TX+','+FILLL+';-webkit-text-stroke-color:rgba(52,102,162,.9);'+
+        'filter:url(#cf-rime) drop-shadow(0 -1px 0 rgba(255,255,255,.95)) drop-shadow(0 1px 2px rgba(30,70,120,.35))}'+
+      'html[data-theme="light"] .cf-frost::after{-webkit-text-stroke-width:.03em;filter:url(#cf-rime-s) drop-shadow(0 -.5px 0 rgba(255,255,255,.95)) drop-shadow(0 .5px 1px rgba(30,70,120,.35))}'+
+      /* headings: the ice creeps up the letters, holds, melts away, and after a pause freezes again, for as long as the heading is in view */
+      '.cf-hf::after{opacity:0;-webkit-mask-image:linear-gradient(to top,#000 42%,transparent 58%);mask-image:linear-gradient(to top,#000 42%,transparent 58%);'+
+        '-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}'+
+      '.cf-hf.cf-run::after{animation:cf-ice 24s ease-in-out infinite}'+
+      '@keyframes cf-ice{0%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}'+
+        '26%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}'+
+        '52%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}'+
+        '78%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}'+
+        '79%,100%{opacity:0;-webkit-mask-position:0 0;mask-position:0 0}}'+
+      /* icicles grow once the letters have frozen, drip as they melt, and are gone before the next freeze */
+      '.cf-icl{position:absolute;display:block;pointer-events:none;height:.45em;background-repeat:no-repeat;background-size:100% 100%;transform-origin:50% 0;transform:scaleY(0);opacity:0}'+
+      '.cf-hf.cf-run .cf-icl{animation:cf-icl 24s ease-in-out infinite}'+
+      '@keyframes cf-icl{0%,16%{transform:scaleY(0);opacity:0}32%{transform:scaleY(.65);opacity:.95}50%{transform:scaleY(1);opacity:.95}60%{transform:scaleY(1.06) translateY(.03em);opacity:.6}68%,100%{transform:scaleY(1.1) translateY(.08em);opacity:0}}';
+    var sv=D.createElementNS('http://www.w3.org/2000/svg','svg'); sv.setAttribute('aria-hidden','true'); sv.setAttribute('width','0'); sv.setAttribute('height','0');
+    sv.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+    sv.innerHTML='<filter id="cf-rime" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>'+
+      '<filter id="cf-rime-s" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    (D.body||D.documentElement).appendChild(sv);
     D.head.appendChild(st);
     var nameSel='.nm, .heroname'+(/^\/CV\//i.test(location.pathname)?', .stage h1':'');
     /* the frost is a second copy of the name laid exactly over it, so the name itself, its colour and its shadow are untouched */
     function frostNames(){ D.querySelectorAll(nameSel).forEach(function(n){ n.classList.add('cf-frost'); n.setAttribute('data-cf-frost',(n.innerText||n.textContent||'').replace(/[ \t\r\n]+/g,' ').trim()); }); }
     frostNames(); setTimeout(frostNames,1500); addEventListener('resize',function(){ setTimeout(frostNames,60); });
     /* headings frost over as they come into view and then gently thaw; again each time they come back into view */
+
+    function icicleSVG(w,hgt){ var x=4+Math.random()*8, d='', hi=''; while(x<w-4){ var iw=2+Math.random()*3.5, il=hgt*(Math.random()<0.3?0.7+Math.random()*0.3:0.2+Math.random()*0.4);
+        d+='M'+(x-iw/2).toFixed(1)+' 0 L'+(x+iw/2).toFixed(1)+' 0 L'+(x+0.6).toFixed(1)+' '+(il-1.5).toFixed(1)+' Q'+x.toFixed(1)+' '+il.toFixed(1)+' '+(x-0.6).toFixed(1)+' '+(il-1.5).toFixed(1)+' Z';
+        hi+='M'+(x-iw/4).toFixed(1)+' 1 L'+(x-0.3).toFixed(1)+' '+(il*0.7).toFixed(1); x+=Math.random()<0.35?4+Math.random()*4:14+Math.random()*30; }
+      var lt=root.getAttribute('data-theme')==='light', f=lt?'rgba(120,170,222,.9)':'rgba(200,230,255,.78)', sk=lt?'rgba(52,102,162,.8)':'rgba(240,248,255,.9)';
+      return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+hgt+'" viewBox="0 0 '+w+' '+hgt+'" preserveAspectRatio="none"><path d="'+d+'" fill="'+f+'" stroke="'+sk+'" stroke-width=".6"/><path d="'+hi+'" stroke="rgba(255,255,255,.85)" stroke-width=".7" fill="none"/></svg>')+'")'; }
+    function hangIcicles(h){ h.querySelectorAll('.cf-icl').forEach(function(x){ x.remove(); });
+      var rg=D.createRange(); rg.selectNodeContents(h); var hb=h.getBoundingClientRect(), fs=parseFloat(getComputedStyle(h).fontSize)||24, rs=rg.getClientRects(), lines=[];
+      for(var i=0;i<rs.length;i++){ var r=rs[i]; if(r.width<4) continue; var L=null; for(var j=0;j<lines.length;j++) if(Math.abs(lines[j].b-r.bottom)<fs*0.4){ L=lines[j]; break; }
+        if(L){ L.l=Math.min(L.l,r.left); L.r=Math.max(L.r,r.right); } else lines.push({l:r.left,r:r.right,b:r.bottom}); }
+      lines.forEach(function(L){ var w=Math.round(L.r-L.l), hg=Math.round(fs*0.45); if(w<10) return; var sp=D.createElement('span'); sp.className='cf-icl'; sp.setAttribute('aria-hidden','true');
+        sp.style.cssText='left:'+(L.l-hb.left).toFixed(1)+'px;top:'+(L.b-hb.top-fs*0.2).toFixed(1)+'px;width:'+w+'px;background-image:'+icicleSVG(w,hg); h.appendChild(sp); }); }
     var hSel='main h1, main h2, article h1, article h2, .hero h1, .hero h2, section h1, section h2, .stage h1';
     function frostHeads(){ D.querySelectorAll(hSel).forEach(function(h){ if(h.closest('nav,header .cfbar,.cfside,.side,.topbar,footer,dialog,button,.cf-frost')||h.classList.contains('cf-frost')) return;
         if(!h.classList.contains('cf-hf')){ var pc=getComputedStyle(h,'::after').content; if(pc&&pc!=='none'&&pc!=='normal') return; }
         var t=(h.innerText||'').replace(/[ \t\r\n]+/g,' ').trim(); if(!t||t.length>140) return; h.setAttribute('data-cf-frost',t);
-        if(!h.classList.contains('cf-hf')){ h.classList.add('cf-hf'); h.addEventListener('animationend',function(){ h.classList.remove('cf-run'); h._cfDone=1; }); if(io) io.observe(h); } }); }
+        if(!h.classList.contains('cf-hf')){ h.classList.add('cf-hf'); if(io) io.observe(h); else h.classList.add('cf-run'); } hangIcicles(h); }); }
     var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ var h=e.target;
-        if(e.isIntersecting&&e.intersectionRatio>0.6){ if(!h.classList.contains('cf-run')&&!h._cfSeen){ h._cfSeen=1; void h.offsetWidth; h.classList.add('cf-run'); } }
-        else if(!e.isIntersecting){ h._cfSeen=0; } }); },{threshold:[0,0.6]}):null;
+        if(e.isIntersecting&&e.intersectionRatio>0.6){ if(!h.classList.contains('cf-run')){ void h.offsetWidth; h.classList.add('cf-run'); } }
+        else if(!e.isIntersecting){ h.classList.remove('cf-run'); } }); },{threshold:[0,0.6]}):null;
+    try{ new MutationObserver(function(){ frostHeads(); }).observe(root,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
     frostHeads(); setTimeout(frostHeads,1500); addEventListener('resize',function(){ setTimeout(frostHeads,80); });
     var lastF=-1; function setFrost(v){ root.setAttribute('data-frost',v.toFixed(3)); if(Math.abs(v-lastF)>0.008||v===0||v===1){ lastF=v; root.style.setProperty('--cf-frost',v.toFixed(3)); } }
     if(FROST_ONLY){ var fo=0; try{ var sv0=JSON.parse(sessionStorage.getItem('cf-snow-state')||'null'); if(sv0) fo=sv0.f||0; }catch(e){}
