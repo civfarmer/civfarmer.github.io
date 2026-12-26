@@ -17,6 +17,7 @@
        the real text. Only the picture's outline moves as it freezes and thaws, so the animation stays smooth on phones. */
     st.textContent='.cf-frost,.cf-hf{position:relative}'+
       '.cf-icew{position:absolute;display:block;pointer-events:none;overflow:hidden;left:calc(-1*var(--cf-pad,0px));top:calc(-1*var(--cf-pad,0px) - var(--cf-h,40px)*.26);width:var(--cf-w,0);height:calc(var(--cf-h,40px)*1.26);-webkit-mask:url("'+"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.07%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.6%22/%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23fff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%22url%28%23f%29%22%20d%3D%22M0%209%20L8%204%20L15%2011%20L23%203%20L31%209%20L38%205%20L46%2012%20L55%204%20L63%2010%20L70%202%20L79%209%20L88%205%20L95%2012%20L104%203%20L112%2010%20L120%205%20L128%2011%20L137%203%20L145%209%20L153%204%20L161%2012%20L170%205%20L178%2010%20L186%203%20L194%209%20L200%206%20L200%20100%20L0%20100%20Z%22/%3E%3C/svg%3E"+'") no-repeat 0 0/100% 100%;mask:url("'+"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.07%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.6%22/%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23fff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%22url%28%23f%29%22%20d%3D%22M0%209%20L8%204%20L15%2011%20L23%203%20L31%209%20L38%205%20L46%2012%20L55%204%20L63%2010%20L70%202%20L79%209%20L88%205%20L95%2012%20L104%203%20L112%2010%20L120%205%20L128%2011%20L137%203%20L145%209%20L153%204%20L161%2012%20L170%205%20L178%2010%20L186%203%20L194%209%20L200%206%20L200%20100%20L0%20100%20Z%22/%3E%3C/svg%3E"+'") no-repeat 0 0/100% 100%;transform:translate3d(0,calc(var(--cf-h,40px)*1.02),0);will-change:transform}'+
+      '.cf-stale>.cf-icew,.cf-stale>.cf-icl,.cf-stale+.cf-icl{visibility:hidden}'+
       '.cf-icei{position:absolute;display:block;left:0;top:calc(var(--cf-h,40px)*.26);width:100%;height:var(--cf-h,40px);background:var(--cf-ice,none) no-repeat 0 0/100% 100%;transform:translate3d(0,calc(var(--cf-h,40px)*-1.02),0);will-change:transform}'+
       '.cf-hf.cf-run .cf-icew,.cf-frost .cf-icew{animation:cf-icew 22s infinite;animation-delay:var(--cf-dl,0s)}.cf-hf.cf-run .cf-icei,.cf-frost .cf-icei{animation:cf-icei 22s infinite;animation-delay:var(--cf-dl,0s)}'+
       '@keyframes cf-icew{0%{transform:translate3d(0,calc(var(--cf-h,40px)*1.02),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}20%{transform:translate3d(0,calc(var(--cf-h,40px)*0.72),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}38%,56%{transform:translate3d(0,calc(var(--cf-h,40px)*0.00),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}74%{transform:translate3d(0,calc(var(--cf-h,40px)*0.68),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}90%,100%{transform:translate3d(0,calc(var(--cf-h,40px)*1.02),0)}}@keyframes cf-icei{0%{transform:translate3d(0,calc(var(--cf-h,40px)*-1.02),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}20%{transform:translate3d(0,calc(var(--cf-h,40px)*-0.72),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}38%,56%{transform:translate3d(0,calc(var(--cf-h,40px)*-0.00),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}74%{transform:translate3d(0,calc(var(--cf-h,40px)*-0.68),0);animation-timing-function:cubic-bezier(.4,0,.6,1)}90%,100%{transform:translate3d(0,calc(var(--cf-h,40px)*-1.02),0)}}'+
@@ -34,7 +35,7 @@
       if(!lt) return {g:[[0,'rgba(240,249,255,.96)'],[.38,'rgba(175,214,246,.66)'],[.7,'rgba(118,172,228,.55)'],[1,'rgba(205,232,255,.85)']],tx:.9,sw:nm?.04:.035,sc:'rgba(236,247,255,.95)',sh:'rgba(150,205,255,.8)',sb:nm?.14:.1,sy:0};
       if(nm&&!big) return {g:[[0,'rgba(240,248,255,.8)'],[.3,'rgba(150,195,238,.5)'],[.64,'rgba(60,115,185,.55)'],[1,'rgba(30,75,140,.62)']],tx:.7,sw:.03,sc:'rgba(255,255,255,.92)',sh:'rgba(22,52,95,.85)',sb:.05,sy:.04};
       return {g:[[0,'rgba(255,255,255,.95)'],[.16,'rgba(236,245,253,.55)'],[.4,'rgba(190,215,238,.16)'],[.62,'rgba(160,195,230,.1)'],[.86,'rgba(225,238,250,.5)'],[1,'rgba(255,255,255,.92)']],tx:.75,sw:big?.035:.05,sc:'rgba(250,253,255,.97)',sh:'rgba(25,55,95,.6)',sb:.05,sy:.05}; }
-    function renderIce(el){ var hb=el.getBoundingClientRect(); if(hb.width<2||hb.height<2) return;
+    function renderIce(el){ var hb=el.getBoundingClientRect(); if(hb.width<2||hb.height<2) return; if(el.offsetWidth&&Math.abs(hb.width/el.offsetWidth-1)>0.01){ el._cfKeyL=null; return; }
       var fs=parseFloat(getComputedStyle(el).fontSize)||16, pad=Math.ceil(fs*0.35), W=Math.ceil(hb.width+pad*2), H=Math.ceil(hb.height+pad*2), R=Math.min(window.devicePixelRatio||1,2);
       var cv=D.createElement('canvas'); cv.width=Math.ceil(W*R); cv.height=Math.ceil(H*R); var c=cv.getContext('2d'); c.scale(R,R);
       var ic=D.createElement('canvas'); ic.width=cv.width; ic.height=cv.height; var x2=ic.getContext('2d'); x2.scale(R,R);
@@ -60,9 +61,28 @@
       x2.globalAlpha=1;
       c.shadowColor=S.sh; c.shadowBlur=Math.max(1.2,fs*S.sb); c.shadowOffsetY=fs*S.sy; c.drawImage(ic,0,0,W,H);
       var url; try{ url=cv.toDataURL('image/png'); }catch(e){ return; }
+      el._cfKeyL=layoutKey(el); el.classList.remove('cf-stale');
       var w=el.querySelector(':scope>.cf-icew'); if(!w){ w=D.createElement('span'); w.className='cf-icew'; w.setAttribute('aria-hidden','true'); var inn=D.createElement('span'); inn.className='cf-icei'; w.appendChild(inn); el.appendChild(w); }
       el.style.setProperty('--cf-pad',pad+'px'); el.style.setProperty('--cf-w',W+'px'); el.style.setProperty('--cf-h',H+'px'); w.firstChild.style.setProperty('--cf-ice','url('+url+')'); }
     function clock(el){ el.style.setProperty('--cf-dl','-'+((Date.now()%22000)/1000).toFixed(2)+'s'); }
+
+    /* where the words sit inside their element; if this changes (a section slides in, the menu opens, the window or font changes)
+       the ice is redrawn so it never drifts off the letters */
+    function layoutKey(el){ var hb=el.getBoundingClientRect(); if(hb.width<2||hb.height<2||getComputedStyle(el).visibility==='hidden') return 'hidden';
+      var rg=D.createRange(), tw=D.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), t, a=null, z=null;
+      while((t=tw.nextNode())){ var pe=t.parentElement; if(!pe||pe.closest('.cf-icl,.cf-flk,.cf-icew')) continue; var v=t.nodeValue, i=v.search(/\S/); if(i<0) continue;
+        if(!a){ rg.setStart(t,i); rg.setEnd(t,i+1); a=rg.getClientRects()[0]; } var j=v.length-1; while(j>=0&&/\s/.test(v[j])) j--; rg.setStart(t,j); rg.setEnd(t,j+1); z=rg.getClientRects()[0]||z; }
+      if(!a||!z) return 'hidden';
+      var sx=el.offsetWidth?hb.width/el.offsetWidth:1;
+      return [Math.round(hb.width),Math.round(hb.height),Math.round(a.left-hb.left),Math.round(a.top-hb.top),Math.round(z.right-hb.left),Math.round(z.bottom-hb.top),sx.toFixed(2),root.getAttribute('data-theme')].join(','); }
+    function recheck(){ D.querySelectorAll('.cf-hf,.cf-frost').forEach(function(el){ var k=layoutKey(el); if(k==='hidden'||k===el._cfKeyL) return;
+      el.classList.add('cf-stale'); /* hide the ice until it is redrawn, so it never shows off the letters */
+      if(k.split(',')[6]!=='1.00'){ return; } /* mid-animation (scaled): wait for it to settle */
+      if(el.classList.contains('cf-frost')) frostOne(el); else { try{ hangIcicles(el); }catch(e){} try{ renderIce(el); }catch(e){} } }); }
+    setInterval(recheck,600);
+    ['transitionend','animationend'].forEach(function(ev){ D.addEventListener(ev,function(e){ if(e.target&&e.target.classList&&/cf-/.test(e.target.className)) return; clearTimeout(recheck._t); recheck._t=setTimeout(recheck,60); },true); });
+    D.addEventListener('click',function(){ setTimeout(recheck,120); setTimeout(recheck,700); },true);
+    addEventListener('resize',function(){ clearTimeout(recheck._r); recheck._r=setTimeout(recheck,150); });
     var nameSel='.nm, .heroname, .cfbar-nm'+(/^\/CV\//i.test(location.pathname)?', .stage h1':'');
     /* the frost is a second copy of the name laid exactly over it, so the name itself, its colour and its shadow are untouched */
     /* headings frost over as they come into view and then gently thaw; again each time they come back into view */
