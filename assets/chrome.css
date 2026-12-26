@@ -217,10 +217,13 @@ html.pz .bf-air{height:calc(46vh / var(--pz))}
   html.cfbar-own .cfbar-scrim.on{display:block}
 }
 @media(max-width:520px){
-  .cfbar-nm{white-space:normal;overflow:visible;font-size:14px}
+  .cfbar-nm{white-space:nowrap;overflow:visible;font-size:14px}
   html.cfbar-on .langdd.sub .langbtn{padding:0 7px;gap:4px} html.cfbar-on .langdd.sub .langbtn>span{display:none}
-  .cfbar-lang{width:53px}
+  .cfbar-lang{width:44px}
+  html.cfbar-on .langdd.sub .langbtn .car{display:none} /* room for the whole name */
+  .cfbar-acts{gap:4px} .cfbar-btn{width:36px;height:36px} .cfbar-cv{width:42px} .cfbar-who{gap:8px}
 }
+@media(max-width:400px){ .cfbar-nm{font-size:13.5px} .cfbar{padding-inline:10px} }
 @media(max-width:350px){
   .cfbar{padding:0 8px;gap:6px} .cfbar-who{gap:7px} .cfbar-acts{gap:5px} .cfbar-nm{font-size:12.5px}
   .cfbar-btn{width:36px;height:36px} .cfbar-cv{width:40px}
