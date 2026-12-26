@@ -23,7 +23,7 @@
 
     var first=side.querySelector('nav a[href]'), nm=side.querySelector('.cfbrand .nm');
     var name=el('a','cfbar-nm'); name.href=first?first.getAttribute('href').replace(/#.*$/,''):'/';
-    name.innerHTML=nm?nm.innerHTML.replace('Christopher ','Christopher<wbr> '):'Christopher Farmer';
+    name.textContent='Christopher Farmer'; /* the phone top bar shows the short name; the full name stays in the menu */
     name.setAttribute('aria-label','Christopher Farmer, '+({fr:'accueil',de:'Startseite'}[lang]||'home'));
     who.appendChild(name); bar.appendChild(who);
 
