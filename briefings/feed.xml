@@ -1,7 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>Briefings by Christopher Farmer</title><link>https://civfarmer.com/briefings/</link><atom:link href="https://civfarmer.com/briefings/feed.xml" rel="self" type="application/rss+xml"/><description>Short answers to the questions people ask most about AI governance, sanctions and data transfers, and longer briefings. By Christopher Farmer.</description><language>en-gb</language><lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0100</lastBuildDate>
+<title>Briefings by Christopher Farmer</title><link>https://civfarmer.com/briefings/</link><atom:link href="https://civfarmer.com/briefings/feed.xml" rel="self" type="application/rss+xml"/><description>Short answers to the questions people ask most about AI governance, sanctions and data transfers, and longer briefings. By Christopher Farmer.</description><language>en-gb</language><lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0100</lastBuildDate>
+<item><title>Is the EU AI Act delayed?</title><link>https://civfarmer.com/briefings/is-the-eu-ai-act-delayed.html</link><guid isPermaLink="true">https://civfarmer.com/briefings/is-the-eu-ai-act-delayed.html</guid><pubDate>Sat, 26 Dec 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Briefing</category><description>Partly. The EU AI Act's high-risk rules moved to December 2027 and August 2028. Most other dates held, and two new bans began on 2 December 2026.</description><content:encoded><![CDATA[<p>Partly. The EU AI Act's rules for high-risk AI were pushed back, by 16 months for the listed uses and by 12 months for AI built into regulated products. Most other dates held, though the deadline for national sandboxes also moved, and the same amendment added two prohibitions that have applied since 2 December 2026.</p><div class="short"><p class="lab">In brief</p>
+<ul>
+<li>The delay comes from Regulation (EU) 2026/1744, the Digital Omnibus on AI, in force since 27 July 2026.</li>
+<li>High-risk duties for listed uses such as recruitment and credit scoring now apply from 2 December 2027. For AI in regulated products such as medical devices, from 2 August 2028.</li>
+<li>The bans, the duties for general-purpose models, the transparency duties and the Commission's power to fine were not delayed.</li>
+<li>The separate proposal to change the GDPR, often also called the Digital Omnibus, is not law.</li>
+</ul></div>
+
+<h2>What is the Digital Omnibus on AI?</h2>
+<p>It is the 2026 law that amended the AI Act, Regulation (EU) 2026/1744. The Commission proposed it in November 2025 as part of a wider package to simplify EU digital rules. It was published on 24 July 2026 and has been in force since 27 July.</p>
+
+<h2>Which parts of the EU AI Act were delayed?</h2>
+<p>Mainly the core requirements for high-risk AI systems: risk management, data governance, technical documentation, human oversight, accuracy and the rest of Chapter III, Sections 1 to 3.</p>
+<div class="tw"><table class="tt">
+<thead><tr><th></th><th>Original date</th><th>New date</th></tr></thead>
+<tbody>
+<tr><th>Listed uses (Annex III), such as recruitment, credit scoring, education</th><td>2 August 2026</td><td>2 December 2027</td></tr>
+<tr><th>AI in regulated products (Annex I), such as medical devices, toys, lifts</th><td>2 August 2027</td><td>2 August 2028</td></tr>
+</tbody></table></div>
+<p>The Commission's proposal would have tied these dates to the arrival of standards and guidance. The final text set firm dates instead. The deadline for each member state to have an AI regulatory sandbox running also moved, from 2 August 2026 to 2 August 2027.</p>
+
+<h2>Does the delay help systems already on the market?</h2>
+<p>More than it first appears. The high-risk requirements apply to systems placed on the market from the new dates. A system already on the market before then is caught only if its design is significantly changed afterwards (Article 111(2)). Systems used by public authorities have until 2 August 2030.</p>
+<p>So a provider that launches before December 2027 avoids the requirements at first, but a significant redesign later brings the system in. Record each decision on what counts as significant at the time you make it.</p>
+
+<h2>What was not delayed, including enforcement?</h2>
+<ul>
+<li>The prohibited practices in Article 5, such as social scoring and harmful manipulation (since 2 February 2025).</li>
+<li>The duties of providers of general-purpose AI models (since 2 August 2025).</li>
+<li>The transparency duties in Article 50, such as telling people they are dealing with a chatbot (since 2 August 2026).</li>
+<li>The Commission's power to fine providers of general-purpose models (also since 2 August 2026).</li>
+</ul>
+<p>AI literacy stayed but was softened. Providers and deployers must still take measures to support the AI literacy of their staff. The amended Article 4 adds that this does not require them to guarantee any particular level.</p>
+
+<h2>What did the amendment add?</h2>
+<p>Two new prohibitions, a marking deadline and some relief for smaller companies. The prohibitions have applied since 2 December 2026. One covers AI systems that generate or manipulate realistic intimate images, video or audio of an identifiable person without that person's explicit consent. The other covers AI systems that generate child sexual abuse material. Under both bans, a provider is caught where producing such material is the system's purpose, or a reasonably foreseeable and reproducible result of a system that lacks adequate safeguards. A business using such a system is caught where it uses it in order to produce that material.</p>
+<p>The same date was a deadline for older generative systems. Those placed on the market before 2 August 2026 had until 2 December 2026 to mark their output as AI-generated in a machine-readable way.</p>
+<p>Smaller companies gained some relief. Small and medium-sized enterprises, and a new category of small mid-cap companies, can use simplified technical documentation. For small mid-caps, a fine is capped at whichever limit is lower: the percentage of turnover or the fixed sum. Providers, and in exceptional cases deployers, may also process sensitive personal data under strict conditions to detect and correct bias.</p>
+<h2>Are the standards ready?</h2>
+<p>One is. The AI Act relies on harmonised European standards to turn its requirements into technical detail, and a system built to a standard cited in the Official Journal is presumed to meet the matching requirements. The first, EN 18286:2026 on quality management systems, was cited in the Official Journal by Commission Implementing Decision (EU) 2026/2274 of 12 October 2026. It supports the quality management duty in Article 17.</p>
+<p>When this briefing was written, the others, including risk management, logging, transparency and human oversight, were still drafts at various stages of approval. The extra time exists partly because they were late.</p>
+
+<h2>Has the GDPR part of the Digital Omnibus been adopted?</h2>
+<p>No. The Commission's November 2025 package had two parts. The AI part became Regulation (EU) 2026/1744. The other part, proposal COM(2025) 837, would amend the GDPR, the cookie rules in the ePrivacy Directive and the Data Act. Among other things the Commission proposed moving cookie consent into the GDPR, a longer deadline for reporting data breaches, and clearer rules on using personal data to train AI. The Council agreed its negotiating position on 21 October 2026, and in that position cookies stay under the ePrivacy rules. By late December 2026, Parliament had not adopted its own position, a committee vote was expected in early 2027, and talks between Parliament and the Council had not begun. The GDPR and the cookie rules apply unchanged.</p>
+
+<h2>What does this mean in Switzerland?</h2>
+<p>Switzerland has no AI law of its own yet. Where the EU Act reaches a Swiss company, the new dates apply to it in full. The Federal Council plans to implement the Council of Europe's AI convention mainly through changes to existing laws, sector by sector. On 28 October 2026 it said the consultation on the binding measures should open in spring 2027. <a href="https://civfarmer.com/briefings/who-is-responsible-when-ai-makes-a-mistake.html">Who is responsible when AI makes a mistake?</a> covers the Swiss approach to liability. Whether the EU Act reaches a given Swiss, UK or US company is covered in the earlier briefing, <a href="https://civfarmer.com/briefings/does-the-eu-ai-act-apply-outside-the-eu.html">Does the EU AI Act apply to companies outside the EU?</a></p>
+
+<h2>What should a company do with the extra time?</h2>
+<ul>
+<li>List the AI systems in use or for sale, and mark which fall under Annex III or Annex I.</li>
+<li>Check the duties that did not move: the bans, transparency, and, for generative systems, machine-readable marking of output.</li>
+<li>Build the quality management system now, against EN 18286, the one finished standard.</li>
+<li>Write down launch dates and design decisions for each high-risk system, since Article 111(2) turns on them.</li>
+<li>Treat the new dates as firm. Moving them again would need new legislation.</li>
+<li>Check who would pay if a system fails, in the contract and under the new product liability rules, set out in <a href="https://civfarmer.com/briefings/who-is-responsible-when-ai-makes-a-mistake.html">Who is responsible when AI makes a mistake?</a></li>
+</ul>
+<p class="work"><strong>Where this meets my work.</strong> <a href="https://civfarmer.com/case-studies/sentinel.html">Sentinel</a>, a readiness assessor I built, works out a system's likely tier under the Act using the amended dates and lists the controls that tier calls for. It is decision support, not legal advice. Its <a href="https://civfarmer.com/publications/sentinel-positioning-note.html">methods note</a> explains how it works and what it does not do.</p><p><em>First published at <a href="https://civfarmer.com/briefings/is-the-eu-ai-act-delayed.html">https://civfarmer.com/briefings/is-the-eu-ai-act-delayed.html</a>. General information, not legal advice.</em></p>]]></content:encoded></item>
 <item><title>Who is responsible when AI makes a mistake?</title><link>https://civfarmer.com/briefings/who-is-responsible-when-ai-makes-a-mistake.html</link><guid isPermaLink="true">https://civfarmer.com/briefings/who-is-responsible-when-ai-makes-a-mistake.html</guid><pubDate>Sat, 19 Dec 2026 09:00:00 +0100</pubDate><dc:creator>Christopher Farmer</dc:creator><category>Weekly answer</category><description>When AI makes a mistake, a person or a company pays, never the AI. How contract, negligence and the EU's new product liability rules decide who.</description><content:encoded><![CDATA[<p><strong>Short answer.</strong> A person or a company. The same is true when AI causes harm. The AI cannot be sued, so the law looks for whoever deployed it, sold it or relied on it, through a contract, a claim in negligence or product liability. In the EU, product liability covers software, including AI, in products placed on the market after 9 December 2026, and the injured person does not have to prove anyone was at fault.</p><h2>Can AI be held liable?</h2>
 <p>No. An AI system has no legal personality anywhere in Europe or the United States. It cannot own assets, be sued or pay damages, so every claim has to be brought against someone else.</p>
 <p>The Law Commission for England and Wales looked at this in a discussion paper of 31 July 2025. It warned that "liability gaps" could open where no person or company is liable for harm caused by an increasingly autonomous system, and discussed legal personality for AI as one possible answer. It made no proposals for reform.</p>
