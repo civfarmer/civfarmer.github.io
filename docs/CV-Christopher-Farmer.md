@@ -36,12 +36,12 @@ Nearly eleven years at Red Spark Learning, a publicly funded adult-education pro
 - Turning legal and regulatory rules into automation, so the lawful way is also the fast way
 - Privacy, data protection and choice of data providers
 - Client-facing delivery, contracts and negotiation
-- Python, SQL, JavaScript, TypeScript, React (Next.js), PostgreSQL; builds with AI-assisted tooling
+- Python, SQL, JavaScript, TypeScript, React (Next.js), PostgreSQL
 - Guardrails, audit trails and evidence records
 
 ## Software built
 
-More than 15 platforms built; ten are shown at civfarmer.com, a couple written by hand and most with AI-assisted tooling. Most run entirely offline, so no data leaves the user’s machine, and each states what it cannot see as plainly as what it can.
+More than 15 platforms built; ten are shown at civfarmer.com. Most run entirely offline, so no data leaves the user’s machine, and each states what it cannot see as plainly as what it can.
 
 - Ground Truth, three checkers that test a claim against the record. Veritas, built because courts are receiving filings that cite authorities which do not exist, checks each citation against about 76,000 UK judgments and the Retraction Watch database, and reports a citation outside the index as unconfirmed, never as false. Lineage walks about 480,000 filed corporate-control relationships and reports contradictory filings. Chokepoint scores how exposed an importer is to a single supplier cutting it off.
 - Sentinel and Frontier: describe an AI deployment or a transfer of personal data abroad, and they return what the law requires: the EU AI Act risk class and the oversight and logging it triggers, or the lawful basis for the transfer under Swiss, EU and UK rules. Each answer separates settled law from judgement and exports as a dated record.
